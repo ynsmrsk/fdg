@@ -1,8 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "fdg",
+  "name": "fdg-worker",
   "main": "./dist/_worker.js/index.js",
-  // Update to today's date
   "compatibility_date": "2025-06-20",
   "compatibility_flags": [
     "nodejs_compat"
