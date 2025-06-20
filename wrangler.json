@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "fdg-worker",
+  "name": "fdg",
   "main": "./dist/_worker.js/index.js",
   "compatibility_date": "2025-06-20",
   "compatibility_flags": [
