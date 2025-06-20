@@ -1,0 +1,72 @@
+:root {
+  interpolate-size: allow-keywords;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  letter-spacing: 0.015rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: system-ui;
+}
+
+:is(html, body) {
+  height: 100%;
+  min-height: 100%;
+}
+
+:is(img, picture, video, canvas, svg) {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  object-fit: cover;
+}
+
+:is(input, button, textarea, select) {
+  font: inherit;
+  font-size: inherit;
+}
+
+:is(span, p, h1, h2, h3, h4) {
+  overflow-wrap: break-word;
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
+:is(p, li, figcaption) {
+  text-wrap: pretty;
+}
+
+:is(h1, h2, h3, h4, button, input, label, a) {
+  line-height: 1.1;
+}
+
+:is(ul, ol) {
+  list-style: none;
+}
+
+:target {
+  scroll-margin-block: 5ex;
+}
+
+a {
+  color: currentColor;
+  text-decoration: none;
+}

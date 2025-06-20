@@ -1,11 +1,22 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from '../layout.astro';
 ---
 
 <Layout>
-	<Welcome />
+	Yapım aşamasında
+	<a href="https://wa.me/905306206406" target="_blank">WhatsApp</a>
 </Layout>
+
+<style is:global>
+  body {
+    display: grid;
+    place-items: center;
+    place-content: center;
+    gap: 1em;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>
