@@ -4,11 +4,16 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "npx wrangler deploy",
+    "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy": "npx wrangler deploy"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^12.6.0",
     "astro": "^5.10.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.20.3"
   }
 }
