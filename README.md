@@ -18,3 +18,7 @@ Ofisin ilan sitesi. Derleme adımı yok: `public/` klasöründeki HTML, CSS ve J
 ```sh
 npx wrangler dev
 ```
+
+## Fotoğraflar
+
+`public/img/ornek-*.jpg` galeriyi denemek için Unsplash lisanslı örnek fotoğraflardır, ilanların kendi fotoğrafları değildir. Furkan'ın gerçek fotoğrafları gelince kaldırılacak.
