@@ -83,6 +83,8 @@ function renderFavCount() {
 /* ---------- Kart ---------- */
 const heart = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 
+const chevron = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
 // Kartlar küçük kopyayı, detay ve tur büyük fotoğrafı yükler
 const small = f => f.replace(/\.jpg$/, '-s.jpg');
 function photos(l, alt, big) {
@@ -91,7 +93,9 @@ function photos(l, alt, big) {
     ? `<img src="${f}" alt="${alt} fotoğraf ${i + 1}"${i ? ' loading="lazy"' : ''} decoding="async">`
     : `<img src="${small(f)}" srcset="${small(f)} 640w, ${f} 960w" sizes="(min-width: 680px) 340px, 80vw" alt="${alt} fotoğraf ${i + 1}" loading="lazy" decoding="async">`;
   return `<div class="shots">${l.foto.map(img).join('')}</div>
-    ${n > 1 ? `<div class="dots" aria-hidden="true">${l.foto.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}`;
+    ${n > 1 ? `<div class="dots" aria-hidden="true">${l.foto.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}
+    ${n > 1 && !big ? `<button class="step prev" type="button" data-step="-1" aria-label="Önceki fotoğraf" hidden>${chevron}</button>
+      <button class="step next" type="button" data-step="1" aria-label="Sonraki fotoğraf">${chevron}</button>` : ''}`;
 }
 
 function card(l) {
@@ -108,60 +112,18 @@ function card(l) {
   </article>`;
 }
 
-// Fotoğraf kaydıkça noktalar ve oklar güncellenir
+// Fotoğraf kaydıkça noktalar, sayaç ve oklar güncellenir
 document.addEventListener('scroll', e => {
   const el = e.target;
   if (!el.classList || !el.classList.contains('shots')) return;
   const i = Math.round(el.scrollLeft / el.clientWidth);
   const box = el.parentElement;
   $$('.dots i', box).forEach((d, k) => d.classList.toggle('on', k === i));
+  const prev = $('.prev', box), next = $('.next', box);
+  if (prev) { prev.hidden = i === 0; next.hidden = i >= el.children.length - 1; }
   const count = $('.count', box);
   if (count) count.textContent = `${i + 1} / ${el.children.length}`;
 }, { capture: true, passive: true });
-
-// Masaüstünde fare kartın fotoğrafında bir an durursa, sonra yana gezdirmek fotoğrafları değiştirir.
-// Sürüklemeye giderken kartların üzerinden geçmek fotoğraf değiştirmez.
-const mouseHover = matchMedia('(hover: hover) and (pointer: fine)');
-const REST = 200, LINGER = 700;
-let hovered = null, armed = false, restTimer, lingerTimer;
-const arm = () => { clearTimeout(restTimer); clearTimeout(lingerTimer); armed = true; };
-function disarm() { clearTimeout(restTimer); clearTimeout(lingerTimer); hovered = null; armed = false; }
-document.addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse' || !mouseHover.matches) return;
-  if (e.buttons) return disarm();
-  const shots = e.target.closest && e.target.closest('.card .shots');
-  if (shots !== hovered) {
-    disarm();
-    if (!shots || shots.children.length < 2) return;
-    hovered = shots;
-    lingerTimer = setTimeout(arm, LINGER);
-  }
-  if (!armed) {
-    clearTimeout(restTimer);
-    restTimer = setTimeout(arm, REST);
-    return;
-  }
-  const r = shots.getBoundingClientRect();
-  slideTo(shots, Math.max(0, Math.min(shots.children.length - 1, Math.floor((e.clientX - r.left) / r.width * shots.children.length))));
-});
-document.addEventListener('pointerout', e => {
-  const shots = e.target.closest && e.target.closest('.card .shots');
-  if (!shots || shots.contains(e.relatedTarget)) return;
-  if (shots === hovered) disarm();
-  slideTo(shots, 0);
-});
-// Yeni fotoğraf farenin gittiği yönden hafifçe kayarak gelir
-function slideTo(shots, i) {
-  const from = +(shots.dataset.i || 0);
-  if (from === i) return;
-  shots.dataset.i = i;
-  shots.scrollLeft = i * shots.clientWidth;
-  if (reduced()) return;
-  const dir = i > from ? 1 : -1;
-  shots.children[i].animate(
-    [{ transform: `translateX(${dir * 8}px)`, opacity: 0.85 }, { transform: 'none', opacity: 1 }],
-    { duration: 180, easing: 'ease-out' });
-}
 
 /* ---------- Ana sayfa ---------- */
 const newest = (a, b) => b.tarih.localeCompare(a.tarih);
@@ -431,6 +393,11 @@ document.addEventListener('click', e => {
   const on = s => t.closest(s);
   let el;
   if ((el = on('[data-fav]'))) return toggleFav(el.dataset.fav);
+  // Karttaki oklar fotoğrafı bir kaydırır, ilanı açmaz
+  if ((el = on('[data-step]'))) {
+    const shots = $('.shots', el.parentElement);
+    return shots.scrollTo({ left: (shotIndex(shots) + +el.dataset.step) * shots.clientWidth, behavior: reduced() ? 'instant' : 'smooth' });
+  }
   if ((el = on('.card')) && (on('[data-open]') || on('a.meta'))) heroFrom = $('.ph', el);
   if ((el = on('[data-tour]'))) return void (location.hash = `ilan-${detailNo}-foto${el.dataset.tour}`);
   if ((el = on('#dbody .gal img'))) return void (location.hash = `ilan-${detailNo}-foto${shotIndex(el.parentElement)}`);
