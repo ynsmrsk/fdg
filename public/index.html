@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Furkan Demir Gayrimenkul prototipi</title>
+  <meta name="claude:search" content="Karamürsel'deki bir emlak ofisinin mobil öncelikli site prototipi. Satılık ve kiralık daire, villa, arsa ve işyeri ilanları; arama, alttan açılan filtre paneli, sıralama, favoriler ve ilan karşılaştırma var. Kartlarda fotoğraflar yana kayıyor, ilan detayı alttan açılan bir panelde. Sade, sahibinden ve hepsiemlak benzeri bir ilan sitesi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap row">
+      <a class="logo" href="#">Furkan Demir <span>Gayrimenkul</span></a>
+      <nav aria-label="Ana menü">
+        <a href="#ilanlar" class="hide-s">İlanlar</a>
+        <a href="#favoriler" aria-label="Favoriler">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <span class="hide-s">Favoriler</span><b id="favn" class="badge" hidden></b>
+        </a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" aria-label="Ana sayfa">
+      <div class="wrap">
+        <a class="pill" href="#ilanlar" data-focus>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          İlçe, mahalle veya ilan no ara
+        </a>
+        <div class="chips" id="quick"></div>
+      </div>
+      <div id="rows"></div>
+
+      <section id="iletisim" class="wrap about" aria-labelledby="about-h">
+        <h2 id="about-h">Furkan Demir Gayrimenkul</h2>
+        <p>Karamürsel’de satılık ve kiralık daire, villa, arsa ve işyeri. Beğendiğiniz ilan için arayın ya da WhatsApp’tan yazın.</p>
+        <dl class="contact">
+          <dt>Telefon</dt><dd><a href="tel:+905306206406">0530 620 64 06</a></dd>
+          <dt>WhatsApp</dt><dd><a href="https://wa.me/905394280683">0539 428 06 83</a></dd>
+          <dt>Adres</dt><dd>Selahattin Bey Cad. No:17/1, 4 Temmuz Mah., Karamürsel / Kocaeli</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn dark" href="tel:+905306206406">Ara</a>
+          <a class="btn" href="https://wa.me/905394280683">WhatsApp</a>
+        </div>
+        <a class="map" href="https://www.openstreetmap.org/?mlat=40.69318&amp;mlon=29.61784#map=18/40.69318/29.61784">
+          <span>Ofis haritada: Selahattin Bey Cad. No:17/1<br><b>Haritada aç</b></span>
+        </a>
+        <p class="note">Prototip: ilanlar ve iletişim bilgileri ofisin emlakjet ve sahibinden ilanlarından alındı, güncel olmayabilir.</p>
+      </section>
+    </section>
+
+    <section id="list" hidden aria-label="İlanlar">
+      <div class="bar">
+        <div class="wrap">
+          <label class="search">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="İlçe, mahalle veya ilan no" autocomplete="off" enterkeyhint="search" aria-label="Ara">
+            <button class="clear" type="button" id="qx" aria-label="Aramayı temizle" hidden>×</button>
+          </label>
+          <div class="tools">
+            <div class="seg" role="group" aria-label="Satılık ya da kiralık">
+              <button type="button" data-durum="" aria-pressed="true">Tümü</button>
+              <button type="button" data-durum="satilik" aria-pressed="false">Satılık</button>
+              <button type="button" data-durum="kiralik" aria-pressed="false">Kiralık</button>
+            </div>
+            <button class="chip" type="button" id="fbtn">Filtre</button>
+          </div>
+          <div class="chips" id="active"></div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="sum">
+          <b id="count"></b>
+          <div class="sum-tools">
+            <button class="icon" type="button" id="vbtn"></button>
+            <label class="sel"><span class="vh">Sırala</span>
+              <select id="sort">
+                <option value="yeni">En yeni</option>
+                <option value="artan">Ucuzdan pahalıya</option>
+                <option value="azalan">Pahalıdan ucuza</option>
+                <option value="m2">En büyük m²</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="grid" id="results"></div>
+      </div>
+    </section>
+
+    <section id="favs" hidden aria-labelledby="fav-h">
+      <div class="wrap">
+        <div class="sum">
+          <h1 id="fav-h">Favoriler</h1>
+          <button class="btn" type="button" id="cmpbtn" hidden>Karşılaştır</button>
+        </div>
+        <div class="grid" id="favlist"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detail" class="sheet" aria-label="İlan detayı">
+    <div class="grab" data-grab></div>
+    <button class="close" type="button" data-close aria-label="Kapat">×</button>
+    <div class="scroll-y" id="dbody" tabindex="-1" autofocus></div>
+    <div class="actions sticky">
+      <a class="btn dark" href="tel:+905306206406">Ara</a>
+      <a class="btn" href="https://wa.me/905394280683" id="wa">WhatsApp</a>
+    </div>
+  </dialog>
+
+  <dialog id="tour" aria-label="Fotoğraflar">
+    <button class="close" type="button" data-close aria-label="Kapat">×</button>
+    <div class="shots" id="tshots" tabindex="-1" autofocus></div>
+    <button class="nav prev" type="button" data-step="-1" aria-label="Önceki fotoğraf">‹</button>
+    <button class="nav next" type="button" data-step="1" aria-label="Sonraki fotoğraf">›</button>
+    <span class="count" id="tcount"></span>
+  </dialog>
+
+  <dialog id="filters" class="sheet fit" aria-labelledby="f-h">
+    <div class="grab" data-grab></div>
+    <div class="shead"><h2 id="f-h">Filtreler</h2><button class="close" type="button" data-close aria-label="Kapat">×</button></div>
+    <form class="scroll-y" id="fform" tabindex="-1" autofocus>
+      <fieldset><legend>Emlak türü</legend><div class="opts" id="o-tur"></div></fieldset>
+      <fieldset><legend>Oda sayısı</legend><div class="opts" id="o-oda"></div></fieldset>
+      <fieldset><legend>Fiyat (TL)</legend>
+        <div class="range">
+          <input class="field" id="pmin" inputmode="numeric" placeholder="En az" aria-label="En az fiyat">
+          <span aria-hidden="true">–</span>
+          <input class="field" id="pmax" inputmode="numeric" placeholder="En çok" aria-label="En çok fiyat">
+        </div>
+      </fieldset>
+      <fieldset><legend>İlçe</legend><div class="opts" id="o-ilce"></div></fieldset>
+    </form>
+    <div class="actions sticky">
+      <button class="btn" type="button" id="fclear">Temizle</button>
+      <button class="btn dark grow" type="button" id="fgo">İlanları göster</button>
+    </div>
+  </dialog>
+
+  <dialog id="compare" class="sheet fit" aria-labelledby="c-h">
+    <div class="grab" data-grab></div>
+    <div class="shead"><h2 id="c-h">Karşılaştır</h2><button class="close" type="button" data-close aria-label="Kapat">×</button></div>
+    <div class="scroll-y" tabindex="-1" autofocus><div class="scroll-x" id="cbody"></div></div>
+  </dialog>
+
+  <p class="toast" id="toast" role="status"></p>
+
+  <script src="ilanlar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

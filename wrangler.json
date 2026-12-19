@@ -1,16 +1,5 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fdg",
-  "main": "./dist/_worker.js/index.js",
-  "compatibility_date": "2025-06-20",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ],
-  "assets": {
-    "binding": "ASSETS",
-    "directory": "./dist"
-  },
-  "observability": {
-    "enabled": true
-  }
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
 }
