@@ -221,10 +221,10 @@ function renderDetail(l) {
   const rows = FIELDS.map(([k, label]) => [label, fieldValue(l, k)]).filter(r => r[1] != null);
   const dl = list => `<dl class="kv">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const m2 = perM2(l);
-  const n = Math.min(l.foto.length, 5) === 4 ? 3 : Math.min(l.foto.length, 5);
   $('#dbody').innerHTML = `
     <div class="gal">${photos(l, l.baslik, true)}${l.foto.length > 1 ? `<span class="count">1 / ${l.foto.length}</span>` : ''}</div>
-    <div class="mosaic" data-n="${n}">${l.foto.slice(0, n).map((f, i) => `<img src="${f}" alt="${l.baslik} fotoğraf ${i + 1}" data-tour="${i}">`).join('')}
+    <div class="mosaic">
+      <blossom-carousel class="strip" data-n="${Math.min(l.foto.length, 4)}">${l.foto.map((f, i) => `<img src="${f}" alt="${l.baslik} fotoğraf ${i + 1}" data-tour="${i}"${i > 4 ? ' loading="lazy"' : ''}>`).join('')}</blossom-carousel>
       ${l.foto.length > 1 ? '<button class="btn" type="button" data-tour="0">Tüm fotoğraflar</button>' : ''}</div>
     <div class="d">
       <aside class="d-side">
@@ -377,10 +377,20 @@ $$('dialog').forEach(d => {
 /* ---------- Fotoğraf turu ---------- */
 const shotIndex = shots => shots ? Math.round(shots.scrollLeft / (shots.clientWidth || 1)) : 0;
 const goToShot = (shots, i) => { if (shots) shots.scrollLeft = i * shots.clientWidth; };
-// Detayda görünen fotoğraf: telefonda kaydırmalı galeri, masaüstünde mozaik
+// Detayda görünen fotoğraf: telefonda kaydırmalı galeri, masaüstünde yana kayan şerit
 function detailPhoto(i = 0) {
-  if (desktop()) return $(`#dbody .mosaic img[data-tour="${i}"]`) || $('#dbody .mosaic img');
-  return $('#dbody .gal');
+  if (!desktop()) return $('#dbody .gal');
+  const s = $('#dbody .strip'), img = s && (s.querySelector(`img[data-tour="${i}"]`) || s.firstElementChild);
+  // Fotoğraf şeritte görünmüyorsa şerit ona kayar
+  if (img && (img.offsetLeft < s.scrollLeft || img.offsetLeft + img.offsetWidth > s.scrollLeft + s.clientWidth)) s.scrollTo({ left: img.offsetLeft, behavior: 'instant' });
+  return img;
+}
+// Detayda şu an öndeki fotoğrafın sırası
+function detailIndex() {
+  const s = $('#dbody .strip');
+  if (!desktop() || !s) return shotIndex($('#dbody .gal .shots'));
+  const img = [...s.children].find(x => x.offsetLeft + x.offsetWidth / 2 >= s.scrollLeft);
+  return img ? +img.dataset.tour : 0;
 }
 function openTour(l, i) {
   const t = $('#tour');
@@ -471,7 +481,7 @@ function route() {
     const no = detailNo;
     detailNo = null;
     if (t.open) closeNow(t);
-    return morph(detailPhoto(shotIndex($('#dbody .gal .shots'))), () => {
+    return morph(detailPhoto(detailIndex()), () => {
       if (morphing) $$('dialog[open]').forEach(closeNow); else $$('dialog[open]').forEach(hideSheet);
       routePage(h);
     }, () => cardPhoto(no));

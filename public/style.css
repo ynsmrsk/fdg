@@ -133,7 +133,7 @@ dialog::backdrop { background: rgba(0,0,0,.35); }
   #dbody { --max: 1120px; }
   #dbody > .d { max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; }
   #dbody > .gal { display: none; }
-  #dbody > .mosaic { display: grid; margin-inline: max(var(--gutter), (100% - var(--max)) / 2); }
+  #dbody > .mosaic { display: block; margin-inline: max(var(--gutter), (100% - var(--max)) / 2); }
   #dbody > .d { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; padding: 28px var(--gutter) 40px; }
   .d-side { grid-column: 2; grid-row: 1; position: sticky; top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
   .d-main { grid-column: 1; grid-row: 1; }
@@ -185,14 +185,17 @@ details .kv { margin-top: 0; border-top: 0; }
 @media (min-width: 680px) { .similar .rail > .card { flex-basis: clamp(220px, 20vw, 280px); } }
 
 /* Masaüstü fotoğraf mozaiği */
-.mosaic { display: none; position: relative; gap: 8px; height: min(56vh, 480px); border-radius: 16px; overflow: hidden; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
-.mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; background: var(--soft); }
-.mosaic img:hover { filter: brightness(.92); }
-.mosaic img:first-child { grid-row: span 2; }
-.mosaic[data-n="1"] { grid-template-columns: 1fr; grid-template-rows: 1fr; }
-.mosaic[data-n="2"] { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
-.mosaic[data-n="1"] img:first-child, .mosaic[data-n="2"] img:first-child { grid-row: auto; }
-.mosaic[data-n="3"] { grid-template-columns: 2fr 1fr; }
+.mosaic { display: none; position: relative; height: min(56vh, 480px); border-radius: 16px; overflow: hidden; }
+blossom-carousel.strip { display: grid; position: relative; height: 100%; gap: 8px; grid-auto-flow: column; grid-template-rows: 1fr 1fr; grid-auto-columns: calc((100% - 24px) / 4); overflow: auto hidden; scroll-snap-type: x mandatory; }
+.strip img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; background: var(--soft); scroll-snap-align: start; }
+.strip img:hover { filter: brightness(.92); }
+.strip img:first-child { grid-row: span 2; grid-column: span 2; }
+/* Tek kalan son fotoğraf iki satırı doldurur, boşluk kalmaz */
+.strip img:nth-child(even):last-child { grid-row: span 2; }
+.strip[data-n="1"] { grid-auto-columns: 100%; }
+.strip[data-n="2"] { grid-auto-columns: calc((100% - 8px) / 2); }
+.strip[data-n="1"] img:first-child, .strip[data-n="2"] img { grid-row: span 2; grid-column: auto; }
+.strip[data-n="3"] { grid-auto-columns: calc((100% - 16px) / 3); }
 .mosaic .btn { position: absolute; right: 16px; bottom: 16px; min-height: 40px; }
 .side-actions { display: none; }
 .d { display: flex; flex-direction: column; }
