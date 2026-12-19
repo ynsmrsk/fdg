@@ -119,19 +119,36 @@ document.addEventListener('scroll', e => {
   if (count) count.textContent = `${i + 1} / ${el.children.length}`;
 }, { capture: true, passive: true });
 
-// Masaüstünde fareyi kartın fotoğrafı üzerinde yana gezdirmek fotoğrafları değiştirir
+// Masaüstünde fare kartın fotoğrafında bir an durursa, sonra yana gezdirmek fotoğrafları değiştirir.
+// Sürüklemeye giderken kartların üzerinden geçmek fotoğraf değiştirmez.
 const mouseHover = matchMedia('(hover: hover) and (pointer: fine)');
+const REST = 200, LINGER = 700;
+let hovered = null, armed = false, restTimer, lingerTimer;
+const arm = () => { clearTimeout(restTimer); clearTimeout(lingerTimer); armed = true; };
+function disarm() { clearTimeout(restTimer); clearTimeout(lingerTimer); hovered = null; armed = false; }
 document.addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse' || e.buttons || !mouseHover.matches) return;
+  if (e.pointerType !== 'mouse' || !mouseHover.matches) return;
+  if (e.buttons) return disarm();
   const shots = e.target.closest && e.target.closest('.card .shots');
-  if (!shots || shots.children.length < 2) return;
+  if (shots !== hovered) {
+    disarm();
+    if (!shots || shots.children.length < 2) return;
+    hovered = shots;
+    lingerTimer = setTimeout(arm, LINGER);
+  }
+  if (!armed) {
+    clearTimeout(restTimer);
+    restTimer = setTimeout(arm, REST);
+    return;
+  }
   const r = shots.getBoundingClientRect();
-  const i = Math.min(shots.children.length - 1, Math.floor((e.clientX - r.left) / r.width * shots.children.length));
-  slideTo(shots, i);
+  slideTo(shots, Math.max(0, Math.min(shots.children.length - 1, Math.floor((e.clientX - r.left) / r.width * shots.children.length))));
 });
 document.addEventListener('pointerout', e => {
   const shots = e.target.closest && e.target.closest('.card .shots');
-  if (shots && !shots.contains(e.relatedTarget)) slideTo(shots, 0);
+  if (!shots || shots.contains(e.relatedTarget)) return;
+  if (shots === hovered) disarm();
+  slideTo(shots, 0);
 });
 // Yeni fotoğraf farenin gittiği yönden hafifçe kayarak gelir
 function slideTo(shots, i) {
