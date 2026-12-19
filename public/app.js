@@ -379,6 +379,9 @@ function renderDetail(l) {
     </div>
     ${similar(l).length ? `<section class="similar"><h3 class="wrap">Benzer ilanlar</h3><blossom-carousel class="rail">${similar(l).map(x => card(x)).join('')}</blossom-carousel></section>` : ''}`;
   detailNo = l.no;
+  // WhatsApp mesajı hangi ilan olduğunu söyleyerek açılır
+  const text = `Merhaba, "${l.baslik}" ilanıyla ilgileniyorum (ilan no ${l.no}): ${location.origin}${location.pathname}#ilan-${l.no}`;
+  $$('#detail a[href^="https://wa.me/"]').forEach(a => { a.href = 'https://wa.me/905394280683?text=' + encodeURIComponent(text); });
 }
 
 /* ---------- Favoriler ve karşılaştırma ---------- */
