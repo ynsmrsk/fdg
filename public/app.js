@@ -142,11 +142,17 @@ document.addEventListener('pointerout', e => {
   const shots = e.target.closest && e.target.closest('.card .shots');
   if (shots && !shots.contains(e.relatedTarget)) slideTo(shots, 0);
 });
-// Yeni fotoğraf, farenin gittiği yönden kayarak gelir
+// Yeni fotoğraf farenin gittiği yönden hafifçe kayarak gelir
 function slideTo(shots, i) {
-  if (shots.dataset.i == i) return;
+  const from = +(shots.dataset.i || 0);
+  if (from === i) return;
   shots.dataset.i = i;
-  shots.scrollTo({ left: i * shots.clientWidth, behavior: reduced() ? 'auto' : 'smooth' });
+  shots.scrollLeft = i * shots.clientWidth;
+  if (reduced()) return;
+  const dir = i > from ? 1 : -1;
+  shots.children[i].animate(
+    [{ transform: `translateX(${dir * 8}px)`, opacity: 0.85 }, { transform: 'none', opacity: 1 }],
+    { duration: 180, easing: 'ease-out' });
 }
 
 /* ---------- Ana sayfa ---------- */
