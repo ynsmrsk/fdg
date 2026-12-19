@@ -100,9 +100,7 @@ function photos(l, alt, big) {
     ? `<img src="${f}" alt="${alt} fotoğraf ${i + 1}"${i ? ' loading="lazy"' : ''} decoding="async">`
     : `<img src="${small(f)}" srcset="${small(f)} 640w, ${f} 960w" sizes="(min-width: 680px) 340px, 80vw" alt="${alt} fotoğraf ${i + 1}" loading="lazy" decoding="async">`;
   return `<div class="shots">${l.foto.map(img).join('')}</div>
-    ${n > 1 ? `<button class="nav prev" type="button" data-step="-1" aria-label="Önceki fotoğraf" hidden>‹</button>
-    <button class="nav next" type="button" data-step="1" aria-label="Sonraki fotoğraf">›</button>
-    <div class="dots" aria-hidden="true">${l.foto.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}`;
+    ${n > 1 ? `<div class="dots" aria-hidden="true">${l.foto.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}`;
 }
 
 function card(l) {
@@ -126,8 +124,7 @@ document.addEventListener('scroll', e => {
   const i = Math.round(el.scrollLeft / el.clientWidth);
   const box = el.parentElement;
   $$('.dots i', box).forEach((d, k) => d.classList.toggle('on', k === i));
-  const prev = $('.prev', box), next = $('.next', box), count = $('.count', box);
-  if (prev) { prev.hidden = i === 0; next.hidden = i >= el.children.length - 1; }
+  const count = $('.count', box);
   if (count) count.textContent = `${i + 1} / ${el.children.length}`;
 }, { capture: true, passive: true });
 
@@ -145,10 +142,8 @@ function renderHome() {
     ...TURLER.map(t => [t, 'ilanlar-' + slug(t)])].map(([t, h]) => `<a class="chip" href="#${h}">${t}</a>`).join('');
   $('#rows').innerHTML = ROWS.map((r, i) => `<section class="rail-sec">
     <div class="wrap rail-head"><h2>${r.title}</h2>
-      <div class="arrows"><button class="round" type="button" data-rail="${i}" data-dir="-1" aria-label="Önceki">‹</button>
-      <button class="round" type="button" data-rail="${i}" data-dir="1" aria-label="Sonraki">›</button></div>
       <a href="#${r.hash}">Tümü</a></div>
-    <div class="rail" id="rail${i}">${r.list().sort(newest).map(l => card(l)).join('')}</div>
+    <blossom-carousel class="rail" id="rail${i}">${r.list().sort(newest).map(l => card(l)).join('')}</blossom-carousel>
   </section>`).join('');
 }
 
@@ -355,7 +350,7 @@ function renderDetail(l) {
         <p>${l.mahalle} Mahallesi, ${l.ilce} / ${l.il}. Tam adres görüşmede paylaşılır.</p>
       </div>
     </div>
-    ${similar(l).length ? `<section class="similar"><h3 class="wrap">Benzer ilanlar</h3><div class="rail">${similar(l).map(x => card(x)).join('')}</div></section>` : ''}`;
+    ${similar(l).length ? `<section class="similar"><h3 class="wrap">Benzer ilanlar</h3><blossom-carousel class="rail">${similar(l).map(x => card(x)).join('')}</blossom-carousel></section>` : ''}`;
   detailNo = l.no;
 }
 
@@ -490,8 +485,6 @@ function openTour(l, i) {
   const t = $('#tour');
   $('#tshots').innerHTML = l.foto.map((f, k) => `<div class="slide"><img src="${f}" alt="${l.baslik} fotoğraf ${k + 1}"${Math.abs(k - i) > 1 ? ' loading="lazy"' : ''}></div>`).join('');
   $('#tcount').textContent = `${i + 1} / ${l.foto.length}`;
-  $('.prev', t).hidden = i === 0;
-  $('.next', t).hidden = i >= l.foto.length - 1;
   t.showModal();
   goToShot($('#tshots'), i);
 }
@@ -530,11 +523,9 @@ document.addEventListener('click', e => {
   if ((el = on('.card')) && (on('[data-open]') || on('a.meta'))) heroFrom = $('.ph', el);
   if ((el = on('[data-tour]'))) return void (location.hash = `ilan-${detailNo}-foto${el.dataset.tour}`);
   if ((el = on('#dbody .gal img'))) return void (location.hash = `ilan-${detailNo}-foto${shotIndex(el.parentElement)}`);
-  if ((el = on('[data-step]'))) { const s = $('.shots', el.parentElement); return s.scrollBy({ left: el.dataset.step * s.clientWidth, behavior: 'smooth' }); }
   // Benzer ilandan geçiş geçmişe eklenmez; kapatınca listeye dönülür
   if ((el = on('.similar [data-open], .similar a[href^="#ilan-"]'))) { e.preventDefault(); return location.replace('#ilan-' + (el.dataset.open || el.hash.slice(6))); }
   if ((el = on('[data-open]'))) return void (location.hash = 'ilan-' + el.dataset.open);
-  if ((el = on('[data-rail]'))) { const r = $('#rail' + el.dataset.rail); return r.scrollBy({ left: el.dataset.dir * r.clientWidth * 0.8, behavior: 'smooth' }); }
   if ((el = on('[data-durum]'))) return setState({ durum: el.dataset.durum });
   if ((el = on('[data-drop]'))) return setState(activeFilters().filter(f => !f.hidden)[el.dataset.drop].without);
   if ((el = on('[data-loosen]'))) return setState(activeFilters()[el.dataset.loosen].without);

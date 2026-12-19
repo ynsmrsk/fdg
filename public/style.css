@@ -65,12 +65,11 @@ nav a:hover { background: var(--soft); }
 .rail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .rail-head h2 { font-size: 20px; font-weight: 600; }
 .rail-head a { color: var(--mut); font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
-.arrows { display: none; gap: 6px; }
-@media (hover: hover) and (pointer: fine) { .arrows { display: flex; } }
-.round { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; font-size: 18px; }
 /* Satır ekranın iki kenarına kadar uzanır; ilk kart yazılarla aynı hizada başlar */
 .rail { --edge: max(var(--gutter), (100% - var(--max)) / 2); display: flex; gap: clamp(12px, 1.4vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
 .rail::-webkit-scrollbar { display: none; }
+blossom-carousel.rail, blossom-carousel.shots { display: flex; }
+#tshots { scroll-behavior: auto; }
 .rail > .card { flex: 0 0 clamp(240px, 76vw, 340px); scroll-snap-align: start; }
 @media (min-width: 680px) { .rail > .card { flex-basis: clamp(260px, 24vw, 360px); } }
 
@@ -80,9 +79,6 @@ nav a:hover { background: var(--soft); }
 .shots { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .shots::-webkit-scrollbar { display: none; }
 .shots img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; display: block; }
-.nav { position: absolute; top: 50%; translate: 0 -50%; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: #161513; font-size: 20px; line-height: 1; display: none; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
-.prev { left: 8px; } .next { right: 8px; }
-@media (hover: hover) and (pointer: fine) { .ph:hover .nav:not([hidden]), .gal .nav:not([hidden]) { display: grid; } }
 .dots { position: absolute; inset: auto 0 10px; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
 .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 2px rgba(0,0,0,.35); }
 .dots i.on { background: #fff; }
@@ -116,7 +112,7 @@ nav a:hover { background: var(--soft); }
 .compact .ph { border-radius: 10px; }
 @media (min-width: 680px) { .compact .card { grid-template-columns: 200px minmax(0, 1fr); gap: 18px; } }
 .compact .shots { overflow: hidden; }
-.compact .nav, .compact .dots, .compact .tag, .compact .fav { display: none !important; }
+.compact .dots, .compact .tag, .compact .fav { display: none !important; }
 .compact .meta { padding: 0; }
 .compact .price { font-size: 17px; }
 .empty { padding: 32px 0; text-align: center; color: var(--mut); }
@@ -234,8 +230,6 @@ details .kv { margin-top: 0; border-top: 0; }
 #tour .slide img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
 #tour .close { position: absolute; top: calc(env(safe-area-inset-top) + 12px); right: 12px; z-index: 2; background: rgba(255,255,255,.16); color: #fff; }
 #tour .count { left: 50%; right: auto; bottom: calc(env(safe-area-inset-bottom) + 16px); translate: -50% 0; }
-#tour .prev { left: 16px; } #tour .next { right: 16px; }
-@media (hover: hover) and (pointer: fine) { #tour .nav:not([hidden]) { display: grid; width: 44px; height: 44px; } }
 @keyframes fade { from { opacity: 0; } }
 ::view-transition-group(hero) { animation-duration: .34s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
 /* Büyüyen geçişte yalnızca fotoğraf hareket eder; sayfa üstüne yumuşakça gelir */

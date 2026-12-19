@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <!-- Kart satırlarını masaüstünde fareyle sürükleme (Blossom Carousel, MIT) -->
+  <link rel="stylesheet" href="vendor/blossom-carousel.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -116,9 +118,7 @@
 
   <dialog id="tour" aria-label="Fotoğraflar">
     <button class="close" type="button" data-close aria-label="Kapat">×</button>
-    <div class="shots" id="tshots" tabindex="-1" autofocus></div>
-    <button class="nav prev" type="button" data-step="-1" aria-label="Önceki fotoğraf">‹</button>
-    <button class="nav next" type="button" data-step="1" aria-label="Sonraki fotoğraf">›</button>
+    <blossom-carousel class="shots" id="tshots" tabindex="-1" autofocus></blossom-carousel>
     <span class="count" id="tcount"></span>
   </dialog>
 
@@ -153,5 +153,6 @@
 
   <script src="ilanlar.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="vendor/blossom-carousel.js"></script>
 </body>
 </html>
