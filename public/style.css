@@ -35,7 +35,6 @@ button { cursor: pointer; }
 
 /* Üst çubuk */
 .top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top); }
-body[data-view=list] .top { position: static; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
 .logo { font-weight: 700; font-size: 18px; letter-spacing: -.01em; line-height: 1.1; }
 .logo span { display: block; font-weight: 400; font-size: 13px; color: var(--mut); }
@@ -45,23 +44,10 @@ nav a:hover { background: var(--soft); }
 .badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--acc); color: #fff; font-size: 12px; display: inline-grid; place-items: center; }
 @media (max-width: 599px) { .hide-s { display: none; } }
 
-/* Arama kapsülü ve çipler */
-.pill, .search { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--mut); }
-.search { min-height: 48px; padding: 0 8px 0 16px; color: var(--ink); }
-/* Arama ve seçimler geniş ekranda okunur genişlikte kalır */
-.pill, .bar .search, .bar .tools { max-width: 760px; }
-.search input { flex: 1; border: 0; background: none; outline: none; min-height: 44px; }
-.search input::-webkit-search-cancel-button { display: none; }
-.clear { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--soft); font-size: 20px; line-height: 1; }
-.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 12px 0 2px; }
-.chips::-webkit-scrollbar { display: none; }
-.chips:empty { display: none; }
-.chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); white-space: nowrap; font-size: 15px; }
-.chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.chip.soft { background: var(--soft); border-color: transparent; }
 
 /* Ana sayfa satırları */
 .rail-sec { margin-top: 32px; }
+.rail-sec:first-child { margin-top: 8px; }
 .rail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .rail-head h2 { font-size: 20px; font-weight: 600; }
 .rail-head a { color: var(--mut); font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
@@ -94,18 +80,10 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .loc { font-size: 14px; color: var(--mut); }
 
 /* İlanlar sayfası */
-.bar { position: sticky; top: 0; z-index: 4; background: var(--bg); padding: calc(env(safe-area-inset-top) + 8px) 0 10px; border-bottom: 1px solid var(--line); }
-.tools { display: flex; gap: 8px; margin-top: 10px; }
-.seg { flex: 1; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--soft); }
-.seg button { flex: 1; min-height: 36px; border: 0; border-radius: 999px; background: none; font-size: 15px; }
-.seg button[aria-pressed=true] { background: var(--card); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 14px; }
 .sum h1 { font-size: 24px; }
 .sum-tools { display: flex; align-items: center; }
 .icon { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--mut); display: grid; place-items: center; }
-.sel { position: relative; }
-.sel select { appearance: none; border: 0; background: none; min-height: 44px; padding: 0 22px 0 6px; color: var(--mut); font-size: 15px; }
-.sel::after { content: ""; position: absolute; right: 6px; top: 50%; width: 7px; height: 7px; border: solid var(--mut); border-width: 0 1.5px 1.5px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
 .grid { display: grid; gap: 26px; grid-template-columns: minmax(0, 1fr); padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
 @media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 32px clamp(16px, 1.6vw, 28px); } }
 .grid.compact { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 960px; }
@@ -117,7 +95,6 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .compact .meta { padding: 0; }
 .compact .price { font-size: 17px; }
 .empty { padding: 32px 0; text-align: center; color: var(--mut); }
-.empty .chips { justify-content: center; flex-wrap: wrap; }
 
 /* Hakkımızda ve iletişim */
 .about { margin-top: 48px; padding-top: 32px; padding-bottom: calc(48px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); scroll-margin-top: 70px; }
@@ -251,16 +228,6 @@ details .kv { margin-top: 0; border-top: 0; }
 .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 20; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 15px; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.on { opacity: 1; }
 
-/* Seçenek çipleri (filtre paneli) */
-fieldset { border: 0; margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-legend { font-weight: 600; padding: 0; margin-bottom: 10px; float: left; width: 100%; }
-.opts { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
-.opts label { position: relative; min-height: 42px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); display: inline-flex; align-items: center; cursor: pointer; }
-.opts input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.opts label:has(input:checked) { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
-.opts label:has(input:focus-visible) { outline: 2px solid var(--acc); outline-offset: 2px; }
-.range { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
-.field { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 16px; }
 
 ::view-transition-group(*) { animation-duration: .28s; }
 @media (prefers-reduced-motion: reduce) {

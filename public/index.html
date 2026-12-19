@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Furkan Demir Gayrimenkul prototipi</title>
-  <meta name="claude:search" content="Karamürsel'deki bir emlak ofisinin mobil öncelikli site prototipi. Satılık ve kiralık daire, villa, arsa ve işyeri ilanları; arama, alttan açılan filtre paneli, sıralama, favoriler ve ilan karşılaştırma var. Kartlarda fotoğraflar yana kayıyor, ilan detayı alttan açılan bir panelde. Sade, sahibinden ve hepsiemlak benzeri bir ilan sitesi.">
+  <meta name="claude:search" content="Karamürsel'deki bir emlak ofisinin mobil öncelikli site prototipi. Satılık ve kiralık daire, villa, arsa ve işyeri ilanları; ilanlar en yeniden eskiye listeleniyor, favoriler ve ilan karşılaştırma var. Kartlarda fotoğraflar yana kayıyor, ilan detayı alttan açılan bir panelde. Sade, tek ofisin ilan sitesi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
@@ -29,13 +29,6 @@
 
   <main>
     <section id="home" aria-label="Ana sayfa">
-      <div class="wrap">
-        <a class="pill" href="#ilanlar" data-focus>
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          İlçe, mahalle veya ilan no ara
-        </a>
-        <div class="chips" id="quick"></div>
-      </div>
       <div id="rows"></div>
 
       <section id="iletisim" class="wrap about" aria-labelledby="about-h">
@@ -58,37 +51,11 @@
     </section>
 
     <section id="list" hidden aria-label="İlanlar">
-      <div class="bar">
-        <div class="wrap">
-          <label class="search">
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="q" type="search" placeholder="İlçe, mahalle veya ilan no" autocomplete="off" enterkeyhint="search" aria-label="Ara">
-            <button class="clear" type="button" id="qx" aria-label="Aramayı temizle" hidden>×</button>
-          </label>
-          <div class="tools">
-            <div class="seg" role="group" aria-label="Satılık ya da kiralık">
-              <button type="button" data-durum="" aria-pressed="true">Tümü</button>
-              <button type="button" data-durum="satilik" aria-pressed="false">Satılık</button>
-              <button type="button" data-durum="kiralik" aria-pressed="false">Kiralık</button>
-            </div>
-            <button class="chip" type="button" id="fbtn">Filtre</button>
-          </div>
-          <div class="chips" id="active"></div>
-        </div>
-      </div>
       <div class="wrap">
         <div class="sum">
           <b id="count"></b>
           <div class="sum-tools">
             <button class="icon" type="button" id="vbtn"></button>
-            <label class="sel"><span class="vh">Sırala</span>
-              <select id="sort">
-                <option value="yeni">En yeni</option>
-                <option value="artan">Ucuzdan pahalıya</option>
-                <option value="azalan">Pahalıdan ucuza</option>
-                <option value="m2">En büyük m²</option>
-              </select>
-            </label>
           </div>
         </div>
         <div class="grid" id="results"></div>
@@ -120,27 +87,6 @@
     <button class="close" type="button" data-close aria-label="Kapat">×</button>
     <blossom-carousel class="shots" id="tshots" tabindex="-1" autofocus></blossom-carousel>
     <span class="count" id="tcount"></span>
-  </dialog>
-
-  <dialog id="filters" class="sheet fit" aria-labelledby="f-h">
-    <div class="grab" data-grab></div>
-    <div class="shead"><h2 id="f-h">Filtreler</h2><button class="close" type="button" data-close aria-label="Kapat">×</button></div>
-    <form class="scroll-y" id="fform" tabindex="-1" autofocus>
-      <fieldset><legend>Emlak türü</legend><div class="opts" id="o-tur"></div></fieldset>
-      <fieldset><legend>Oda sayısı</legend><div class="opts" id="o-oda"></div></fieldset>
-      <fieldset><legend>Fiyat (TL)</legend>
-        <div class="range">
-          <input class="field" id="pmin" inputmode="numeric" placeholder="En az" aria-label="En az fiyat">
-          <span aria-hidden="true">–</span>
-          <input class="field" id="pmax" inputmode="numeric" placeholder="En çok" aria-label="En çok fiyat">
-        </div>
-      </fieldset>
-      <fieldset><legend>İlçe</legend><div class="opts" id="o-ilce"></div></fieldset>
-    </form>
-    <div class="actions sticky">
-      <button class="btn" type="button" id="fclear">Temizle</button>
-      <button class="btn dark grow" type="button" id="fgo">İlanları göster</button>
-    </div>
   </dialog>
 
   <dialog id="compare" class="sheet fit" aria-labelledby="c-h">

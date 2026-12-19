@@ -5,16 +5,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const tl = new Intl.NumberFormat('tr-TR');
 const byNo = Object.fromEntries(ILANLAR.map(l => [l.no, l]));
-const TURLER = ['Daire', 'Villa', 'Arsa', 'İşyeri'];
-const ODALAR = ['1+1', '2+1', '3+1', '4+1'];
-// Oda sayısı yalnızca konut için anlamlı; arsa ya da işyeri seçilince gizlenir
-const odaFits = tur => !tur.length || tur.some(t => t === 'Daire' || t === 'Villa');
-const ILCELER = [...new Set(ILANLAR.map(l => l.ilce))].sort((a, b) => a.localeCompare(b, 'tr'));
 
-// "Karamürsel" ile "karamursel" aynı sonucu versin
-const fold = t => String(t).toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const slug = t => fold(t).replace(/[^a-z0-9]+/g, '');
-const digits = v => Number(String(v).replace(/\D/g, '')) || 0;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canMorph = () => document.startViewTransition && !reduced();
 let morphing = false;
@@ -159,168 +150,31 @@ function slideTo(shots, i) {
 const newest = (a, b) => b.tarih.localeCompare(a.tarih);
 // Her ilan ana sayfada bir kez görünür; yeniler kartta "Yeni" etiketiyle seçilir
 const ROWS = [
-  { title: 'Satılık', hash: 'ilanlar-satilik', list: () => ILANLAR.filter(l => l.durum === 'satilik' && l.tur !== 'Arsa') },
-  { title: 'Kiralık', hash: 'ilanlar-kiralik', list: () => ILANLAR.filter(l => l.durum === 'kiralik') },
-  { title: 'Arsa ve tarla', hash: 'ilanlar-arsa', list: () => ILANLAR.filter(l => l.tur === 'Arsa') }
+  { title: 'Satılık', list: () => ILANLAR.filter(l => l.durum === 'satilik' && l.tur !== 'Arsa') },
+  { title: 'Kiralık', list: () => ILANLAR.filter(l => l.durum === 'kiralik') },
+  { title: 'Arsa ve tarla', list: () => ILANLAR.filter(l => l.tur === 'Arsa') }
 ];
 
 function renderHome() {
-  $('#quick').innerHTML = [['Satılık', 'ilanlar-satilik'], ['Kiralık', 'ilanlar-kiralik'],
-    ...TURLER.map(t => [t, 'ilanlar-' + slug(t)])].map(([t, h]) => `<a class="chip" href="#${h}">${t}</a>`).join('');
   $('#rows').innerHTML = ROWS.map((r, i) => `<section class="rail-sec">
-    <div class="wrap rail-head"><h2>${r.title}</h2>
-      <a href="#${r.hash}">Tümü</a></div>
+    <div class="wrap rail-head"><h2>${r.title}</h2><a href="#ilanlar">Tümü</a></div>
     <blossom-carousel class="rail" id="rail${i}">${r.list().sort(newest).map(l => card(l)).join('')}</blossom-carousel>
   </section>`).join('');
 }
 
-/* ---------- Arama, filtre, sıralama ---------- */
-const EMPTY = { q: '', durum: '', tur: [], oda: [], min: 0, max: 0, ilce: '', sira: 'yeni' };
-let S = { ...EMPTY, liste: store('fdg-view') === 'liste' };
-
-const SORT = {
-  yeni: newest,
-  artan: (a, b) => a.fiyat - b.fiyat,
-  azalan: (a, b) => b.fiyat - a.fiyat,
-  m2: (a, b) => b.brut - a.brut
-};
-
-function matches(l, s = S) {
-  if (s.durum && l.durum !== s.durum) return false;
-  if (s.tur.length && !s.tur.includes(l.tur)) return false;
-  if (s.oda.length && !s.oda.some(o => o === '4+1' ? parseInt(l.oda) >= 4 : l.oda === o)) return false;
-  if (s.min && l.fiyat < s.min) return false;
-  if (s.max && l.fiyat > s.max) return false;
-  if (s.ilce && l.ilce !== s.ilce) return false;
-  if (s.q) {
-    const text = fold([l.no, l.baslik, l.il, l.ilce, l.mahalle, l.tur, l.oda, l.durum === 'satilik' ? 'satılık' : 'kiralık'].join(' '));
-    if (!fold(s.q).split(/\s+/).every(w => text.includes(w))) return false;
-  }
-  return true;
-}
-const results = (s = S) => ILANLAR.filter(l => matches(l, s)).sort(SORT[s.sira]);
-
-// Filtreler adreste durur: #ilanlar-satilik-daire-oda3-karamursel-min2000000-artan
-function toHash(s = S) {
-  const parts = ['ilanlar', s.durum, ...s.tur.map(slug), ...s.oda.map(o => 'oda' + parseInt(o)),
-    s.ilce && slug(s.ilce), s.min && 'min' + s.min, s.max && 'max' + s.max, s.sira !== 'yeni' && s.sira];
-  return parts.filter(Boolean).join('-');
-}
-function fromHash(h) {
-  const s = { ...EMPTY, tur: [], oda: [], q: S.q, liste: S.liste };
-  for (const p of h.split('-').slice(1)) {
-    if (p === 'satilik' || p === 'kiralik') s.durum = p;
-    else if (SORT[p]) s.sira = p;
-    else if (/^oda\d$/.test(p)) s.oda.push(p[3] + '+1');
-    else if (/^min\d+$/.test(p)) s.min = +p.slice(3);
-    else if (/^max\d+$/.test(p)) s.max = +p.slice(3);
-    else {
-      const tur = TURLER.find(t => slug(t) === p), ilce = ILCELER.find(i => slug(i) === p);
-      if (tur) s.tur.push(tur); else if (ilce) s.ilce = ilce;
-    }
-  }
-  return s;
-}
-// Sıralama ya da filtre değişince ekrandaki kartlar yeni yerlerine kayar.
-// Yalnızca görünen kartlar adlandırılır, böylece çok ilanda da hafif kalır.
-function nameVisibleCards() {
-  for (const c of $$('#results .card')) {
-    const r = c.getBoundingClientRect();
-    c.style.viewTransitionName = r.bottom > 0 && r.top < innerHeight ? 'c' + c.dataset.no : '';
-  }
-}
-function setState(change, animate = true) {
-  const apply = () => { Object.assign(S, change); renderList(); };
-  if (animate && canMorph() && !morphing) {
-    nameVisibleCards();
-    document.startViewTransition(() => { apply(); nameVisibleCards(); })
-      .finished.finally(() => $$('#results .card').forEach(c => { c.style.viewTransitionName = ''; }));
-  } else apply();
-  history.replaceState(null, '', '#' + toHash());
-}
-
-function activeFilters() {
-  return [
-    ...S.tur.map(t => ({ label: t, without: { tur: S.tur.filter(x => x !== t) } })),
-    ...S.oda.map(o => ({ label: o === '4+1' ? '4+1 ve üstü' : o, without: { oda: S.oda.filter(x => x !== o) } })),
-    ...(S.min || S.max ? [{ label: `${S.min ? tl.format(S.min) : '0'} – ${S.max ? tl.format(S.max) : '∞'} TL`, without: { min: 0, max: 0 } }] : []),
-    ...(S.ilce ? [{ label: S.ilce, without: { ilce: '' } }] : []),
-    ...(S.durum ? [{ label: S.durum === 'satilik' ? 'Satılık' : 'Kiralık', without: { durum: '' }, hidden: true }] : []),
-    ...(S.q ? [{ label: `“${S.q}”`, without: { q: '' }, hidden: true }] : [])
-  ];
-}
+/* ---------- Tüm ilanlar ---------- */
+let compact = store('fdg-view') === 'liste';
 
 function renderList() {
-  const list = results();
   const grid = $('#results');
-  grid.classList.toggle('compact', S.liste);
-  grid.innerHTML = list.length ? list.map(l => card(l)).join('') : emptyState();
-  $('#count').textContent = `${list.length} ilan`;
-  if ($('#q').value !== S.q) $('#q').value = S.q;
-  $('#qx').hidden = !S.q;
-  $('#sort').value = S.sira;
-  $$('[data-durum]').forEach(b => b.setAttribute('aria-pressed', b.dataset.durum === S.durum));
-
-  const filters = activeFilters().filter(f => !f.hidden);
-  $('#fbtn').textContent = filters.length ? `Filtre (${filters.length})` : 'Filtre';
-  $('#fbtn').classList.toggle('on', filters.length > 0);
-  $('#active').innerHTML = filters.map((f, i) => `<button class="chip soft" type="button" data-drop="${i}">${f.label} ×</button>`).join('');
-  $('#fgo').textContent = list.length ? `${list.length} ilanı göster` : 'Uygun ilan yok';
-
-  const nextView = S.liste ? 'kart' : 'liste';
-  $('#vbtn').innerHTML = nextView === 'liste'
-    ? '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="6" height="5" rx="1"/><rect x="3" y="14" width="6" height="5" rx="1"/><path d="M13 7h8M13 16h8"/></svg>'
-    : '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 20h12"/></svg>';
-  $('#vbtn').setAttribute('aria-label', nextView === 'liste' ? 'Liste görünümü' : 'Büyük kart görünümü');
+  grid.classList.toggle('compact', compact);
+  grid.innerHTML = [...ILANLAR].sort(newest).map(l => card(l)).join('');
+  $('#count').textContent = `${ILANLAR.length} ilan`;
+  $('#vbtn').innerHTML = compact
+    ? '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 20h12"/></svg>'
+    : '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="6" height="5" rx="1"/><rect x="3" y="14" width="6" height="5" rx="1"/><path d="M13 7h8M13 16h8"/></svg>';
+  $('#vbtn').setAttribute('aria-label', compact ? 'Büyük kart görünümü' : 'Liste görünümü');
 }
-
-// Sonuç yoksa: hangi filtre kalkarsa kaç ilan çıkacağını göster
-function emptyState() {
-  const tips = activeFilters()
-    .map((f, i) => ({ ...f, i, n: results({ ...S, ...f.without }).length }))
-    .filter(f => f.n > 0)
-    .sort((a, b) => b.n - a.n);
-  return `<div class="empty"><p>Bu aramaya uyan ilan yok.</p>
-    ${tips.length ? `<p>Şunu kaldırırsanız ilan çıkıyor:</p><div class="chips">${tips.map(t =>
-      `<button class="chip" type="button" data-loosen="${t.i}">${t.label} olmadan: ${t.n} ilan</button>`).join('')}</div>` : ''}
-    <div class="actions" style="justify-content:center"><button class="btn" type="button" data-reset>Her şeyi temizle</button></div></div>`;
-}
-
-/* ---------- Filtre paneli ---------- */
-const option = (type, name, value, text) =>
-  `<label><input type="${type}" name="${name}" value="${value}">${text}</label>`;
-
-function buildFilterForm() {
-  $('#o-tur').innerHTML = TURLER.map(t => option('checkbox', 'tur', t, t)).join('');
-  $('#o-oda').innerHTML = ODALAR.map(o => option('checkbox', 'oda', o, o === '4+1' ? '4+1 ve üstü' : o)).join('');
-  $('#o-ilce').innerHTML = option('radio', 'ilce', '', 'Tümü') + ILCELER.map(i => option('radio', 'ilce', i, i)).join('');
-}
-function fillFilterForm() {
-  $$('#fform input[name=tur]').forEach(i => { i.checked = S.tur.includes(i.value); });
-  $$('#fform input[name=oda]').forEach(i => { i.checked = S.oda.includes(i.value); });
-  $('#o-oda').parentElement.hidden = !odaFits(S.tur);
-  $$('#fform input[name=ilce]').forEach(i => { i.checked = i.value === S.ilce; });
-  const ay = S.durum === 'kiralik' ? ' (aylık)' : '';
-  $('#pmin').placeholder = 'En az' + ay;
-  $('#pmax').placeholder = 'En çok' + ay;
-  $('#pmin').value = S.min ? tl.format(S.min) : '';
-  $('#pmax').value = S.max ? tl.format(S.max) : '';
-}
-$('#fform').addEventListener('input', e => {
-  const t = e.target;
-  if (t.name === 'tur') {
-    const tur = $$('#fform input[name=tur]:checked').map(i => i.value);
-    setState(odaFits(tur) ? { tur } : { tur, oda: [] }, false);
-    fillFilterForm();
-  }
-  else if (t.name === 'oda') setState({ oda: $$('#fform input[name=oda]:checked').map(i => i.value) }, false);
-  else if (t.name === 'ilce') setState({ ilce: t.value }, false);
-  else if (t.id === 'pmin' || t.id === 'pmax') {
-    const n = digits(t.value);
-    t.value = n ? tl.format(n) : '';
-    setState({ [t.id === 'pmin' ? 'min' : 'max']: n }, false);
-  }
-});
 
 /* ---------- Detay ---------- */
 const FIELDS = [
@@ -556,27 +410,15 @@ document.addEventListener('click', e => {
   // Benzer ilandan geçiş geçmişe eklenmez; kapatınca listeye dönülür
   if ((el = on('.similar [data-open], .similar a[href^="#ilan-"]'))) { e.preventDefault(); return location.replace('#ilan-' + (el.dataset.open || el.hash.slice(6))); }
   if ((el = on('[data-open]'))) return void (location.hash = 'ilan-' + el.dataset.open);
-  if ((el = on('[data-durum]'))) return setState({ durum: el.dataset.durum });
-  if ((el = on('[data-drop]'))) return setState(activeFilters().filter(f => !f.hidden)[el.dataset.drop].without);
-  if ((el = on('[data-loosen]'))) return setState(activeFilters()[el.dataset.loosen].without);
-  if (on('[data-reset]')) return setState({ ...EMPTY, liste: S.liste });
   if (on('[data-close]')) return closeSheet(t.closest('dialog'));
   if (on('[data-share]')) return share();
-  if (on('#fbtn')) { fillFilterForm(); return openSheet($('#filters')); }
-  if (on('#fgo')) return closeSheet($('#filters'));
-  if (on('#fclear')) { setState({ tur: [], oda: [], min: 0, max: 0, ilce: '' }, false); return fillFilterForm(); }
-  if (on('#vbtn')) { store('fdg-view', S.liste ? 'kart' : 'liste'); return setState({ liste: !S.liste }); }
+  if (on('#vbtn')) { compact = !compact; store('fdg-view', compact ? 'liste' : 'kart'); return transition(renderList); }
   if (on('#cmpbtn')) { renderCompare(); return openSheet($('#compare')); }
-  if (on('[data-focus]')) focusSearch = true;
 });
 
-$('#q').addEventListener('input', e => setState({ q: e.target.value }, false));
-$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
-$('#qx').addEventListener('click', () => { setState({ q: '' }, false); $('#q').focus(); });
-$('#sort').addEventListener('change', e => setState({ sira: e.target.value }));
 
 /* ---------- Sayfalar (adresteki # kısmı) ---------- */
-let view = null, returnTo = 'ilanlar', cameFromPage = false, focusSearch = false;
+let view = null, returnTo = 'ilanlar', cameFromPage = false;
 
 function show(name) {
   if (view === name) return;
@@ -595,7 +437,7 @@ function route() {
   const d = $('#detail'), t = $('#tour');
   if (m && byNo[m[1]]) {
     const l = byNo[m[1]], photo = m[2] == null ? null : Math.min(+m[2], l.foto.length - 1);
-    if (!view) { S = { ...S, ...fromHash('ilanlar') }; renderList(); show('list'); }
+    if (!view) { renderList(); show('list'); }
     if (!d.open || detailNo !== l.no) showDetail(l, photo || 0);
     if (photo != null && !t.open) {
       const from = d.open ? (desktop() ? detailPhoto(photo) : $('#dbody .gal')) : null;
@@ -624,12 +466,9 @@ function route() {
 function routePage(h) {
   if (h === 'favoriler') { renderFavs(); returnTo = 'favoriler'; return show('favs'); }
   if (h.startsWith('ilanlar')) {
-    S = { ...S, ...fromHash(h) };
     renderList();
-    returnTo = toHash();
-    show('list');
-    if (focusSearch) { focusSearch = false; $('#q').focus(); }
-    return;
+    returnTo = 'ilanlar';
+    return show('list');
   }
   returnTo = '';
   show('home');
@@ -645,12 +484,11 @@ addEventListener('keydown', e => {
 
 addEventListener('hashchange', () => { cameFromPage = true; route(); });
 
-buildFilterForm();
 renderHome();
 renderFavCount();
 route();
 
-addEventListener('claude:export', e => e.detail.setRows('#results', results().map(l => ({
+addEventListener('claude:export', e => e.detail.setRows('#results', [...ILANLAR].sort(newest).map(l => ({
   'İlan no': l.no, 'Başlık': l.baslik, 'Durum': l.durum === 'satilik' ? 'Satılık' : 'Kiralık', 'Tür': l.tur,
   'Fiyat (TL)': l.fiyat, 'Oda': l.oda || '', 'm²': l.brut, 'Konum': `${l.mahalle}, ${l.ilce}`
 }))));
