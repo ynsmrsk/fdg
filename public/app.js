@@ -128,6 +128,27 @@ document.addEventListener('scroll', e => {
   if (count) count.textContent = `${i + 1} / ${el.children.length}`;
 }, { capture: true, passive: true });
 
+// Masaüstünde fareyi kartın fotoğrafı üzerinde yana gezdirmek fotoğrafları değiştirir
+const mouseHover = matchMedia('(hover: hover) and (pointer: fine)');
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || e.buttons || !mouseHover.matches) return;
+  const shots = e.target.closest && e.target.closest('.card .shots');
+  if (!shots || shots.children.length < 2) return;
+  const r = shots.getBoundingClientRect();
+  const i = Math.min(shots.children.length - 1, Math.floor((e.clientX - r.left) / r.width * shots.children.length));
+  slideTo(shots, i);
+});
+document.addEventListener('pointerout', e => {
+  const shots = e.target.closest && e.target.closest('.card .shots');
+  if (shots && !shots.contains(e.relatedTarget)) slideTo(shots, 0);
+});
+// Yeni fotoğraf, farenin gittiği yönden kayarak gelir
+function slideTo(shots, i) {
+  if (shots.dataset.i == i) return;
+  shots.dataset.i = i;
+  shots.scrollTo({ left: i * shots.clientWidth, behavior: reduced() ? 'auto' : 'smooth' });
+}
+
 /* ---------- Ana sayfa ---------- */
 const newest = (a, b) => b.tarih.localeCompare(a.tarih);
 // Her ilan ana sayfada bir kez görünür; yeniler kartta "Yeni" etiketiyle seçilir
