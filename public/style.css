@@ -315,3 +315,40 @@ blossom-carousel.strip { display: grid; position: relative; height: 100%; gap: 8
 @media (prefers-reduced-motion: reduce) {
   *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Harita ---------- */
+.maplink { display: none; position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 20px); translate: -50% 0; z-index: 6; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+body[data-view=list] .maplink, body[data-view=home] .maplink { display: inline-flex; }
+#map { position: fixed; inset: var(--top-h, 61px) 0 0; overflow: hidden; }
+.mapview { position: absolute; inset: 0; background: var(--surface-soft); }
+.pin-box { background: none; border: 0; }
+.pin { display: inline-block; translate: -50% -100%; padding: 4px 9px; border-radius: 999px; background: var(--primary-deep); color: var(--cream); font: 600 13px/1.2 "Schibsted Grotesk", system-ui, sans-serif; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.35); transition: scale .15s; }
+.pin.kiralik { background: var(--accent); color: var(--on-accent); }
+.pin.group { padding: 6px 11px; background: var(--cream); color: var(--green-900); }
+.pin.on, .pin.hover { scale: 1.15; outline: 2px solid #fff; }
+.mcards { position: absolute; inset: auto 0 76px; z-index: 1001; display: flex; gap: 10px; padding-inline: 16px; scroll-padding-inline: 16px; scroll-snap-type: x mandatory; transition: opacity .2s; }
+blossom-carousel.mcards { display: flex; }
+.mcard { flex: 0 0 min(84vw, 340px); scroll-snap-align: center; display: flex; gap: 12px; padding: 8px; border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+.mcard img { width: 96px; height: 80px; border-radius: 10px; object-fit: cover; flex: none; }
+.mcard > span { display: grid; align-content: center; gap: 2px; font-size: 14px; }
+.mcard .price { font-size: 16px; }
+.mcard .loc { color: var(--text-muted); }
+.drawer { position: absolute; inset: auto 0 0; z-index: 1002; height: calc(100% - 24px); display: flex; flex-direction: column; border-radius: 20px 20px 0 0; background: var(--bg); box-shadow: 0 -4px 20px rgba(0,0,0,.3); transform: translateY(calc(100% - 64px)); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.drawer.open { transform: none; }
+.drawer.open ~ .mcards, #map:has(.drawer.open) .mcards { opacity: 0; pointer-events: none; }
+.dhead { flex: none; display: grid; justify-items: center; gap: 2px; height: 64px; padding: 8px 16px 0; border: 0; background: none; touch-action: none; cursor: grab; }
+.dhead .bar { width: 40px; height: 4px; margin-bottom: 4px; border-radius: 2px; background: var(--line); }
+.dhead .hint { font-size: 12px; color: var(--text-muted); }
+.dbody { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px var(--gutter) 24px; }
+.leaflet-container { font: inherit; background: var(--surface-soft); }
+.leaflet-control-attribution { font-size: 10px; }
+@media (min-width: 900px) {
+  /* Masaüstünde liste solda, harita sağda */
+  #map { display: grid; grid-template-columns: minmax(400px, 46%) 1fr; grid-template-rows: minmax(0, 1fr); }
+  .mapview { position: relative; inset: auto; grid-column: 2; grid-row: 1; }
+  .mcards { display: none !important; }
+  .drawer { position: relative; inset: auto; height: auto; min-height: 0; grid-column: 1; grid-row: 1; transform: none; border-radius: 0; box-shadow: none; transition: none; }
+  .dhead { height: auto; justify-items: start; padding: 16px var(--gutter) 8px; cursor: default; }
+  .dhead .bar { display: none; }
+  #mlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+}

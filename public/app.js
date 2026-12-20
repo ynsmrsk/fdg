@@ -136,6 +136,163 @@ function stepPhoto(ph, step) {
   $('.next', ph).hidden = i === n - 1;
 }
 
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+/* ---------- Harita: fiyat iğneleri, kart şeridi ve aşağıdan çekilen liste ---------- */
+// Tam adres paylaşılmadığı için iğne mahallenin ortasına konur; aynı mahalledekiler biraz açılır
+const MAHALLE = {
+  'Kayacık': [40.68343, 29.58906], '4 Temmuz': [40.68921, 29.61804], 'Avcıköy': [40.60305, 29.57817],
+  'Tepeköy': [40.69528, 29.64693], 'Dereköy': [40.66985, 29.56297], 'Sahil': [40.66736, 29.31777], 'Donanma': [40.71413, 29.80919]
+};
+function spot(l, k) {
+  const c = MAHALLE[l.mahalle];
+  if (!c) return null;
+  const r = 0.003 * Math.sqrt(k), a = k * 2.4;
+  return [c[0] + r * Math.sin(a), c[1] + r * 1.3 * Math.cos(a)];
+}
+// 4.250.000 → 4,25 Mn, 30.000 → 30 B
+const shortPrice = l => l.fiyat >= 1e6
+  ? `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(l.fiyat / 1e6)} Mn`
+  : `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(l.fiyat / 1e3)} B`;
+const mcard = l => `<a class="mcard" href="#ilan-${l.no}" data-no="${l.no}">
+    <img src="${small(l.foto[0])}" alt="" loading="lazy">
+    <span><span class="price">${price(l)}</span><span class="facts">${facts(l)}</span><span class="loc">${l.mahalle}, ${l.ilce}</span></span>
+  </a>`;
+
+// Leaflet yalnız harita ilk açılınca yüklenir
+let leaflet;
+function loadLeaflet() {
+  return leaflet ||= new Promise((ok, fail) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'vendor/leaflet/leaflet.css';
+    const js = document.createElement('script');
+    js.src = 'vendor/leaflet/leaflet.js';
+    js.onload = () => ok(window.L);
+    js.onerror = fail;
+    document.head.append(css, js);
+  });
+}
+
+// Uzaktan bakınca aynı mahalledeki ilanlar tek iğnede toplanır, yakınlaşınca fiyatlar görünür
+const GROUP_UNTIL = 15;
+let map, pins = {}, groups = {}, picked = null;
+async function renderMap() {
+  $('#map').style.setProperty('--top-h', $('.top').offsetHeight + 'px');
+  if (map) return map.invalidateSize();
+  const list = [...ILANLAR].sort(newest);
+  $('#mcount').textContent = `${list.length} ilan`;
+  $('#mlist').innerHTML = list.map(l => card(l)).join('');
+  $('#mcards').innerHTML = list.map(mcard).join('');
+  const L = await loadLeaflet();
+  map = L.map('mapview', { zoomControl: false });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+  if (desktop()) L.control.zoom({ position: 'topright' }).addTo(map);
+  const icon = (cls, text) => L.divIcon({ className: 'pin-box', html: `<span class="pin ${cls}">${text}</span>`, iconSize: null });
+  const seen = {}, byMahalle = {};
+  for (const l of list) {
+    const k = seen[l.mahalle] = (seen[l.mahalle] ?? -1) + 1;
+    const at = spot(l, k);
+    if (!at) continue;
+    (byMahalle[l.mahalle] ||= []).push(l.no);
+    pins[l.no] = L.marker(at, { icon: icon(l.durum, shortPrice(l)), title: l.baslik, riseOnHover: true }).on('click', () => pick(l.no, 'pin'));
+  }
+  for (const [name, nos] of Object.entries(byMahalle)) {
+    if (nos.length < 2) continue;
+    const bounds = L.latLngBounds(nos.map(no => pins[no].getLatLng()));
+    groups[name] = L.marker(MAHALLE[name], { icon: icon('group', `${nos.length} ilan`), title: name, riseOnHover: true })
+      .on('click', () => map.flyTo(bounds.getCenter(), Math.max(GROUP_UNTIL, Math.min(GROUP_UNTIL + 1, map.getBoundsZoom(bounds.pad(0.3))))));
+    groups[name].nos = nos;
+  }
+  const layout = () => {
+    const near = map.getZoom() >= GROUP_UNTIL;
+    for (const [name, g] of Object.entries(groups)) {
+      near ? g.remove() : g.addTo(map);
+      for (const no of g.nos) near ? pins[no].addTo(map) : pins[no].remove();
+    }
+    for (const [no, m] of Object.entries(pins)) if (!Object.values(groups).some(g => g.nos.includes(no))) m.addTo(map);
+    if (picked) mark(picked);
+  };
+  map.on('zoomend', layout);
+  // Açılışta Karamürsel'deki ilanlar sığdırılır; komşu ilçelerdekiler uzaklaşınca görünür
+  const home = list.filter(l => l.ilce === 'Karamürsel' && pins[l.no]).map(l => pins[l.no].getLatLng());
+  map.fitBounds(L.latLngBounds(home), { padding: [40, 40] });
+  layout();
+  map.on('click', () => setDrawer(false));
+}
+// Seçilen ilanın iğnesi, ya da toplandığı mahalle iğnesi, öne çıkar
+function mark(no) {
+  for (const m of [...Object.values(pins), ...Object.values(groups)]) {
+    m.getElement()?.querySelector('.pin').classList.remove('on');
+    m.setZIndexOffset(0);
+  }
+  const m = pins[no]?.getElement() ? pins[no] : Object.values(groups).find(g => g.nos.includes(no));
+  if (m) { m.getElement()?.querySelector('.pin').classList.add('on'); m.setZIndexOffset(1000); }
+  return m;
+}
+// Seçilen ilan: iğnesi öne çıkar, kart şeridi ya da liste ona gelir, gerekirse harita kayar
+function pick(no, from) {
+  picked = no;
+  const m = mark(no);
+  if (from === 'pin') {
+    const c = $(`#mcards [data-no="${no}"]`), rail = $('#mcards');
+    if (c && rail.offsetParent) rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: reduced() ? 'instant' : 'smooth' });
+    if (desktop()) $(`#mlist [data-no="${no}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'instant' : 'smooth' });
+  } else if (m && !map.getBounds().pad(-0.1).contains(m.getLatLng())) map.panTo(m.getLatLng());
+}
+// Kart şeridi kaydırılıp durunca ortadaki kartın iğnesi seçilir
+{
+  let wait;
+  $('#mcards').addEventListener('scroll', e => {
+    clearTimeout(wait);
+    wait = setTimeout(() => {
+      const rail = e.target, mid = rail.scrollLeft + rail.clientWidth / 2;
+      const c = [...rail.children].reduce((a, b) => Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - mid) ? b : a);
+      if (c && c.dataset.no !== picked) pick(c.dataset.no, 'card');
+    }, 120);
+  }, { passive: true });
+}
+// Masaüstünde listedeki karta gelince iğnesi belirginleşir
+$('#mlist').addEventListener('mouseover', e => {
+  const c = e.target.closest('.card');
+  for (const [no, m] of Object.entries(pins)) m.getElement()?.querySelector('.pin').classList.toggle('hover', !!c && c.dataset.no === no);
+  for (const g of Object.values(groups)) g.getElement()?.querySelector('.pin').classList.toggle('hover', !!c && g.nos.includes(c.dataset.no));
+});
+
+// Aşağıdan çekilen liste: başlığa dokunmak açar ya da kapatır, sürükleyince parmağı izler
+function setDrawer(open) {
+  const d = $('#drawer');
+  d.style.transform = '';
+  d.classList.toggle('open', open);
+  $('#dhead').setAttribute('aria-expanded', open);
+}
+{
+  const d = $('#drawer'), head = $('#dhead');
+  let y0 = null, dy = 0, h = 0;
+  head.addEventListener('click', () => { if (Math.abs(dy) < 6) setDrawer(!d.classList.contains('open')); dy = 0; });
+  head.addEventListener('pointerdown', e => {
+    if (desktop()) return;
+    y0 = e.clientY; dy = 0; h = d.offsetHeight - head.offsetHeight;
+    head.setPointerCapture(e.pointerId);
+    d.style.transition = 'none';
+  });
+  head.addEventListener('pointermove', e => {
+    if (y0 == null) return;
+    dy = e.clientY - y0;
+    const base = d.classList.contains('open') ? 0 : h;
+    d.style.transform = `translateY(${clamp(base + dy, 0, h)}px)`;
+  });
+  const end = () => {
+    if (y0 == null) return;
+    y0 = null;
+    d.style.transition = '';
+    if (Math.abs(dy) < 6) return void (d.style.transform = '');
+    setDrawer(dy < 0);
+  };
+  head.addEventListener('pointerup', end);
+  head.addEventListener('pointercancel', end);
+}
+
 /* ---------- Ana sayfa ---------- */
 const newest = (a, b) => b.tarih.localeCompare(a.tarih);
 // Her ilan ana sayfada bir kez görünür; yeniler kartta "Yeni" etiketiyle seçilir
@@ -409,7 +566,6 @@ function tourGo(i) {
 /* ---------- Turda yakınlaştırma: iki parmak, çift dokunuş, Ctrl/trackpad tekerleği, klavye ---------- */
 const MAX_ZOOM = 4;
 const Z = { s: 1, x: 0, y: 0, img: null };
-const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 function applyZoom(anim) {
   const img = Z.img;
   if (!img) return;
@@ -578,7 +734,7 @@ let view = null, returnTo = 'ilanlar', cameFromPage = false;
 function show(name) {
   if (view === name) return;
   const go = () => {
-    for (const id of ['home', 'list', 'favs']) $('#' + id).hidden = id !== name;
+    for (const id of ['home', 'list', 'favs', 'map']) $('#' + id).hidden = id !== name;
     document.body.dataset.view = name;
     view = name;
     scrollTo(0, 0);
@@ -621,6 +777,11 @@ function route() {
 
 function routePage(h) {
   if (h === 'favoriler') { renderFavs(); returnTo = 'favoriler'; return show('favs'); }
+  if (h === 'harita') {
+    returnTo = 'harita';
+    show('map');
+    return requestAnimationFrame(renderMap);
+  }
   if (h.startsWith('ilanlar')) {
     renderList();
     returnTo = 'ilanlar';

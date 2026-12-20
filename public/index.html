@@ -64,6 +64,15 @@
       </div>
     </section>
 
+    <section id="map" hidden aria-label="Haritada ilanlar">
+      <div class="mapview" id="mapview"></div>
+      <blossom-carousel class="mcards" id="mcards" aria-label="Haritadaki ilanlar"></blossom-carousel>
+      <div class="drawer" id="drawer">
+        <button class="dhead" id="dhead" type="button" aria-expanded="false" aria-controls="mlist"><span class="bar" aria-hidden="true"></span><b id="mcount"></b><span class="hint">Konumlar mahalle düzeyindedir</span></button>
+        <div class="dbody"><div class="grid" id="mlist"></div></div>
+      </div>
+    </section>
+
     <section id="favs" hidden aria-labelledby="fav-h">
       <div class="wrap">
         <div class="sum">
@@ -74,6 +83,7 @@
       </div>
     </section>
   </main>
+  <a class="maplink" href="#harita"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Harita</a>
 
   <dialog id="detail" class="sheet" aria-label="İlan detayı">
     <div class="grab" data-grab></div>
