@@ -93,7 +93,7 @@ function photos(l, alt, big) {
     ? `<img src="${f}" alt="${alt} fotoğraf ${i + 1}"${i ? ' loading="lazy"' : ''} decoding="async">`
     : `<img src="${small(f)}" srcset="${small(f)} 640w, ${f} 960w" sizes="(min-width: 680px) 340px, 80vw" alt="${alt} fotoğraf ${i + 1}" loading="lazy" decoding="async">`;
   return `<div class="shots">${l.foto.map(img).join('')}</div>
-    ${n > 1 ? `<div class="dots" aria-hidden="true">${l.foto.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}
+    ${n > 1 ? `<div class="dots" aria-hidden="true" style="--n: ${Math.min(n, 5)}"><div>${l.foto.map((_, i) => `<i${i ? (i === 4 && n > 5 ? ' class="small"' : '') : ' class="on"'}></i>`).join('')}</div></div>` : ''}
     ${n > 1 && !big ? `<button class="step prev" type="button" data-step="-1" aria-label="Önceki fotoğraf" hidden>${chevron}</button>
       <button class="step next" type="button" data-step="1" aria-label="Sonraki fotoğraf">${chevron}</button>` : ''}`;
 }
@@ -118,6 +118,18 @@ function stripArrows(el = $('#dbody .strip')) {
   $('.snav.prev', el.parentElement)?.toggleAttribute('hidden', el.scrollLeft < 8);
   $('.snav.next', el.parentElement)?.toggleAttribute('hidden', el.scrollLeft > el.scrollWidth - el.clientWidth - 8);
 }
+// Airbnb'deki gibi en çok 5 nokta görünür; kenardakiler küçülür, sıra fotoğrafla birlikte kayar
+function dots(box, i) {
+  const row = $('.dots > div', box);
+  if (!row) return;
+  const n = row.children.length, from = clamp(i - 2, 0, Math.max(0, n - 5));
+  row.style.translate = `${-from * 11}px 0`;
+  [...row.children].forEach((d, k) => {
+    d.classList.toggle('on', k === i);
+    const edge = (k === from && from > 0) || (k === from + 4 && from + 5 < n);
+    d.classList.toggle('small', edge);
+  });
+}
 // Fotoğraf kaydıkça noktalar, sayaç ve oklar güncellenir
 document.addEventListener('scroll', e => {
   const el = e.target;
@@ -128,13 +140,41 @@ document.addEventListener('scroll', e => {
   const i = Math.round(el.scrollLeft / el.clientWidth);
   $('.step.prev', box)?.toggleAttribute('hidden', i === 0);
   $('.step.next', box)?.toggleAttribute('hidden', i >= el.children.length - 1);
-  $$('.dots i', box).forEach((d, k) => d.classList.toggle('on', k === i));
+  dots(box, i);
   const count = $('.count', box);
   if (count) count.textContent = `${i + 1} / ${el.children.length}`;
   if (el.id === 'tshots') tourSync(i);
 }, { capture: true, passive: true });
 
 // Karttaki oklar fotoğrafı bir kaydırır; parmakla fotoğrafın üstünde kaydırmak da aynı işi görür
+{
+  let drag = null;
+  document.addEventListener('pointerdown', e => {
+    const shots = e.pointerType === 'mouse' && !e.button && e.target.closest('.card .shots');
+    if (!shots || shots.closest('blossom-carousel') || shots.children.length < 2) return;
+    e.preventDefault();
+    drag = { shots, x: e.clientX, left: shots.scrollLeft, moved: 0 };
+    shots.style.scrollSnapType = 'none';
+  });
+  document.addEventListener('dragstart', e => { if (e.target.closest('.card .shots')) e.preventDefault(); });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    drag.moved = e.clientX - drag.x;
+    drag.shots.scrollLeft = drag.left - drag.moved;
+  });
+  addEventListener('pointerup', () => {
+    if (!drag) return;
+    const { shots, moved, left } = drag;
+    drag = null;
+    const w = shots.clientWidth, start = Math.round(left / w);
+    // Kısa bir çekiş de bir sonraki fotoğrafa geçirir
+    const i = Math.abs(moved) > 40 ? start - Math.sign(moved) : Math.round(shots.scrollLeft / w);
+    shots.scrollTo({ left: clamp(i, 0, shots.children.length - 1) * w, behavior: reduced() ? 'instant' : 'smooth' });
+    setTimeout(() => { shots.style.scrollSnapType = ''; }, 400);
+    // Sürüklemeden sonra gelen tıklama ilanı açmasın
+    if (Math.abs(moved) > 6) addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); }, { capture: true, once: true });
+  });
+}
 function stepPhoto(ph, step) {
   const shots = $('.shots', ph);
   shots.scrollBy({ left: step * shots.clientWidth, behavior: reduced() ? 'instant' : 'smooth' });
