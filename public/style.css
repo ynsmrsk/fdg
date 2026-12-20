@@ -64,13 +64,19 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .ph { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--soft); cursor: pointer; }
 .shots { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .shots::-webkit-scrollbar { display: none; }
-/* Masaüstünde kartın üzerine gelince fotoğraf okları belirir; telefonda kaydırılır */
+/* Kart fotoğrafları yalnız oklarla değişir; kaydırma ve sürükleme sırayı kaydırır.
+   Masaüstünde oklar kartın üzerine gelince, dokunmatik ekranda hep görünür. */
+.card .shots { overflow: hidden; overflow: clip; }
+.card .shots img { transform: translateX(calc(var(--i, 0) * -100%)); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .card .shots img { transition: none; } }
 .step { display: none; position: absolute; top: 50%; width: 32px; height: 32px; margin-top: -16px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: #161513; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.15); opacity: 0; transition: opacity .15s, transform .15s; }
 .step .i { width: 16px; height: 16px; }
+.step::before { content: ''; position: absolute; inset: -8px; }
 .step.prev { left: 8px; } .step.prev .i { transform: scaleX(-1); }
 .step.next { right: 8px; }
 .step:hover { transform: scale(1.06); }
 @media (hover: hover) and (pointer: fine) { .step { display: grid; } .card:hover .step, .step:focus-visible { opacity: 1; } }
+@media (hover: none) { .step { display: grid; opacity: 1; width: 28px; height: 28px; margin-top: -14px; background: rgba(255,255,255,.75); box-shadow: none; } .step .i { width: 14px; height: 14px; } }
 .step[hidden], .compact .step { display: none !important; }
 .shots img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; display: block; }
 .dots { position: absolute; inset: auto 0 10px; display: flex; justify-content: center; gap: 5px; pointer-events: none; }

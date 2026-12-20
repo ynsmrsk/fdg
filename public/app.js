@@ -112,18 +112,28 @@ function card(l) {
   </article>`;
 }
 
-// Fotoğraf kaydıkça noktalar, sayaç ve oklar güncellenir
+// Fotoğraf kaydıkça noktalar ve sayaç güncellenir
 document.addEventListener('scroll', e => {
   const el = e.target;
   if (!el.classList || !el.classList.contains('shots')) return;
   const i = Math.round(el.scrollLeft / el.clientWidth);
   const box = el.parentElement;
   $$('.dots i', box).forEach((d, k) => d.classList.toggle('on', k === i));
-  const prev = $('.prev', box), next = $('.next', box);
-  if (prev) { prev.hidden = i === 0; next.hidden = i >= el.children.length - 1; }
   const count = $('.count', box);
   if (count) count.textContent = `${i + 1} / ${el.children.length}`;
 }, { capture: true, passive: true });
+
+// Karttaki oklar fotoğrafı bir kaydırır; kartı kaydırmak fotoğrafı değil sırayı kaydırır
+function stepPhoto(ph, step) {
+  const shots = $('.shots', ph), n = shots.children.length;
+  const i = Math.max(0, Math.min(n - 1, shotIndex(shots) + step));
+  shots.dataset.i = i;
+  shots.style.setProperty('--i', i);
+  for (const k of [i - 1, i + 1]) if (shots.children[k]) shots.children[k].loading = 'eager';
+  $$('.dots i', ph).forEach((d, k) => d.classList.toggle('on', k === i));
+  $('.prev', ph).hidden = i === 0;
+  $('.next', ph).hidden = i === n - 1;
+}
 
 /* ---------- Ana sayfa ---------- */
 const newest = (a, b) => b.tarih.localeCompare(a.tarih);
@@ -337,7 +347,7 @@ $$('dialog').forEach(d => {
 });
 
 /* ---------- Fotoğraf turu ---------- */
-const shotIndex = shots => shots ? Math.round(shots.scrollLeft / (shots.clientWidth || 1)) : 0;
+const shotIndex = shots => !shots ? 0 : shots.dataset.i ? +shots.dataset.i : Math.round(shots.scrollLeft / (shots.clientWidth || 1));
 const goToShot = (shots, i) => { if (shots) shots.scrollLeft = i * shots.clientWidth; };
 // Detayda görünen fotoğraf: telefonda kaydırmalı galeri, masaüstünde yana kayan şerit
 function detailPhoto(i = 0) {
@@ -395,8 +405,7 @@ document.addEventListener('click', e => {
   if ((el = on('[data-fav]'))) return toggleFav(el.dataset.fav);
   // Karttaki oklar fotoğrafı bir kaydırır, ilanı açmaz
   if ((el = on('[data-step]'))) {
-    const shots = $('.shots', el.parentElement);
-    return shots.scrollTo({ left: (shotIndex(shots) + +el.dataset.step) * shots.clientWidth, behavior: reduced() ? 'instant' : 'smooth' });
+    return stepPhoto(el.parentElement, +el.dataset.step);
   }
   if ((el = on('.card')) && (on('[data-open]') || on('a.meta'))) heroFrom = $('.ph', el);
   if ((el = on('[data-tour]'))) return void (location.hash = `ilan-${detailNo}-foto${el.dataset.tour}`);
