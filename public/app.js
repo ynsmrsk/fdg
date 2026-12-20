@@ -112,12 +112,24 @@ function card(l) {
   </article>`;
 }
 
-// Fotoğraf kaydıkça noktalar ve sayaç güncellenir
+// Masaüstü şeridindeki oklar yalnız gidilecek fotoğraf varken görünür
+function stripArrows(el = $('#dbody .strip')) {
+  if (!el) return;
+  $('.snav.prev', el.parentElement)?.toggleAttribute('hidden', el.scrollLeft < 8);
+  $('.snav.next', el.parentElement)?.toggleAttribute('hidden', el.scrollLeft > el.scrollWidth - el.clientWidth - 8);
+}
+// Fotoğraf kaydıkça noktalar, sayaç ve oklar güncellenir
 document.addEventListener('scroll', e => {
   const el = e.target;
-  if (!el.classList || !el.classList.contains('shots')) return;
-  const i = Math.round(el.scrollLeft / el.clientWidth);
+  if (!el.classList) return;
   const box = el.parentElement;
+  if (el.classList.contains('strip')) return stripArrows(el);
+  if (!el.classList.contains('shots')) return;
+  const i = Math.round(el.scrollLeft / el.clientWidth);
+  if (box.classList.contains('gal')) {
+    $('.prev', box)?.toggleAttribute('hidden', i === 0);
+    $('.next', box)?.toggleAttribute('hidden', i >= el.children.length - 1);
+  }
   $$('.dots i', box).forEach((d, k) => d.classList.toggle('on', k === i));
   const count = $('.count', box);
   if (count) count.textContent = `${i + 1} / ${el.children.length}`;
@@ -349,9 +361,14 @@ function renderDetail(l) {
   const rows = FIELDS.map(([k, label]) => [label, fieldValue(l, k)]).filter(r => r[1] != null);
   const dl = list => `<dl class="kv">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const m2 = perM2(l);
+  // Tam adres paylaşılmadığı için Sokak görünümü mahallenin ortasında açılır
+  const at = MAHALLE[l.mahalle];
+  const street = at ? `<a class="street" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}" target="_blank" rel="noopener" title="${l.mahalle} çevresi, tam adres değil">Sokak görünümü</a>` : '';
   const badges = `<p class="d-badges"><b>${l.durum === 'kiralik' ? 'Kiralık' : 'Satılık'}</b>${l.eskiFiyat ? '<b class="down">Fiyatı düştü</b>' : isNew(l) ? '<b>Yeni</b>' : ''}</p>`;
   $('#dbody').innerHTML = `
-    <div class="gal">${badges}${photos(l, l.baslik, true)}${l.foto.length > 1 ? `<span class="count">1 / ${l.foto.length}</span>` : ''}</div>
+    <div class="gal">${badges}${photos(l, l.baslik, true)}${l.foto.length > 1 ? `<span class="count">1 / ${l.foto.length}</span>
+      <button class="step prev" type="button" data-gstep="-1" aria-label="Önceki fotoğraf" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="step next" type="button" data-gstep="1" aria-label="Sonraki fotoğraf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ''}${street}</div>
     <div class="d-bar">
       <button class="btn ghost" type="button" data-close><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>İlanlar</button>
       <div>
@@ -360,7 +377,9 @@ function renderDetail(l) {
       </div>
     </div>
     <div class="mosaic">${badges}
-      <blossom-carousel class="strip" data-n="${Math.min(l.foto.length, 4)}">${l.foto.map((f, i) => `<img src="${f}" alt="${l.baslik} fotoğraf ${i + 1}" data-tour="${i}"${i > 4 ? ' loading="lazy"' : ''}>`).join('')}</blossom-carousel>
+      <blossom-carousel class="strip" data-n="${Math.min(l.foto.length, 5)}">${l.foto.map((f, i) => `<img src="${f}" alt="${l.baslik} fotoğraf ${i + 1}" data-tour="${i}"${i > 4 ? ' loading="lazy"' : ''}>`).join('')}</blossom-carousel>
+      ${l.foto.length > 5 ? `<button class="snav prev" type="button" data-sstep="-1" aria-label="Önceki fotoğraflar" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="snav next" type="button" data-sstep="1" aria-label="Sonraki fotoğraflar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ''}${street}
       ${l.foto.length > 1 ? `<button class="btn" type="button" data-tour="0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>${l.foto.length} fotoğraf</button>` : ''}</div>
     <div class="d">
       <aside class="d-side">
@@ -687,6 +706,7 @@ function showDetail(l, photo) {
     openSheet(d);
     goToShot($('#dbody .gal .shots'), photo);
     $('#dbody').scrollTop = 0;
+    requestAnimationFrame(() => stripArrows());
   };
   heroFrom = null;
   morph(from, open, () => detailPhoto(photo));
@@ -713,6 +733,8 @@ document.addEventListener('click', e => {
   }
   if ((el = on('.card')) && (on('[data-open]') || on('a.meta'))) heroFrom = $('.ph', el);
   if ((el = on('[data-shot]'))) return tourGo(+el.dataset.shot);
+  if ((el = on('[data-gstep]'))) { const s = $('#dbody .gal .shots'); return s.scrollBy({ left: +el.dataset.gstep * s.clientWidth, behavior: reduced() ? 'instant' : 'smooth' }); }
+  if ((el = on('[data-sstep]'))) { const s = $('#dbody .strip'); return s.scrollBy({ left: +el.dataset.sstep * s.clientWidth / 2, behavior: reduced() ? 'instant' : 'smooth' }); }
   if ((el = on('[data-tstep]'))) return tourGo(shotIndex($('#tshots')) + +el.dataset.tstep);
   if ((el = on('[data-tour]'))) return void (location.hash = `ilan-${detailNo}-foto${el.dataset.tour}`);
   if ((el = on('#dbody .gal img'))) return void (location.hash = `ilan-${detailNo}-foto${shotIndex(el.parentElement)}`);
