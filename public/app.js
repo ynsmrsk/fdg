@@ -166,12 +166,12 @@ function spot(l, k) {
 const shortPrice = l => l.fiyat >= 1e6
   ? `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(l.fiyat / 1e6)} Mn`
   : `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(l.fiyat / 1e3)} B`;
-// Haritada iğneye dokununca açılan tek kart
-const mcard = l => `<a class="mcard" href="#ilan-${l.no}" data-no="${l.no}">
+// İğneye dokununca açılan kart; yana kaydırınca sıradaki ilana geçer
+const mcard = l => `<div class="mslide" data-no="${l.no}"><a class="mcard" href="#ilan-${l.no}">
     <img src="${small(l.foto[0])}" alt="">
     <span class="price">${price(l)}</span><span class="facts">${facts(l)}</span><span class="loc">${l.mahalle}, ${l.ilce}</span>
   </a>
-  <button class="mclose" type="button" data-mclose aria-label="Kartı kapat">×</button>`;
+  <button class="mclose" type="button" data-mclose aria-label="Kartı kapat">×</button></div>`;
 
 // Leaflet yalnız harita ilk açılınca yüklenir
 let leaflet;
@@ -252,12 +252,29 @@ function mark(no) {
 function pick(no, from) {
   picked = no;
   const m = mark(no);
-  if (from !== 'pin') return;
-  const f = $('#mfloat');
-  f.innerHTML = mcard(byNo[no]);
+  if (from !== 'pin') {
+    if (m && !map.getBounds().pad(-0.15).contains(m.getLatLng())) map.panTo(m.getLatLng());
+    return;
+  }
+  const f = $('#mfloat'), rail = $('#mrail');
+  if (!rail.children.length) rail.innerHTML = [...ILANLAR].sort(newest).map(mcard).join('');
   f.hidden = false;
+  const c = $(`.mslide[data-no="${no}"]`, rail);
+  rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: 'instant' });
   if (!desktop()) setDrawer('peek');
   else $(`#mlist [data-no="${no}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'instant' : 'smooth' });
+}
+// Kartlar kaydırılıp durunca ortadaki ilanın iğnesi seçilir
+{
+  let wait;
+  $('#mrail').addEventListener('scroll', e => {
+    clearTimeout(wait);
+    wait = setTimeout(() => {
+      const rail = e.target, mid = rail.scrollLeft + rail.clientWidth / 2;
+      const c = [...rail.children].reduce((x, y) => Math.abs(y.offsetLeft + y.offsetWidth / 2 - mid) < Math.abs(x.offsetLeft + x.offsetWidth / 2 - mid) ? y : x);
+      if (c.dataset.no !== picked && !$('#mfloat').hidden) pick(c.dataset.no, 'card');
+    }, 120);
+  }, { passive: true });
 }
 function closeCard() {
   const f = $('#mfloat');
