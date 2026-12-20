@@ -121,10 +121,8 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .about > p { margin-top: 10px; color: var(--mut); max-width: 60ch; }
 .contact { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-top: 20px; }
 .contact dt { color: var(--mut); }
-/* Harita yalnız gösterir; dokununca harita uygulamasında açılır, sayfa kaydırırken takılmaz */
 .map { margin: 20px 0 16px; }
-.map > a { display: block; border-radius: var(--radius); overflow: hidden; background: var(--soft); }
-.map iframe { display: block; width: 100%; height: clamp(200px, 40vw, 320px); border: 0; pointer-events: none; }
+.map iframe { display: block; width: 100%; height: clamp(220px, 40vw, 340px); border: 0; border-radius: var(--radius); background: var(--soft); }
 .map figcaption { margin-top: 8px; color: var(--mut); font-size: 15px; }
 .map figcaption a { color: var(--acc); font-weight: 600; }
 
