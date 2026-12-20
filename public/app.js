@@ -264,8 +264,6 @@ $('#mlist').addEventListener('mouseover', e => {
 
 // Aşağıdan çekilen liste yarı açık durur; sürükleyince parmağı izler, en yakın duruma oturur:
 // peek (yalnız başlık), half (yarım), full (tam ekran)
-// Airbnb'deki gibi Harita düğmesi, liste tam açıkken aşağı kaydırılınca belirir
-$('#drawer .dbody').addEventListener('scroll', e => { $('#map').dataset.scrolled = e.target.scrollTop > 40; }, { passive: true });
 function setDrawer(state) {
   const d = $('#drawer');
   d.style.transform = '';
@@ -722,7 +720,6 @@ document.addEventListener('click', e => {
   if ((el = on('.similar [data-open], .similar a[href^="#ilan-"]'))) { e.preventDefault(); return location.replace('#ilan-' + (el.dataset.open || el.hash.slice(6))); }
   if ((el = on('[data-open]'))) return void (location.hash = 'ilan-' + el.dataset.open);
   if (on('[data-mclose]')) return closeCard();
-  if (on('#tomap')) return setDrawer('peek');
   if (on('[data-close]')) return closeSheet(t.closest('dialog'));
   if (on('[data-share]')) return share();
   if (on('#cmpbtn')) { renderCompare(); return openSheet($('#compare')); }
