@@ -154,10 +154,12 @@ function spot(l, k) {
 const shortPrice = l => l.fiyat >= 1e6
   ? `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(l.fiyat / 1e6)} Mn`
   : `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(l.fiyat / 1e3)} B`;
+// Haritada iğneye dokununca açılan tek kart
 const mcard = l => `<a class="mcard" href="#ilan-${l.no}" data-no="${l.no}">
-    <img src="${small(l.foto[0])}" alt="" loading="lazy">
-    <span><span class="price">${price(l)}</span><span class="facts">${facts(l)}</span><span class="loc">${l.mahalle}, ${l.ilce}</span></span>
-  </a>`;
+    <img src="${small(l.foto[0])}" alt="">
+    <span class="price">${price(l)}</span><span class="facts">${facts(l)}</span><span class="loc">${l.mahalle}, ${l.ilce}</span>
+  </a>
+  <button class="mclose" type="button" data-mclose aria-label="Kartı kapat">×</button>`;
 
 // Leaflet yalnız harita ilk açılınca yüklenir
 let leaflet;
@@ -183,7 +185,6 @@ async function renderMap() {
   const list = [...ILANLAR].sort(newest);
   $('#mcount').textContent = `${list.length} ilan`;
   $('#mlist').innerHTML = list.map(l => card(l)).join('');
-  $('#mcards').innerHTML = list.map(mcard).join('');
   const L = await loadLeaflet();
   map = L.map('mapview', { zoomControl: false });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
@@ -201,7 +202,10 @@ async function renderMap() {
     if (nos.length < 2) continue;
     const bounds = L.latLngBounds(nos.map(no => pins[no].getLatLng()));
     groups[name] = L.marker(MAHALLE[name], { icon: icon('group', `${nos.length} ilan`), title: name, riseOnHover: true })
-      .on('click', () => map.flyTo(bounds.getCenter(), Math.max(GROUP_UNTIL, Math.min(GROUP_UNTIL + 1, map.getBoundsZoom(bounds.pad(0.3))))));
+      .on('click', () => {
+        closeCard();
+        map.flyTo(bounds.getCenter(), Math.max(GROUP_UNTIL, Math.min(GROUP_UNTIL + 1, map.getBoundsZoom(bounds.pad(0.3)))));
+      });
     groups[name].nos = nos;
   }
   const layout = () => {
@@ -218,7 +222,8 @@ async function renderMap() {
   const home = list.filter(l => l.ilce === 'Karamürsel' && pins[l.no]).map(l => pins[l.no].getLatLng());
   map.fitBounds(L.latLngBounds(home), { padding: [40, 40] });
   layout();
-  map.on('click', () => setDrawer(false));
+  // Haritaya dokunmak açık kartı kapatır, kart yoksa listeyi aşağı indirir
+  map.on('click', () => { if (!closeCard()) setDrawer('peek'); });
 }
 // Seçilen ilanın iğnesi, ya da toplandığı mahalle iğnesi, öne çıkar
 function mark(no) {
@@ -226,6 +231,7 @@ function mark(no) {
     m.getElement()?.querySelector('.pin').classList.remove('on');
     m.setZIndexOffset(0);
   }
+  if (!no) return null;
   const m = pins[no]?.getElement() ? pins[no] : Object.values(groups).find(g => g.nos.includes(no));
   if (m) { m.getElement()?.querySelector('.pin').classList.add('on'); m.setZIndexOffset(1000); }
   return m;
@@ -234,23 +240,20 @@ function mark(no) {
 function pick(no, from) {
   picked = no;
   const m = mark(no);
-  if (from === 'pin') {
-    const c = $(`#mcards [data-no="${no}"]`), rail = $('#mcards');
-    if (c && rail.offsetParent) rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: reduced() ? 'instant' : 'smooth' });
-    if (desktop()) $(`#mlist [data-no="${no}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'instant' : 'smooth' });
-  } else if (m && !map.getBounds().pad(-0.1).contains(m.getLatLng())) map.panTo(m.getLatLng());
+  if (from !== 'pin') return;
+  const f = $('#mfloat');
+  f.innerHTML = mcard(byNo[no]);
+  f.hidden = false;
+  if (!desktop()) setDrawer('peek');
+  else $(`#mlist [data-no="${no}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'instant' : 'smooth' });
 }
-// Kart şeridi kaydırılıp durunca ortadaki kartın iğnesi seçilir
-{
-  let wait;
-  $('#mcards').addEventListener('scroll', e => {
-    clearTimeout(wait);
-    wait = setTimeout(() => {
-      const rail = e.target, mid = rail.scrollLeft + rail.clientWidth / 2;
-      const c = [...rail.children].reduce((a, b) => Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - mid) ? b : a);
-      if (c && c.dataset.no !== picked) pick(c.dataset.no, 'card');
-    }, 120);
-  }, { passive: true });
+function closeCard() {
+  const f = $('#mfloat');
+  if (f.hidden) return false;
+  f.hidden = true;
+  picked = null;
+  mark(null);
+  return true;
 }
 // Masaüstünde listedeki karta gelince iğnesi belirginleşir
 $('#mlist').addEventListener('mouseover', e => {
@@ -259,27 +262,34 @@ $('#mlist').addEventListener('mouseover', e => {
   for (const g of Object.values(groups)) g.getElement()?.querySelector('.pin').classList.toggle('hover', !!c && g.nos.includes(c.dataset.no));
 });
 
-// Aşağıdan çekilen liste: başlığa dokunmak açar ya da kapatır, sürükleyince parmağı izler
-function setDrawer(open) {
+// Aşağıdan çekilen liste yarı açık durur; sürükleyince parmağı izler, en yakın duruma oturur:
+// peek (yalnız başlık), half (yarım), full (tam ekran)
+function setDrawer(state) {
   const d = $('#drawer');
   d.style.transform = '';
-  d.classList.toggle('open', open);
-  $('#dhead').setAttribute('aria-expanded', open);
+  d.dataset.state = state;
+  $('#map').dataset.drawer = state;
+  $('#dhead').setAttribute('aria-expanded', state !== 'peek');
+  if (state !== 'peek') closeCard();
 }
 {
   const d = $('#drawer'), head = $('#dhead');
-  let y0 = null, dy = 0, h = 0;
-  head.addEventListener('click', () => { if (Math.abs(dy) < 6) setDrawer(!d.classList.contains('open')); dy = 0; });
+  let y0 = null, dy = 0, h = 0, base = 0;
+  const spots = () => ({ full: 0, half: h / 2, peek: h });
+  head.addEventListener('click', () => {
+    if (Math.abs(dy) < 6) setDrawer({ peek: 'half', half: 'full', full: 'half' }[d.dataset.state]);
+    dy = 0;
+  });
   head.addEventListener('pointerdown', e => {
     if (desktop()) return;
     y0 = e.clientY; dy = 0; h = d.offsetHeight - head.offsetHeight;
+    base = spots()[d.dataset.state];
     head.setPointerCapture(e.pointerId);
     d.style.transition = 'none';
   });
   head.addEventListener('pointermove', e => {
     if (y0 == null) return;
     dy = e.clientY - y0;
-    const base = d.classList.contains('open') ? 0 : h;
     d.style.transform = `translateY(${clamp(base + dy, 0, h)}px)`;
   });
   const end = () => {
@@ -287,12 +297,14 @@ function setDrawer(open) {
     y0 = null;
     d.style.transition = '';
     if (Math.abs(dy) < 6) return void (d.style.transform = '');
-    setDrawer(dy < 0);
+    // Kısa bir çekiş bile bir sonraki duruma geçirir
+    const order = ['full', 'half', 'peek'], i = order.indexOf(d.dataset.state);
+    const near = Object.entries(spots()).sort((x, y) => Math.abs(x[1] - base - dy) - Math.abs(y[1] - base - dy))[0][0];
+    setDrawer(near !== d.dataset.state ? near : order[clamp(i + (dy > 0 ? 1 : -1), 0, 2)]);
   };
   head.addEventListener('pointerup', end);
   head.addEventListener('pointercancel', end);
 }
-
 /* ---------- Ana sayfa ---------- */
 const newest = (a, b) => b.tarih.localeCompare(a.tarih);
 // Her ilan ana sayfada bir kez görünür; yeniler kartta "Yeni" etiketiyle seçilir
@@ -721,6 +733,8 @@ document.addEventListener('click', e => {
   // Benzer ilandan geçiş geçmişe eklenmez; kapatınca listeye dönülür
   if ((el = on('.similar [data-open], .similar a[href^="#ilan-"]'))) { e.preventDefault(); return location.replace('#ilan-' + (el.dataset.open || el.hash.slice(6))); }
   if ((el = on('[data-open]'))) return void (location.hash = 'ilan-' + el.dataset.open);
+  if (on('[data-mclose]')) return closeCard();
+  if (on('#tomap')) return setDrawer('peek');
   if (on('[data-close]')) return closeSheet(t.closest('dialog'));
   if (on('[data-share]')) return share();
   if (on('#vbtn')) { compact = !compact; store('fdg-view', compact ? 'liste' : 'kart'); return transition(renderList); }

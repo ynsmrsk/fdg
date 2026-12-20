@@ -64,13 +64,14 @@
       </div>
     </section>
 
-    <section id="map" hidden aria-label="Haritada ilanlar">
+    <section id="map" data-drawer="half" hidden aria-label="Haritada ilanlar">
       <div class="mapview" id="mapview"></div>
-      <blossom-carousel class="mcards" id="mcards" aria-label="Haritadaki ilanlar"></blossom-carousel>
-      <div class="drawer" id="drawer">
+      <div class="mfloat" id="mfloat" hidden></div>
+      <div class="drawer" id="drawer" data-state="half">
         <button class="dhead" id="dhead" type="button" aria-expanded="false" aria-controls="mlist"><span class="bar" aria-hidden="true"></span><b id="mcount"></b><span class="hint">Konumlar mahalle düzeyindedir</span></button>
         <div class="dbody"><div class="grid" id="mlist"></div></div>
       </div>
+      <button class="tomap" id="tomap" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Harita</button>
     </section>
 
     <section id="favs" hidden aria-labelledby="fav-h">
