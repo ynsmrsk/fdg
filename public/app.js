@@ -264,6 +264,8 @@ $('#mlist').addEventListener('mouseover', e => {
 
 // Aşağıdan çekilen liste yarı açık durur; sürükleyince parmağı izler, en yakın duruma oturur:
 // peek (yalnız başlık), half (yarım), full (tam ekran)
+// Airbnb'deki gibi Harita düğmesi, liste tam açıkken aşağı kaydırılınca belirir
+$('#drawer .dbody').addEventListener('scroll', e => { $('#map').dataset.scrolled = e.target.scrollTop > 40; }, { passive: true });
 function setDrawer(state) {
   const d = $('#drawer');
   d.style.transform = '';
@@ -319,20 +321,6 @@ function renderHome() {
     <div class="wrap rail-head"><h2>${r.title}</h2><a href="#ilanlar">Tümü</a></div>
     <blossom-carousel class="rail" id="rail${i}">${r.list().sort(newest).map(l => card(l)).join('')}</blossom-carousel>
   </section>`).join('');
-}
-
-/* ---------- Tüm ilanlar ---------- */
-let compact = store('fdg-view') === 'liste';
-
-function renderList() {
-  const grid = $('#results');
-  grid.classList.toggle('compact', compact);
-  grid.innerHTML = [...ILANLAR].sort(newest).map(l => card(l)).join('');
-  $('#count').textContent = `${ILANLAR.length} ilan`;
-  $('#vbtn').innerHTML = compact
-    ? '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 20h12"/></svg>'
-    : '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="6" height="5" rx="1"/><rect x="3" y="14" width="6" height="5" rx="1"/><path d="M13 7h8M13 16h8"/></svg>';
-  $('#vbtn').setAttribute('aria-label', compact ? 'Büyük kart görünümü' : 'Liste görünümü');
 }
 
 /* ---------- Detay ---------- */
@@ -737,7 +725,6 @@ document.addEventListener('click', e => {
   if (on('#tomap')) return setDrawer('peek');
   if (on('[data-close]')) return closeSheet(t.closest('dialog'));
   if (on('[data-share]')) return share();
-  if (on('#vbtn')) { compact = !compact; store('fdg-view', compact ? 'liste' : 'kart'); return transition(renderList); }
   if (on('#cmpbtn')) { renderCompare(); return openSheet($('#compare')); }
 });
 
@@ -748,7 +735,7 @@ let view = null, returnTo = 'ilanlar', cameFromPage = false;
 function show(name) {
   if (view === name) return;
   const go = () => {
-    for (const id of ['home', 'list', 'favs', 'map']) $('#' + id).hidden = id !== name;
+    for (const id of ['home', 'favs', 'map']) $('#' + id).hidden = id !== name;
     document.body.dataset.view = name;
     view = name;
     scrollTo(0, 0);
@@ -762,7 +749,7 @@ function route() {
   const d = $('#detail'), t = $('#tour');
   if (m && byNo[m[1]]) {
     const l = byNo[m[1]], photo = m[2] == null ? null : Math.min(+m[2], l.foto.length - 1);
-    if (!view) { renderList(); show('list'); }
+    if (!view) routePage('ilanlar');
     if (!d.open || detailNo !== l.no) showDetail(l, photo || 0);
     if (photo != null && !t.open) {
       const from = d.open ? (desktop() ? detailPhoto(photo) : $('#dbody .gal')) : null;
@@ -791,15 +778,11 @@ function route() {
 
 function routePage(h) {
   if (h === 'favoriler') { renderFavs(); returnTo = 'favoriler'; return show('favs'); }
-  if (h === 'harita') {
-    returnTo = 'harita';
+  // Tüm ilanlar sayfası doğrudan haritada, altında yarı açık listeyle açılır
+  if (h.startsWith('ilanlar') || h === 'harita') {
+    returnTo = 'ilanlar';
     show('map');
     return requestAnimationFrame(renderMap);
-  }
-  if (h.startsWith('ilanlar')) {
-    renderList();
-    returnTo = 'ilanlar';
-    return show('list');
   }
   returnTo = '';
   show('home');
@@ -827,7 +810,7 @@ renderHome();
 renderFavCount();
 route();
 
-addEventListener('claude:export', e => e.detail.setRows('#results', [...ILANLAR].sort(newest).map(l => ({
+addEventListener('claude:export', e => e.detail.setRows('#mlist', [...ILANLAR].sort(newest).map(l => ({
   'İlan no': l.no, 'Başlık': l.baslik, 'Durum': l.durum === 'satilik' ? 'Satılık' : 'Kiralık', 'Tür': l.tur,
   'Fiyat (TL)': l.fiyat, 'Oda': l.oda || '', 'm²': l.brut, 'Konum': `${l.mahalle}, ${l.ilce}`
 }))));
