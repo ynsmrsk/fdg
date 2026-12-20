@@ -121,6 +121,7 @@ document.addEventListener('scroll', e => {
   $$('.dots i', box).forEach((d, k) => d.classList.toggle('on', k === i));
   const count = $('.count', box);
   if (count) count.textContent = `${i + 1} / ${el.children.length}`;
+  if (el.id === 'tshots') tourSync(i);
 }, { capture: true, passive: true });
 
 // Karttaki oklar fotoğrafı bir kaydırır; kartı kaydırmak fotoğrafı değil sırayı kaydırır
@@ -193,11 +194,19 @@ function renderDetail(l) {
   const rows = FIELDS.map(([k, label]) => [label, fieldValue(l, k)]).filter(r => r[1] != null);
   const dl = list => `<dl class="kv">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const m2 = perM2(l);
+  const badges = `<p class="d-badges"><b>${l.durum === 'kiralik' ? 'Kiralık' : 'Satılık'}</b>${l.eskiFiyat ? '<b class="down">Fiyatı düştü</b>' : isNew(l) ? '<b>Yeni</b>' : ''}</p>`;
   $('#dbody').innerHTML = `
-    <div class="gal">${photos(l, l.baslik, true)}${l.foto.length > 1 ? `<span class="count">1 / ${l.foto.length}</span>` : ''}</div>
-    <div class="mosaic">
+    <div class="gal">${badges}${photos(l, l.baslik, true)}${l.foto.length > 1 ? `<span class="count">1 / ${l.foto.length}</span>` : ''}</div>
+    <div class="d-bar">
+      <button class="btn ghost" type="button" data-close><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>İlanlar</button>
+      <div>
+        <button class="btn ghost" type="button" data-fav="${l.no}" aria-pressed="${favs.has(l.no)}">${heart}Kaydet</button>
+        <button class="btn ghost" type="button" data-share><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Paylaş</button>
+      </div>
+    </div>
+    <div class="mosaic">${badges}
       <blossom-carousel class="strip" data-n="${Math.min(l.foto.length, 4)}">${l.foto.map((f, i) => `<img src="${f}" alt="${l.baslik} fotoğraf ${i + 1}" data-tour="${i}"${i > 4 ? ' loading="lazy"' : ''}>`).join('')}</blossom-carousel>
-      ${l.foto.length > 1 ? '<button class="btn" type="button" data-tour="0">Tüm fotoğraflar</button>' : ''}</div>
+      ${l.foto.length > 1 ? `<button class="btn" type="button" data-tour="0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>${l.foto.length} fotoğraf</button>` : ''}</div>
     <div class="d">
       <aside class="d-side">
         <div class="d-top">
@@ -272,7 +281,7 @@ function closeNow(d) {
   d.classList.remove('closing');
   d.close();
   d.style.transform = d.style.backgroundColor = '';
-  if (d.id === 'tour') $('#tshots').style.transform = '';
+  if (d.id === 'tour') { $('#tshots').style.transform = ''; d.classList.remove('pulling'); resetZoom(); tourAt = -1; }
 }
 // Detay ve fotoğraf turu adrese bağlı: kapatmak bir önceki adrese döner
 function closeSheet(d) {
@@ -296,7 +305,7 @@ function dragToClose(d, target = d) {
   let x0, y0, dy, lastY, lastT, speed, state = 'off';
   d.addEventListener('touchstart', e => {
     const scroller = e.target.closest('.scroll-y');
-    state = !d.open || (scroller && scroller.scrollTop > 0) ? 'off' : 'wait';
+    state = !d.open || (scroller && scroller.scrollTop > 0) || e.touches.length > 1 || (d.id === 'tour' && Z.s > 1) ? 'off' : 'wait';
     x0 = e.touches[0].clientX; y0 = lastY = e.touches[0].clientY; lastT = performance.now(); dy = speed = 0;
   }, { passive: true });
   d.addEventListener('touchmove', e => {
@@ -313,13 +322,18 @@ function dragToClose(d, target = d) {
     lastY = y; lastT = now;
     dy = Math.max(0, my);
     target.style.transition = 'none';
-    target.style.transform = `translateY(${dy}px)`;
-    if (d.id === 'tour') d.style.backgroundColor = `rgba(0,0,0,${Math.max(0.2, 1 - dy / 400)})`;
+    if (d.id === 'tour') {
+      const p = Math.min(1, dy / 300);
+      target.style.transform = `translateY(${dy}px) scale(${1 - p * 0.15})`;
+      d.style.backgroundColor = `rgba(0,0,0,${1 - p * 0.6})`;
+      d.classList.add('pulling');
+    } else target.style.transform = `translateY(${dy}px)`;
   }, { passive: false });
   d.addEventListener('touchend', () => {
     if (state !== 'drag') return void (state = 'off');
     state = 'off';
     target.style.transition = '';
+    d.classList.remove('pulling');
     // Yeterince çekildiyse ya da hızla aşağı fırlatıldıysa kapanır
     if (dy > 140 || (speed > 0.8 && dy > 40)) return closeSheet(d);
     target.style.transform = '';
@@ -366,10 +380,146 @@ function detailIndex() {
 }
 function openTour(l, i) {
   const t = $('#tour');
-  $('#tshots').innerHTML = l.foto.map((f, k) => `<div class="slide"><img src="${f}" alt="${l.baslik} fotoğraf ${k + 1}"${Math.abs(k - i) > 1 ? ' loading="lazy"' : ''}></div>`).join('');
+  $('#tshots').innerHTML = l.foto.map((f, k) => `<div class="slide"><img src="${f}" alt="${l.baslik} fotoğraf ${k + 1}"${Math.abs(k - i) > 1 ? ' loading="lazy"' : ''} draggable="false"></div>`).join('');
+  $('#tthumbs').innerHTML = l.foto.length > 1 ? l.foto.map((f, k) => `<button type="button" data-shot="${k}" aria-label="Fotoğraf ${k + 1}"><img src="${small(f)}" alt="" loading="lazy"></button>`).join('') : '';
   $('#tcount').textContent = `${i + 1} / ${l.foto.length}`;
   t.showModal();
   goToShot($('#tshots'), i);
+  tourSync(i);
+}
+let tourAt = -1;
+// Turda öndeki fotoğraf değişince sayaç, küçük resim ve oklar ona uyar; yakınlaştırma sıfırlanır
+function tourSync(i) {
+  const n = $('#tshots').children.length;
+  if (i === tourAt) return;
+  tourAt = i;
+  resetZoom();
+  $('#tour .tnav.prev').hidden = i <= 0;
+  $('#tour .tnav.next').hidden = i >= n - 1;
+  const thumbs = $('#tthumbs');
+  $$('button', thumbs).forEach((b, k) => b.toggleAttribute('aria-current', k === i));
+  const b = thumbs.children[i];
+  if (b) thumbs.scrollTo({ left: b.offsetLeft - (thumbs.clientWidth - b.offsetWidth) / 2, behavior: reduced() ? 'instant' : 'smooth' });
+}
+function tourGo(i) {
+  const s = $('#tshots');
+  s.scrollTo({ left: Math.max(0, Math.min(s.children.length - 1, i)) * s.clientWidth, behavior: reduced() ? 'instant' : 'smooth' });
+}
+
+/* ---------- Turda yakınlaştırma: iki parmak, çift dokunuş, Ctrl/trackpad tekerleği, klavye ---------- */
+const MAX_ZOOM = 4;
+const Z = { s: 1, x: 0, y: 0, img: null };
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+function applyZoom(anim) {
+  const img = Z.img;
+  if (!img) return;
+  // Büyütülmüş fotoğrafın kenarı ekranın içine kaçmaz
+  const mx = Math.max(0, (img.offsetWidth * Z.s - innerWidth) / 2), my = Math.max(0, (img.offsetHeight * Z.s - innerHeight) / 2);
+  Z.x = clamp(Z.x, -mx, mx);
+  Z.y = clamp(Z.y, -my, my);
+  img.style.transition = anim && !reduced() ? 'transform .25s ease-out' : 'none';
+  img.style.transform = Z.s > 1 ? `translate(${Z.x}px, ${Z.y}px) scale(${Z.s})` : '';
+  $('#tour').classList.toggle('zoomed', Z.s > 1);
+}
+// cx, cy ekran noktası: yakınlaştırma o noktanın etrafında olur
+function zoomTo(s, cx, cy, anim = true) {
+  Z.img = Z.img || tourShown();
+  if (!Z.img) return;
+  s = clamp(s, 1, MAX_ZOOM);
+  const r = Z.img.getBoundingClientRect();
+  const ox = r.left + r.width / 2 - Z.x, oy = r.top + r.height / 2 - Z.y;
+  const px = (cx ?? ox) - ox, py = (cy ?? oy) - oy;
+  Z.x = px - (px - Z.x) * s / Z.s;
+  Z.y = py - (py - Z.y) * s / Z.s;
+  Z.s = s;
+  if (s === 1) Z.x = Z.y = 0;
+  applyZoom(anim);
+}
+function panBy(dx, dy) { Z.x += dx; Z.y += dy; applyZoom(false); }
+function resetZoom() {
+  if (Z.img) { Z.s = 1; Z.x = Z.y = 0; applyZoom(false); }
+  Z.img = null;
+  $('#tour').classList.remove('zoomed');
+}
+{
+  const t = $('#tour');
+  const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  let pinch = null, pan = null, lastTap = null, moved = false, sx = 0, sy = 0;
+  t.addEventListener('touchstart', e => {
+    moved = false;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    if (!e.target.closest('#tshots')) return;
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      const [a, b] = e.touches;
+      pinch = { d: dist(a, b), s: Z.s };
+      pan = null;
+      t.classList.add('pinching');
+    } else if (e.touches.length === 1 && Z.s > 1) {
+      pan = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }
+  }, { passive: false });
+  t.addEventListener('touchmove', e => {
+    if (pinch && e.touches.length === 2) {
+      e.preventDefault();
+      const [a, b] = e.touches;
+      zoomTo(pinch.s * dist(a, b) / pinch.d, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2, false);
+    } else if (pan && e.touches.length === 1) {
+      e.preventDefault();
+      const p = e.touches[0];
+      panBy(p.clientX - pan.x, p.clientY - pan.y);
+      pan = { x: p.clientX, y: p.clientY };
+    }
+  }, { passive: false });
+  t.addEventListener('touchend', e => {
+    if (pinch && e.touches.length < 2) {
+      pinch = null;
+      t.classList.remove('pinching');
+      if (Z.s < 1.1) zoomTo(1);
+      return void (lastTap = null);
+    }
+    if (pan) { pan = null; return; }
+    // Çift dokunuş: dokunulan yere yakınlaşır, büyükken eski haline döner
+    const p = e.changedTouches[0];
+    if (moved) return void (lastTap = null);
+    if (e.touches.length || !e.target.closest('#tshots')) return;
+    const now = performance.now();
+    if (lastTap && now - lastTap.t < 300 && Math.hypot(p.clientX - lastTap.x, p.clientY - lastTap.y) < 30) {
+      Z.s > 1 ? zoomTo(1) : zoomTo(2.5, p.clientX, p.clientY);
+      lastTap = null;
+    } else lastTap = { t: now, x: p.clientX, y: p.clientY };
+  });
+  t.addEventListener('touchmove', e => { if (Math.hypot(e.touches[0].clientX - sx, e.touches[0].clientY - sy) > 10) moved = true; }, { passive: true });
+  t.addEventListener('dblclick', e => {
+    if (!e.target.closest('#tshots img') || matchMedia('(hover: none)').matches) return;
+    Z.s > 1 ? zoomTo(1) : zoomTo(2.5, e.clientX, e.clientY);
+  });
+  // Büyükken fareyle sürüklemek fotoğrafı gezdirir, sırayı kaydırmaz
+  t.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || Z.s <= 1 || !e.target.closest('#tshots')) return;
+    e.stopPropagation();
+    e.preventDefault();
+    let x = e.clientX, y = e.clientY;
+    const move = ev => { panBy(ev.clientX - x, ev.clientY - y); x = ev.clientX; y = ev.clientY; };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
+    addEventListener('pointermove', move);
+    addEventListener('pointerup', up);
+  }, true);
+  // Ctrl + tekerlek ve trackpad'de iki parmak sıkıştırma imlecin olduğu yere yakınlaşır
+  t.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      return zoomTo(Z.s * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY, false);
+    }
+    if (Z.s > 1) { e.preventDefault(); e.stopPropagation(); panBy(-e.deltaX, -e.deltaY); }
+  }, { passive: false, capture: true });
+  // Safari masaüstü trackpad sıkıştırması
+  if (!('ontouchstart' in window)) {
+    let base = 1;
+    t.addEventListener('gesturestart', e => { e.preventDefault(); base = Z.s; });
+    t.addEventListener('gesturechange', e => { e.preventDefault(); zoomTo(base * e.scale, e.clientX, e.clientY, false); });
+  }
 }
 function tourShown() { return $(`#tshots .slide:nth-child(${shotIndex($('#tshots')) + 1}) img`); }
 
@@ -408,6 +558,8 @@ document.addEventListener('click', e => {
     return stepPhoto(el.parentElement, +el.dataset.step);
   }
   if ((el = on('.card')) && (on('[data-open]') || on('a.meta'))) heroFrom = $('.ph', el);
+  if ((el = on('[data-shot]'))) return tourGo(+el.dataset.shot);
+  if ((el = on('[data-tstep]'))) return tourGo(shotIndex($('#tshots')) + +el.dataset.tstep);
   if ((el = on('[data-tour]'))) return void (location.hash = `ilan-${detailNo}-foto${el.dataset.tour}`);
   if ((el = on('#dbody .gal img'))) return void (location.hash = `ilan-${detailNo}-foto${shotIndex(el.parentElement)}`);
   // Benzer ilandan geçiş geçmişe eklenmez; kapatınca listeye dönülür
@@ -448,6 +600,7 @@ function route() {
     }
     if (photo == null && t.open) {
       const i = shotIndex($('#tshots'));
+      resetZoom();
       return morph(tourShown(), () => { closeNow(t); goToShot($('#dbody .gal .shots'), i); }, () => detailPhoto(i));
     }
     return;
@@ -479,10 +632,18 @@ function routePage(h) {
 }
 
 // Turda klavye okları
+// Turda klavye: oklar fotoğraf değiştirir (büyükken gezdirir), + − 0 yakınlaştırır
 addEventListener('keydown', e => {
-  if (!$('#tour').open || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-  const s = $('#tshots');
-  s.scrollBy({ left: (e.key === 'ArrowLeft' ? -1 : 1) * s.clientWidth, behavior: reduced() ? 'auto' : 'smooth' });
+  if (!$('#tour').open || e.ctrlKey || e.metaKey || e.altKey) return;
+  const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  if (arrows[e.key]) {
+    e.preventDefault();
+    const [x, y] = arrows[e.key];
+    if (Z.s > 1) return panBy(-x * 50, -y * 50);
+    if (x) tourGo(shotIndex($('#tshots')) + x);
+  } else if (e.key === '+' || e.key === '=') zoomTo(Z.s * 2);
+  else if (e.key === '-' || e.key === '_') zoomTo(Z.s / 2);
+  else if (e.key === '0') zoomTo(1);
 });
 
 addEventListener('hashchange', () => { cameFromPage = true; route(); });

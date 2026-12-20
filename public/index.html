@@ -88,7 +88,12 @@
   <dialog id="tour" aria-label="Fotoğraflar">
     <button class="close" type="button" data-close aria-label="Kapat">×</button>
     <blossom-carousel class="shots" id="tshots" tabindex="-1" autofocus></blossom-carousel>
-    <span class="count" id="tcount"></span>
+    <button class="tnav prev" type="button" data-tstep="-1" aria-label="Önceki fotoğraf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="tnav next" type="button" data-tstep="1" aria-label="Sonraki fotoğraf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="tbar">
+      <span class="count" id="tcount"></span>
+      <div class="thumbs" id="tthumbs"></div>
+    </div>
   </dialog>
 
   <dialog id="compare" class="sheet fit" aria-labelledby="c-h">
