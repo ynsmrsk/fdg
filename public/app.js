@@ -126,26 +126,18 @@ document.addEventListener('scroll', e => {
   if (el.classList.contains('strip')) return stripArrows(el);
   if (!el.classList.contains('shots')) return;
   const i = Math.round(el.scrollLeft / el.clientWidth);
-  if (box.classList.contains('gal')) {
-    $('.prev', box)?.toggleAttribute('hidden', i === 0);
-    $('.next', box)?.toggleAttribute('hidden', i >= el.children.length - 1);
-  }
+  $('.step.prev', box)?.toggleAttribute('hidden', i === 0);
+  $('.step.next', box)?.toggleAttribute('hidden', i >= el.children.length - 1);
   $$('.dots i', box).forEach((d, k) => d.classList.toggle('on', k === i));
   const count = $('.count', box);
   if (count) count.textContent = `${i + 1} / ${el.children.length}`;
   if (el.id === 'tshots') tourSync(i);
 }, { capture: true, passive: true });
 
-// Karttaki oklar fotoğrafı bir kaydırır; kartı kaydırmak fotoğrafı değil sırayı kaydırır
+// Karttaki oklar fotoğrafı bir kaydırır; parmakla fotoğrafın üstünde kaydırmak da aynı işi görür
 function stepPhoto(ph, step) {
-  const shots = $('.shots', ph), n = shots.children.length;
-  const i = Math.max(0, Math.min(n - 1, shotIndex(shots) + step));
-  shots.dataset.i = i;
-  shots.style.setProperty('--i', i);
-  for (const k of [i - 1, i + 1]) if (shots.children[k]) shots.children[k].loading = 'eager';
-  $$('.dots i', ph).forEach((d, k) => d.classList.toggle('on', k === i));
-  $('.prev', ph).hidden = i === 0;
-  $('.next', ph).hidden = i === n - 1;
+  const shots = $('.shots', ph);
+  shots.scrollBy({ left: step * shots.clientWidth, behavior: reduced() ? 'instant' : 'smooth' });
 }
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -167,8 +159,7 @@ const shortPrice = l => l.fiyat >= 1e6
   ? `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(l.fiyat / 1e6)} Mn`
   : `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(l.fiyat / 1e3)} B`;
 // İğneye dokununca açılan kart; yana kaydırınca sıradaki ilana geçer
-const mcard = l => `<div class="mslide" data-no="${l.no}"><a class="mcard" href="#ilan-${l.no}">
-    <img src="${small(l.foto[0])}" alt="">
+const mcard = l => `<div class="mslide" data-no="${l.no}"><div class="ph" data-open="${l.no}">${photos(l, l.tur)}</div><a class="mcard" href="#ilan-${l.no}">
     <span class="price">${price(l)}</span><span class="facts">${facts(l)}</span><span class="loc">${l.mahalle}, ${l.ilce}</span>
   </a>
   <button class="mclose" type="button" data-mclose aria-label="Kartı kapat">×</button></div>`;
@@ -552,7 +543,7 @@ $$('dialog').forEach(d => {
 });
 
 /* ---------- Fotoğraf turu ---------- */
-const shotIndex = shots => !shots ? 0 : shots.dataset.i ? +shots.dataset.i : Math.round(shots.scrollLeft / (shots.clientWidth || 1));
+const shotIndex = shots => shots ? Math.round(shots.scrollLeft / (shots.clientWidth || 1)) : 0;
 const goToShot = (shots, i) => { if (shots) shots.scrollLeft = i * shots.clientWidth; };
 // Detayda görünen fotoğraf: telefonda kaydırmalı galeri, masaüstünde yana kayan şerit
 function detailPhoto(i = 0) {
