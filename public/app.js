@@ -435,21 +435,17 @@ const BOLGELER = [
 ].map(b => ({ ...b, list: ILANLAR.filter(b.fits).sort(newest) })).filter(b => b.list.length);
 const BOLGE = Object.fromEntries(BOLGELER.map(b => [b.key, b]));
 
-// Bölge kartının zemini fotoğrafın ortalama rengini alır; yalnız fareli cihazlarda hesaplanır
-function tintAreas() {
-  if (!matchMedia('(hover: hover)').matches) return;
-  const c = Object.assign(document.createElement('canvas'), { width: 16, height: 16 }).getContext('2d', { willReadFrequently: true });
-  $$('#rows .area img').forEach(img => {
-    const tint = () => {
-      if (!img.naturalWidth) return;
-      c.drawImage(img, 0, 0, 16, 16);
-      const d = c.getImageData(0, 0, 16, 16).data, sum = [0, 0, 0];
-      for (let i = 0; i < d.length; i += 4) { sum[0] += d[i]; sum[1] += d[i + 1]; sum[2] += d[i + 2]; }
-      img.parentElement.style.setProperty('--tint', `rgb(${sum.map(v => Math.round(v / 256)).join(' ')})`);
-    };
-    img.complete ? tint() : img.addEventListener('load', tint, { once: true });
-  });
-}
+// Fareyle üstüne gelinen kartın zemini fotoğrafının ortalama renginden açılır (YouTube'daki gibi)
+const tintBox = Object.assign(document.createElement('canvas'), { width: 16, height: 16 }).getContext('2d', { willReadFrequently: true });
+document.addEventListener('pointerover', e => {
+  const el = e.pointerType === 'mouse' && e.target.closest('.card, .area');
+  const img = el && !el.style.getPropertyValue('--tint') && $('img', el);
+  if (!img?.naturalWidth) return;
+  tintBox.drawImage(img, 0, 0, 16, 16);
+  const d = tintBox.getImageData(0, 0, 16, 16).data, sum = [0, 0, 0];
+  for (let i = 0; i < d.length; i += 4) { sum[0] += d[i]; sum[1] += d[i + 1]; sum[2] += d[i + 2]; }
+  el.style.setProperty('--tint', `rgb(${sum.map(v => Math.round(v / 256)).join(' ')})`);
+});
 
 function renderHome() {
   const areas = BOLGELER.length ? `<section class="rail-sec" aria-labelledby="b-h">
@@ -461,7 +457,6 @@ function renderHome() {
     <div class="wrap rail-head"><h2>${r.title}</h2><a href="#${r.hash}">Tümü</a></div>
     <blossom-carousel class="rail" id="rail${i}">${r.list().sort(newest).map(l => card(l)).join('')}</blossom-carousel>
   </section>`).join('');
-  tintAreas();
 }
 
 /* ---------- Filtrele ve sırala (sahibinden'deki gibi) ---------- */

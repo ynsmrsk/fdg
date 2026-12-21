@@ -70,7 +70,7 @@ nav a:hover { background: var(--surface); }
 .rail-head h2 { font-size: 20px; font-weight: 600; }
 .rail-head a { color: var(--accent); font-weight: 500; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
 /* Satır ekranın iki kenarına kadar uzanır; ilk kart yazılarla aynı hizada başlar */
-.rail { --edge: max(var(--gutter), (100% - var(--max)) / 2); display: flex; gap: clamp(12px, 1.4vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
+.rail { --edge: max(var(--gutter), (100% - var(--max)) / 2); display: flex; gap: clamp(12px, 1.4vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px var(--edge); margin-block: -8px; scroll-padding-inline: var(--edge); }
 .rail::-webkit-scrollbar { display: none; }
 blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 #tshots { scroll-behavior: auto; }
@@ -81,16 +81,18 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
    fotoğrafın renginde yumuşak bir zemin açılır (YouTube'daki gibi). */
 .rail.areas { gap: 4px; padding-inline: calc(var(--edge) - 8px); scroll-padding-inline: calc(var(--edge) - 8px); }
 .rail > .area { position: relative; isolation: isolate; flex: 1 0 clamp(200px, 56vw, 280px); scroll-snap-align: start; display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 12px; padding: 8px; border-radius: 18px; }
-.area::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--tint, var(--surface)) 40%, var(--bg)); opacity: 0; scale: .94; transition: opacity .2s ease, scale .3s cubic-bezier(.2, .8, .2, 1); }
-@media (hover: hover) { .area:hover::before { opacity: 1; scale: 1; } }
+.area::before, .card::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--tint, var(--surface)) 40%, var(--bg)); opacity: 0; scale: .94; transition: opacity .2s ease, scale .3s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) { .area:hover::before, .card:hover::before { opacity: 1; scale: 1; } }
 .area:focus-visible::before { opacity: 1; scale: 1; }
 .area img { grid-row: 1 / -1; width: 76px; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--surface-soft); }
 .area b { grid-row: 2; font-size: 16px; font-weight: 600; line-height: 1.25; }
 .area span { grid-row: 3; font-size: 14px; color: var(--text-muted); }
-@media (prefers-reduced-motion: reduce) { .area::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .area::before, .card::before { transition: none; } }
 
 /* Kart */
-.card { position: relative; }
+/* İlan kartında da aynı zemin, kartın biraz dışına taşar */
+.card { position: relative; isolation: isolate; border-radius: calc(var(--radius) + 8px); }
+.card::before { inset: -8px; }
 .ph { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--surface-soft); cursor: pointer; }
 .shots { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .shots::-webkit-scrollbar { display: none; }
@@ -356,7 +358,7 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
 .drawer[data-state=peek] { transform: translateY(calc(100% - 56px)); }
 .dhead { flex: none; display: grid; justify-items: center; gap: 2px; height: 56px; padding: 8px 16px 0; border: 0; background: none; touch-action: none; cursor: grab; }
 .dhead .bar { width: 40px; height: 4px; margin-bottom: 4px; border-radius: 2px; background: var(--line); }
-.dbody { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px var(--gutter) 24px; }
+.dbody { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--gutter) 24px; }
 .leaflet-container { font: inherit; background: var(--surface-soft); }
 .leaflet-control-attribution { font-size: 10px; }
 @media (min-width: 900px) {
