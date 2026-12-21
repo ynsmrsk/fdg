@@ -321,7 +321,7 @@ blossom-carousel.strip { display: grid; position: relative; height: 100%; gap: 8
 .pin.satilik.on, .pin.group.on { background: var(--cream); color: var(--green-900); outline: 2px solid var(--green-900); }
 .pin.kiralik.on { background: var(--green-950); color: var(--accent); outline: 2px solid var(--accent); }
 /* İğneye dokununca açılan kart */
-.mfloat { position: absolute; inset: auto 0 76px; z-index: 1001; animation: rise .2s ease-out; }
+.mfloat { position: absolute; inset: auto 0 64px; z-index: 1001; animation: rise .2s ease-out; }
 @keyframes rise { from { opacity: 0; translate: 0 12px; } }
 blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scroll-padding-inline: 24px; scroll-snap-type: x mandatory; }
 .mslide { position: relative; flex: 0 0 min(calc(100% - 48px), 360px); scroll-snap-align: center; border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: 0 6px 24px rgba(0,0,0,.4); }
@@ -334,11 +334,10 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
 .mclose { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--green-950); font-size: 20px; line-height: 1; }
 .drawer { position: absolute; inset: auto 0 0; z-index: 1002; height: calc(100% - 24px); display: flex; flex-direction: column; border-radius: 20px 20px 0 0; background: var(--bg); box-shadow: 0 -4px 20px rgba(0,0,0,.3); transform: translateY(50%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .drawer[data-state=full] { transform: none; }
-.drawer[data-state=peek] { transform: translateY(calc(100% - 64px)); }
-.dhead { flex: none; display: grid; justify-items: center; gap: 2px; height: 64px; padding: 8px 16px 0; border: 0; background: none; touch-action: none; cursor: grab; }
+.drawer[data-state=peek] { transform: translateY(calc(100% - 56px)); }
+.dhead { flex: none; display: grid; justify-items: center; gap: 2px; height: 56px; padding: 8px 16px 0; border: 0; background: none; touch-action: none; cursor: grab; }
 .dhead .bar { width: 40px; height: 4px; margin-bottom: 4px; border-radius: 2px; background: var(--line); }
-.dhead .hint { font-size: 12px; color: var(--text-muted); }
-.dbody { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px var(--gutter) 24px; }
+.dbody { flex: 1; overflow-y: auto; overscroll-behavior: none; padding: 4px var(--gutter) 24px; }
 .leaflet-container { font: inherit; background: var(--surface-soft); }
 .leaflet-control-attribution { font-size: 10px; }
 @media (min-width: 900px) {

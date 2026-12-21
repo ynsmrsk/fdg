@@ -333,28 +333,19 @@ function setDrawer(state) {
   if (state !== 'peek') closeCard();
 }
 {
-  const d = $('#drawer'), head = $('#dhead');
-  let y0 = null, dy = 0, h = 0, base = 0;
+  const d = $('#drawer'), head = $('#dhead'), body = $('#drawer .dbody');
+  let dy = 0, h = 0, base = 0, dragging = false;
   const spots = () => ({ full: 0, half: h / 2, peek: h });
-  head.addEventListener('click', () => {
-    if (Math.abs(dy) < 6) setDrawer({ peek: 'half', half: 'full', full: 'half' }[d.dataset.state]);
-    dy = 0;
-  });
-  head.addEventListener('pointerdown', e => {
-    if (desktop()) return;
-    y0 = e.clientY; dy = 0; h = d.offsetHeight - head.offsetHeight;
+  const start = () => {
+    dragging = true; dy = 0;
+    h = d.offsetHeight - head.offsetHeight;
     base = spots()[d.dataset.state];
-    head.setPointerCapture(e.pointerId);
     d.style.transition = 'none';
-  });
-  head.addEventListener('pointermove', e => {
-    if (y0 == null) return;
-    dy = e.clientY - y0;
-    d.style.transform = `translateY(${clamp(base + dy, 0, h)}px)`;
-  });
+  };
+  const move = y => { dy = y; d.style.transform = `translateY(${clamp(base + dy, 0, h)}px)`; };
   const end = () => {
-    if (y0 == null) return;
-    y0 = null;
+    if (!dragging) return;
+    dragging = false;
     d.style.transition = '';
     if (Math.abs(dy) < 6) return void (d.style.transform = '');
     // Kısa bir çekiş bile bir sonraki duruma geçirir
@@ -362,8 +353,46 @@ function setDrawer(state) {
     const near = Object.entries(spots()).sort((x, y) => Math.abs(x[1] - base - dy) - Math.abs(y[1] - base - dy))[0][0];
     setDrawer(near !== d.dataset.state ? near : order[clamp(i + (dy > 0 ? 1 : -1), 0, 2)]);
   };
-  head.addEventListener('pointerup', end);
-  head.addEventListener('pointercancel', end);
+  head.addEventListener('click', () => {
+    if (Math.abs(dy) < 6) setDrawer({ peek: 'half', half: 'full', full: 'half' }[d.dataset.state]);
+    dy = 0;
+  });
+  // Tutamaktan sürükleme
+  let y0 = null;
+  head.addEventListener('pointerdown', e => {
+    if (desktop()) return;
+    y0 = e.clientY;
+    head.setPointerCapture(e.pointerId);
+    start();
+  });
+  head.addEventListener('pointermove', e => { if (y0 != null) move(e.clientY - y0); });
+  const up = () => { y0 = null; end(); };
+  head.addEventListener('pointerup', up);
+  head.addEventListener('pointercancel', up);
+  // Listeden sürükleme (Airbnb gibi): liste en üstteyken aşağı çekmek listeyi indirir,
+  // liste tam açık değilken yukarı çekmek önce listeyi açar
+  let t0 = null, mode = null;
+  body.addEventListener('touchstart', e => {
+    if (desktop() || e.touches.length > 1) return;
+    t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    mode = null;
+  }, { passive: true });
+  body.addEventListener('touchmove', e => {
+    if (!t0) return;
+    const x = e.touches[0].clientX - t0.x, y = e.touches[0].clientY - t0.y;
+    if (!mode) {
+      if (Math.abs(x) < 8 && Math.abs(y) < 8) return;
+      const vertical = Math.abs(y) > Math.abs(x);
+      mode = vertical && ((y > 0 && body.scrollTop <= 0) || (y < 0 && d.dataset.state !== 'full')) ? 'drawer' : 'scroll';
+      if (mode === 'drawer') { t0.y += y; start(); }
+    }
+    if (mode !== 'drawer') return;
+    e.preventDefault();
+    move(e.touches[0].clientY - t0.y);
+  }, { passive: false });
+  const tend = () => { if (mode === 'drawer') end(); t0 = mode = null; };
+  body.addEventListener('touchend', tend);
+  body.addEventListener('touchcancel', tend);
 }
 /* ---------- Ana sayfa ---------- */
 const newest = (a, b) => b.tarih.localeCompare(a.tarih);
