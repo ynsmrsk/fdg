@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#1f3424">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Furkan Demir Gayrimenkul prototipi</title>
-  <meta name="claude:search" content="Karamürsel'deki bir emlak ofisinin mobil öncelikli site prototipi. Satılık ve kiralık daire, villa, arsa ve işyeri ilanları; ilanlar en yeniden eskiye listeleniyor, favoriler ve ilan karşılaştırma var. Kartlarda fotoğraflar yana kayıyor, ilan detayı alttan açılan bir panelde. Sade, tek ofisin ilan sitesi.">
+  <meta name="claude:search" content="Karamürsel'deki bir emlak ofisinin mobil öncelikli site prototipi. Satılık ve kiralık daire, villa, arsa ve işyeri ilanları; ilanlar haritada; Filtrele ile kategori, fiyat ve oda sayısı seçiliyor, Sırala ile en yeni ya da fiyata göre diziliyor, favoriler ve ilan karşılaştırma var. Kartlarda fotoğraflar yana kayıyor, ilan detayı alttan açılan bir panelde. Sade, tek ofisin ilan sitesi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
@@ -53,6 +53,16 @@
     </section>
 
     <section id="map" data-drawer="half" hidden aria-label="Haritada ilanlar">
+      <div class="mbar" role="group" aria-label="Filtrele ve sırala">
+        <button type="button" id="fbtn" aria-haspopup="dialog">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          Filtrele<b class="badge" id="fnum" hidden></b>
+        </button>
+        <button type="button" id="sbtn" aria-haspopup="dialog">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>
+          Sırala
+        </button>
+      </div>
       <div class="mapview" id="mapview"></div>
       <div class="mfloat" id="mfloat" hidden><blossom-carousel class="mrail" id="mrail" aria-label="Haritadaki ilanlar"></blossom-carousel></div>
       <div class="drawer" id="drawer" data-state="half">
@@ -97,6 +107,35 @@
     <div class="grab" data-grab></div>
     <div class="shead"><h2 id="c-h">Karşılaştır</h2><button class="close" type="button" data-close aria-label="Kapat">×</button></div>
     <div class="scroll-y" tabindex="-1" autofocus><div class="scroll-x" id="cbody"></div></div>
+  </dialog>
+
+  <dialog id="filters" class="sheet fit" aria-labelledby="f-h">
+    <div class="grab" data-grab></div>
+    <div class="shead"><h2 id="f-h">Filtrele</h2><button class="close" type="button" data-close aria-label="Kapat">×</button></div>
+    <form class="scroll-y" id="fform" tabindex="-1" autofocus>
+      <fieldset><legend>Kategori</legend>
+        <div class="opts" id="o-durum"></div>
+        <div class="opts" id="o-tur"></div>
+      </fieldset>
+      <fieldset><legend id="p-h">Fiyat (TL)</legend>
+        <div class="range">
+          <input class="field" id="pmin" inputmode="numeric" placeholder="En az" aria-label="En az fiyat">
+          <span aria-hidden="true">–</span>
+          <input class="field" id="pmax" inputmode="numeric" placeholder="En çok" aria-label="En çok fiyat">
+        </div>
+      </fieldset>
+      <fieldset id="f-oda"><legend>Oda Sayısı</legend><div class="opts" id="o-oda"></div></fieldset>
+    </form>
+    <div class="actions sticky">
+      <button class="btn" type="button" id="fclear">Temizle</button>
+      <button class="btn dark grow" type="button" id="fgo">İlanları görüntüle</button>
+    </div>
+  </dialog>
+
+  <dialog id="sorts" class="sheet fit" aria-labelledby="s-h">
+    <div class="grab" data-grab></div>
+    <div class="shead"><h2 id="s-h">Sırala</h2><button class="close" type="button" data-close aria-label="Kapat">×</button></div>
+    <form class="scroll-y sortlist" id="sform" tabindex="-1" autofocus></form>
   </dialog>
 
   <p class="toast" id="toast" role="status"></p>

@@ -311,7 +311,14 @@ blossom-carousel.strip { display: grid; position: relative; height: 100%; gap: 8
 
 /* ---------- Harita ---------- */
 #map { position: fixed; inset: var(--top-h, 61px) 0 0; overflow: hidden; }
-.mapview { position: absolute; inset: 0; background: var(--surface-soft); }
+/* sahibinden'deki gibi üstte Filtrele ve Sırala */
+.mbar { position: absolute; inset: 0 0 auto; z-index: 1003; display: flex; height: 48px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.mbar button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: none; color: var(--text); font-size: 15px; font-weight: 600; }
+.mbar button + button { border-left: 1px solid var(--line); }
+.mbar button:hover { background: var(--surface); }
+.mbar button.on .i { stroke: var(--accent); }
+.mbar .badge { margin-left: -2px; }
+.mapview { position: absolute; inset: 48px 0 0; background: var(--surface-soft); }
 .pin-box { background: none; border: 0; }
 .pin { display: inline-block; translate: -50% -100%; padding: 4px 9px; border-radius: 999px; background: var(--primary-deep); color: var(--cream); font: 600 13px/1.2 "Schibsted Grotesk", system-ui, sans-serif; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.35); transition: scale .15s; }
 .pin.kiralik { background: var(--accent); color: var(--on-accent); }
@@ -332,7 +339,7 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
 .mcard .price { font-size: 17px; }
 .mcard .loc { color: var(--text-muted); }
 .mclose { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--green-950); font-size: 20px; line-height: 1; }
-.drawer { position: absolute; inset: auto 0 0; z-index: 1002; height: calc(100% - 24px); display: flex; flex-direction: column; border-radius: 20px 20px 0 0; background: var(--bg); box-shadow: 0 -4px 20px rgba(0,0,0,.3); transform: translateY(50%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.drawer { position: absolute; inset: auto 0 0; z-index: 1002; height: calc(100% - 72px); display: flex; flex-direction: column; border-radius: 20px 20px 0 0; background: var(--bg); box-shadow: 0 -4px 20px rgba(0,0,0,.3); transform: translateY(50%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .drawer[data-state=full] { transform: none; }
 .drawer[data-state=peek] { transform: translateY(calc(100% - 56px)); }
 .dhead { flex: none; display: grid; justify-items: center; gap: 2px; height: 56px; padding: 8px 16px 0; border: 0; background: none; touch-action: none; cursor: grab; }
@@ -342,11 +349,14 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
 .leaflet-control-attribution { font-size: 10px; }
 @media (min-width: 900px) {
   /* Masaüstünde liste solda, harita sağda */
-  #map { display: grid; grid-template-columns: minmax(400px, 46%) 1fr; grid-template-rows: minmax(0, 1fr); }
-  .mapview { position: relative; inset: auto; grid-column: 2; grid-row: 1; }
-  .mfloat { grid-column: 2; grid-row: 1; bottom: 12px; }
+  #map { display: grid; grid-template-columns: minmax(400px, 46%) 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .mbar { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 1; justify-content: flex-start; gap: 8px; height: auto; padding: 10px var(--gutter); }
+  .mbar button { flex: none; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; }
+  .mbar button + button { border-left: 1px solid var(--line); }
+  .mapview { position: relative; inset: auto; grid-column: 2; grid-row: 2; }
+  .mfloat { grid-column: 2; grid-row: 2; bottom: 12px; }
   .mslide { flex-basis: 320px; }
-  .drawer, .drawer[data-state] { position: relative; inset: auto; height: auto; min-height: 0; grid-column: 1; grid-row: 1; transform: none; border-radius: 0; box-shadow: none; transition: none; }
+  .drawer, .drawer[data-state] { position: relative; inset: auto; height: auto; min-height: 0; grid-column: 1; grid-row: 2; transform: none; border-radius: 0; box-shadow: none; transition: none; }
   .dhead { height: auto; justify-items: start; padding: 16px var(--gutter) 8px; cursor: default; }
   .dhead .bar { display: none; }
   #mlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
@@ -362,3 +372,25 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
 @media (hover: hover) and (pointer: fine) { .snav { display: grid; } }
 .street { position: absolute; left: 12px; bottom: 12px; z-index: 1; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--green-950); font-size: 14px; font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
 .mosaic .street { left: 16px; bottom: 16px; min-height: 40px; }
+
+/* Filtre paneli: seçenekler çip, fiyat iki kutu */
+#filters fieldset { border: 0; margin: 0; padding: 14px 16px 18px; border-bottom: 1px solid var(--line); }
+#filters fieldset:last-child { border-bottom: 0; }
+#filters legend { float: left; width: 100%; padding: 0; margin-bottom: 12px; font-size: 17px; font-weight: 600; }
+.opts { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
+.opts + .opts { margin-top: 10px; }
+.opts label { position: relative; display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; }
+.opts input, .sortlist input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.opts label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.opts label:has(input:focus-visible), .sortlist label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.range { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.field { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+.field::placeholder { color: var(--text-muted); }
+/* Sıralama: dokununca seçilir, seçili olanın yanında tik */
+.sortlist { padding: 0 0 calc(12px + env(safe-area-inset-bottom)); }
+.sortlist label { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 20px; border-top: 1px solid var(--line); font-size: 16px; cursor: pointer; }
+.sortlist label:has(input:checked) { color: var(--accent); font-weight: 600; }
+.sortlist label:has(input:checked)::after { content: ""; width: 7px; height: 13px; margin-right: 4px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
+#mlist .empty { grid-column: 1 / -1; }
+#mlist .empty .btn { margin-top: 12px; }
+#filters .scroll-y, #sorts .scroll-y { flex: 1 1 auto; }
