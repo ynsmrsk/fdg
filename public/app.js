@@ -473,8 +473,7 @@ function renderDetail(l) {
       <div class="d-main">
         <h1>${l.baslik}</h1>
         <p class="loc">${l.mahalle} Mah., ${l.ilce} / ${l.il}</p>
-        ${dl(rows.slice(0, 8))}
-        ${rows.length > 8 ? `<details><summary>Tüm bilgiler</summary>${dl(rows.slice(8))}</details>` : ''}
+        ${dl(rows)}
         ${l.ozellikler ? `<h3>Özellikler</h3><dl class="oz">${Object.entries(l.ozellikler).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
         <h3>Konum</h3>
         <p>${l.mahalle} Mahallesi, ${l.ilce} / ${l.il}. Tam adres görüşmede paylaşılır.</p>
