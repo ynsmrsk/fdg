@@ -1,0 +1,10 @@
+---
+import { UI, WA } from '../i18n.js';
+// Mülk sahiplerine: ilan verebileceklerini söyleyen tek satır ve WhatsApp
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+<aside class="sell">
+  <div><h2>{t.sell}</h2><p>{t.sellText}</p></div>
+  <a class="btn dark" href={`${WA[0]}?text=${encodeURIComponent(t.sellWa)}`}>WhatsApp</a>
+</aside>

@@ -39,6 +39,7 @@ export const UI = {
     wa: (t, no, url) => `Merhaba, "${t}" ilanıyla ilgileniyorum (ilan no ${no}): ${url}`,
     compare: 'Karşılaştır', noFavs: 'Henüz favori yok. Bir ilanın kalbine basınca burada görünür.', seeListings: 'İlanlara bak',
     floor: k => /^\d+$/.test(k) ? `${k}. kat` : k.toLocaleLowerCase('tr'),
+    sell: 'Mülkünüzü satmak veya kiralamak mı istiyorsunuz?', sellText: 'Evinizi, arsanızı ya da işyerinizi ilana koyalım. WhatsApp’tan yazmanız yeterli.', sellWa: 'Merhaba, mülkümü satmak/kiralamak istiyorum.',
     notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil'
   },
   en: {
@@ -63,6 +64,7 @@ export const UI = {
     wa: (t, no, url) => `Hello, I’m interested in the listing "${t}" (no. ${no}): ${url}`,
     compare: 'Compare', noFavs: 'No favourites yet. Tap the heart on a listing to save it here.', seeListings: 'Browse listings',
     floor: k => /^\d+$/.test(k) ? `floor ${k}` : ({ Zemin: 'ground floor', 'Müstakil': 'detached' }[k] || k),
+    sell: 'Want to sell or rent out your property?', sellText: 'We’ll list your home, land or shop. Just message us on WhatsApp.', sellWa: 'Hello, I’d like to sell/rent out my property.',
     notFound: 'Page not found', home: 'Home', lang: 'Language'
   },
   ar: {
@@ -87,6 +89,7 @@ export const UI = {
     wa: (t, no, url) => `مرحباً، أنا مهتم بالإعلان "${t}" (رقم ${no}): ${url}`,
     compare: 'مقارنة', noFavs: 'لا توجد مفضلة بعد. اضغط على القلب في أي إعلان لحفظه هنا.', seeListings: 'تصفح الإعلانات',
     floor: k => /^\d+$/.test(k) ? `الطابق ${k}` : ({ Zemin: 'الطابق الأرضي', 'Müstakil': 'مستقل' }[k] || k),
+    sell: 'هل تريد بيع عقارك أو تأجيره؟', sellText: 'نعرض منزلك أو أرضك أو محلك. يكفي أن تراسلنا على واتساب.', sellWa: 'مرحباً، أريد بيع/تأجير عقاري.',
     notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة'
   }
 };

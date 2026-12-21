@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
 import { LANGS, UI, href, PHONE, WA, ADDRESS } from '../i18n.js';
 import Icon from '../components/Icon.astro';
+import Sell from '../components/Sell.astro';
 import '../styles/blossom-carousel.css';
 import '../styles/site.css';
 
@@ -62,6 +63,7 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
           <dt>WhatsApp</dt><dd><a href={WA[0]} dir="ltr">{WA[1]}</a></dd>
           <dt>{t.address}</dt><dd>{ADDRESS}</dd>
         </dl>
+        {page !== 'home' && <Sell {lang} />}
         <nav class="langs" aria-label={t.lang}>
           {Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined} data-astro-reload>{name}</a>)}
         </nav>

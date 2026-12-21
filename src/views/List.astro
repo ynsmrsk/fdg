@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
+import Sell from '../components/Sell.astro';
 import { UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, fmt } from '../i18n.js';
 
 const { lang, all, page, list } = Astro.props;
@@ -34,6 +35,7 @@ const groups = [
         <h1 class="vh">{title}</h1>
         <div class="grid" id="mlist">{list.map((l, i) => <Card {lang} {l} eager={i < 2} />)}</div>
         <div class="empty" id="empty" hidden><p>{t.noMatch}</p><button class="btn" type="button" data-reset>{t.resetFilters}</button></div>
+        <Sell {lang} />
       </div>
     </div>
   </section>
