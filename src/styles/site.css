@@ -153,6 +153,9 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .about { margin-top: 48px; padding-top: 32px; padding-bottom: 48px; border-top: 1px solid var(--line); }
 .about h2 { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
 .about > p { margin-top: 10px; color: var(--text-muted); max-width: 60ch; }
+.stars { display: inline-flex; gap: 8px; margin-top: 14px; font-weight: 600; }
+.stars span { color: #e3a008; letter-spacing: 1px; }
+.facts-list { margin-top: 16px; max-width: 70ch; }
 .map { margin-top: 20px; }
 .map iframe { display: block; width: 100%; height: clamp(220px, 40vw, 340px); border: 0; border-radius: var(--radius); background: var(--surface-soft); }
 .map figcaption { margin-top: 8px; color: var(--text-muted); font-size: 15px; }

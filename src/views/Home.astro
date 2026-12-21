@@ -41,6 +41,11 @@ const jsonld = {
   <section class="wrap about" aria-labelledby="about-h">
     <h2 id="about-h">{t.brand} {t.brand2}</h2>
     <p>{t.about}</p>
+    <a class="stars" href="https://www.google.com/maps/search/?api=1&query=Furkan+Demir+Gayrimenkul+Karam%C3%BCrsel"><span aria-hidden="true">★★★★★</span> {t.reviews}</a>
+    <dl class="contact facts-list">
+      <dt>{t.served}</dt><dd>{t.areasText}</dd>
+      <dt>{t.team}</dt><dd>Furkan Demir, Behçet Türköz, Hakkı Demir</dd>
+    </dl>
     <div class="actions">
       <a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a>
       <a class="btn" href={WA[0]}>WhatsApp</a>
