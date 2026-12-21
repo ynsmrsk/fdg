@@ -20,7 +20,7 @@
   /* Sayfa küçülürken arkada görünen yumuşak marka yeşili */
   --under: light-dark(#bfcfbc, #45664b);
 
-  --radius: 20px;
+  --radius: calc(20px * var(--k));
   --gutter: clamp(16px, 4vw, 80px);
   --max: 1760px;
   font-family: var(--font), system-ui, sans-serif;
@@ -28,8 +28,10 @@
 :lang(ar) { font-family: system-ui, "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
 
 * { box-sizing: border-box; min-width: 0; }
-/* Köşeler yumuşak kare (squircle); desteklemeyen tarayıcı yuvarlak köşe gösterir */
+/* Köşeler yumuşak kare (squircle); destekleyen tarayıcıda biraz daha büyük, desteklemeyende düz yuvarlak */
 *, ::before, ::after { corner-shape: squircle; }
+:root { --k: 1; }
+@supports (corner-shape: squircle) { :root { --k: 1.5; } }
 body { margin: 0; background: var(--under); color: var(--text); font-size: 16px; line-height: 1.5; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p, dl, dd, figure { margin: 0; }
 a { color: inherit; text-decoration: none; }
@@ -93,11 +95,11 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 
 /* Bölge kartları; fareyle üstüne gelince fotoğrafın renginde yumuşak bir zemin açılır */
 .rail.areas { gap: 4px; padding-inline: calc(var(--edge) - 8px); scroll-padding-inline: calc(var(--edge) - 8px); }
-.rail > .area { position: relative; isolation: isolate; flex: 1 0 clamp(200px, 56vw, 280px); scroll-snap-align: start; display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 12px; padding: 8px; border-radius: 24px; }
+.rail > .area { position: relative; isolation: isolate; flex: 1 0 clamp(200px, 56vw, 280px); scroll-snap-align: start; display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 12px; padding: 8px; border-radius: calc(24px * var(--k)); }
 .area::before, .card::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--tint, var(--surface-soft)) 40%, var(--bg)); opacity: 0; scale: .94; transition: opacity .2s ease, scale .3s cubic-bezier(.2, .8, .2, 1); }
 @media (hover: hover) { .area:hover::before, .card:hover::before { opacity: 1; scale: 1; } }
 .area:focus-visible::before { opacity: 1; scale: 1; }
-.area img { grid-row: 1 / -1; width: 76px; height: 76px; object-fit: cover; border-radius: 14px; background: var(--surface-soft); }
+.area img { grid-row: 1 / -1; width: 76px; height: 76px; object-fit: cover; border-radius: calc(14px * var(--k)); background: var(--surface-soft); }
 .area b { grid-row: 2; font-size: 16px; font-weight: 600; line-height: 1.25; }
 .area span { grid-row: 3; font-size: 14px; color: var(--text-muted); }
 
@@ -161,14 +163,14 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .grow { flex: 1; }
 
 /* Alttan açılan paneller */
-dialog.sheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 720px; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 30px 30px 0 0; background: var(--bg); color: var(--text); flex-direction: column; overflow: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+dialog.sheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 720px; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: calc(30px * var(--k)) calc(30px * var(--k)) 0 0; background: var(--bg); color: var(--text); flex-direction: column; overflow: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 dialog.sheet[open] { display: flex; animation: up .32s cubic-bezier(.2, .8, .2, 1); }
 dialog.sheet.closing { animation: down .22s ease-in forwards; }
 dialog::backdrop { background: rgb(0 0 0 / .35); }
 @keyframes up { from { transform: translateY(100%); } }
 @keyframes down { to { transform: translateY(100%); } }
 @media (min-width: 900px) {
-  dialog.sheet { inset: 0; margin: auto; border-radius: 28px; max-height: 88dvh; }
+  dialog.sheet { inset: 0; margin: auto; border-radius: calc(28px * var(--k)); max-height: 88dvh; }
   dialog.sheet[open] { animation: pop .2s ease-out; }
   dialog.sheet.closing { animation: pop .15s ease-in reverse forwards; }
   .grab { visibility: hidden; height: 12px !important; }
@@ -185,7 +187,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 .actions.sticky .grow { flex: 2; }
 
 /* İlan sayfası: telefonda kayan galeri, masaüstünde fotoğraf mozaiği ve yanda fiyat */
-.gal { position: relative; margin: 8px 12px 0; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: var(--surface-soft); }
+.gal { position: relative; margin: 8px 12px 0; aspect-ratio: 4 / 3; border-radius: calc(22px * var(--k)); overflow: hidden; background: var(--surface-soft); }
 .gal img { cursor: zoom-in; }
 .count { position: absolute; inset-inline-end: 10px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgb(0 0 0 / .55); color: #fff; font-size: 13px; }
 .d-badges { position: absolute; inset-inline-start: 12px; top: 12px; z-index: 1; display: flex; gap: 6px; pointer-events: none; }
@@ -238,7 +240,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
   .gal[data-n="4"] .shots { grid-auto-columns: calc((100% - 24px) / 4); }
   .gal:is([data-n="3"], [data-n="4"]) img:first-child { grid-column: span 2; }
   .d { --max: 1120px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; padding-block: 28px 40px; }
-  .d-side { grid-column: 2; grid-row: 1; position: sticky; top: 84px; padding: 20px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+  .d-side { grid-column: 2; grid-row: 1; position: sticky; top: 84px; padding: 20px; border: 1px solid var(--line); border-radius: calc(22px * var(--k)); background: var(--surface); }
   .d-main { grid-column: 1; grid-row: 1; }
   .d h1 { margin-top: 0; font-size: 26px; }
   .side-actions { display: grid; gap: 8px; margin-top: 18px; }
@@ -258,7 +260,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 .tbar { position: absolute; inset: auto 0 0; z-index: 2; display: grid; justify-items: center; gap: 10px; padding-bottom: calc(env(safe-area-inset-bottom) + 12px); transition: opacity .2s; }
 .thumbs { display: flex; gap: 6px; max-width: 100%; padding: 2px 12px; overflow-x: auto; scrollbar-width: none; }
 .thumbs::-webkit-scrollbar { display: none; }
-.thumbs button { flex: none; width: 56px; height: 42px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #222; opacity: .5; transition: opacity .15s; }
+.thumbs button { flex: none; width: 56px; height: 42px; padding: 0; border: 0; border-radius: calc(8px * var(--k)); overflow: hidden; background: #222; opacity: .5; transition: opacity .15s; }
 .thumbs button:hover { opacity: .8; }
 .thumbs button[aria-current] { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
 .thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -290,7 +292,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 .cmp { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; }
 .cmp th, .cmp td { text-align: start; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
 .cmp th[scope=row] { color: var(--text-muted); font-weight: 400; white-space: nowrap; }
-.cmp thead img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 6px; }
+.cmp thead img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(14px * var(--k)); display: block; margin-bottom: 6px; }
 .cmp thead a { font-weight: 600; }
 .cmp .best { color: var(--link); font-weight: 600; }
 
@@ -323,7 +325,7 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
 .mslide .price { font-size: 17px; }
 .mslide :is(.fav, .tag) { display: none; }
 .mclose { position: absolute; inset-inline-end: 8px; top: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .9); color: var(--green-950); font-size: 20px; line-height: 1; }
-.drawer { position: absolute; inset: auto 0 0; z-index: 1002; height: calc(100% - 72px); display: flex; flex-direction: column; border-radius: 28px 28px 0 0; background: var(--bg); box-shadow: 0 -4px 20px rgb(0 0 0 / .3); transform: translateY(50%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.drawer { position: absolute; inset: auto 0 0; z-index: 1002; height: calc(100% - 72px); display: flex; flex-direction: column; border-radius: calc(28px * var(--k)) calc(28px * var(--k)) 0 0; background: var(--bg); box-shadow: 0 -4px 20px rgb(0 0 0 / .3); transform: translateY(50%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .drawer[data-state=full] { transform: none; }
 .drawer[data-state=peek] { transform: translateY(calc(100% - 56px)); }
 .dhead { flex: none; display: grid; justify-items: center; gap: 2px; height: 56px; padding: 8px 16px 0; border: 0; background: none; touch-action: none; cursor: grab; }
@@ -356,7 +358,7 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
 .opts label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .opts label:has(input:focus-visible), .sortlist label:has(input:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
 .range { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
-.field { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); font-size: 16px; }
+.field { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: calc(16px * var(--k)); background: var(--surface); font-size: 16px; }
 .field::placeholder { color: var(--text-muted); }
 /* Sıralama: dokununca seçilir, seçili olanın yanında tik */
 .sortlist { padding: 0 0 calc(12px + env(safe-area-inset-bottom)); }
