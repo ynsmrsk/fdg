@@ -77,6 +77,12 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .rail > .card { flex: 0 0 clamp(240px, 76vw, 340px); scroll-snap-align: start; }
 @media (min-width: 680px) { .rail > .card { flex-basis: clamp(260px, 24vw, 360px); } }
 
+/* Bölge kartları */
+.rail > .area { flex: 0 0 clamp(150px, 42vw, 220px); scroll-snap-align: start; display: grid; gap: 1px; }
+.area img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--surface-soft); margin-bottom: 8px; }
+.area b { font-size: 16px; font-weight: 600; }
+.area span { font-size: 14px; color: var(--text-muted); }
+
 /* Kart */
 .card { position: relative; }
 .ph { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--surface-soft); cursor: pointer; }

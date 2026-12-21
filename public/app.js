@@ -224,20 +224,36 @@ const GROUP_UNTIL = 15;
 let map, pins = {}, groups = {}, picked = null;
 async function renderMap() {
   $('#map').style.setProperty('--top-h', $('.top').offsetHeight + 'px');
+  map?.invalidateSize();
   applyList();
-  if (map) return map.invalidateSize();
+  if (map) return;
   const L = await loadLeaflet();
   if (map) return;
   map = L.map('mapview', { zoomControl: false });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   if (desktop()) L.control.zoom({ position: 'topright' }).addTo(map);
   map.on('zoomend', layout);
-  // Açılışta Karamürsel'deki ilanlar sığdırılır; komşu ilçelerdekiler uzaklaşınca görünür
-  const home = ILANLAR.filter(l => l.ilce === 'Karamürsel' && MAHALLE[l.mahalle]).map(l => MAHALLE[l.mahalle]);
-  map.fitBounds(L.latLngBounds(home).pad(0.05), { padding: [40, 40] });
+  fitView();
   drawPins(results());
   // Haritaya dokunmak açık kartı kapatır, kart yoksa listeyi aşağı indirir
   map.on('click', () => { if (!closeCard()) setDrawer('peek'); });
+}
+// Bölge seçiliyse harita o bölgenin ilanlarına yakınlaşır, değilse Karamürsel'i gösterir;
+// komşu ilçelerdekiler uzaklaşınca görünür. Telefonda alttaki yarım liste hesaba katılır.
+let fitted = null;
+function fitView() {
+  fitted = S.bolge;
+  const seen = {};
+  const at = (S.bolge ? results() : ILANLAR.filter(l => l.ilce === 'Karamürsel'))
+    .map(l => spot(l, seen[l.mahalle] = (seen[l.mahalle] ?? -1) + 1)).filter(Boolean);
+  if (!at.length) return;
+  const below = desktop() ? 40 : $('#mapview').clientHeight / 2;
+  const box = L.latLngBounds(at).pad(0.05);
+  map.fitBounds(box, { paddingTopLeft: [40, 40], paddingBottomRight: [40, below], maxZoom: GROUP_UNTIL, animate: false });
+  // Tek mahallelik bölgede fiyatlar görünsün diye en az fiyat iğnelerinin göründüğü yakınlığa gelinir
+  if (S.bolge && map.getZoom() < GROUP_UNTIL && new Set(results().map(l => l.mahalle)).size === 1) {
+    map.setZoomAround(map.latLngToContainerPoint(box.getCenter()), GROUP_UNTIL, { animate: false });
+  }
 }
 // Yalnız filtreye uyan ilanların iğneleri çizilir
 function drawPins(list) {
@@ -408,8 +424,24 @@ const ROWS = [
   { title: 'Arsa ve tarla', hash: 'ilanlar-arsa', list: () => ILANLAR.filter(l => l.tur === 'Arsa') }
 ];
 
+// Ofisin çalıştığı bölgeler: ana sayfada kart, filtrede seçenek. İlanı olmayan bölge görünmez.
+const KASABA = ['Kayacık', '4 Temmuz'];
+const BOLGELER = [
+  { key: 'kayacik', ad: 'Kayacık', fits: l => l.ilce === 'Karamürsel' && l.mahalle === 'Kayacık' },
+  { key: '4temmuz', ad: '4 Temmuz', fits: l => l.ilce === 'Karamürsel' && l.mahalle === '4 Temmuz' },
+  { key: 'koyler', ad: 'Karamürsel köyleri', fits: l => l.ilce === 'Karamürsel' && !KASABA.includes(l.mahalle) },
+  { key: 'yalova', ad: 'Altınova ve Yalova', fits: l => l.il === 'Yalova' },
+  { key: 'basiskele', ad: 'Başiskele', fits: l => l.ilce === 'Başiskele' }
+].map(b => ({ ...b, list: ILANLAR.filter(b.fits).sort(newest) })).filter(b => b.list.length);
+const BOLGE = Object.fromEntries(BOLGELER.map(b => [b.key, b]));
+
 function renderHome() {
-  $('#rows').innerHTML = ROWS.map((r, i) => `<section class="rail-sec">
+  const areas = BOLGELER.length ? `<section class="rail-sec" aria-labelledby="b-h">
+    <div class="wrap rail-head"><h2 id="b-h">Bölgeler</h2></div>
+    <blossom-carousel class="rail">${BOLGELER.map(b => `<a class="area" href="#ilanlar-${b.key}">
+      <img src="${small(b.list[0].foto[0])}" alt="" loading="lazy" decoding="async"><b>${b.ad}</b><span>${b.list.length} ilan</span></a>`).join('')}</blossom-carousel>
+  </section>` : '';
+  $('#rows').innerHTML = areas + ROWS.map((r, i) => `<section class="rail-sec">
     <div class="wrap rail-head"><h2>${r.title}</h2><a href="#${r.hash}">Tümü</a></div>
     <blossom-carousel class="rail" id="rail${i}">${r.list().sort(newest).map(l => card(l)).join('')}</blossom-carousel>
   </section>`).join('');
@@ -428,11 +460,12 @@ const SORT = {
   artan: ['Önce en düşük fiyat', (a, b) => a.fiyat - b.fiyat],
   azalan: ['Önce en yüksek fiyat', (a, b) => b.fiyat - a.fiyat]
 };
-const EMPTY = { durum: '', tur: [], oda: [], min: 0, max: 0, sira: 'yeni' };
+const EMPTY = { durum: '', bolge: '', tur: [], oda: [], min: 0, max: 0, sira: 'yeni' };
 let S = { ...EMPTY }, shown = null;
 
 function matches(l) {
   if (S.durum && l.durum !== S.durum) return false;
+  if (S.bolge && !BOLGE[S.bolge]?.fits(l)) return false;
   if (S.tur.length && !S.tur.includes(l.tur)) return false;
   if (S.oda.length && !S.oda.some(o => o === '4' ? parseInt(l.oda) >= 4 : parseInt(l.oda) === +o)) return false;
   if (S.min && l.fiyat < S.min) return false;
@@ -440,11 +473,11 @@ function matches(l) {
   return true;
 }
 const results = () => ILANLAR.filter(matches).sort(SORT[S.sira][1]);
-const criteria = () => (S.durum ? 1 : 0) + S.tur.length + S.oda.length + (S.min || S.max ? 1 : 0);
+const criteria = () => (S.durum ? 1 : 0) + (S.bolge ? 1 : 0) + S.tur.length + S.oda.length + (S.min || S.max ? 1 : 0);
 
-// Seçimler adreste durur, paylaşılabilir: #ilanlar-kiralik-daire-oda2-max30000-artan
+// Seçimler adreste durur, paylaşılabilir: #ilanlar-kiralik-kayacik-daire-oda2-max30000-artan
 function toHash() {
-  return ['ilanlar', S.durum, ...S.tur.map(slug), ...S.oda.map(o => 'oda' + o),
+  return ['ilanlar', S.durum, S.bolge, ...S.tur.map(slug), ...S.oda.map(o => 'oda' + o),
     S.min && 'min' + S.min, S.max && 'max' + S.max, S.sira !== 'yeni' && S.sira].filter(Boolean).join('-');
 }
 function fromHash(h) {
@@ -452,6 +485,7 @@ function fromHash(h) {
   for (const p of h.split('-').slice(1)) {
     if (p === 'satilik' || p === 'kiralik') s.durum = p;
     else if (SORT[p]) s.sira = p;
+    else if (BOLGE[p]) s.bolge = p;
     else if (/^oda[1-4]$/.test(p)) s.oda.push(p[3]);
     else if (/^min\d+$/.test(p)) s.min = +p.slice(3);
     else if (/^max\d+$/.test(p)) s.max = +p.slice(3);
@@ -478,6 +512,7 @@ function applyList() {
   closeCard();
   $('#mrail').innerHTML = '';
   if (map) drawPins(list);
+  if (map && fitted !== S.bolge) fitView();
   $('#fgo').textContent = list.length ? `${tl.format(list.length)} ilanı görüntüle` : 'Uygun ilan yok';
 }
 function setState(change) {
@@ -489,12 +524,15 @@ function setState(change) {
 
 const option = (type, name, value, text) => `<label><input type="${type}" name="${name}" value="${value}">${text}</label>`;
 $('#o-durum').innerHTML = [['', 'Tümü'], ['satilik', 'Satılık'], ['kiralik', 'Kiralık']].map(([v, t]) => option('radio', 'durum', v, t)).join('');
+$('#o-bolge').innerHTML = [['', 'Tümü'], ...BOLGELER.map(b => [b.key, b.ad])].map(([v, t]) => option('radio', 'bolge', v, t)).join('');
+$('#f-bolge').hidden = !BOLGELER.length;
 $('#o-tur').innerHTML = TURLER.map(t => option('checkbox', 'tur', t, t)).join('');
 $('#o-oda').innerHTML = ODALAR.map(([v, t]) => option('checkbox', 'oda', v, t)).join('');
 $('#sform').innerHTML = Object.entries(SORT).map(([v, [t]]) => option('radio', 'sira', v, t)).join('');
 
 function fillFilters() {
   $$('#fform input[name=durum]').forEach(i => { i.checked = i.value === S.durum; });
+  $$('#fform input[name=bolge]').forEach(i => { i.checked = i.value === S.bolge; });
   $$('#fform input[name=tur]').forEach(i => { i.checked = S.tur.includes(i.value); });
   $$('#fform input[name=oda]').forEach(i => { i.checked = S.oda.includes(i.value); });
   $('#f-oda').hidden = !odaFits(S.tur);
@@ -505,6 +543,7 @@ function fillFilters() {
 $('#fform').addEventListener('input', e => {
   const t = e.target;
   if (t.name === 'durum') setState({ durum: t.value });
+  else if (t.name === 'bolge') setState({ bolge: t.value });
   else if (t.name === 'tur') {
     const tur = $$('#fform input[name=tur]:checked').map(i => i.value);
     setState(odaFits(tur) ? { tur } : { tur, oda: [] });
@@ -936,8 +975,8 @@ document.addEventListener('click', e => {
   if (on('#fbtn')) { fillFilters(); return openSheet($('#filters')); }
   if (on('#sbtn')) { $$('#sform input').forEach(i => { i.checked = i.value === S.sira; }); return openSheet($('#sorts')); }
   if (on('#fgo')) return closeSheet($('#filters'));
-  if (on('#fclear')) { setState({ durum: '', tur: [], oda: [], min: 0, max: 0 }); return fillFilters(); }
-  if (on('[data-reset]')) return setState({ durum: '', tur: [], oda: [], min: 0, max: 0 });
+  if (on('#fclear')) { setState({ durum: '', bolge: '', tur: [], oda: [], min: 0, max: 0 }); return fillFilters(); }
+  if (on('[data-reset]')) return setState({ durum: '', bolge: '', tur: [], oda: [], min: 0, max: 0 });
 });
 
 
