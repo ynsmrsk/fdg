@@ -69,7 +69,7 @@ document.addEventListener('scroll', e => {
   el.dispatchEvent(new CustomEvent('shot', { detail: i }));
 }, { capture: true, passive: true });
 
-for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(type, e => e.target.closest?.('.ph .shots, .ph')?.querySelector('.shots')?.classList.add('on'), { passive: true });
+for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(type, e => e.target.closest?.('.ph')?.querySelector('.shots').classList.add('on'), { passive: true });
 
 // Masaüstünde kart fotoğrafları fareyle sürüklenir
 {
