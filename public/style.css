@@ -77,11 +77,17 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .rail > .card { flex: 0 0 clamp(240px, 76vw, 340px); scroll-snap-align: start; }
 @media (min-width: 680px) { .rail > .card { flex-basis: clamp(260px, 24vw, 360px); } }
 
-/* Bölge kartları */
-.rail > .area { flex: 0 0 clamp(150px, 42vw, 220px); scroll-snap-align: start; display: grid; gap: 1px; }
-.area img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--surface-soft); margin-bottom: 8px; }
-.area b { font-size: 16px; font-weight: 600; }
-.area span { font-size: 14px; color: var(--text-muted); }
+/* Bölge kartları: yatay, satırı doldurur. Fareyle üstüne gelince arkasında
+   fotoğrafın renginde yumuşak bir zemin açılır (YouTube'daki gibi). */
+.rail.areas { gap: 4px; padding-inline: calc(var(--edge) - 8px); scroll-padding-inline: calc(var(--edge) - 8px); }
+.rail > .area { position: relative; isolation: isolate; flex: 1 0 clamp(200px, 56vw, 280px); scroll-snap-align: start; display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 12px; padding: 8px; border-radius: 18px; }
+.area::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--tint, var(--surface)) 40%, var(--bg)); opacity: 0; scale: .94; transition: opacity .2s ease, scale .3s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) { .area:hover::before { opacity: 1; scale: 1; } }
+.area:focus-visible::before { opacity: 1; scale: 1; }
+.area img { grid-row: 1 / -1; width: 76px; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--surface-soft); }
+.area b { grid-row: 2; font-size: 16px; font-weight: 600; line-height: 1.25; }
+.area span { grid-row: 3; font-size: 14px; color: var(--text-muted); }
+@media (prefers-reduced-motion: reduce) { .area::before { transition: none; } }
 
 /* Kart */
 .card { position: relative; }

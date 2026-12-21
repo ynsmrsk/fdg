@@ -435,16 +435,33 @@ const BOLGELER = [
 ].map(b => ({ ...b, list: ILANLAR.filter(b.fits).sort(newest) })).filter(b => b.list.length);
 const BOLGE = Object.fromEntries(BOLGELER.map(b => [b.key, b]));
 
+// Bölge kartının zemini fotoğrafın ortalama rengini alır; yalnız fareli cihazlarda hesaplanır
+function tintAreas() {
+  if (!matchMedia('(hover: hover)').matches) return;
+  const c = Object.assign(document.createElement('canvas'), { width: 16, height: 16 }).getContext('2d', { willReadFrequently: true });
+  $$('#rows .area img').forEach(img => {
+    const tint = () => {
+      if (!img.naturalWidth) return;
+      c.drawImage(img, 0, 0, 16, 16);
+      const d = c.getImageData(0, 0, 16, 16).data, sum = [0, 0, 0];
+      for (let i = 0; i < d.length; i += 4) { sum[0] += d[i]; sum[1] += d[i + 1]; sum[2] += d[i + 2]; }
+      img.parentElement.style.setProperty('--tint', `rgb(${sum.map(v => Math.round(v / 256)).join(' ')})`);
+    };
+    img.complete ? tint() : img.addEventListener('load', tint, { once: true });
+  });
+}
+
 function renderHome() {
   const areas = BOLGELER.length ? `<section class="rail-sec" aria-labelledby="b-h">
     <div class="wrap rail-head"><h2 id="b-h">Bölgeler</h2></div>
-    <blossom-carousel class="rail">${BOLGELER.map(b => `<a class="area" href="#ilanlar-${b.key}">
+    <blossom-carousel class="rail areas">${BOLGELER.map(b => `<a class="area" href="#ilanlar-${b.key}">
       <img src="${small(b.list[0].foto[0])}" alt="" loading="lazy" decoding="async"><b>${b.ad}</b><span>${b.list.length} ilan</span></a>`).join('')}</blossom-carousel>
   </section>` : '';
   $('#rows').innerHTML = areas + ROWS.map((r, i) => `<section class="rail-sec">
     <div class="wrap rail-head"><h2>${r.title}</h2><a href="#${r.hash}">Tümü</a></div>
     <blossom-carousel class="rail" id="rail${i}">${r.list().sort(newest).map(l => card(l)).join('')}</blossom-carousel>
   </section>`).join('');
+  tintAreas();
 }
 
 /* ---------- Filtrele ve sırala (sahibinden'deki gibi) ---------- */
