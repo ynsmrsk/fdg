@@ -1,0 +1,76 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { UI, href, turKey, BOLGELER, bolgeName, PHONE, WA, ADDRESS } from '../i18n.js';
+
+const { lang, all } = Astro.props;
+const t = UI[lang];
+// Her ilan ana sayfada bir kez görünür
+const rows = [
+  [t.satilik, { durum: 'satilik' }, all.filter(l => l.durum === 'satilik' && l.tur !== 'Arsa')],
+  [t.kiralik, { durum: 'kiralik' }, all.filter(l => l.durum === 'kiralik')],
+  [t.arsaRow, { tur: 'arsa' }, all.filter(l => turKey(l.tur) === 'arsa')]
+].filter(r => r[2].length);
+const areas = await Promise.all(BOLGELER.map(async b => {
+  const list = all.filter(b[2]);
+  return list.length && { key: b[0], name: bolgeName(lang, b), n: list.length, img: await getImage({ src: list[0].foto[0], width: 160 }) };
+})).then(a => a.filter(Boolean));
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href,
+  telephone: PHONE[0], address: { '@type': 'PostalAddress', streetAddress: 'Selahattin Bey Cad. No:17/1, 4 Temmuz Mah.', addressLocality: 'Karamürsel', addressRegion: 'Kocaeli', addressCountry: 'TR' },
+  geo: { '@type': 'GeoCoordinates', latitude: 40.69318, longitude: 29.61784 }
+};
+---
+<Base {lang} page="home" {jsonld}>
+  <h1 class="vh">{t.brand} {t.brand2}</h1>
+  <section class="rail-sec" aria-labelledby="b-h">
+    <div class="wrap rail-head"><h2 id="b-h">{t.areas}</h2></div>
+    <blossom-carousel class="rail areas">{areas.map(a => (
+      <a class="area" href={href(lang, {}) + '?bolge=' + a.key}><img src={a.img.src} width="76" height="76" alt="" loading="lazy" decoding="async"><b>{a.name}</b><span>{a.n} {t.n}</span></a>
+    ))}</blossom-carousel>
+  </section>
+  {rows.map(([title, page, list], i) => (
+    <section class="rail-sec">
+      <div class="wrap rail-head"><h2>{title}</h2><a href={href(lang, page)}>{t.all}</a></div>
+      <blossom-carousel class="rail">{list.map((l, k) => <Card {lang} {l} eager={!i && k < 2} />)}</blossom-carousel>
+    </section>
+  ))}
+  <section class="wrap about" aria-labelledby="about-h">
+    <h2 id="about-h">{t.brand} {t.brand2}</h2>
+    <p>{t.about}</p>
+    <div class="actions">
+      <a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a>
+      <a class="btn" href={WA[0]}>WhatsApp</a>
+    </div>
+    <figure class="map">
+      <iframe src={`https://maps.google.com/maps?q=40.69318,29.61784&z=17&hl=${lang}&output=embed`} title={t.officeMap} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <figcaption>{ADDRESS} · <a href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784">{t.openMap}</a></figcaption>
+    </figure>
+  </section>
+  <script type="application/json" id="ids" set:html={JSON.stringify(Object.fromEntries(all.map(l => [l.kaynak.no, l.id])))} />
+  <script is:inline>
+    // Eski tek sayfalık adresler (#ilan-…, #ilanlar-…, #favoriler) yeni adreslere gider
+    (() => {
+      const h = decodeURIComponent(location.hash.slice(1)), ids = JSON.parse(document.getElementById('ids').textContent);
+      let m = h.match(/^ilan-(\d+)/);
+      if (m && ids[m[1]]) return location.replace(`/ilan/${ids[m[1]]}/`);
+      if (h === 'favoriler') return location.replace('/favoriler/');
+      if (!h.startsWith('ilanlar') && h !== 'harita') return;
+      const q = new URLSearchParams(), p = h.split('-').slice(1), path = [];
+      const turs = { daire: 'daire', villa: 'villa', arsa: 'arsa', isyeri: 'isyeri' };
+      for (const x of p) {
+        if (x === 'satilik' || x === 'kiralik') path.unshift(x);
+        else if (turs[x]) q.append('tur', x);
+        else if ((m = x.match(/^(oda|min|max)(\d+)$/))) q.append(m[1], m[2]);
+        else if (x === 'artan' || x === 'azalan') q.set('sira', x);
+        else q.set('bolge', x);
+      }
+      const tur = q.getAll('tur');
+      if (tur.length === 1) { path.push(tur[0]); q.delete('tur'); }
+      if (!path.length || path[0] === 'daire' || path[0] === 'villa' || path[0] === 'arsa' || path[0] === 'isyeri') path.unshift('ilanlar');
+      for (const k of ['tur', 'oda']) { const v = q.getAll(k); q.delete(k); if (v.length) q.set(k, v.join(',')); }
+      location.replace(`/${path.join('/')}/${q.size ? '?' + q : ''}`);
+    })();
+  </script>
+</Base>

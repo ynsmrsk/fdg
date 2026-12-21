@@ -1,0 +1,38 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { UI, FIELDS, href, texts, val, fmt } from '../i18n.js';
+
+const { lang, all } = Astro.props;
+const t = UI[lang], n = fmt(lang);
+const imgs = await Promise.all(all.map(l => getImage({ src: l.foto[0], width: 320 })));
+const m2 = l => l.durum === 'satilik' && l.brut ? Math.round(l.fiyat / l.brut) : null;
+// Satır: başlık, gösterilen değer, karşılaştırılan sayı ve hangisi iyi
+const rows = [
+  [t.price.replace(/ \(.*\)/, ''), l => `${texts(lang, l).price} ${texts(lang, l).month}`, l => l.fiyat, 'low'],
+  ['m²', l => n.format(l.brut), l => l.brut, 'high'],
+  [t.perM2, l => m2(l) ? n.format(m2(l)) + ' TL' : '–', m2, 'low'],
+  ...['oda', 'kat', 'binaYasi', 'isitma', 'aidat'].map(k => [FIELDS.find(f => f[0] === k)[{ tr: 1, en: 2, ar: 3 }[lang]],
+    l => l[k] == null ? '–' : k === 'kat' ? t.floor(l[k]) : k === 'aidat' ? n.format(l[k]) + ' TL' : val(lang, l[k])]),
+  [t.location, l => texts(lang, l).loc]
+];
+---
+<Base {lang} page="favoriler" title={t.favs} noindex>
+  <div class="wrap">
+    <div class="sum">
+      <h1>{t.favs}</h1>
+      <button class="btn" type="button" id="cmpbtn" hidden>{t.compare}</button>
+    </div>
+    <div class="grid" id="favlist">{all.map(l => <div data-fid={l.id} hidden><Card {lang} {l} /></div>)}</div>
+    <div class="empty" id="nofav" hidden><p>{t.noFavs}</p><a class="btn" href={href(lang, {})}>{t.seeListings}</a></div>
+  </div>
+  <dialog id="compare" class="sheet fit" aria-labelledby="c-h">
+    <div class="grab" data-grab></div>
+    <div class="shead"><h2 id="c-h">{t.compare}</h2><button class="close" type="button" data-close aria-label={t.close}>×</button></div>
+    <div class="scroll-y" tabindex="-1" autofocus><div class="scroll-x"><table class="cmp">
+      <thead><tr><td></td>{all.map((l, i) => <th scope="col" data-fid={l.id}><img src={imgs[i].src} alt="" loading="lazy"><a href={href(lang, l)}>{l.oda || val(lang, l.tur)} · {l.mahalle}</a></th>)}</tr></thead>
+      <tbody>{rows.map(([label, show, num, best]) => <tr data-best={best}><th scope="row">{label}</th>{all.map(l => <td data-fid={l.id} data-v={num?.(l)} data-durum={l.durum}>{show(l)}</td>)}</tr>)}</tbody>
+    </table></div></div>
+  </dialog>
+</Base>

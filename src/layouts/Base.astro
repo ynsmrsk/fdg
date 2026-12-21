@@ -1,0 +1,75 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { Font } from 'astro:assets';
+import { LANGS, UI, href, PHONE, WA, ADDRESS } from '../i18n.js';
+import Icon from '../components/Icon.astro';
+import '../styles/site.css';
+
+const { lang, page, title, description, image, noindex, footer = true, jsonld } = Astro.props;
+const t = UI[lang];
+const fullTitle = page === 'home' ? `${t.brand} ${t.brand2}` : `${title} · ${t.brand} ${t.brand2}`;
+const desc = description || t.desc;
+const alt = l => new URL(href(l, page), Astro.site).href;
+// İstemcideki küçük yazılar
+const client = { lang, show: t.show('{n}'), none: t.none, copied: t.copied, noShare: t.noShare, prev: t.prev, next: t.next, closeCard: t.closeCard };
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc}>
+  {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={alt(lang)}>}
+  {!noindex && Object.keys(LANGS).map(l => <link rel="alternate" hreflang={l} href={alt(l)}>)}
+  {!noindex && <link rel="alternate" hreflang="x-default" href={alt('tr')}>}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={desc}>
+  <meta property="og:url" content={alt(lang)}>
+  {image && <meta property="og:image" content={new URL(image, Astro.site).href}>}
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ee">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14231a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/blossom-carousel.css">
+  <Font cssVariable="--font" preload />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  <script is:inline type="module" src="/vendor/blossom-carousel.js"></script>
+  <script type="application/json" id="t" set:html={JSON.stringify(client)} />
+  <ClientRouter />
+</head>
+<body data-page={typeof page === 'string' ? page : page.id ? 'ilan' : 'liste'}>
+  <div class="page">
+    <header class="top">
+      <div class="wrap row">
+        <a class="logo" href={href(lang)}>{t.brand} <span>{t.brand2}</span></a>
+        <nav aria-label={t.menu}>
+          <a href={href(lang, {})} class="hide-s">{t.listings}</a>
+          <a href={href(lang, 'favoriler')} aria-label={t.favs}><Icon name="heart" /><span class="hide-s">{t.favs}</span><b class="badge favn" hidden transition:persist="favn"></b></a>
+          <a href="#iletisim">{t.contact}</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+  </div>
+  {footer && (
+    <footer id="iletisim" class="foot">
+      <div class="wrap">
+        <p class="logo">{t.brand} <span>{t.brand2}</span></p>
+        <dl class="contact">
+          <dt>{t.phone}</dt><dd><a href={'tel:' + PHONE[0]} dir="ltr">{PHONE[1]}</a></dd>
+          <dt>WhatsApp</dt><dd><a href={WA[0]} dir="ltr">{WA[1]}</a></dd>
+          <dt>{t.address}</dt><dd>{ADDRESS}</dd>
+        </dl>
+        <nav class="langs" aria-label={t.lang}>
+          {Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined} data-astro-reload>{name}</a>)}
+        </nav>
+        <p class="note">{t.note}</p>
+        <p class="note">© {new Date().getFullYear()} {t.brand} {t.brand2}</p>
+      </div>
+    </footer>
+  )}
+  <p class="toast" id="toast" role="status"></p>
+  <script>import '../scripts/app.js';</script>
+</body>
+</html>

@@ -1,24 +1,34 @@
 # Furkan Demir Gayrimenkul
 
-Ofisin ilan sitesi. Derleme adımı yok: `public/` klasöründeki HTML, CSS ve JavaScript olduğu gibi yayınlanır.
+Ofisin ilan sitesi, [Astro](https://astro.build) ile. Türkçe `/`, İngilizce `/en/`, Arapça `/ar/`.
 
 ## Yayın
 
-`main` dalına her push, Cloudflare Workers Builds ile otomatik yayınlanır (`npx wrangler deploy`, ayarlar `wrangler.json` içinde).
+`main` dalına her push, Cloudflare Workers Builds ile yayınlanır: `npm run build`, sonra `npx wrangler deploy` (`dist/` klasörü, ayarlar `wrangler.json` içinde).
 
 ## Dosyalar
 
-- `public/index.html`, `style.css`, `app.js`: site
-- `public/ilanlar.js`: ilan verisi
-- `public/img/`: fotoğraflar; `-s.jpg` kartlar için küçük kopya
-- `test/ui.test.mjs`: arayüz testi (`npm i jsdom` sonra `node test/ui.test.mjs`)
+- `src/data/ilanlar.json`: ilanlar; başlık ve özellikler üç dilde. `kaynak` ilanın alındığı site, `id` bizim kalıcı numaramız
+- `src/data/img/`: fotoğraflar; Astro derlerken küçültür ve webp yapar
+- `src/i18n.js`: arayüz yazıları, adresler ve değer çevirileri
+- `src/pages/[...path].astro`: bütün sayfalar; görünümler `src/views/` içinde
+- `src/scripts/`: tarayıcıdaki davranışlar (harita ve filtreler, fotoğraf turu, favoriler)
+- `src/styles/site.css`: açık ve koyu tema sistemden gelir
 
-## Yerelde bakmak
+## Adresler
+
+- `/satilik/daire/`, `/kiralik/`, `/ilanlar/arsa/`: kategori sayfaları
+- `?oda=2,3&min=…&max=…&bolge=kayacik&sira=artan`: filtre ve sıralama
+- `/ilan/1001/`: ilan sayfası
+- Eski `#ilan-…` ve `#ilanlar-…` bağlantıları ana sayfada yeni adreslere yönlenir
+
+## Yerelde
 
 ```sh
-npx wrangler dev
+npm install
+npm run dev
 ```
 
 ## Fotoğraflar
 
-`public/img/ornek-*.jpg` galeriyi denemek için Unsplash lisanslı örnek fotoğraflardır, ilanların kendi fotoğrafları değildir. Furkan'ın gerçek fotoğrafları gelince kaldırılacak.
+`src/data/img/ornek-*.jpg` galeriyi denemek için Unsplash lisanslı örnek fotoğraflardır, ilanların kendi fotoğrafları değildir. Yazı tipi Schibsted Grotesk (OFL), Fontsource'tan.

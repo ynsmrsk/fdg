@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Icon from '../components/Icon.astro';
+import { UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, fmt } from '../i18n.js';
+
+const { lang, all, page, list } = Astro.props;
+const t = UI[lang];
+const title = page.durum || page.tur ? t.listTitle(page.durum && t[page.durum], page.tur && t.tur[page.tur]) : t.allTitle;
+// Filtre adresi kurmak için var olan liste sayfaları ve haritadaki ilanlar
+const paths = {};
+for (const d of ['', 'satilik', 'kiralik']) for (const k of ['', ...Object.keys(TURLER)])
+  if (!k && !d || all.some(l => (!d || l.durum === d) && (!k || turKey(l.tur) === k))) paths[d + '/' + k] = href(lang, { durum: d, tur: k });
+const data = all.map(l => ({ id: l.id, durum: l.durum, tur: turKey(l.tur), fiyat: l.fiyat, oda: parseInt(l.oda) || 0, bolge: bolgeOf(l), mahalle: l.mahalle, tarih: l.tarih, title: l.baslik[lang], ll: MAHALLE[l.mahalle] }));
+const bolgeler = BOLGELER.filter(b => all.some(b[2]));
+const opt = (type, name, value, text) => ({ type, name, value, text });
+const groups = [
+  ['o-durum', [opt('radio', 'durum', '', t.all), opt('radio', 'durum', 'satilik', t.satilik), opt('radio', 'durum', 'kiralik', t.kiralik)]],
+  ['o-tur', Object.keys(TURLER).map(k => opt('checkbox', 'tur', k, t.tur[k]))]
+];
+---
+<Base {lang} {page} {title} description={`${title}: ${list.length} ${t.n}. ${t.desc}`} footer={false}>
+  <section id="map" data-drawer="half" aria-label={t.mapLabel} data-list={(page.durum || '') + '/' + (page.tur || '')}>
+    <div class="mbar" role="group">
+      <button type="button" id="fbtn" aria-haspopup="dialog"><Icon name="filter" />{t.filter}<b class="badge" id="fnum" hidden></b></button>
+      <button type="button" id="sbtn" aria-haspopup="dialog"><Icon name="sort" />{t.sort}</button>
+    </div>
+    <div class="mapview" id="mapview" transition:persist></div>
+    <div class="mfloat" id="mfloat" hidden><blossom-carousel class="mrail" id="mrail"></blossom-carousel></div>
+    <div class="drawer" id="drawer" data-state="half">
+      <button class="dhead" id="dhead" type="button" aria-expanded="false" aria-controls="mlist"><span class="bar" aria-hidden="true"></span><b id="mcount">{fmt(lang).format(list.length)} {t.n}</b></button>
+      <div class="dbody">
+        <h1 class="vh">{title}</h1>
+        <div class="grid" id="mlist">{list.map((l, i) => <Card {lang} {l} eager={i < 2} />)}</div>
+        <div class="empty" id="empty" hidden><p>{t.noMatch}</p><button class="btn" type="button" data-reset>{t.resetFilters}</button></div>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="filters" class="sheet fit" aria-labelledby="f-h">
+    <div class="grab" data-grab></div>
+    <div class="shead"><h2 id="f-h">{t.filter}</h2><button class="close" type="button" data-close aria-label={t.close}>×</button></div>
+    <form class="scroll-y" id="fform" tabindex="-1" autofocus>
+      <fieldset><legend>{t.category}</legend>
+        {groups.map(([id, opts]) => <div class="opts" id={id}>{opts.map(o => <label><input type={o.type} name={o.name} value={o.value}>{o.text}</label>)}</div>)}
+      </fieldset>
+      <fieldset><legend>{t.area}</legend><div class="opts">
+        <label><input type="radio" name="bolge" value="">{t.all}</label>
+        {bolgeler.map(b => <label><input type="radio" name="bolge" value={b[0]}>{bolgeName(lang, b)}</label>)}
+      </div></fieldset>
+      <fieldset><legend>{t.price}</legend>
+        <div class="range">
+          <input class="field" name="min" inputmode="numeric" placeholder={t.min} aria-label={t.min}>
+          <span aria-hidden="true">–</span>
+          <input class="field" name="max" inputmode="numeric" placeholder={t.max} aria-label={t.max}>
+        </div>
+      </fieldset>
+      <fieldset id="f-oda"><legend>{t.rooms}</legend><div class="opts">
+        {['1+1', '2+1', '3+1', t.rooms4].map((x, i) => <label><input type="checkbox" name="oda" value={i + 1}>{x}</label>)}
+      </div></fieldset>
+    </form>
+    <div class="actions sticky">
+      <button class="btn" type="button" data-reset>{t.clear}</button>
+      <button class="btn dark grow" type="button" id="fgo" data-close></button>
+    </div>
+  </dialog>
+
+  <dialog id="sorts" class="sheet fit" aria-labelledby="s-h">
+    <div class="grab" data-grab></div>
+    <div class="shead"><h2 id="s-h">{t.sort}</h2><button class="close" type="button" data-close aria-label={t.close}>×</button></div>
+    <form class="scroll-y sortlist" id="sform" tabindex="-1" autofocus>
+      {Object.entries(t.sorts).map(([v, x]) => <label><input type="radio" name="sira" value={v}>{x}</label>)}
+    </form>
+  </dialog>
+  <script type="application/json" id="data" set:html={JSON.stringify({ paths, list: data })} />
+</Base>

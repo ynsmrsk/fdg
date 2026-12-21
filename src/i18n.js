@@ -1,0 +1,154 @@
+export const LANGS = { tr: 'Türkçe', en: 'English', ar: 'العربية' };
+export const LOCALE = { tr: 'tr-TR', en: 'en-GB', ar: 'ar-u-nu-latn' };
+
+// Adres parçaları: Türkçe adresler Türkçe, diğer diller İngilizce
+const SLUG_EN = { ilanlar: 'listings', satilik: 'for-sale', kiralik: 'for-rent', daire: 'apartments', villa: 'villas', arsa: 'land', isyeri: 'commercial', ilan: 'listing', favoriler: 'favourites' };
+const SLUG = { tr: Object.fromEntries(Object.keys(SLUG_EN).map(k => [k, k])), en: SLUG_EN, ar: SLUG_EN };
+export const TURLER = { daire: 'Daire', villa: 'Villa', arsa: 'Arsa', isyeri: 'İşyeri' };
+export const turKey = tur => Object.keys(TURLER).find(k => TURLER[k] === tur);
+
+// Sayfa anahtarından adres: { durum, tur } ilan listesi, { id } ilan, 'favoriler', 'home'
+export function href(lang, page = 'home') {
+  const s = SLUG[lang], parts = [lang === 'tr' ? '' : lang];
+  if (page === 'favoriler') parts.push(s.favoriler);
+  else if (page.id) parts.push(s.ilan, page.id);
+  else if (page !== 'home') parts.push(page.durum ? s[page.durum] : s.ilanlar, page.tur && s[page.tur]);
+  return parts.filter(Boolean).map(p => '/' + p).join('') + '/';
+}
+
+export const UI = {
+  tr: {
+    brand: 'Furkan Demir', brand2: 'Gayrimenkul',
+    desc: 'Karamürsel’de satılık ve kiralık daire, villa, arsa ve işyeri ilanları. Haritada bakın, filtreleyin, arayın ya da WhatsApp’tan yazın.',
+    listings: 'İlanlar', favs: 'Favoriler', contact: 'İletişim', all: 'Tümü', areas: 'Bölgeler', menu: 'Ana menü',
+    satilik: 'Satılık', kiralik: 'Kiralık', arsaRow: 'Arsa ve tarla', n: 'ilan', perMonth: '/ ay',
+    tur: { daire: 'Daire', villa: 'Villa', arsa: 'Arsa', isyeri: 'İşyeri' },
+    listTitle: (d, t) => [d, t].filter(Boolean).join(' ') + ' ilanları', allTitle: 'Tüm ilanlar',
+    about: 'Karamürsel’de satılık ve kiralık daire, villa, arsa ve işyeri. Beğendiğiniz ilan için arayın ya da WhatsApp’tan yazın.',
+    phone: 'Telefon', address: 'Adres', call: 'Ara', officeMap: 'Ofisin haritadaki yeri', openMap: 'Haritada aç',
+    note: 'İlanlar ve iletişim bilgileri ofisin emlakjet ve sahibinden ilanlarından alındı, güncel olmayabilir.',
+    filter: 'Filtrele', sort: 'Sırala', category: 'Kategori', area: 'Bölge', price: 'Fiyat (TL)', rooms: 'Oda Sayısı',
+    min: 'En az', max: 'En çok', clear: 'Temizle', close: 'Kapat', show: n => `${n} ilanı görüntüle`, none: 'Uygun ilan yok',
+    noMatch: 'Bu seçimlere uygun ilan yok.', resetFilters: 'Filtreleri temizle', mapLabel: 'Haritada ilanlar', closeCard: 'Kartı kapat',
+    sorts: { yeni: 'Önce en yeni', artan: 'Önce en düşük fiyat', azalan: 'Önce en yüksek fiyat' },
+    rooms4: '4+1 ve üzeri', isNew: 'Yeni', down: 'Fiyatı düştü', photo: 'fotoğraf', photos: n => `${n} fotoğraf`,
+    prev: 'Önceki fotoğraf', next: 'Sonraki fotoğraf', addFav: 'Favorilere ekle', save: 'Kaydet', share: 'Paylaş',
+    copied: 'Bağlantı kopyalandı', noShare: 'Paylaşım kapalı', street: 'Sokak görünümü', streetTip: 'çevresi, tam adres değil',
+    perM2: 'm² başına', features: 'Özellikler', location: 'Konum', similar: 'Benzer ilanlar', photosLabel: 'Fotoğraflar',
+    locText: (m, i, il) => `${m} Mahallesi, ${i} / ${il}. Tam adres görüşmede paylaşılır.`, mah: 'Mah.',
+    wa: (t, no, url) => `Merhaba, "${t}" ilanıyla ilgileniyorum (ilan no ${no}): ${url}`,
+    compare: 'Karşılaştır', noFavs: 'Henüz favori yok. Bir ilanın kalbine basınca burada görünür.', seeListings: 'İlanlara bak',
+    floor: k => /^\d+$/.test(k) ? `${k}. kat` : k.toLocaleLowerCase('tr'),
+    notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil'
+  },
+  en: {
+    brand: 'Furkan Demir', brand2: 'Real Estate',
+    desc: 'Apartments, villas, land and commercial property for sale and rent in Karamürsel, Kocaeli. Browse on the map, filter, call or message on WhatsApp.',
+    listings: 'Listings', favs: 'Favourites', contact: 'Contact', all: 'All', areas: 'Areas', menu: 'Main menu',
+    satilik: 'For sale', kiralik: 'For rent', arsaRow: 'Land and fields', n: 'listings', perMonth: '/ month',
+    tur: { daire: 'Apartments', villa: 'Villas', arsa: 'Land', isyeri: 'Commercial' },
+    listTitle: (d, t) => [t || 'Property', d && d.toLowerCase()].filter(Boolean).join(' '), allTitle: 'All listings',
+    about: 'Apartments, villas, land and commercial property for sale and rent in Karamürsel. Call or message us on WhatsApp about any listing.',
+    phone: 'Phone', address: 'Address', call: 'Call', officeMap: 'Office location on the map', openMap: 'Open in Maps',
+    note: 'Listings and contact details are taken from the office’s emlakjet and sahibinden listings and may be out of date. Listing texts are machine translated.',
+    filter: 'Filters', sort: 'Sort', category: 'Category', area: 'Area', price: 'Price (TL)', rooms: 'Rooms',
+    min: 'Min', max: 'Max', clear: 'Clear', close: 'Close', show: n => `Show ${n} listings`, none: 'No matching listings',
+    noMatch: 'No listings match these filters.', resetFilters: 'Clear filters', mapLabel: 'Listings on the map', closeCard: 'Close card',
+    sorts: { yeni: 'Newest first', artan: 'Lowest price first', azalan: 'Highest price first' },
+    rooms4: '4+1 and more', isNew: 'New', down: 'Price drop', photo: 'photo', photos: n => `${n} photos`,
+    prev: 'Previous photo', next: 'Next photo', addFav: 'Add to favourites', save: 'Save', share: 'Share',
+    copied: 'Link copied', noShare: 'Sharing is unavailable', street: 'Street View', streetTip: 'area, not the exact address',
+    perM2: 'per m²', features: 'Features', location: 'Location', similar: 'Similar listings', photosLabel: 'Photos',
+    locText: (m, i, il) => `${m}, ${i} / ${il}. The exact address is shared when you get in touch.`, mah: '',
+    wa: (t, no, url) => `Hello, I’m interested in the listing "${t}" (no. ${no}): ${url}`,
+    compare: 'Compare', noFavs: 'No favourites yet. Tap the heart on a listing to save it here.', seeListings: 'Browse listings',
+    floor: k => /^\d+$/.test(k) ? `floor ${k}` : ({ Zemin: 'ground floor', 'Müstakil': 'detached' }[k] || k),
+    notFound: 'Page not found', home: 'Home', lang: 'Language'
+  },
+  ar: {
+    brand: 'فرقان دمير', brand2: 'للعقارات',
+    desc: 'شقق وفلل وأراضٍ ومحلات للبيع والإيجار في كارامورسيل، كوجالي. تصفح على الخريطة، استخدم الفلاتر، اتصل أو راسلنا على واتساب.',
+    listings: 'الإعلانات', favs: 'المفضلة', contact: 'اتصل بنا', all: 'الكل', areas: 'المناطق', menu: 'القائمة الرئيسية',
+    satilik: 'للبيع', kiralik: 'للإيجار', arsaRow: 'أراضٍ وحقول', n: 'إعلان', perMonth: '/ شهرياً',
+    tur: { daire: 'شقق', villa: 'فلل', arsa: 'أراضٍ', isyeri: 'محلات تجارية' },
+    listTitle: (d, t) => [t || 'عقارات', d].filter(Boolean).join(' '), allTitle: 'كل الإعلانات',
+    about: 'شقق وفلل وأراضٍ ومحلات للبيع والإيجار في كارامورسيل. اتصل بنا أو راسلنا على واتساب بخصوص أي إعلان.',
+    phone: 'الهاتف', address: 'العنوان', call: 'اتصال', officeMap: 'موقع المكتب على الخريطة', openMap: 'افتح في الخرائط',
+    note: 'الإعلانات ومعلومات الاتصال مأخوذة من إعلانات المكتب على emlakjet وsahibinden وقد لا تكون محدّثة. نصوص الإعلانات مترجمة آلياً.',
+    filter: 'تصفية', sort: 'ترتيب', category: 'الفئة', area: 'المنطقة', price: 'السعر (ليرة)', rooms: 'عدد الغرف',
+    min: 'الأدنى', max: 'الأعلى', clear: 'مسح', close: 'إغلاق', show: n => `عرض ${n} إعلان`, none: 'لا توجد إعلانات مطابقة',
+    noMatch: 'لا توجد إعلانات تطابق هذه الفلاتر.', resetFilters: 'مسح الفلاتر', mapLabel: 'الإعلانات على الخريطة', closeCard: 'إغلاق البطاقة',
+    sorts: { yeni: 'الأحدث أولاً', artan: 'الأقل سعراً أولاً', azalan: 'الأعلى سعراً أولاً' },
+    rooms4: '4+1 وأكثر', isNew: 'جديد', down: 'انخفض السعر', photo: 'صورة', photos: n => `${n} صور`,
+    prev: 'الصورة السابقة', next: 'الصورة التالية', addFav: 'أضف إلى المفضلة', save: 'حفظ', share: 'مشاركة',
+    copied: 'تم نسخ الرابط', noShare: 'المشاركة غير متاحة', street: 'التجوّل الافتراضي', streetTip: 'المنطقة وليس العنوان الدقيق',
+    perM2: 'للمتر²', features: 'المزايا', location: 'الموقع', similar: 'إعلانات مشابهة', photosLabel: 'الصور',
+    locText: (m, i, il) => `${m}، ${i} / ${il}. نشارك العنوان الدقيق عند التواصل.`, mah: '',
+    wa: (t, no, url) => `مرحباً، أنا مهتم بالإعلان "${t}" (رقم ${no}): ${url}`,
+    compare: 'مقارنة', noFavs: 'لا توجد مفضلة بعد. اضغط على القلب في أي إعلان لحفظه هنا.', seeListings: 'تصفح الإعلانات',
+    floor: k => /^\d+$/.test(k) ? `الطابق ${k}` : ({ Zemin: 'الطابق الأرضي', 'Müstakil': 'مستقل' }[k] || k),
+    notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة'
+  }
+};
+
+// İlan bilgileri: anahtar, Türkçe, İngilizce, Arapça başlık
+export const FIELDS = [
+  ['id', 'İlan no', 'Listing no.', 'رقم الإعلان'], ['tarih', 'İlan tarihi', 'Listed on', 'تاريخ الإعلان'],
+  ['tur', 'Emlak tipi', 'Type', 'النوع'], ['brut', 'm² (brüt)', 'm² (gross)', 'م² (إجمالي)'], ['net', 'm² (net)', 'm² (net)', 'م² (صافي)'],
+  ['oda', 'Oda sayısı', 'Rooms', 'الغرف'], ['kat', 'Bulunduğu kat', 'Floor', 'الطابق'], ['katSayisi', 'Kat sayısı', 'Floors in building', 'عدد الطوابق'],
+  ['binaYasi', 'Bina yaşı', 'Building age', 'عمر البناء'], ['isitma', 'Isıtma', 'Heating', 'التدفئة'], ['imar', 'İmar durumu', 'Zoning', 'التصنيف'],
+  ['banyo', 'Banyo', 'Bathrooms', 'الحمامات'], ['mutfak', 'Mutfak', 'Kitchen', 'المطبخ'], ['balkon', 'Balkon', 'Balcony', 'الشرفة'],
+  ['asansor', 'Asansör', 'Lift', 'المصعد'], ['otopark', 'Otopark', 'Parking', 'موقف السيارات'], ['esya', 'Eşya', 'Furnishing', 'الأثاث'],
+  ['kullanim', 'Kullanım durumu', 'Occupancy', 'الإشغال'], ['site', 'Site içinde', 'In a complex', 'ضمن مجمع'], ['aidat', 'Aidat', 'Service charge', 'رسوم الخدمة'],
+  ['depozito', 'Depozito', 'Deposit', 'التأمين'], ['kredi', 'Krediye uygun', 'Mortgage eligible', 'مناسب للقرض'], ['tapu', 'Tapu durumu', 'Title deed', 'سند الملكية'],
+  ['takas', 'Takas', 'Trade-in', 'مقايضة']
+];
+
+// Veri Türkçe; diğer dillerde değerler buradan çevrilir
+const VAL = {
+  Daire: ['Apartment', 'شقة'], Villa: ['Villa', 'فيلا'], Arsa: ['Land', 'أرض'], 'İşyeri': ['Commercial', 'محل تجاري'],
+  Zemin: ['Ground', 'أرضي'], 'Müstakil': ['Detached', 'مستقل'], '0 (oturuma hazır)': ['New (ready to move in)', 'جديد (جاهز للسكن)'], '31 ve üzeri': ['31+', '31 فأكثر'],
+  'Kombi (doğalgaz)': ['Gas combi boiler', 'غلاية غاز'], Yok: ['None', 'لا يوجد'], Var: ['Yes', 'يوجد'], 'Yerden ısıtma': ['Underfloor heating', 'تدفئة أرضية'],
+  'Doğalgaz sobası': ['Gas stove', 'مدفأة غاز'], Soba: ['Stove', 'مدفأة'], 'Kapalı': ['Closed', 'مغلق'], 'Açık (Amerikan)': ['Open plan', 'مفتوح'],
+  'Açık otopark': ['Open parking', 'موقف مكشوف'], 'Eşyasız': ['Unfurnished', 'غير مفروش'], 'Eşyalı': ['Furnished', 'مفروش'],
+  'Mülk sahibi': ['Owner-occupied', 'يسكنه المالك'], 'Kiracılı': ['Tenanted', 'مؤجر'], 'Boş': ['Vacant', 'شاغر'], 'Hayır': ['No', 'لا'], Evet: ['Yes', 'نعم'],
+  'Kat mülkiyetli': ['Freehold flat title', 'ملكية طابقية'], 'Müstakil tapulu': ['Separate title', 'سند مستقل'], 'Kat irtifaklı': ['Construction servitude', 'حق ارتفاق طابقي'],
+  Tarla: ['Farmland', 'أرض زراعية'], Konut: ['Residential', 'سكني'], Zeytinlik: ['Olive grove', 'بستان زيتون']
+};
+export const val = (lang, v) => lang === 'tr' || !VAL[v] ? v : VAL[v][lang === 'en' ? 0 : 1];
+
+export const fmt = lang => new Intl.NumberFormat(LOCALE[lang]);
+
+// Telefonda kartlar, masaüstünde aynı kart; tarih, fiyat ve kısa bilgi
+export function texts(lang, l) {
+  const t = UI[lang], n = fmt(lang);
+  return {
+    title: l.baslik[lang],
+    price: `${n.format(l.fiyat)} TL`,
+    month: l.durum === 'kiralik' ? t.perMonth : '',
+    facts: [l.oda || val(lang, l.tur), `${n.format(l.brut)} m²`, l.tur === 'Arsa' ? val(lang, l.imar) : l.kat && t.floor(l.kat)].filter(Boolean).join(' · '),
+    loc: `${l.mahalle}, ${l.ilce}`
+  };
+}
+
+// Ofisin çalıştığı bölgeler
+const KASABA = ['Kayacık', '4 Temmuz'];
+export const BOLGELER = [
+  ['kayacik', 'Kayacık', l => l.ilce === 'Karamürsel' && l.mahalle === 'Kayacık'],
+  ['4temmuz', '4 Temmuz', l => l.ilce === 'Karamürsel' && l.mahalle === '4 Temmuz'],
+  ['koyler', { tr: 'Karamürsel köyleri', en: 'Karamürsel villages', ar: 'قرى كارامورسيل' }, l => l.ilce === 'Karamürsel' && !KASABA.includes(l.mahalle)],
+  ['yalova', { tr: 'Altınova ve Yalova', en: 'Altınova and Yalova', ar: 'ألتين أوفا ويالوفا' }, l => l.il === 'Yalova'],
+  ['basiskele', 'Başiskele', l => l.ilce === 'Başiskele']
+];
+export const bolgeOf = l => BOLGELER.find(b => b[2](l))?.[0] || '';
+export const bolgeName = (lang, b) => typeof b[1] === 'string' ? b[1] : b[1][lang];
+
+// Tam adres paylaşılmadığı için iğne mahallenin ortasına konur
+export const MAHALLE = {
+  'Kayacık': [40.68343, 29.58906], '4 Temmuz': [40.68921, 29.61804], 'Avcıköy': [40.60305, 29.57817],
+  'Tepeköy': [40.69528, 29.64693], 'Dereköy': [40.66985, 29.56297], 'Sahil': [40.66736, 29.31777], 'Donanma': [40.71413, 29.80919]
+};
+
+export const PHONE = ['+905306206406', '0530 620 64 06'];
+export const WA = ['https://wa.me/905394280683', '0539 428 06 83'];
+export const ADDRESS = 'Selahattin Bey Cad. No:17/1, 4 Temmuz Mah., Karamürsel / Kocaeli';

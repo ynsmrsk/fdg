@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import { LANGS, TURLER, href, turKey } from '../i18n.js';
+import Home from '../views/Home.astro';
+import List from '../views/List.astro';
+import Detail from '../views/Detail.astro';
+import Favs from '../views/Favs.astro';
+
+// Bütün sayfalar burada üretilir: ana sayfa, ilan listeleri, ilanlar ve favoriler, her dilde
+export async function getStaticPaths() {
+  const all = (await getCollection('ilanlar')).map(e => ({ ...e.data, id: e.id }))
+    .sort((a, b) => b.tarih.localeCompare(a.tarih));
+  const lists = [];
+  for (const durum of [undefined, 'satilik', 'kiralik']) for (const tur of [undefined, ...Object.keys(TURLER)]) {
+    const list = all.filter(l => (!durum || l.durum === durum) && (!tur || turKey(l.tur) === tur));
+    if (list.length || (!durum && !tur)) lists.push({ page: { durum, tur }, list });
+  }
+  return Object.keys(LANGS).flatMap(lang => [
+    { view: Home, page: 'home' },
+    { view: Favs, page: 'favoriler' },
+    ...lists.map(x => ({ view: List, ...x })),
+    ...all.map(l => ({ view: Detail, page: l }))
+  ].map(p => ({ params: { path: href(lang, p.page).slice(1, -1) || undefined }, props: { ...p, lang, all } })));
+}
+const { view: View, ...props } = Astro.props;
+---
+<View {...props} />

@@ -1,0 +1,20 @@
+---
+import { UI, href, texts, val } from '../i18n.js';
+import Icon from './Icon.astro';
+import Shots from './Shots.astro';
+
+const { lang, l, eager = false } = Astro.props;
+const t = UI[lang], x = texts(lang, l);
+---
+<article class="card" data-id={l.id}>
+  <div class="ph" data-open={href(lang, l)}>
+    <Shots {lang} {l} {eager} sizes="(min-width: 680px) 360px, 80vw" alt={val(lang, l.tur)} />
+    {l.eskiFiyat ? <span class="tag down">{t.down}</span> : <span class="tag" data-new={l.tarih} hidden>{t.isNew}</span>}
+    <button class="fav" type="button" data-fav={l.id} aria-pressed="false" aria-label={t.addFav}><Icon name="heart" /></button>
+  </div>
+  <a class="meta" href={href(lang, l)}>
+    <span class="price">{x.price} {x.month && <small>{x.month}</small>}</span>
+    <span class="facts">{x.facts}</span>
+    <span class="loc">{x.loc}</span>
+  </a>
+</article>

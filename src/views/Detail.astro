@@ -1,0 +1,102 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Icon from '../components/Icon.astro';
+import { UI, FIELDS, LOCALE, href, val, texts, fmt, MAHALLE, PHONE, WA } from '../i18n.js';
+
+const { lang, all, page: l } = Astro.props;
+const t = UI[lang], x = texts(lang, l), n = fmt(lang), N = l.foto.length;
+const col = { tr: 1, en: 2, ar: 3 }[lang];
+const value = k => {
+  const v = l[k];
+  if (v == null || v === '') return null;
+  if (k === 'tarih') return new Date(v + 'T00:00').toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' });
+  if (k === 'tur') return `${t[l.durum]} · ${val(lang, v)}`;
+  if (k === 'kat') return t.floor(v);
+  if (k === 'aidat' || k === 'depozito') return `${n.format(v)} TL`;
+  return typeof v === 'number' ? n.format(v) : val(lang, v);
+};
+const rows = FIELDS.map(f => [f[col], value(f[0])]).filter(r => r[1] != null);
+const m2 = l.durum === 'satilik' && l.brut ? Math.round(l.fiyat / l.brut) : null;
+const gap = y => Math.abs(Math.log(y.fiyat / l.fiyat));
+const similar = all.filter(y => y.id !== l.id && y.durum === l.durum && y.tur === l.tur).sort((a, b) => gap(a) - gap(b)).slice(0, 6);
+const at = MAHALLE[l.mahalle];
+const url = new URL(href(lang, l), Astro.site).href;
+const tour = await Promise.all(l.foto.map(f => getImage({ src: f, width: 1600 })));
+const thumbs = await Promise.all(l.foto.map(f => getImage({ src: f, width: 120 })));
+const ogImg = await getImage({ src: l.foto[0], width: 1200, format: 'jpg' });
+const badges = [t[l.durum], l.eskiFiyat && t.down].filter(Boolean);
+const wa = `${WA[0]}?text=${encodeURIComponent(t.wa(x.title, l.id, url))}`;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Offer', url, price: l.fiyat, priceCurrency: 'TRY', availability: 'https://schema.org/InStock',
+  itemOffered: { '@type': 'Accommodation', name: x.title, floorSize: { '@type': 'QuantitativeValue', value: l.brut, unitCode: 'MTK' }, address: { '@type': 'PostalAddress', addressLocality: l.ilce, addressRegion: l.il, addressCountry: 'TR' } },
+  seller: { '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', telephone: PHONE[0] }
+};
+---
+<Base {lang} page={l} title={x.title} description={`${x.price}${x.month ? ' ' + x.month : ''} · ${x.facts} · ${x.loc}. ${t.desc}`} image={ogImg.src} {jsonld}>
+  <div class="d-bar wrap">
+    <a class="btn ghost" href={href(lang, { durum: l.durum })} data-back><Icon name="back" class="flip" />{t.listings}</a>
+    <div>
+      <button class="btn ghost" type="button" data-fav={l.id} aria-pressed="false"><Icon name="heart" />{t.save}</button>
+      <button class="btn ghost" type="button" data-share><Icon name="share" />{t.share}</button>
+    </div>
+  </div>
+  <div class="gal" data-id={l.id} data-n={Math.min(N, 5)}>
+    <p class="d-badges">{badges.map(b => <b class:list={{ down: b === t.down }}>{b}</b>)}<b data-new={l.tarih} hidden>{t.isNew}</b></p>
+    <blossom-carousel class="shots">
+      {l.foto.map((f, i) => <Image src={f} alt={`${x.title} ${t.photo} ${i + 1}`} widths={[640, 1280]} sizes="(min-width: 900px) 50vw, 100vw" data-tour={i}
+        loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} />)}
+    </blossom-carousel>
+    {N > 1 && <>
+      <span class="count">1 / {N}</span>
+      <div class="dots" aria-hidden="true" style={`--n: ${Math.min(N, 5)}`}><div>{l.foto.map((_, i) => <i class:list={{ on: !i, small: i === 4 && N > 5 }}></i>)}</div></div>
+      <button class="step prev" type="button" data-step="-1" aria-label={t.prev} hidden><Icon name="back" /></button>
+      <button class="step next" type="button" data-step="1" aria-label={t.next}><Icon name="chevron" /></button>
+      <button class="btn all" type="button" data-tour="0"><Icon name="grid" />{t.photos(N)}</button>
+    </>}
+    {at && <a class="street" href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}`} target="_blank" rel="noopener" title={`${l.mahalle} ${t.streetTip}`}>{t.street}</a>}
+  </div>
+  <div class="d wrap">
+    <aside class="d-side">
+      <div class="d-top">
+        <p class="price">{x.price} {x.month && <small>{x.month}</small>}</p>
+        <div>
+          <button class="fav" type="button" data-fav={l.id} aria-pressed="false" aria-label={t.addFav}><Icon name="heart" /></button>
+          <button class="fav" type="button" data-share aria-label={t.share}><Icon name="share" /></button>
+        </div>
+      </div>
+      {(m2 || l.eskiFiyat) && <p class="sub">{m2 && `${t.perM2} ${n.format(m2)} TL`} {l.eskiFiyat && <s>{n.format(l.eskiFiyat)} TL</s>}</p>}
+      <div class="actions side-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn" href={wa}>WhatsApp</a></div>
+    </aside>
+    <div class="d-main">
+      <h1>{x.title}</h1>
+      <p class="loc">{l.mahalle} {t.mah} {l.ilce} / {l.il}</p>
+      <dl class="kv">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      {l.ozellikler && <>
+        <h2>{t.features}</h2>
+        <dl class="oz">{Object.entries(l.ozellikler[lang]).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </>}
+      <h2>{t.location}</h2>
+      <p>{t.locText(l.mahalle, l.ilce, l.il)}</p>
+    </div>
+  </div>
+  {similar.length > 0 && <section class="similar">
+    <h2 class="wrap">{t.similar}</h2>
+    <blossom-carousel class="rail">{similar.map(y => <Card {lang} l={y} />)}</blossom-carousel>
+  </section>}
+  <div class="actions sticky bottom-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn" href={wa}>WhatsApp</a></div>
+
+  <dialog id="tour" aria-label={t.photosLabel}>
+    <button class="close" type="button" data-close aria-label={t.close}>×</button>
+    <blossom-carousel class="shots" id="tshots" tabindex="-1" autofocus>
+      {tour.map((img, i) => <div class="slide"><img src={img.src} alt={`${x.title} ${t.photo} ${i + 1}`} loading="lazy" draggable="false"></div>)}
+    </blossom-carousel>
+    <button class="tnav prev" type="button" data-tstep="-1" aria-label={t.prev}><Icon name="back" /></button>
+    <button class="tnav next" type="button" data-tstep="1" aria-label={t.next}><Icon name="chevron" /></button>
+    <div class="tbar">
+      <span class="count" id="tcount"></span>
+      {N > 1 && <div class="thumbs" id="tthumbs">{thumbs.map((img, i) => <button type="button" data-shot={i} aria-label={`${t.photo} ${i + 1}`}><img src={img.src} alt="" loading="lazy"></button>)}</div>}
+    </div>
+  </dialog>
+</Base>
