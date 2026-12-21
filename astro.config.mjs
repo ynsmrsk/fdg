@@ -1,4 +1,5 @@
 import { defineConfig, fontProviders } from 'astro/config';
+import react from '@astrojs/react';
 
 // Yazı tipi depoda durur (Fontsource, OFL); derleme dışarıdan bir şey indirmez
 const font = (file, unicodeRange) => ({ src: [`./src/fonts/schibsted-grotesk-${file}-wght-normal.woff2`], weight: '400 700', style: 'normal', unicodeRange: [unicodeRange] });
@@ -6,6 +7,7 @@ const font = (file, unicodeRange) => ({ src: [`./src/fonts/schibsted-grotesk-${f
 export default defineConfig({
   site: 'https://furkandemirgayrimenkul.com',
   trailingSlash: 'always',
+  integrations: [react()],
   build: { inlineStylesheets: 'always' },
   i18n: { locales: ['tr', 'en', 'ar'], defaultLocale: 'tr' },
   fonts: [{

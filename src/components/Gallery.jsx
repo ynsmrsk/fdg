@@ -1,0 +1,51 @@
+import * as Lightbox from '@ramka/react/lightbox';
+
+// İlan fotoğrafları ve tam ekran görüntüleyici (Ramka). Sayfanın geri kalanı React'sız.
+const Arrow = ({ d }) => <svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+
+export default function Gallery({ photos, dir, t }) {
+  return (
+    <Lightbox.Root dir={dir}>
+      <blossom-carousel class="shots" suppressHydrationWarning>
+        {photos.map((p, i) => (
+          <Lightbox.Trigger key={i} itemId={String(i)} className="shot" aria-label={`${t.open} ${i + 1}`}>
+            {({ imageRef }) => <img ref={imageRef} src={p.src} srcSet={p.srcset} sizes={p.sizes} width={p.w} height={p.h} alt={p.alt}
+              loading={i ? 'lazy' : 'eager'} fetchPriority={i ? undefined : 'high'} decoding="async" />}
+          </Lightbox.Trigger>
+        ))}
+      </blossom-carousel>
+      {photos.length > 1 && (
+        <Lightbox.Trigger itemId="0" className="btn all">
+          <svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg>{t.all}
+        </Lightbox.Trigger>
+      )}
+      <Lightbox.Portal>
+        <Lightbox.Backdrop className="lb-bg" />
+        <Lightbox.Content className="lb" aria-label={t.photos}>
+          <Lightbox.Slides className="lb-slides" aria-roledescription={t.carousel} aria-label={t.photos}>
+            {photos.map((p, i) => (
+              <Lightbox.Slide key={i} className="lb-slide">
+                <Lightbox.Item index={i} itemId={String(i)} aria-roledescription={t.slide} aria-label={`${i + 1} / ${photos.length}`}>
+                  <Lightbox.Zoom>
+                    <Lightbox.Media width={p.w} height={p.h}><img src={p.big} alt={p.alt} draggable="false" /></Lightbox.Media>
+                  </Lightbox.Zoom>
+                </Lightbox.Item>
+              </Lightbox.Slide>
+            ))}
+          </Lightbox.Slides>
+          <Lightbox.Close className="close" aria-label={t.close}>×</Lightbox.Close>
+          <Lightbox.Previous className="tnav prev" aria-label={t.prev}><Arrow d="M15 6l-6 6 6 6" /></Lightbox.Previous>
+          <Lightbox.Next className="tnav next" aria-label={t.next}><Arrow d="M9 6l6 6-6 6" /></Lightbox.Next>
+          <div className="tbar">
+            <Lightbox.Counter className="count" dir="ltr" />
+            {photos.length > 1 && (
+              <Lightbox.ThumbnailGroup className="thumbs" aria-label={t.photos}>
+                {photos.map((p, i) => <Lightbox.Thumbnail key={i} index={i} aria-label={`${t.open} ${i + 1}`}><img src={p.thumb} alt="" loading="lazy" /></Lightbox.Thumbnail>)}
+              </Lightbox.ThumbnailGroup>
+            )}
+          </div>
+        </Lightbox.Content>
+      </Lightbox.Portal>
+    </Lightbox.Root>
+  );
+}

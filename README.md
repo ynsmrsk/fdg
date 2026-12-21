@@ -12,7 +12,8 @@ Ofisin ilan sitesi, [Astro](https://astro.build) ile. Türkçe `/`, İngilizce `
 - `src/data/img/`: fotoğraflar; Astro derlerken küçültür ve webp yapar
 - `src/i18n.js`: arayüz yazıları, adresler ve değer çevirileri
 - `src/pages/[...path].astro`: bütün sayfalar; görünümler `src/views/` içinde
-- `src/scripts/`: tarayıcıdaki davranışlar (harita ve filtreler, fotoğraf turu, favoriler)
+- `src/scripts/`: tarayıcıdaki davranışlar (harita ve filtreler, favoriler)
+- `src/components/Gallery.jsx`: ilan fotoğrafları ve tam ekran görüntüleyici ([Ramka](https://ramka.dev)); sitedeki tek React parçası, yalnız ilan sayfasında yüklenir
 - `src/styles/site.css`: açık ve koyu tema sistemden gelir
 
 ## Adresler

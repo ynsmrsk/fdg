@@ -66,7 +66,6 @@ document.addEventListener('scroll', e => {
   dots(box, i);
   const count = $('.count', box);
   if (count) count.textContent = `${i + 1} / ${el.children.length}`;
-  el.dispatchEvent(new CustomEvent('shot', { detail: i }));
 }, { capture: true, passive: true });
 
 for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(type, e => e.target.closest?.('.ph')?.querySelector('.shots').classList.add('on'), { passive: true });
@@ -128,11 +127,10 @@ export function closeSheet(d) {
 }
 // Aşağı çekince kapanır; yana kaydırma ve içerik kaydırma bozulmaz
 function dragToClose(d) {
-  const target = d.id === 'tour' ? $('#tshots') : d;
   let x0, y0, dy, lastY, lastT, speed, state = 'off';
   d.addEventListener('touchstart', e => {
     const scroller = e.target.closest('.scroll-y');
-    state = !d.open || scroller?.scrollTop > 0 || e.touches.length > 1 || d.classList.contains('zoomed') ? 'off' : 'wait';
+    state = !d.open || scroller?.scrollTop > 0 || e.touches.length > 1 ? 'off' : 'wait';
     x0 = e.touches[0].clientX; y0 = lastY = e.touches[0].clientY; lastT = performance.now(); dy = speed = 0;
   }, { passive: true });
   d.addEventListener('touchmove', e => {
@@ -148,20 +146,13 @@ function dragToClose(d) {
     speed = (y - lastY) / Math.max(1, now - lastT);
     lastY = y; lastT = now;
     dy = Math.max(0, my);
-    target.style.transition = 'none';
-    if (d.id === 'tour') {
-      const p = Math.min(1, dy / 300);
-      target.style.transform = `translateY(${dy}px) scale(${1 - p * 0.15})`;
-      d.style.backgroundColor = `rgb(0 0 0 / ${1 - p * 0.6})`;
-      d.classList.add('pulling');
-    } else target.style.transform = `translateY(${dy}px)`;
+    d.style.transition = 'none';
+    d.style.transform = `translateY(${dy}px)`;
   }, { passive: false });
   d.addEventListener('touchend', () => {
     if (state !== 'drag') return void (state = 'off');
     state = 'off';
-    target.style.transition = '';
-    d.classList.remove('pulling');
-    target.style.transform = d.style.backgroundColor = '';
+    d.style.transition = d.style.transform = '';
     // Yeterince çekildiyse ya da hızla aşağı fırlatıldıysa kapanır
     if (dy > 140 || (speed > 0.8 && dy > 40)) closeSheet(d);
   });
@@ -222,7 +213,7 @@ document.addEventListener('click', e => {
     const s = $('.shots', el.parentElement);
     return s.scrollBy({ left: rtl() * +el.dataset.step * s.clientWidth * (s.closest('.gal') && desktop() ? .5 : 1), behavior: smooth() });
   }
-  if ((el = on('[data-open]'))) return navigate(el.dataset.open, { sourceElement: el });
+  if ((el = on('[data-go]'))) return navigate(el.dataset.go, { sourceElement: el });
   if ((el = on('[data-close]'))) return closeSheet(el.closest('dialog'));
   if (on('[data-share]')) return share();
   // Siteden gelindiyse geri, değilse listeye
@@ -231,7 +222,7 @@ document.addEventListener('click', e => {
 // Panelin dışına basınca kapanır
 document.addEventListener('pointerdown', e => {
   const d = e.target;
-  if (d.tagName !== 'DIALOG' || d.id === 'tour') return;
+  if (d.tagName !== 'DIALOG') return;
   const r = d.getBoundingClientRect();
   if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) closeSheet(d);
 });

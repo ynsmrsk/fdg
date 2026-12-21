@@ -1,8 +1,9 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
+import Gallery from '../components/Gallery.jsx';
 import { UI, FIELDS, LOCALE, href, val, texts, fmt, MAHALLE, PHONE, WA } from '../i18n.js';
 
 const { lang, all, page: l } = Astro.props;
@@ -23,8 +24,11 @@ const gap = y => Math.abs(Math.log(y.fiyat / l.fiyat));
 const similar = all.filter(y => y.id !== l.id && y.durum === l.durum && y.tur === l.tur).sort((a, b) => gap(a) - gap(b)).slice(0, 6);
 const at = MAHALLE[l.mahalle];
 const url = new URL(href(lang, l), Astro.site).href;
-const tour = await Promise.all(l.foto.map(f => getImage({ src: f, width: 1600 })));
-const thumbs = await Promise.all(l.foto.map(f => getImage({ src: f, width: 120 })));
+const photos = await Promise.all(l.foto.map(async (f, i) => {
+  const [img, big, thumb] = await Promise.all([getImage({ src: f, widths: [640, 960, 1280], quality: 70 }), getImage({ src: f, width: 1600 }), getImage({ src: f, width: 120 })]);
+  return { src: img.src, srcset: img.srcSet.attribute, sizes: '(min-width: 900px) 50vw, 100vw', w: f.width, h: f.height, big: big.src, thumb: thumb.src, alt: `${x.title} ${t.photo} ${i + 1}` };
+}));
+const gt = { open: t.photo, all: t.photos(N), photos: t.photosLabel, close: t.close, prev: t.prev, next: t.next, carousel: t.carousel, slide: t.photo };
 const ogImg = await getImage({ src: l.foto[0], width: 1200, format: 'jpg' });
 const badges = [t[l.durum], l.eskiFiyat && t.down].filter(Boolean);
 const wa = `${WA[0]}?text=${encodeURIComponent(t.wa(x.title, l.id, url))}`;
@@ -44,16 +48,12 @@ const jsonld = {
   </div>
   <div class="gal" data-id={l.id} data-n={Math.min(N, 5)}>
     <p class="d-badges">{badges.map(b => <b class:list={{ down: b === t.down }}>{b}</b>)}<b data-new={l.tarih} hidden>{t.isNew}</b></p>
-    <blossom-carousel class="shots">
-      {l.foto.map((f, i) => <Image src={f} alt={`${x.title} ${t.photo} ${i + 1}`} widths={[640, 960, 1280]} quality={70} sizes="(min-width: 900px) 50vw, 100vw" data-tour={i}
-        loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} />)}
-    </blossom-carousel>
+    <Gallery client:idle {photos} dir={lang === 'ar' ? 'rtl' : 'ltr'} t={gt} />
     {N > 1 && <>
       <span class="count" dir="ltr">1 / {N}</span>
       <div class="dots" aria-hidden="true" style={`--n: ${Math.min(N, 5)}`}><div>{l.foto.map((_, i) => <i class:list={{ on: !i, small: i === 4 && N > 5 }}></i>)}</div></div>
       <button class="step prev" type="button" data-step="-1" aria-label={t.prev} hidden><Icon name="back" /></button>
       <button class="step next" type="button" data-step="1" aria-label={t.next}><Icon name="chevron" /></button>
-      <button class="btn all" type="button" data-tour="0"><Icon name="grid" />{t.photos(N)}</button>
     </>}
     {at && <a class="street" href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}`} target="_blank" rel="noopener" title={`${l.mahalle} ${t.streetTip}`}>{t.street}</a>}
   </div>
@@ -87,16 +87,4 @@ const jsonld = {
   </section>}
   <div class="actions sticky bottom-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn" href={wa}>WhatsApp</a></div>
 
-  <dialog id="tour" aria-label={t.photosLabel}>
-    <button class="close" type="button" data-close aria-label={t.close}>×</button>
-    <blossom-carousel class="shots" id="tshots" tabindex="-1" autofocus>
-      {tour.map((img, i) => <div class="slide"><img src={img.src} alt={`${x.title} ${t.photo} ${i + 1}`} loading="lazy" draggable="false"></div>)}
-    </blossom-carousel>
-    <button class="tnav prev" type="button" data-tstep="-1" aria-label={t.prev}><Icon name="back" /></button>
-    <button class="tnav next" type="button" data-tstep="1" aria-label={t.next}><Icon name="chevron" /></button>
-    <div class="tbar">
-      <span class="count" id="tcount" dir="ltr"></span>
-      {N > 1 && <div class="thumbs" id="tthumbs">{thumbs.map((img, i) => <button type="button" data-shot={i} aria-label={`${t.photo} ${i + 1}`}><img src={img.src} alt="" loading="lazy"></button>)}</div>}
-    </div>
-  </dialog>
 </Base>
