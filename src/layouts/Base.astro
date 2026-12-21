@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
 import { LANGS, UI, href, PHONE, WA, ADDRESS } from '../i18n.js';
 import Icon from '../components/Icon.astro';
+import '../styles/blossom-carousel.css';
 import '../styles/site.css';
 
 const { lang, page, title, description, image, noindex, footer = true, jsonld } = Astro.props;
@@ -31,7 +32,6 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ee">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14231a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/vendor/blossom-carousel.css">
   <Font cssVariable="--font" preload />
   <slot name="head" />
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}

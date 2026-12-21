@@ -6,6 +6,7 @@ const font = (file, unicodeRange) => ({ src: [`./src/fonts/schibsted-grotesk-${f
 export default defineConfig({
   site: 'https://furkandemirgayrimenkul.com',
   trailingSlash: 'always',
+  build: { inlineStylesheets: 'always' },
   i18n: { locales: ['tr', 'en', 'ar'], defaultLocale: 'tr' },
   fonts: [{
     name: 'Schibsted Grotesk',

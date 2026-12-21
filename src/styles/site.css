@@ -60,7 +60,7 @@ nav a:hover { background: var(--surface-soft); }
 .foot .logo { color: var(--text); }
 .contact { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
 .contact dt { color: var(--text-muted); }
-.foot .note { color: color-mix(in srgb, var(--text) 70%, transparent); }
+.foot { --text-muted: light-dark(#34433a, #dfe7dc); }
 .langs { gap: 8px; }
 .langs a { border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); }
 .langs a[aria-current] { background: var(--text); color: var(--bg); }
@@ -105,6 +105,8 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .ph { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--surface-soft); cursor: pointer; }
 .shots { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .shots::-webkit-scrollbar { display: none; }
+/* Kartta yalnız ilk iki fotoğraf yüklenir; kalanı kart kaydırılmaya başlanınca */
+.ph .shots:not(.on) img:nth-child(n+3) { display: none; }
 .shots img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; display: block; }
 /* Oklar masaüstünde kartın üzerine gelince görünür */
 .step { display: none; position: absolute; top: 50%; width: 32px; height: 32px; margin-top: -16px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; place-items: center; box-shadow: 0 1px 4px rgb(0 0 0 / .15); opacity: 0; transition: opacity .15s, scale .15s; }

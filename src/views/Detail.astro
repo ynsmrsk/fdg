@@ -45,7 +45,7 @@ const jsonld = {
   <div class="gal" data-id={l.id} data-n={Math.min(N, 5)}>
     <p class="d-badges">{badges.map(b => <b class:list={{ down: b === t.down }}>{b}</b>)}<b data-new={l.tarih} hidden>{t.isNew}</b></p>
     <blossom-carousel class="shots">
-      {l.foto.map((f, i) => <Image src={f} alt={`${x.title} ${t.photo} ${i + 1}`} widths={[640, 1280]} sizes="(min-width: 900px) 50vw, 100vw" data-tour={i}
+      {l.foto.map((f, i) => <Image src={f} alt={`${x.title} ${t.photo} ${i + 1}`} widths={[640, 960, 1280]} quality={70} sizes="(min-width: 900px) 50vw, 100vw" data-tour={i}
         loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} />)}
     </blossom-carousel>
     {N > 1 && <>
