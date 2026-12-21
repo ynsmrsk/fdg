@@ -282,6 +282,8 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 ::view-transition-group(*) { animation-duration: .28s; }
 ::view-transition-group(hero) { animation-duration: .34s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 ::view-transition-old(hero), ::view-transition-new(hero) { height: 100%; object-fit: cover; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: fade .26s ease-out; }
 
 /* Karşılaştırma */
 .scroll-x { overflow-x: auto; padding: 0 16px 24px; }

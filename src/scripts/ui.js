@@ -178,19 +178,33 @@ function grabToClose(d) {
   grab.addEventListener('pointercancel', end);
 }
 
-/* ---------- Sayfa geçişleri: kartın fotoğrafı ilanın galerisine büyür ---------- */
+/* ---------- Sayfa geçişleri: kartın fotoğrafı ilanın ilk fotoğrafına büyür ---------- */
 let fromId = null;
+const galImg = (doc = document) => doc.querySelector('.gal img');
+const cardImg = (id, doc = document) => [...doc.querySelectorAll(`.card[data-id="${id}"] .ph`)].find(el => doc !== document || el.getClientRects().length);
 const hero = el => { if (el) el.style.viewTransitionName = 'hero'; };
+// Yeni sayfadaki fotoğraf çözülmeden geçiş başlamasın, yoksa boş kutuya büyür (en çok 400 ms beklenir)
+function decode(img) {
+  if (!img) return;
+  const i = Object.assign(new Image(), { sizes: img.sizes, srcset: img.srcset, src: img.src });
+  return Promise.race([i.decode().catch(() => {}), new Promise(r => setTimeout(r, 400))]);
+}
 document.addEventListener('astro:before-preparation', e => {
   const card = e.sourceElement?.closest('.card, .mslide');
   fromId = document.body.dataset.page === 'ilan' ? $('.gal').dataset.id : null;
   $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; });
   if (card) hero($('.ph', card));
-  else if (fromId) hero($('.gal'));
+  else if (fromId) hero(galImg());
+  const load = e.loader;
+  e.loader = async () => {
+    await load();
+    const doc = e.newDocument;
+    if (card || fromId) await decode(doc.body.dataset.page === 'ilan' ? galImg(doc) : fromId && cardImg(fromId, doc)?.querySelector('img'));
+  };
 });
 document.addEventListener('astro:after-swap', () => {
-  if (document.body.dataset.page === 'ilan') return hero($('.gal'));
-  if (fromId) hero($$(`.card[data-id="${fromId}"] .ph`).find(el => el.getClientRects().length));
+  if (document.body.dataset.page === 'ilan') return hero(galImg());
+  if (fromId) hero(cardImg(fromId));
 });
 
 /* ---------- Tıklamalar ---------- */
