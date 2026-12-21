@@ -20,6 +20,7 @@ const groups = [
 ];
 ---
 <Base {lang} {page} {title} description={`${title}: ${list.length} ${t.n}. ${t.desc}`} footer={false}>
+  <link slot="head" rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <section id="map" data-drawer="half" aria-label={t.mapLabel} data-list={(page.durum || '') + '/' + (page.tur || '')}>
     <div class="mbar" role="group">
       <button type="button" id="fbtn" aria-haspopup="dialog"><Icon name="filter" />{t.filter}<b class="badge" id="fnum" hidden></b></button>

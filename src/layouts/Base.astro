@@ -11,7 +11,7 @@ const fullTitle = page === 'home' ? `${t.brand} ${t.brand2}` : `${title} · ${t.
 const desc = description || t.desc;
 const alt = l => new URL(href(l, page), Astro.site).href;
 // İstemcideki küçük yazılar
-const client = { lang, show: t.show('{n}'), none: t.none, copied: t.copied, noShare: t.noShare, prev: t.prev, next: t.next, closeCard: t.closeCard };
+const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copied, noShare: t.noShare, prev: t.prev, next: t.next, closeCard: t.closeCard };
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -33,6 +33,7 @@ const client = { lang, show: t.show('{n}'), none: t.none, copied: t.copied, noSh
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/vendor/blossom-carousel.css">
   <Font cssVariable="--font" preload />
+  <slot name="head" />
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   <script is:inline type="module" src="/vendor/blossom-carousel.js"></script>
   <script type="application/json" id="t" set:html={JSON.stringify(client)} />

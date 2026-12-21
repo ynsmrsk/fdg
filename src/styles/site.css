@@ -68,7 +68,7 @@ nav a:hover { background: var(--surface-soft); }
   @supports (animation-timeline: view()) {
     body { timeline-scope: --foot; }
     .foot { view-timeline: --foot block; }
-    .page { animation: shrink linear both; animation-timeline: --foot; animation-range: entry 0% entry 100%; }
+    .page { animation-name: shrink; animation-fill-mode: both; animation-timing-function: linear; animation-timeline: --foot; animation-range: entry 0% entry 100%; }
   }
 }
 @keyframes shrink {

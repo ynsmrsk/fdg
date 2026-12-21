@@ -49,7 +49,7 @@ const jsonld = {
         loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} />)}
     </blossom-carousel>
     {N > 1 && <>
-      <span class="count">1 / {N}</span>
+      <span class="count" dir="ltr">1 / {N}</span>
       <div class="dots" aria-hidden="true" style={`--n: ${Math.min(N, 5)}`}><div>{l.foto.map((_, i) => <i class:list={{ on: !i, small: i === 4 && N > 5 }}></i>)}</div></div>
       <button class="step prev" type="button" data-step="-1" aria-label={t.prev} hidden><Icon name="back" /></button>
       <button class="step next" type="button" data-step="1" aria-label={t.next}><Icon name="chevron" /></button>
@@ -71,7 +71,7 @@ const jsonld = {
     </aside>
     <div class="d-main">
       <h1>{x.title}</h1>
-      <p class="loc">{l.mahalle} {t.mah} {l.ilce} / {l.il}</p>
+      <p class="loc"><bdi>{l.mahalle} {t.mah} {l.ilce} / {l.il}</bdi></p>
       <dl class="kv">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       {l.ozellikler && <>
         <h2>{t.features}</h2>
@@ -95,7 +95,7 @@ const jsonld = {
     <button class="tnav prev" type="button" data-tstep="-1" aria-label={t.prev}><Icon name="back" /></button>
     <button class="tnav next" type="button" data-tstep="1" aria-label={t.next}><Icon name="chevron" /></button>
     <div class="tbar">
-      <span class="count" id="tcount"></span>
+      <span class="count" id="tcount" dir="ltr"></span>
       {N > 1 && <div class="thumbs" id="tthumbs">{thumbs.map((img, i) => <button type="button" data-shot={i} aria-label={`${t.photo} ${i + 1}`}><img src={img.src} alt="" loading="lazy"></button>)}</div>}
     </div>
   </dialog>

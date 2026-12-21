@@ -75,7 +75,6 @@ function onFilter(e) {
 let leaflet, map, pins = {}, groups = {}, picked = null, fitted;
 const GROUP_UNTIL = 15;
 const loadLeaflet = () => leaflet ||= new Promise((ok, fail) => {
-  document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/vendor/leaflet/leaflet.css' }));
   document.head.append(Object.assign(document.createElement('script'), { src: '/vendor/leaflet/leaflet.js', onload: () => ok(window.L), onerror: fail }));
 });
 // Aynı mahalledeki ilanlar iğnede biraz açılır
@@ -129,7 +128,7 @@ function drawPins(list) {
   for (const [name, ids] of Object.entries(byMahalle)) {
     if (ids.length < 2) continue;
     const bounds = L.latLngBounds(ids.map(id => pins[id].getLatLng()));
-    groups[name] = L.marker(byId[ids[0]].ll, { icon: icon('group', `${num(ids.length)}`), title: name, riseOnHover: true }).on('click', () => {
+    groups[name] = L.marker(byId[ids[0]].ll, { icon: icon('group', `${num(ids.length)} ${T.n}`), title: name, riseOnHover: true }).on('click', () => {
       closeCard();
       map.flyTo(bounds.getCenter(), Math.max(GROUP_UNTIL, Math.min(GROUP_UNTIL + 1, map.getBoundsZoom(bounds.pad(0.3)))));
     });

@@ -15,6 +15,6 @@ const t = UI[lang], x = texts(lang, l);
   <a class="meta" href={href(lang, l)}>
     <span class="price">{x.price} {x.month && <small>{x.month}</small>}</span>
     <span class="facts">{x.facts}</span>
-    <span class="loc">{x.loc}</span>
+    <span class="loc"><bdi>{x.loc}</bdi></span>
   </a>
 </article>

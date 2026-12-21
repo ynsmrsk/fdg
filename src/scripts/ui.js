@@ -232,6 +232,7 @@ onPage(() => {
   inSite = !first;
   first = false;
   syncFavs();
+  $$('.shots').forEach(s => s.dispatchEvent(new Event('scroll')));
   $$('[data-new]').forEach(t => { t.hidden = (Date.now() - new Date(t.dataset.new + 'T00:00')) / 864e5 > 3; });
   $$('dialog').forEach(d => {
     d.addEventListener('cancel', e => { e.preventDefault(); closeSheet(d); });
