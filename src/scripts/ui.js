@@ -54,7 +54,7 @@ function dots(box, i) {
 document.addEventListener('scroll', e => {
   const el = e.target;
   if (!el.classList?.contains('shots')) return;
-  const box = el.parentElement, i = shotIndex(el);
+  const box = el.closest('.gal, .ph') || el.parentElement, i = shotIndex(el);
   if (desktop() && box.classList.contains('gal')) {
     $('.step.prev', box).hidden = Math.abs(el.scrollLeft) < 8;
     $('.step.next', box).hidden = Math.abs(el.scrollLeft) > el.scrollWidth - el.clientWidth - 8;
