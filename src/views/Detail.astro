@@ -27,8 +27,8 @@ const similar = all.filter(y => y.id !== l.id && y.durum === l.durum).sort((a, b
 const at = MAHALLE[l.mahalle];
 const url = new URL(href(lang, l), Astro.site).href;
 const photos = await Promise.all(l.foto.map(async (f, i) => {
-  const [img, big, thumb] = await Promise.all([getImage({ src: f, widths: [640, 960, 1280], quality: 70 }), getImage({ src: f, width: 1600 }), getImage({ src: f, width: 120 })]);
-  return { src: img.src, srcset: img.srcSet.attribute, sizes: '(min-width: 900px) 50vw, 100vw', w: f.width, h: f.height, big: big.src, thumb: thumb.src, alt: `${x.title} ${t.photo} ${i + 1}` };
+  const [img, thumb] = await Promise.all([getImage({ src: f, widths: [640, 960, 1280], quality: 70 }), getImage({ src: f, width: 120 })]);
+  return { src: img.src, srcset: img.srcSet.attribute, sizes: '(min-width: 900px) 50vw, 100vw', w: f.width, h: f.height, big: img.src, thumb: thumb.src, alt: `${x.title} ${t.photo} ${i + 1}` };
 }));
 const gt = { open: t.photo, all: t.photos(N), photos: t.photosLabel, close: t.close, prev: t.prev, next: t.next, carousel: t.carousel, slide: t.photo };
 const ogImg = await getImage({ src: l.foto[0], width: 1200, format: 'jpg' });

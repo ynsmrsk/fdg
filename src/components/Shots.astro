@@ -8,7 +8,7 @@ const { lang, l, alt, sizes, eager = false } = Astro.props;
 const t = UI[lang], n = l.foto.length;
 ---
 <div class="shots">
-  {l.foto.map((f, i) => <Image src={f} alt={`${alt} ${t.photo} ${i + 1}`} widths={[400, 640, 800, 960]} quality={60} sizes={sizes}
+  {l.foto.map((f, i) => <Image src={f} alt={`${alt} ${t.photo} ${i + 1}`} widths={[400, 640, 960]} quality={60} sizes={sizes}
     loading={eager && !i ? 'eager' : 'lazy'} fetchpriority={eager && !i ? 'high' : undefined} data-i={i} />)}
 </div>
 {n > 1 && <div class="dots" aria-hidden="true" style={`--n: ${Math.min(n, 5)}`}><div>{l.foto.map((_, i) => <i class:list={{ on: !i, small: i === 4 && n > 5 }}></i>)}</div></div>}

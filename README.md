@@ -6,6 +6,8 @@ Ofisin ilan sitesi, [Astro](https://astro.build) ile. Türkçe `/`, İngilizce `
 
 `main` dalına her push, Cloudflare Workers Builds ile yayınlanır: `npm run build`, sonra `npx wrangler deploy` (`dist/` klasörü, ayarlar `wrangler.json` içinde).
 
+Beklemeden yayınlamak için: önce `git push`, sonra `npm run deploy` (yerelde derler, yalnız değişen dosyaları yükler). Push'un başlattığı derleme aynı sürümü yeniden yayınlar.
+
 ## Dosyalar
 
 - `src/data/ilanlar.json`: ilanlar; başlık ve özellikler üç dilde. `kaynak` ilanın alındığı site, `id` bizim kalıcı numaramız
