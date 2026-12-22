@@ -366,10 +366,12 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
   .mapview .leaflet-control-attribution { margin: 0 14px 6px 0; border-radius: 6px; }
   .mfloat { grid-column: 2; grid-row: 2; inset-inline-end: var(--gutter); bottom: 36px; }
   .mslide { flex-basis: 320px; }
-  .drawer, .drawer[data-state] { position: relative; inset: auto; height: auto; min-height: 0; grid-column: 1; grid-row: 2; transform: none; border-radius: 0; box-shadow: none; transition: none; }
-  .dhead { height: auto; justify-items: start; padding: 20px var(--gutter) 8px; cursor: default; }
+  .drawer, .drawer[data-state] { position: relative; inset: auto; height: auto; min-height: 0; grid-column: 1; grid-row: 2; transform: none; border-radius: 0; box-shadow: none; transition: none; display: block; overflow-y: auto; overscroll-behavior: contain; }
+  /* İlan sayısı küçük bir satırdır, kartlarla birlikte kayar */
+  .dhead { height: auto; justify-items: start; padding: 14px var(--gutter) 0; font-size: 14px; line-height: 20px; color: var(--text-muted); cursor: default; }
+  .dhead b { font-weight: 500; }
   .dhead .bar { display: none; }
-  .dbody { padding-inline-end: clamp(24px, 2.5vw, 48px); }
+  .dbody { overflow: visible; padding-inline-end: clamp(24px, 2.5vw, 48px); }
   #mlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(16px, 1.4vw, 24px); }
 }
 
