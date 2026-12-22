@@ -19,13 +19,21 @@ const groups = [
   ['o-durum', [opt('radio', 'durum', '', t.all), opt('radio', 'durum', 'satilik', t.satilik), opt('radio', 'durum', 'kiralik', t.kiralik)]],
   ['o-tur', Object.keys(TURLER).map(k => opt('checkbox', 'tur', k, t.tur[k]))]
 ];
+// Panele girmeden dokunulan hızlı filtreler; yalnız ilanı olanlar
+const chips = [
+  ...['satilik', 'kiralik'].map(d => ['durum:' + d, t[d], page.durum === d]),
+  ...Object.keys(TURLER).filter(k => data.some(l => l.tur === k)).map(k => ['tur:' + k, t.tur[k], page.tur === k]),
+  ...[2, 3].filter(o => data.some(l => l.oda === o)).map(o => ['oda:' + o, o + '+1', false])
+];
 ---
 <Base {lang} {page} {title} description={`${title}: ${list.length} ${t.n}. ${t.desc}`} footer={false}>
   <link slot="head" rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <section id="map" data-drawer="half" aria-label={t.mapLabel} data-list={(page.durum || '') + '/' + (page.tur || '')}>
-    <div class="mbar" role="group">
+    <div class="mbar" role="group" aria-label={t.filter}>
       <button type="button" id="fbtn" aria-haspopup="dialog"><Icon name="filter" />{t.filter}<b class="badge" id="fnum" hidden></b></button>
-      <button type="button" id="sbtn" aria-haspopup="dialog"><Icon name="sort" />{t.sort}</button>
+      <button type="button" id="sbtn" aria-haspopup="dialog" aria-label={t.sort}><Icon name="sort" /><span class="hide-s">{t.sort}</span></button>
+      <span class="sep" aria-hidden="true"></span>
+      {chips.map(([key, text, on]) => <button type="button" data-chip={key} aria-pressed={String(on)}><bdi>{text}</bdi></button>)}
     </div>
     <div class="mapview" id="mapview" transition:persist></div>
     <div class="mfloat" id="mfloat" hidden><blossom-carousel class="mrail" id="mrail"></blossom-carousel></div>

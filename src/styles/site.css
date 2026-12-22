@@ -27,7 +27,7 @@
 
 * { box-sizing: border-box; min-width: 0; }
 /* Kart ve panellerin köşeleri yumuşak kare (squircle); destekleyen tarayıcıda biraz daha büyük. Daire ve haplar yuvarlak kalır */
-:is(.card, .area, .ph, .gal, .d-side, .sheet, .drawer, .mslide, .sell, .field, .thumbs button, .cmp img, .map iframe, .area img), :is(.card, .area)::before { corner-shape: squircle; }
+:is(.card, .area, .ph, .gal, .d-side, .sheet, .drawer, .mslide, .sell, .field, .thumbs button, .cmp img, .map iframe, .mapview, .area img), :is(.card, .area)::before { corner-shape: squircle; }
 :root { --k: 1; }
 @supports (corner-shape: squircle) { :root { --k: 1.5; } }
 body { margin: 0; color: var(--text); font-size: 16px; line-height: 1.5; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
@@ -51,14 +51,16 @@ button { cursor: pointer; }
 .logo { color: var(--link); font-weight: 700; font-size: 18px; letter-spacing: -.01em; line-height: 1.1; }
 .logo span { display: block; font-weight: 400; font-size: 13px; color: var(--text-muted); }
 nav { display: flex; gap: 4px; }
+.top nav { margin-inline-end: -10px; }
 nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: 999px; font-size: 15px; }
 nav a:hover { background: var(--surface-soft); }
 .badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; display: inline-grid; place-items: center; }
 @media (max-width: 599px) { .hide-s { display: none; } }
+@media (max-width: 359px) { .hide-xs { display: none !important; } }
 
 /* Alt bilgi: sayfanın arkasında sabit bir marka yeşili geçiş durur. Alt bilgi göründükçe sayfa
    üst kenarından küçülür, alt kenarı kaydırmadan hızlı yükselir (foot.js). Geçiş kaydırmayı yumuşak izler. */
-:root { --under: linear-gradient(var(--green-800), #46664a 55%, #6c8a52); }
+:root { --under: linear-gradient(var(--green-800), #3c5b41 55%, #527046); }
 @media (prefers-color-scheme: dark) { :root { --under: linear-gradient(#0c140e, var(--green-900) 55%, var(--green-800)); } }
 html { background: var(--bg); }
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--under); }
@@ -69,13 +71,14 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: 
 .foot .logo { color: var(--text); }
 .contact { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
 .contact dt { color: var(--text-muted); }
+.foot :is(.note, dt, .logo span) { color: rgb(255 255 255 / .82); }
 .langs { gap: 8px; }
 .langs a { border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); }
 .langs a[aria-current] { background: var(--text); color: var(--bg); }
 
 /* Ana sayfa satırları */
 .rail-sec { margin-top: 32px; }
-.rail-sec:first-of-type { margin-top: 8px; }
+.rail-sec:first-of-type { margin-top: 20px; }
 .rail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .rail-head h2 { font-size: 20px; font-weight: 600; }
 .rail-head a { color: var(--link); font-weight: 500; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
@@ -125,7 +128,9 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .tag.closed { background: #fff; color: var(--green-950); }
 .sf { display: grid; gap: 8px; width: 100%; max-width: 420px; }
 .sf :is(select, input) { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; }
-.sf .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sf .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-height: 0; }
+.sf select { appearance: none; padding-inline-end: 34px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 5px 5px; background-repeat: no-repeat; background-position: right 19px center, right 14px center; }
+.sf select:dir(rtl) { background-position: left 14px center, left 19px center; }
 .fav { position: absolute; inset-inline-end: 8px; top: 8px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; display: grid; place-items: center; }
 .fav[aria-pressed=true] .i { fill: #e0484f; stroke: #e0484f; }
 .meta { display: grid; gap: 1px; padding: 10px 2px 0; }
@@ -158,6 +163,12 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .map iframe { display: block; width: 100%; height: clamp(220px, 40vw, 340px); border: 0; border-radius: var(--radius); background: var(--surface-soft); }
 .map figcaption { margin-top: 8px; color: var(--text-muted); font-size: 15px; }
 .map figcaption a { color: var(--link); font-weight: 600; }
+/* Masaüstünde yazı solda, ofisin haritası sağda */
+@media (min-width: 900px) {
+  .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto) 1fr; column-gap: clamp(32px, 5vw, 80px); justify-items: start; }
+  .about > * { grid-column: 1; }
+  .about .map { grid-column: 2; grid-row: 1 / -1; width: 100%; margin-top: 0; }
+}
 
 /* Düğmeler */
 .actions { display: flex; gap: 10px; margin-top: 20px; }
@@ -194,7 +205,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 .actions.sticky .grow { flex: 2; }
 
 /* İlan sayfası: telefonda kayan galeri, masaüstünde fotoğraf mozaiği ve yanda fiyat */
-.gal { position: relative; margin: 8px 12px 0; aspect-ratio: 4 / 3; border-radius: calc(22px * var(--k)); overflow: hidden; background: var(--surface-soft); }
+.gal { position: relative; margin: 8px var(--gutter) 0; aspect-ratio: 4 / 3; border-radius: calc(22px * var(--k)); overflow: hidden; background: var(--surface-soft); }
 .gal .shot { cursor: zoom-in; }
 .count { position: absolute; inset-inline-end: 10px; bottom: 10px; padding: 2px 8px; border-radius: 999px; background: rgb(0 0 0 / .55); color: #fff; font-size: 13px; }
 .d-badges { position: absolute; inset-inline-start: 12px; top: 12px; z-index: 1; display: flex; gap: 6px; pointer-events: none; }
@@ -229,7 +240,8 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 @media (min-width: 900px) {
   .bottom-actions { display: none; }
   .d-bar { display: flex; justify-content: space-between; align-items: center; padding-block: 12px; }
-  .d-bar > div { display: flex; gap: 4px; }
+  .d-bar > div { display: flex; gap: 4px; margin-inline-end: -12px; }
+  .d-bar > .btn { margin-inline-start: -12px; }
   .d-top > div { display: none; }
   /* Fotoğraflar metinden geniş durur */
   .gal { aspect-ratio: auto; height: min(64vh, 600px); margin: 0 max(var(--gutter), (100% - 1600px) / 2); }
@@ -251,6 +263,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
   .d { --max: 1120px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; padding-block: 28px 40px; }
   .d-side { grid-column: 2; grid-row: 1; position: sticky; top: 84px; padding: 20px; border: 1px solid var(--line); border-radius: calc(22px * var(--k)); background: var(--surface); }
   .d-main { grid-column: 1; grid-row: 1; }
+  .kv { column-gap: 40px; }
   .d h1 { margin-top: 0; font-size: 26px; }
   .side-actions { display: grid; gap: 8px; margin-top: 18px; }
   .similar .rail > .card { flex-basis: clamp(220px, 20vw, 280px); }
@@ -303,12 +316,18 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 
 /* ---------- Harita ---------- */
 #map { position: fixed; inset: var(--top-h, 61px) 0 0; overflow: hidden; background: var(--bg); }
-.mbar { position: absolute; inset: 0 0 auto; z-index: 1003; display: flex; height: 48px; background: var(--bg); border-bottom: 1px solid var(--line); }
-.mbar button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: none; font-size: 15px; font-weight: 600; }
-.mbar button + button { border-inline-start: 1px solid var(--line); }
+/* Üst çubuk ve filtre satırı tek parça görünür; satır sığmazsa yana kayar */
+.page:has(#map) .top { border-bottom-color: transparent; }
+.page:has(#map) .top .wrap { max-width: none; }
+.mbar { position: absolute; inset: 0 0 auto; z-index: 1003; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; background: var(--top); border-bottom: 1px solid var(--line); }
+.mbar::-webkit-scrollbar { display: none; }
+.mbar button { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.mbar [data-chip] { padding: 0 14px; font-weight: 500; }
+.mbar .sep { flex: none; width: 1px; height: 24px; margin-inline: 4px; background: var(--line); }
 .mbar button:hover { background: var(--surface-soft); }
 .mbar button.on .i { stroke: var(--link); }
-.mapview { position: absolute; inset: 48px 0 0; background: var(--surface-soft); }
+.mbar [aria-pressed=true], .mbar [aria-pressed=true]:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.mapview { position: absolute; inset: 56px 0 0; background: var(--surface-soft); }
 .pin-box { background: none; border: 0; }
 .pin { display: inline-block; translate: -50% -100%; padding: 4px 9px; border-radius: 999px; background: var(--green-900); color: var(--cream); font: 600 13px/1.2 var(--font), system-ui, sans-serif; white-space: nowrap; box-shadow: 0 1px 4px rgb(0 0 0 / .35); transition: scale .15s; }
 .pin.kiralik { background: var(--yellow); color: var(--green-950); }
@@ -336,17 +355,22 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
 .leaflet-container { font: inherit; background: var(--surface-soft); }
 .leaflet-control-attribution { font-size: 10px; }
 @media (min-width: 900px) {
-  /* Masaüstünde liste solda, harita sağda */
-  #map { display: grid; grid-template-columns: minmax(400px, 46%) 1fr; grid-template-rows: auto minmax(0, 1fr); }
-  .mbar { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 1; justify-content: flex-start; gap: 8px; height: auto; padding: 10px var(--gutter); }
-  .mbar button, .mbar button + button { flex: none; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; }
-  .mapview { position: relative; inset: auto; grid-column: 2; grid-row: 2; }
-  .mfloat { grid-column: 2; grid-row: 2; bottom: 12px; }
+  /* Masaüstünde liste solda, harita sağda; harita kenarlardan içeride ve köşeleri yuvarlak */
+  #map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); }
+  .mbar { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 1; height: 64px; }
+  .mapview { position: relative; inset: auto; grid-column: 2; grid-row: 2; margin: 20px 0 24px; margin-inline-end: var(--gutter); border-radius: var(--radius); isolation: isolate; }
+  .mapview .leaflet-top { top: 6px; }
+  .mapview .leaflet-right { right: 6px; }
+  .mapview .leaflet-control-zoom { border: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 6px rgb(0 0 0 / .25); }
+  .mapview .leaflet-control-zoom a { width: 38px; height: 38px; line-height: 38px; }
+  .mapview .leaflet-control-attribution { margin: 0 14px 6px 0; border-radius: 6px; }
+  .mfloat { grid-column: 2; grid-row: 2; inset-inline-end: var(--gutter); bottom: 36px; }
   .mslide { flex-basis: 320px; }
   .drawer, .drawer[data-state] { position: relative; inset: auto; height: auto; min-height: 0; grid-column: 1; grid-row: 2; transform: none; border-radius: 0; box-shadow: none; transition: none; }
-  .dhead { height: auto; justify-items: start; padding: 16px var(--gutter) 8px; cursor: default; }
+  .dhead { height: auto; justify-items: start; padding: 20px var(--gutter) 8px; cursor: default; }
   .dhead .bar { display: none; }
-  #mlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .dbody { padding-inline-end: clamp(24px, 2.5vw, 48px); }
+  #mlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(16px, 1.4vw, 24px); }
 }
 
 /* Filtre paneli: seçenekler çip, fiyat iki kutu */

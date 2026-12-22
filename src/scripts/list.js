@@ -31,6 +31,10 @@ function apply() {
   $('#fnum').textContent = n;
   $('#fbtn').classList.toggle('on', n > 0);
   $('#sbtn').classList.toggle('on', S.sira !== 'yeni');
+  for (const b of $$('[data-chip]')) {
+    const [k, v] = b.dataset.chip.split(':');
+    b.setAttribute('aria-pressed', Array.isArray(S[k]) ? S[k].map(String).includes(v) : S[k] === v);
+  }
   const list = results(), grid = $('#mlist');
   const cards = Object.fromEntries($$('.card', grid).map(c => [c.dataset.id, c]));
   for (const c of Object.values(cards)) c.hidden = true;
@@ -38,7 +42,7 @@ function apply() {
   $('#empty').hidden = list.length > 0;
   $('#mcount').textContent = `${num(list.length)} ${$('#mcount').textContent.replace(/^[\d.,\s]+/, '')}`;
   closeCard();
-  if (map) { drawPins(list); if (fitted !== S.bolge) fitView(); }
+  if (map) { drawPins(list); if (fitted !== fitKey()) fitView(); }
 }
 // Değişiklik aynı sayfadaysa adres yerinde güncellenir, değilse o sayfaya gidilir
 function commit() {
@@ -46,6 +50,22 @@ function commit() {
   if (path !== location.pathname) return navigate(url);
   if (url !== location.pathname + location.search) history.replaceState(history.state, '', url);
   apply();
+}
+
+// Hızlı filtre: dokununca açılır ya da kapanır. Sayfa değişirse satırın yeri ve odak korunur
+let lastChip;
+function toggleChip(b) {
+  const [k, v] = b.dataset.chip.split(':');
+  if (k === 'durum') S.durum = S.durum === v ? '' : v;
+  else {
+    const x = k === 'oda' ? +v : v;
+    S[k] = S[k].includes(x) ? S[k].filter(y => y !== x) : [...S[k], x].sort();
+  }
+  // Arsa ve işyerinde oda olmaz: son dokunulan geçerli kalır
+  if (k === 'oda' && S.oda.length) S.tur = S.tur.filter(t => odaFits([t]));
+  if (!odaFits(S.tur)) S.oda = [];
+  lastChip = { key: b.dataset.chip, left: $('.mbar').scrollLeft };
+  commit();
 }
 
 /* ---------- Filtre ve sıralama panelleri ---------- */
@@ -101,10 +121,12 @@ async function renderMap() {
   fitted = undefined;
   apply();
 }
-// Bölge seçiliyse harita o bölgeye, değilse Karamürsel'e yakınlaşır; telefonda alttaki yarım liste hesaba katılır
+// Filtre değişince harita kalan ilanlara yakınlaşır; bölge seçili değilse uzaktaki tek tük ilanlar sayılmaz; telefonda alttaki yarım liste hesaba katılır
+const fitKey = () => toUrl({ ...S, sira: 'yeni' });
 function fitView() {
-  fitted = S.bolge;
-  const list = S.bolge ? results() : D.list.filter(l => l.bolge && l.bolge !== 'yalova' && l.bolge !== 'basiskele');
+  fitted = fitKey();
+  const all = results(), near = all.filter(l => l.bolge && l.bolge !== 'yalova' && l.bolge !== 'basiskele');
+  const list = !S.bolge && near.length ? near : all;
   const at = spots(list).filter(Boolean);
   if (!at.length) return;
   const box = L.latLngBounds(at).pad(0.05);
@@ -281,6 +303,11 @@ onPage(() => {
   $('#filters').addEventListener('close', commit);
   // Sıralama dokununca uygulanır ve panel kapanır
   $('#sform').addEventListener('change', e => { S.sira = e.target.value; closeSheet($('#sorts')); commit(); });
+  if (lastChip) {
+    $('.mbar').scrollLeft = lastChip.left;
+    $(`[data-chip="${lastChip.key}"]`)?.focus({ preventScroll: true });
+    lastChip = null;
+  }
   apply();
   requestAnimationFrame(renderMap);
 });
@@ -289,6 +316,7 @@ document.addEventListener('click', e => {
   const on = s => e.target.closest(s);
   if (!$('#map')) return;
   if (on('[data-mclose]')) return closeCard();
+  if (on('[data-chip]')) return toggleChip(on('[data-chip]'));
   if (on('#fbtn')) { fillForm(); return openSheet($('#filters')); }
   if (on('#sbtn')) { $$('#sform input').forEach(i => { i.checked = i.value === S.sira; }); return openSheet($('#sorts')); }
   if (on('[data-reset]')) {

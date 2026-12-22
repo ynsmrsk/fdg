@@ -68,7 +68,7 @@ const jsonld = {
           <button class="fav" type="button" data-share aria-label={t.share}><Icon name="share" /></button>
         </div>
       </div>
-      {(m2 || l.eskiFiyat) && <p class="sub">{m2 && `${t.perM2} ${n.format(m2)} TL`} {l.eskiFiyat && <s>{n.format(l.eskiFiyat)} TL</s>}</p>}
+      {(m2 || l.eskiFiyat) && <p class="sub">{l.eskiFiyat && <s>{n.format(l.eskiFiyat)} TL</s>}{l.eskiFiyat && m2 && ' · '}{m2 && `${t.perM2} ${n.format(m2)} TL`}</p>}
       <div class="actions side-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn" href={wa}>WhatsApp</a></div>
     </aside>
     <div class="d-main">

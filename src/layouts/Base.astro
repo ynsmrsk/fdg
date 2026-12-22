@@ -46,9 +46,9 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
       <div class="wrap row">
         <a class="logo" href={href(lang)}>{t.brand} <span>{t.brand2}</span></a>
         <nav aria-label={t.menu}>
-          <a href={href(lang, {})} class="hide-s">{t.listings}</a>
+          <a href={href(lang, {})} class="hide-xs">{t.listings}</a>
           <a href={href(lang, 'favoriler')} aria-label={t.favs}><Icon name="heart" /><span class="hide-s">{t.favs}</span><b class="badge favn" hidden transition:persist="favn"></b></a>
-          <a href="#iletisim">{t.contact}</a>
+          <a href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
         </nav>
       </div>
     </header>
