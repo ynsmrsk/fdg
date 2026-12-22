@@ -1,12 +1,14 @@
 import { $, $$, onPage, favs, onFavs, openSheet } from './ui.js';
 
 // Kalbi kaldırılan kart yerinde kalır; yanlışlıkla basılırsa tekrar basmak yeter
-onPage(() => {
+function show() {
   if (!$('#favlist')) return;
   $$('[data-fid]', $('#favlist')).forEach(c => { c.hidden = !favs.has(c.dataset.fid); });
   $('#nofav').hidden = favs.size > 0;
   update();
-});
+}
+onPage(show);
+document.addEventListener('astro:after-swap', show);
 onFavs.add(update);
 function update() {
   if ($('#cmpbtn')) $('#cmpbtn').hidden = favs.size < 2;

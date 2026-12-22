@@ -1,31 +1,21 @@
 import { navigate } from 'astro:transitions/client';
+import { readFilters, filtered, arrange } from './filter.js';
 import { $, $$, clamp, desktop, smooth, onPage, T, openSheet, closeSheet } from './ui.js';
 
 /* ---------- Filtreler adreste durur: /kiralik/daire/?oda=2,3&max=30000&sira=artan ---------- */
 let D, S, byId;
-const SORT = { yeni: (a, b) => b.tarih.localeCompare(a.tarih), artan: (a, b) => a.fiyat - b.fiyat, azalan: (a, b) => b.fiyat - a.fiyat };
 const num = n => new Intl.NumberFormat(T.lang === 'ar' ? 'ar-u-nu-latn' : T.lang).format(n);
 
-function readUrl() {
-  const q = new URLSearchParams(location.search), list = s => s ? s.split(',') : [];
-  const [durum, tur] = $('#map').dataset.list.split('/');
-  return {
-    durum, tur: tur ? [tur] : list(q.get('tur')), bolge: list(q.get('bolge')), oda: list(q.get('oda')).map(Number),
-    min: +q.get('min') || 0, max: +q.get('max') || 0, sira: SORT[q.get('sira')] ? q.get('sira') : 'yeni'
-  };
-}
+const readUrl = () => readFilters(location.search, $('#map').dataset.list);
 function toUrl(s) {
   const one = s.tur.length === 1 && D.paths[s.durum + '/' + s.tur[0]];
   const q = new URLSearchParams(Object.entries({ tur: one ? '' : s.tur.join(','), bolge: s.bolge.join(','), oda: s.oda.join(','), min: s.min || '', max: s.max || '', sira: s.sira === 'yeni' ? '' : s.sira }).filter(e => e[1]));
   return (one || D.paths[s.durum + '/']) + (q.size ? '?' + q.toString().replace(/%2C/g, ',') : '');
 }
 const swapped = s => s.min && s.max && s.min > s.max ? { ...s, min: s.max, max: s.min } : s;
-const matches = (l, s = S) => (!s.durum || l.durum === s.durum) && (!s.tur.length || s.tur.includes(l.tur)) && (!s.bolge.length || s.bolge.includes(l.bolge))
-  && (!s.oda.length || s.oda.some(o => o === 4 ? l.oda >= 4 : l.oda === o)) && (!s.min || l.fiyat >= s.min) && (!s.max || l.fiyat <= s.max);
-const results = (s = S) => D.list.filter(l => matches(l, swapped(s))).sort(SORT[s.sira]);
+const results = (s = S) => filtered(D.list, s);
 const odaFits = tur => !tur.length || tur.some(t => t === 'daire' || t === 'villa');
 
-// Sayfadaki kartlar seçimlere göre gizlenir ve sıralanır; harita da onlara uyar
 function paintBar() {
   const n = S.bolge.length + S.tur.length + S.oda.length + (S.min || S.max ? 1 : 0);
   $('#fnum').hidden = !n;
@@ -39,14 +29,11 @@ function paintBar() {
 }
 function apply() {
   paintBar();
-  const list = results(), grid = $('#mlist');
-  const cards = Object.fromEntries($$('.card', grid).map(c => [c.dataset.id, c]));
-  for (const c of Object.values(cards)) c.hidden = true;
-  for (const l of list) if (cards[l.id]) { cards[l.id].hidden = false; grid.append(cards[l.id]); }
-  $('#empty').hidden = list.length > 0;
-  $('#mcount').textContent = `${num(list.length)} ${$('#mcount').textContent.replace(/^[\d.,\s]+/, '')}`;
+  const list = results();
+  arrange(list, num(list.length));
   closeCard();
-  if (map) { drawPins(list); if (fitted !== fitKey()) fitView(); }
+  // Önce görünüm, sonra iğneler: harita hazır olmadan iğne kaldırmak Leaflet'te hata verir
+  if (map) { if (fitted !== fitKey()) fitView(); drawPins(list); }
 }
 // Değişiklik aynı sayfadaysa adres yerinde güncellenir, değilse o sayfaya gidilir
 let want;
@@ -285,10 +272,22 @@ function drawer() {
   body.addEventListener('touchcancel', tend);
 }
 
-onPage(() => {
-  if (!$('#map')) return;
+function load() {
   D = JSON.parse($('#data').textContent);
   byId = Object.fromEntries(D.list.map(l => [l.id, l]));
+}
+// Yeni sayfa daha çizilmeden kartlar ve filtre satırı yerini alır; sonradan kaymaz
+document.addEventListener('astro:after-swap', () => {
+  if (!$('#map') || (want && want !== location.pathname + location.search)) return;
+  load();
+  S = readUrl();
+  paintBar();
+  arrange(results(), num(results().length));
+  if (lastChip) $('.mbar').scrollLeft = lastChip.left;
+});
+onPage(() => {
+  if (!$('#map')) return;
+  load();
   // Sayfa açılırken yeni bir seçim yapıldıysa ona gidilir
   const next = want && want !== location.pathname + location.search ? want : null;
   want = null;

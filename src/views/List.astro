@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Sell from '../components/Sell.astro';
+import { readFilters, filtered, arrange } from '../scripts/filter.js';
 import { UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, fmt } from '../i18n.js';
 
 const { lang, all, page, list } = Astro.props;
@@ -13,6 +14,12 @@ const paths = {};
 for (const d of ['', 'satilik', 'kiralik']) for (const k of ['', ...Object.keys(TURLER)])
   if (!k && !d || all.some(l => (!d || l.durum === d) && (!k || turKey(l.tur) === k))) paths[d + '/' + k] = href(lang, { durum: d, tur: k });
 const data = all.map(l => ({ id: l.id, durum: l.durum, tur: turKey(l.tur), fiyat: l.fiyat, oda: parseInt(l.oda) || 0, bolge: bolgeOf(l), mahalle: l.mahalle, tarih: l.tarih, title: l.baslik[lang], ll: MAHALLE[l.mahalle] }));
+// Filtreli adreste kartlar ilk çizimden önce ayıklanır
+const early = `(() => { ${[readFilters, filtered, arrange].join('\n')}
+  if (!location.search) return;
+  const list = filtered(JSON.parse(document.getElementById('data').textContent).list, readFilters(location.search, document.getElementById('map').dataset.list));
+  arrange(list, list.length);
+})()`;
 const bolgeler = BOLGELER.filter(b => all.some(b[2]));
 const opt = (type, name, value, text) => ({ type, name, value, text });
 const groups = [
@@ -29,9 +36,10 @@ const chips = [
 ---
 <Base {lang} {page} {title} description={`${title}: ${list.length} ${t.n}. ${t.desc}`} footer={false}>
   <link slot="head" rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <script type="application/json" id="data" set:html={JSON.stringify({ paths, list: data })} />
   <section id="map" data-drawer="half" aria-label={t.mapLabel} data-list={(page.durum || '') + '/' + (page.tur || '')}>
     <div class="mbar" role="group" aria-label={t.filter}>
-      <button type="button" id="fbtn" aria-haspopup="dialog" aria-label={t.filter}><Icon name="filter" /><span class="hide-s">{t.filter}</span><b class="badge" id="fnum" hidden></b></button>
+      <button type="button" id="fbtn" aria-haspopup="dialog" aria-label={t.filter}><span class="ic"><Icon name="filter" /><b class="badge" id="fnum" hidden></b></span><span class="hide-s">{t.filter}</span></button>
       <button type="button" id="sbtn" aria-haspopup="dialog" aria-label={t.sort}><Icon name="sort" /><span class="hide-s">{t.sort}</span></button>
       <span class="sep" aria-hidden="true"></span>
       <div class="seg" role="group" aria-label={`${t.satilik} / ${t.kiralik}`}>
@@ -47,6 +55,7 @@ const chips = [
         <h1 class="vh">{title}</h1>
         <div class="grid" id="mlist">{list.map((l, i) => <Card {lang} {l} eager={i < 2} />)}</div>
         <div class="empty" id="empty" hidden><p>{t.noMatch}</p><button class="btn" type="button" data-reset>{t.resetFilters}</button></div>
+        <script is:inline set:html={early} />
         <Sell {lang} />
       </div>
     </div>
@@ -86,5 +95,4 @@ const chips = [
       {Object.entries(t.sorts).map(([v, x]) => <label><input type="radio" name="sira" value={v}>{x}</label>)}
     </form>
   </dialog>
-  <script type="application/json" id="data" set:html={JSON.stringify({ paths, list: data })} />
 </Base>

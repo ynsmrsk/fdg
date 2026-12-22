@@ -31,7 +31,6 @@ export const favs = new Set(store('fdg-fav') || []);
 export const onFavs = new Set();
 function syncFavs() {
   $$('[data-fav]').forEach(b => b.setAttribute('aria-pressed', favs.has(b.dataset.fav)));
-  $$('[data-saved]').forEach(s => { s.dataset.save ??= s.textContent; s.textContent = favs.has(s.closest('[data-fav]').dataset.fav) ? s.dataset.saved : s.dataset.save; });
   $$('.favn').forEach(b => { b.hidden = !favs.size; b.textContent = favs.size; });
   onFavs.forEach(fn => fn());
 }

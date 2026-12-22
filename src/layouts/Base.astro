@@ -47,7 +47,7 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
         <a class="logo" href={href(lang)}>{t.brand} <span>{t.brand2}</span></a>
         <nav aria-label={t.menu}>
           <a href={href(lang, {})} class="hide-xs" aria-current={typeof page === 'object' && !page.id ? 'page' : undefined}>{t.listings}</a>
-          <a href={href(lang, 'favoriler')} aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><Icon name="heart" /><span class="hide-s">{t.favs}</span><b class="badge favn" hidden transition:persist="favn"></b></a>
+          <a href={href(lang, 'favoriler')} aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><span class="ic"><Icon name="heart" /><b class="badge favn" hidden transition:persist="favn"></b></span><span class="hide-s">{t.favs}</span></a>
           <a href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
           <details class="lang">
             <summary aria-label={`${t.lang}: ${LANGS[lang]}`}>{lang.toUpperCase()}</summary>

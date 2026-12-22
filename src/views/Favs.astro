@@ -26,6 +26,16 @@ const rows = [
     </div>
     <div class="grid" id="favlist">{all.map(l => <div data-fid={l.id} hidden><Card {lang} {l} /></div>)}</div>
     <div class="empty" id="nofav" hidden><p>{t.noFavs}</p><a class="btn" href={href(lang, {})}>{t.seeListings}</a></div>
+    <script is:inline>
+      // Favoriler ilk çizimden önce görünür; sayfa sonradan uzamaz
+      (() => {
+        let f = [];
+        try { f = JSON.parse(localStorage.getItem('fdg-fav')) || []; } catch {}
+        for (const c of document.querySelectorAll('#favlist > [data-fid]')) c.hidden = !f.includes(c.dataset.fid);
+        document.getElementById('nofav').hidden = f.length > 0;
+        document.getElementById('cmpbtn').hidden = f.length < 2;
+      })();
+    </script>
   </div>
   <dialog id="compare" class="sheet fit" aria-labelledby="c-h">
     <div class="grab" data-grab></div>
