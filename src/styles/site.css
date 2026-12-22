@@ -55,6 +55,14 @@ nav { display: flex; gap: 4px; }
 nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: 999px; font-size: 15px; }
 nav a:hover { background: var(--surface-soft); }
 .top nav a[aria-current] { color: var(--link); font-weight: 600; }
+.lang { position: relative; }
+.lang summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: 999px; font-size: 15px; list-style: none; cursor: pointer; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary::after { content: ''; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+.lang summary:hover { background: var(--surface-soft); }
+.lang > div { position: absolute; inset-inline-end: 0; top: calc(100% + 4px); display: grid; min-width: 150px; padding: 6px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 8px 28px rgb(0 0 0 / .18); }
+.lang > div a { padding: 0 14px; border-radius: 12px; }
+@media (max-width: 399px) { .top nav { gap: 0; } .top nav > a, .lang summary { padding-inline: 6px; } .top .logo { white-space: nowrap; } }
 .badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; display: inline-grid; place-items: center; }
 @media (max-width: 599px) { .hide-s { display: none; } }
 @media (max-width: 359px) { .hide-xs { display: none !important; } }

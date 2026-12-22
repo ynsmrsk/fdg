@@ -49,6 +49,10 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
           <a href={href(lang, {})} class="hide-xs" aria-current={typeof page === 'object' && !page.id ? 'page' : undefined}>{t.listings}</a>
           <a href={href(lang, 'favoriler')} aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><Icon name="heart" /><span class="hide-s">{t.favs}</span><b class="badge favn" hidden transition:persist="favn"></b></a>
           <a href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
+          <details class="lang">
+            <summary aria-label={`${t.lang}: ${LANGS[lang]}`}>{lang.toUpperCase()}</summary>
+            <div>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined} data-astro-reload>{name}</a>)}</div>
+          </details>
         </nav>
       </div>
     </header>
@@ -65,7 +69,7 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
         </dl>
         {page !== 'home' && <Sell {lang} />}
         <nav class="langs" aria-label={t.lang}>
-          {Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined} data-astro-reload>{name}</a>)}
+          {Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'page' : undefined} data-astro-reload>{name}</a>)}
         </nav>
         <p class="note">{t.note}</p>
         <p class="note">© {new Date().getFullYear()} {t.brand} {t.brand2}</p>
