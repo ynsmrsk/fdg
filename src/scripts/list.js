@@ -16,6 +16,23 @@ const swapped = s => s.min && s.max && s.min > s.max ? { ...s, min: s.max, max: 
 const results = (s = S) => filtered(D.list, s);
 const odaFits = tur => !tur.length || tur.some(t => t === 'daire' || t === 'villa');
 
+// Bu seçenek seçilse kaç ilan kalır; hiç kalmayacaksa seçenek soluk durur
+const left = (k, v) => results(k === 'tur' ? { ...S, tur: [v], oda: odaFits([v]) ? S.oda : [] }
+  : k === 'oda' ? { ...S, oda: [+v], tur: S.tur.filter(t => odaFits([t])) } : { ...S, [k]: [v] }).length;
+function fillInputs(f) {
+  for (const i of f.querySelectorAll('input[type=radio], input[type=checkbox]')) {
+    const v = S[i.name];
+    i.checked = Array.isArray(v) ? v.includes(i.name === 'oda' ? +i.value : i.value) : String(v) === i.value;
+    if (i.type === 'radio') continue;
+    const n = left(i.name, i.value), small = $('small', i.parentElement);
+    i.disabled = !i.checked && !n;
+    if (small) small.textContent = num(n);
+  }
+  // Yazılırken kutulara dokunulmaz
+  if (f.min.parentElement.contains(document.activeElement)) return;
+  f.min.value = S.min ? num(S.min) : '';
+  f.max.value = S.max ? num(S.max) : '';
+}
 function paintBar() {
   const n = S.bolge.length + S.tur.length + S.oda.length + (S.min || S.max ? 1 : 0);
   $('#fnum').hidden = !n;
@@ -24,8 +41,23 @@ function paintBar() {
   $('#sbtn').classList.toggle('on', S.sira !== 'yeni');
   for (const b of $$('[data-chip]')) {
     const [k, v] = b.dataset.chip.split(':');
-    b.setAttribute('aria-pressed', Array.isArray(S[k]) ? S[k].map(String).includes(v) : S[k] === v);
+    const on = Array.isArray(S[k]) ? S[k].map(String).includes(v) : S[k] === v;
+    b.setAttribute('aria-pressed', on);
+    b.disabled = k !== 'durum' && !on && !left(k, v);
   }
+  // Masaüstü menüleri
+  const f = $('#dform'), on = { oda: S.oda.length, bolge: S.bolge.length, fiyat: S.min || S.max ? 1 : 0 };
+  fillInputs(f);
+  for (const b of $$('[data-menu]')) {
+    const k = b.dataset.menu, badge = $('.badge', b);
+    if (!badge) continue;
+    badge.hidden = !on[k];
+    badge.textContent = on[k];
+    b.classList.toggle('on', !!on[k]);
+  }
+  $('[data-menu=oda]').disabled = !odaFits(S.tur);
+  $('#dclear').hidden = !n;
+  $('#dsort').textContent = $('input[name=sira]:checked', f).parentElement.textContent;
 }
 function apply() {
   paintBar();
@@ -51,7 +83,12 @@ function commit() {
 let lastChip;
 function toggleChip(b) {
   const [k, v] = b.dataset.chip.split(':');
-  if (k === 'durum') { if (S.durum === v) return; S.durum = v; }
+  if (k === 'durum') {
+    if (S.durum === v) return;
+    S.durum = v;
+    // Yeni tarafta hiç ilanı olmayan tür seçili kalıp boş liste açmasın
+    S.tur = S.tur.filter(t => D.list.some(l => l.tur === t && (!v || l.durum === v)));
+  }
   else {
     const x = k === 'oda' ? +v : v;
     S[k] = S[k].includes(x) ? S[k].filter(y => y !== x) : [...S[k], x].sort();
@@ -66,25 +103,28 @@ function toggleChip(b) {
 /* ---------- Filtre ve sıralama panelleri ---------- */
 function fillForm() {
   const f = $('#fform');
-  for (const i of f.querySelectorAll('input[type=radio], input[type=checkbox]')) {
-    const v = S[i.name];
-    i.checked = Array.isArray(v) ? v.includes(i.name === 'oda' ? +i.value : i.value) : String(v) === i.value;
-  }
+  fillInputs(f);
   $('#f-oda').hidden = !odaFits(S.tur);
-  f.min.value = S.min ? num(S.min) : '';
-  f.max.value = S.max ? num(S.max) : '';
   const n = results().length;
   $('#fgo').textContent = n ? T.show.replace('{n}', num(n)) : T.none;
 }
+let typing;
+// Sayfadan ayrılınca yarım kalan fiyat uygulanmaz
+document.addEventListener('astro:before-preparation', () => clearTimeout(typing));
 function onFilter(e) {
-  const t = e.target, f = $('#fform');
+  const t = e.target, f = e.currentTarget, price = t.name === 'min' || t.name === 'max';
   const checked = name => $$(`input[name=${name}]:checked`, f).map(i => i.value);
-  if (t.name === 'min' || t.name === 'max') S[t.name] = Number(t.value.replace(/\D/g, '')) || 0;
+  if (price) for (const k of ['min', 'max']) S[k] = Number(f[k].value.replace(/\D/g, '')) || 0;
   else if (t.name === 'tur') { S.tur = checked('tur'); if (!odaFits(S.tur)) S.oda = []; }
   else if (t.name === 'oda') S.oda = checked('oda').map(Number);
   else if (t.name === 'bolge') S.bolge = checked('bolge');
   else S[t.name] = t.value;
-  fillForm();
+  if (f.id === 'fform') return fillForm();
+  // Masaüstünde seçim hemen uygulanır; fiyat, yazma bitince
+  clearTimeout(typing);
+  if (price) return void (typing = setTimeout(commit, 450));
+  if (t.name === 'sira') $('#p-sira').hidePopover();
+  commit();
 }
 
 /* ---------- Harita: fiyat iğneleri, kart şeridi ve aşağıdan çekilen liste ---------- */
@@ -126,7 +166,7 @@ function fitView() {
   const at = spots(list).filter(Boolean);
   if (!at.length) return;
   const box = L.latLngBounds(at).pad(0.05);
-  map.fitBounds(box, { paddingTopLeft: [40, 40], paddingBottomRight: [40, desktop() ? 40 : $('#mapview').clientHeight / 2], maxZoom: GROUP_UNTIL, animate: false });
+  map.fitBounds(box, { paddingTopLeft: [40, 40], paddingBottomRight: [40, desktop() ? 40 : ($('#drawer').offsetHeight + $('#dhead').offsetHeight + bar()) / 2 + 16], maxZoom: GROUP_UNTIL, animate: false });
   // Tek mahallelik bölgede fiyatlar görünsün
   if (S.bolge.length && map.getZoom() < GROUP_UNTIL && new Set(list.map(l => l.mahalle)).size === 1)
     map.setZoomAround(map.latLngToContainerPoint(box.getCenter()), GROUP_UNTIL, { animate: false });
@@ -148,7 +188,12 @@ function drawPins(list) {
     const bounds = L.latLngBounds(ids.map(id => pins[id].getLatLng()));
     groups[name] = L.marker(byId[ids[0]].ll, { icon: icon('group', `${num(ids.length)} ${T.n}`), title: name, riseOnHover: true }).on('click', () => {
       closeCard();
-      map.flyTo(bounds.getCenter(), Math.max(GROUP_UNTIL, Math.min(GROUP_UNTIL + 1, map.getBoundsZoom(bounds.pad(0.3)))));
+      // Telefonda haritanın üstünü filtre satırı, altını liste kapatır; iğneler görünen kısma sığar ve ortasına gelir
+      const box = map.getContainer().getBoundingClientRect();
+      const over = desktop() ? 0 : $('.mbar').getBoundingClientRect().bottom - box.top;
+      const under = desktop() ? 0 : box.bottom - $('#drawer').getBoundingClientRect().top;
+      const z = Math.max(GROUP_UNTIL, Math.min(GROUP_UNTIL + 1, map.getBoundsZoom(bounds.pad(0.3), false, L.point(0, over + under))));
+      map.flyTo(map.unproject(map.project(bounds.getCenter(), z).add([0, (under - over) / 2]), z), z);
     });
     groups[name].ids = ids;
   }
@@ -204,6 +249,9 @@ function closeCard() {
   return true;
 }
 
+// Ekranın görünen kısmının altında kalan pay (site.css, --bar); listenin alt boşluğuna eklidir
+const bar = () => parseFloat(getComputedStyle($('#drawer .dbody')).paddingBottom) - 24;
+
 // Aşağıdan çekilen liste: peek (yalnız başlık), half (yarım), full (tam ekran)
 function setDrawer(state) {
   const d = $('#drawer');
@@ -218,7 +266,7 @@ function drawer() {
   const stops = () => ({ full: 0, half: h / 2, peek: h });
   const start = () => {
     dragging = true; dy = 0;
-    h = d.offsetHeight - head.offsetHeight;
+    h = d.offsetHeight - head.offsetHeight - bar();
     base = stops()[d.dataset.state];
     d.style.transition = 'none';
   };
@@ -272,6 +320,17 @@ function drawer() {
   body.addEventListener('touchcancel', tend);
 }
 
+// Menü kendi düğmesinin altında açılır, sayfa kayınca da onunla gider
+function place(p) {
+  const r = $(`[popovertarget="${p.id}"]`).getBoundingClientRect(), end = (p.id === 'p-sira') !== (document.dir === 'rtl');
+  p.style.top = r.bottom + 8 + 'px';
+  p.style.left = end ? 'auto' : r.left + 'px';
+  p.style.right = end ? document.documentElement.clientWidth - r.right + 'px' : 'auto';
+}
+const follow = () => { const p = $('.pop:popover-open'); if (p) desktop() ? place(p) : p.hidePopover(); };
+addEventListener('scroll', follow, { passive: true });
+addEventListener('resize', follow);
+
 function load() {
   D = JSON.parse($('#data').textContent);
   byId = Object.fromEntries(D.list.map(l => [l.id, l]));
@@ -310,6 +369,11 @@ onPage(() => {
     for (const g of Object.values(groups)) g.getElement()?.firstChild.classList.toggle('hover', g.ids.includes(id));
   });
   $('#fform').addEventListener('input', onFilter);
+  const df = $('#dform');
+  df.addEventListener('input', onFilter);
+  df.addEventListener('submit', e => { e.preventDefault(); clearTimeout(typing); commit(); $('#p-fiyat').hidePopover(); });
+  df.addEventListener('focusout', () => setTimeout(() => { if (df.isConnected) fillInputs(df); }));
+  for (const p of $$('.pop')) p.addEventListener('beforetoggle', e => { if (e.newState === 'open') place(p); });
   let applied = false;
   $('#fform').addEventListener('submit', e => { e.preventDefault(); applied = true; closeSheet($('#filters')); });
   $('#filters').addEventListener('close', () => { if (applied) commit(); else S = readUrl(); applied = false; });

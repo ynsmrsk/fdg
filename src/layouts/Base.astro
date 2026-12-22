@@ -57,22 +57,21 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
       </div>
     </header>
     <main><slot /></main>
+    {footer && page !== 'home' && <div class="wrap sell-end"><Sell {lang} /></div>}
   </div>
   {footer && (
     <footer id="iletisim" class="foot">
       <div class="wrap">
         <p class="logo">{t.brand} <span>{t.brand2}</span></p>
-        <dl class="contact">
-          <dt>{t.phone}</dt><dd><a href={'tel:' + PHONE[0]} dir="ltr">{PHONE[1]}</a></dd>
-          <dt>WhatsApp</dt><dd><a href={WA[0]} dir="ltr">{WA[1]}</a></dd>
-          <dt>{t.address}</dt><dd>{ADDRESS}</dd>
-        </dl>
-        {page !== 'home' && <Sell {lang} />}
+        <a class="adr" href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784">{ADDRESS}</a>
+        <div class="foot-act">
+          <a class="btn dark" href={'tel:' + PHONE[0]} aria-label={`${t.call}: ${PHONE[1]}`}><bdi dir="ltr">{PHONE[1]}</bdi></a>
+          <a class="btn" href={WA[0]}>WhatsApp</a>
+        </div>
         <nav class="langs" aria-label={t.lang}>
           {Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'page' : undefined} data-astro-reload>{name}</a>)}
         </nav>
-        <p class="note">{t.note}</p>
-        <p class="note">© {new Date().getFullYear()} {t.brand} {t.brand2}</p>
+        <p class="note">{t.note}<br>© {new Date().getFullYear()} {t.brand} {t.brand2}</p>
       </div>
     </footer>
   )}
