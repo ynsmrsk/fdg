@@ -60,7 +60,7 @@ nav a:hover { background: var(--surface-soft); }
    üst kenarından küçülür, alt kenarı kaydırmadan hızlı yükselir (foot.js). Geçiş kaydırmayı yumuşak izler. */
 :root { --under: linear-gradient(var(--green-800), #46664a 55%, #6c8a52); }
 @media (prefers-color-scheme: dark) { :root { --under: linear-gradient(#0c140e, var(--green-900) 55%, var(--green-800)); } }
-html { background: var(--green-800); }
+html { background: var(--bg); }
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--under); }
 .page { position: relative; z-index: 1; transform-origin: 50% 0; }
 .page:has(~ .foot) { border-radius: 0 0 clamp(12px, 1.7vw, 24px) clamp(12px, 1.7vw, 24px); overflow: clip; }
