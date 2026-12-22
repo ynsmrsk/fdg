@@ -35,7 +35,7 @@ const ogImg = await getImage({ src: l.foto[0], width: 1200, format: 'jpg' });
 const badges = [l.kapandi ? t.closed[l.durum] : t[l.durum], !l.kapandi && l.eskiFiyat && t.down].filter(Boolean);
 const wa = `${WA[0]}?text=${encodeURIComponent(t.wa(x.title, l.id, url))}`;
 const jsonld = {
-  '@context': 'https://schema.org', '@type': 'Offer', url, price: l.fiyat, priceCurrency: 'TRY', availability: 'https://schema.org/InStock',
+  '@context': 'https://schema.org', '@type': 'Offer', url, price: l.fiyat, priceCurrency: 'TRY', availability: 'https://schema.org/' + (l.kapandi ? 'SoldOut' : 'InStock'),
   itemOffered: { '@type': 'Accommodation', name: x.title, floorSize: { '@type': 'QuantitativeValue', value: l.brut, unitCode: 'MTK' }, address: { '@type': 'PostalAddress', addressLocality: l.ilce, addressRegion: l.il, addressCountry: 'TR' } },
   seller: { '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', telephone: PHONE[0] }
 };
@@ -44,7 +44,7 @@ const jsonld = {
   <div class="d-bar wrap">
     <a class="btn ghost" href={href(lang, { durum: l.durum })} data-back><Icon name="back" class="flip" />{t.listings}</a>
     <div>
-      <button class="btn ghost" type="button" data-fav={l.id} aria-pressed="false"><Icon name="heart" />{t.save}</button>
+      <button class="btn ghost" type="button" data-fav={l.id} aria-pressed="false"><Icon name="heart" /><span data-saved={t.saved}>{t.save}</span></button>
       <button class="btn ghost" type="button" data-share><Icon name="share" />{t.share}</button>
     </div>
   </div>

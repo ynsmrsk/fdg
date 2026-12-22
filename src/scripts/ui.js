@@ -31,6 +31,7 @@ export const favs = new Set(store('fdg-fav') || []);
 export const onFavs = new Set();
 function syncFavs() {
   $$('[data-fav]').forEach(b => b.setAttribute('aria-pressed', favs.has(b.dataset.fav)));
+  $$('[data-saved]').forEach(s => { s.dataset.save ??= s.textContent; s.textContent = favs.has(s.closest('[data-fav]').dataset.fav) ? s.dataset.saved : s.dataset.save; });
   $$('.favn').forEach(b => { b.hidden = !favs.size; b.textContent = favs.size; });
   onFavs.forEach(fn => fn());
 }
@@ -199,7 +200,9 @@ document.addEventListener('astro:after-swap', () => {
 });
 
 /* ---------- Tıklamalar ---------- */
-let inSite = false;
+let fromList = false;
+// Geri düğmesi yalnız bir önceki sayfa liste ise geri gider; ana sayfadan gelindiyse listeyi açar
+document.addEventListener('astro:before-preparation', e => { fromList = e.navigationType === 'push' && document.body.dataset.page === 'liste'; });
 document.addEventListener('click', e => {
   const on = s => e.target.closest(s);
   let el;
@@ -216,9 +219,13 @@ document.addEventListener('click', e => {
   if ((el = on('[data-go]'))) return navigate(el.dataset.go, { sourceElement: el });
   if ((el = on('[data-close]'))) return closeSheet(el.closest('dialog'));
   if (on('[data-share]')) return share();
-  // Siteden gelindiyse geri, değilse listeye
-  if (on('[data-back]') && inSite) { e.preventDefault(); history.back(); }
 });
+// Astro bağlantıyı açmadan önce yakalanır; yoksa liste filtresiz açılır
+document.addEventListener('click', e => {
+  if (!fromList || e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest?.('[data-back]')) return;
+  e.preventDefault();
+  history.back();
+}, { capture: true });
 // Panelin dışına basınca kapanır
 document.addEventListener('pointerdown', e => {
   const d = e.target;
@@ -233,11 +240,8 @@ async function share() {
   try { await navigator.clipboard.writeText(url); toast(T.copied); } catch { toast(T.noShare); }
 }
 
-let first = true;
 onPage(() => {
   T = JSON.parse($('#t').textContent);
-  inSite = !first;
-  first = false;
   syncFavs();
   $$('.shots').forEach(s => s.dispatchEvent(new Event('scroll')));
   $$('[data-new]').forEach(t => { t.hidden = (Date.now() - new Date(t.dataset.new + 'T00:00')) / 864e5 > 3; });

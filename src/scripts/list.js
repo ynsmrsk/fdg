@@ -10,23 +10,24 @@ function readUrl() {
   const q = new URLSearchParams(location.search), list = s => s ? s.split(',') : [];
   const [durum, tur] = $('#map').dataset.list.split('/');
   return {
-    durum, tur: tur ? [tur] : list(q.get('tur')), bolge: q.get('bolge') || '', oda: list(q.get('oda')).map(Number),
+    durum, tur: tur ? [tur] : list(q.get('tur')), bolge: list(q.get('bolge')), oda: list(q.get('oda')).map(Number),
     min: +q.get('min') || 0, max: +q.get('max') || 0, sira: SORT[q.get('sira')] ? q.get('sira') : 'yeni'
   };
 }
 function toUrl(s) {
   const one = s.tur.length === 1 && D.paths[s.durum + '/' + s.tur[0]];
-  const q = new URLSearchParams(Object.entries({ tur: one ? '' : s.tur.join(','), bolge: s.bolge, oda: s.oda.join(','), min: s.min || '', max: s.max || '', sira: s.sira === 'yeni' ? '' : s.sira }).filter(e => e[1]));
+  const q = new URLSearchParams(Object.entries({ tur: one ? '' : s.tur.join(','), bolge: s.bolge.join(','), oda: s.oda.join(','), min: s.min || '', max: s.max || '', sira: s.sira === 'yeni' ? '' : s.sira }).filter(e => e[1]));
   return (one || D.paths[s.durum + '/']) + (q.size ? '?' + q.toString().replace(/%2C/g, ',') : '');
 }
-const matches = (l, s = S) => (!s.durum || l.durum === s.durum) && (!s.tur.length || s.tur.includes(l.tur)) && (!s.bolge || l.bolge === s.bolge)
+const swapped = s => s.min && s.max && s.min > s.max ? { ...s, min: s.max, max: s.min } : s;
+const matches = (l, s = S) => (!s.durum || l.durum === s.durum) && (!s.tur.length || s.tur.includes(l.tur)) && (!s.bolge.length || s.bolge.includes(l.bolge))
   && (!s.oda.length || s.oda.some(o => o === 4 ? l.oda >= 4 : l.oda === o)) && (!s.min || l.fiyat >= s.min) && (!s.max || l.fiyat <= s.max);
-const results = (s = S) => D.list.filter(l => matches(l, s)).sort(SORT[s.sira]);
+const results = (s = S) => D.list.filter(l => matches(l, swapped(s))).sort(SORT[s.sira]);
 const odaFits = tur => !tur.length || tur.some(t => t === 'daire' || t === 'villa');
 
 // Sayfadaki kartlar seçimlere göre gizlenir ve sıralanır; harita da onlara uyar
-function apply() {
-  const n = (S.durum ? 1 : 0) + (S.bolge ? 1 : 0) + S.tur.length + S.oda.length + (S.min || S.max ? 1 : 0);
+function paintBar() {
+  const n = S.bolge.length + S.tur.length + S.oda.length + (S.min || S.max ? 1 : 0);
   $('#fnum').hidden = !n;
   $('#fnum').textContent = n;
   $('#fbtn').classList.toggle('on', n > 0);
@@ -35,6 +36,9 @@ function apply() {
     const [k, v] = b.dataset.chip.split(':');
     b.setAttribute('aria-pressed', Array.isArray(S[k]) ? S[k].map(String).includes(v) : S[k] === v);
   }
+}
+function apply() {
+  paintBar();
   const list = results(), grid = $('#mlist');
   const cards = Object.fromEntries($$('.card', grid).map(c => [c.dataset.id, c]));
   for (const c of Object.values(cards)) c.hidden = true;
@@ -45,18 +49,22 @@ function apply() {
   if (map) { drawPins(list); if (fitted !== fitKey()) fitView(); }
 }
 // Değişiklik aynı sayfadaysa adres yerinde güncellenir, değilse o sayfaya gidilir
+let want;
+// Başka bir bağlantıya gidilirse bekleyen seçim unutulur
+document.addEventListener('astro:before-preparation', e => { if (e.to.pathname + e.to.search !== want) want = null; });
 function commit() {
+  S = swapped(S);
   const url = toUrl(S), path = url.split('?')[0];
-  if (path !== location.pathname) return navigate(url);
+  if (want || path !== location.pathname) { want = url; paintBar(); return navigate(url); }
   if (url !== location.pathname + location.search) history.replaceState(history.state, '', url);
   apply();
 }
 
-// Hızlı filtre: dokununca açılır ya da kapanır. Sayfa değişirse satırın yeri ve odak korunur
+// Hızlı filtre: dokununca açılır ya da kapanır; satılık/kiralıktan biri hep seçili kalır. Sayfa değişirse satırın yeri ve odak korunur
 let lastChip;
 function toggleChip(b) {
   const [k, v] = b.dataset.chip.split(':');
-  if (k === 'durum') S.durum = S.durum === v ? '' : v;
+  if (k === 'durum') { if (S.durum === v) return; S.durum = v; }
   else {
     const x = k === 'oda' ? +v : v;
     S[k] = S[k].includes(x) ? S[k].filter(y => y !== x) : [...S[k], x].sort();
@@ -87,6 +95,7 @@ function onFilter(e) {
   if (t.name === 'min' || t.name === 'max') S[t.name] = Number(t.value.replace(/\D/g, '')) || 0;
   else if (t.name === 'tur') { S.tur = checked('tur'); if (!odaFits(S.tur)) S.oda = []; }
   else if (t.name === 'oda') S.oda = checked('oda').map(Number);
+  else if (t.name === 'bolge') S.bolge = checked('bolge');
   else S[t.name] = t.value;
   fillForm();
 }
@@ -126,13 +135,13 @@ const fitKey = () => toUrl({ ...S, sira: 'yeni' });
 function fitView() {
   fitted = fitKey();
   const all = results(), near = all.filter(l => l.bolge && l.bolge !== 'yalova' && l.bolge !== 'basiskele');
-  const list = !S.bolge && near.length ? near : all;
+  const list = !S.bolge.length && near.length ? near : all;
   const at = spots(list).filter(Boolean);
   if (!at.length) return;
   const box = L.latLngBounds(at).pad(0.05);
   map.fitBounds(box, { paddingTopLeft: [40, 40], paddingBottomRight: [40, desktop() ? 40 : $('#mapview').clientHeight / 2], maxZoom: GROUP_UNTIL, animate: false });
   // Tek mahallelik bölgede fiyatlar görünsün
-  if (S.bolge && map.getZoom() < GROUP_UNTIL && new Set(list.map(l => l.mahalle)).size === 1)
+  if (S.bolge.length && map.getZoom() < GROUP_UNTIL && new Set(list.map(l => l.mahalle)).size === 1)
     map.setZoomAround(map.latLngToContainerPoint(box.getCenter()), GROUP_UNTIL, { animate: false });
 }
 // Uzaktan bakınca aynı mahalledeki ilanlar tek iğnede toplanır, yakınlaşınca fiyatlar görünür
@@ -280,7 +289,10 @@ onPage(() => {
   if (!$('#map')) return;
   D = JSON.parse($('#data').textContent);
   byId = Object.fromEntries(D.list.map(l => [l.id, l]));
-  S = readUrl();
+  // Sayfa açılırken yeni bir seçim yapıldıysa ona gidilir
+  const next = want && want !== location.pathname + location.search ? want : null;
+  want = null;
+  if (next) { paintBar(); navigate(next); } else S = readUrl();
   drawer();
   // Kartlar kaydırılıp durunca ortadaki ilanın iğnesi seçilir
   let wait;
@@ -299,8 +311,9 @@ onPage(() => {
     for (const g of Object.values(groups)) g.getElement()?.firstChild.classList.toggle('hover', g.ids.includes(id));
   });
   $('#fform').addEventListener('input', onFilter);
-  $('#fform').addEventListener('submit', e => e.preventDefault());
-  $('#filters').addEventListener('close', commit);
+  let applied = false;
+  $('#fform').addEventListener('submit', e => { e.preventDefault(); applied = true; closeSheet($('#filters')); });
+  $('#filters').addEventListener('close', () => { if (applied) commit(); else S = readUrl(); applied = false; });
   // Sıralama dokununca uygulanır ve panel kapanır
   $('#sform').addEventListener('change', e => { S.sira = e.target.value; closeSheet($('#sorts')); commit(); });
   if (lastChip) {
@@ -320,7 +333,7 @@ document.addEventListener('click', e => {
   if (on('#fbtn')) { fillForm(); return openSheet($('#filters')); }
   if (on('#sbtn')) { $$('#sform input').forEach(i => { i.checked = i.value === S.sira; }); return openSheet($('#sorts')); }
   if (on('[data-reset]')) {
-    Object.assign(S, { durum: '', bolge: '', tur: [], oda: [], min: 0, max: 0 });
+    Object.assign(S, { bolge: [], tur: [], oda: [], min: 0, max: 0 });
     return $('#filters').open ? fillForm() : commit();
   }
 });

@@ -9,7 +9,7 @@ const low = s => s.toLocaleLowerCase(lang);
   <div><h2>{t.sell}</h2><p>{t.sellText}</p></div>
   <form class="sf" action={WA[0]} data-msg={f.msg('{k}', '{d}', '{w}', '{p}')}>
     <div class="row">
-      <select name="d" aria-label={f.what}>{f.deal.map(d => <option value={low(d)}>{d}</option>)}</select>
+      <select name="d" aria-label={f.deal.join(' / ')}>{f.deal.map(d => <option value={low(d)}>{d}</option>)}</select>
       <select name="k" aria-label={f.what}>{f.kinds.map(k => <option value={low(k)}>{k}</option>)}</select>
     </div>
     <input name="w" required placeholder={f.where} aria-label={f.where} autocomplete="address-level2">

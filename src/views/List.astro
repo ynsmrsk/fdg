@@ -20,8 +20,9 @@ const groups = [
   ['o-tur', Object.keys(TURLER).map(k => opt('checkbox', 'tur', k, t.tur[k]))]
 ];
 // Panele girmeden dokunulan hızlı filtreler; yalnız ilanı olanlar
+// Satılık ve kiralıktan yalnız biri seçilir; ikisi tek çerçevede durur
+const deals = ['satilik', 'kiralik'].map(d => ['durum:' + d, t[d], page.durum === d]);
 const chips = [
-  ...['satilik', 'kiralik'].map(d => ['durum:' + d, t[d], page.durum === d]),
   ...Object.keys(TURLER).filter(k => data.some(l => l.tur === k)).map(k => ['tur:' + k, t.tur[k], page.tur === k]),
   ...[2, 3].filter(o => data.some(l => l.oda === o)).map(o => ['oda:' + o, o + '+1', false])
 ];
@@ -30,9 +31,12 @@ const chips = [
   <link slot="head" rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <section id="map" data-drawer="half" aria-label={t.mapLabel} data-list={(page.durum || '') + '/' + (page.tur || '')}>
     <div class="mbar" role="group" aria-label={t.filter}>
-      <button type="button" id="fbtn" aria-haspopup="dialog"><Icon name="filter" />{t.filter}<b class="badge" id="fnum" hidden></b></button>
+      <button type="button" id="fbtn" aria-haspopup="dialog" aria-label={t.filter}><Icon name="filter" /><span class="hide-s">{t.filter}</span><b class="badge" id="fnum" hidden></b></button>
       <button type="button" id="sbtn" aria-haspopup="dialog" aria-label={t.sort}><Icon name="sort" /><span class="hide-s">{t.sort}</span></button>
       <span class="sep" aria-hidden="true"></span>
+      <div class="seg" role="group" aria-label={`${t.satilik} / ${t.kiralik}`}>
+        {deals.map(([key, text, on]) => <button type="button" data-chip={key} aria-pressed={String(on)}>{text}</button>)}
+      </div>
       {chips.map(([key, text, on]) => <button type="button" data-chip={key} aria-pressed={String(on)}><bdi>{text}</bdi></button>)}
     </div>
     <div class="mapview" id="mapview" transition:persist></div>
@@ -53,11 +57,10 @@ const chips = [
     <div class="shead"><h2 id="f-h">{t.filter}</h2><button class="close" type="button" data-close aria-label={t.close}>×</button></div>
     <form class="scroll-y" id="fform" tabindex="-1" autofocus>
       <fieldset><legend>{t.category}</legend>
-        {groups.map(([id, opts]) => <div class="opts" id={id}>{opts.map(o => <label><input type={o.type} name={o.name} value={o.value}>{o.text}</label>)}</div>)}
+        {groups.map(([id, opts]) => <div class:list={["opts", { one: id === "o-durum" }]} id={id}>{opts.map(o => <label><input type={o.type} name={o.name} value={o.value}>{o.text}</label>)}</div>)}
       </fieldset>
       <fieldset><legend>{t.area}</legend><div class="opts">
-        <label><input type="radio" name="bolge" value="">{t.all}</label>
-        {bolgeler.map(b => <label><input type="radio" name="bolge" value={b[0]}>{bolgeName(lang, b)}</label>)}
+        {bolgeler.map(b => <label><input type="checkbox" name="bolge" value={b[0]}>{bolgeName(lang, b)}</label>)}
       </div></fieldset>
       <fieldset><legend>{t.price}</legend>
         <div class="range">
@@ -72,7 +75,7 @@ const chips = [
     </form>
     <div class="actions sticky">
       <button class="btn" type="button" data-reset>{t.clear}</button>
-      <button class="btn dark grow" type="button" id="fgo" data-close></button>
+      <button class="btn dark grow" type="submit" form="fform" id="fgo"></button>
     </div>
   </dialog>
 
