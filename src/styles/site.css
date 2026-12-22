@@ -385,7 +385,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 .mfloat { position: absolute; inset: auto 0 calc(64px + var(--bar)); z-index: 1001; animation: rise .2s ease-out; }
 @keyframes rise { from { opacity: 0; translate: 0 12px; } }
 blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scroll-padding-inline: 24px; scroll-snap-type: x mandatory; }
-.mslide { position: relative; flex: 0 0 min(calc(100% - 48px), 360px); scroll-snap-align: center; border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: 0 6px 24px rgb(0 0 0 / .4); }
+.mslide { position: relative; flex: 0 0 min(calc(100% - 48px), 360px); scroll-snap-align: center; border-radius: var(--radius); overflow: hidden; background: var(--green-800); color: var(--cream); --text-muted: #b9c8b6; box-shadow: 0 6px 24px rgb(0 0 0 / .4); }
 .mslide .ph { aspect-ratio: 16 / 9; border-radius: 0; }
 .mslide .meta { padding: 8px 14px 12px; font-size: 14px; }
 .mslide .price { font-size: 17px; }

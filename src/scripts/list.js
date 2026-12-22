@@ -171,6 +171,21 @@ function fitView() {
   if (S.bolge.length && map.getZoom() < GROUP_UNTIL && new Set(list.map(l => l.mahalle)).size === 1)
     map.setZoomAround(map.latLngToContainerPoint(box.getCenter()), GROUP_UNTIL, { animate: false });
 }
+// Haritanın üstünü filtre satırı, altını açık kart ya da telefonda liste kapatır; iğneler arada görünen kısmın ortasına gelir
+function covered() {
+  const box = map.getContainer().getBoundingClientRect(), card = $('#mfloat');
+  const low = !card.hidden ? card : desktop() ? null : $('#drawer');
+  return { over: Math.max(0, $('.mbar').getBoundingClientRect().bottom - box.top), under: low ? Math.max(0, box.bottom - low.getBoundingClientRect().top) : 0 };
+}
+function centre(at, z = map.getZoom()) {
+  const { over, under } = covered();
+  return map.unproject(map.project(at, z).add([0, (under - over) / 2]), z);
+}
+function show(m) {
+  const to = centre(m.getLatLng()), far = map.project(to).distanceTo(map.project(map.getCenter()));
+  // Çok uzaktaki ilana kayarak değil doğrudan gidilir
+  map.panTo(to, { animate: smooth() === 'smooth' && far < 1500, duration: .4 });
+}
 // Uzaktan bakınca aynı mahalledeki ilanlar tek iğnede toplanır, yakınlaşınca fiyatlar görünür
 function drawPins(list) {
   for (const m of [...Object.values(pins), ...Object.values(groups)]) m.remove();
@@ -188,12 +203,9 @@ function drawPins(list) {
     const bounds = L.latLngBounds(ids.map(id => pins[id].getLatLng()));
     groups[name] = L.marker(byId[ids[0]].ll, { icon: icon('group', `${num(ids.length)} ${T.n}`), title: name, riseOnHover: true }).on('click', () => {
       closeCard();
-      // Telefonda haritanın üstünü filtre satırı, altını liste kapatır; iğneler görünen kısma sığar ve ortasına gelir
-      const box = map.getContainer().getBoundingClientRect();
-      const over = desktop() ? 0 : $('.mbar').getBoundingClientRect().bottom - box.top;
-      const under = desktop() ? 0 : box.bottom - $('#drawer').getBoundingClientRect().top;
+      const { over, under } = covered();
       const z = Math.max(GROUP_UNTIL, Math.min(GROUP_UNTIL + 1, map.getBoundsZoom(bounds.pad(0.3), false, L.point(0, over + under))));
-      map.flyTo(map.unproject(map.project(bounds.getCenter(), z).add([0, (under - over) / 2]), z), z);
+      map.flyTo(centre(bounds.getCenter(), z), z);
     });
     groups[name].ids = ids;
   }
@@ -222,10 +234,7 @@ function mark(id) {
 function pick(id, fromPin) {
   picked = id;
   const m = mark(id);
-  if (!fromPin) {
-    if (m && !map.getBounds().pad(-0.15).contains(m.getLatLng())) map.panTo(m.getLatLng());
-    return;
-  }
+  if (!fromPin) return void (m && show(m));
   const rail = $('#mrail');
   if (!rail.children.length) rail.replaceChildren(...$$('#mlist .card:not([hidden])').map(c => {
     const s = Object.assign(document.createElement('div'), { className: 'mslide' });
@@ -236,6 +245,9 @@ function pick(id, fromPin) {
   $('#mfloat').hidden = false;
   const c = $(`.mslide[data-id="${id}"]`, rail);
   rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: 'instant' });
+  // Dokunulan iğne açılan kartın altında kalıyorsa yukarı alınır
+  const y = m && map.latLngToContainerPoint(m.getLatLng()).y, { over, under } = covered();
+  if (m && (y < over + 40 || y > map.getSize().y - under - 8)) show(m);
   if (!desktop()) setDrawer('peek');
   else $(`#mlist [data-id="${id}"]`)?.scrollIntoView({ block: 'nearest', behavior: smooth() });
 }
