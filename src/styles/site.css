@@ -122,6 +122,10 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 @media (hover: hover) and (pointer: fine) { .card .shots { cursor: grab; } }
 .tag { position: absolute; inset-inline-start: 10px; top: 10px; padding: 3px 9px; border-radius: 999px; background: var(--green-900); color: var(--yellow); font-size: 13px; font-weight: 500; }
 .tag.down { background: var(--accent); color: var(--on-accent); }
+.tag.closed { background: #fff; color: var(--green-950); }
+.sf { display: grid; gap: 8px; width: 100%; max-width: 420px; }
+.sf :is(select, input) { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; }
+.sf .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .fav { position: absolute; inset-inline-end: 8px; top: 8px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; display: grid; place-items: center; }
 .fav[aria-pressed=true] .i { fill: #e0484f; stroke: #e0484f; }
 .meta { display: grid; gap: 1px; padding: 10px 2px 0; }

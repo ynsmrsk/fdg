@@ -248,3 +248,12 @@ onPage(() => {
   });
 });
 document.addEventListener('astro:page-load', () => requestAnimationFrame(() => $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; })));
+
+// Mülk sahibi formu: alanlardan mesajı yazıp WhatsApp'ı açar
+document.addEventListener('submit', e => {
+  const f = e.target.closest('form.sf');
+  if (!f) return;
+  e.preventDefault();
+  const d = new FormData(f), text = f.dataset.msg.replace(/\{(\w)\}/g, (_, k) => String(d.get(k)).trim());
+  location.href = `${f.action}?text=${encodeURIComponent(text)}`;
+});

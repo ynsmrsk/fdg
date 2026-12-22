@@ -1,10 +1,19 @@
 ---
 import { UI, WA } from '../i18n.js';
-// Mülk sahiplerine: ilan verebileceklerini söyleyen tek satır ve WhatsApp
+// Mülk sahiplerine kısa form: ne, nerede, telefon. Gönderince mesaj hazır yazılmış WhatsApp açılır; sunucu yok.
 const { lang } = Astro.props;
-const t = UI[lang];
+const t = UI[lang], f = t.sf;
+const low = s => s.toLocaleLowerCase(lang);
 ---
 <aside class="sell">
   <div><h2>{t.sell}</h2><p>{t.sellText}</p></div>
-  <a class="btn dark" href={`${WA[0]}?text=${encodeURIComponent(t.sellWa)}`}>WhatsApp</a>
+  <form class="sf" action={WA[0]} data-msg={f.msg('{k}', '{d}', '{w}', '{p}')}>
+    <div class="row">
+      <select name="d" aria-label={f.what}>{f.deal.map(d => <option value={low(d)}>{d}</option>)}</select>
+      <select name="k" aria-label={f.what}>{f.kinds.map(k => <option value={low(k)}>{k}</option>)}</select>
+    </div>
+    <input name="w" required placeholder={f.where} aria-label={f.where} autocomplete="address-level2">
+    <input name="p" type="tel" required placeholder={f.phone} aria-label={f.phone} autocomplete="tel" inputmode="tel" dir="ltr">
+    <button class="btn dark">{f.send}</button>
+  </form>
 </aside>

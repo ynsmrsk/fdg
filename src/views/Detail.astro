@@ -20,8 +20,10 @@ const value = k => {
 };
 const rows = FIELDS.map(f => [f[col], value(f[0])]).filter(r => r[1] != null);
 const m2 = l.durum === 'satilik' && l.brut ? Math.round(l.fiyat / l.brut) : null;
-const gap = y => Math.abs(Math.log(y.fiyat / l.fiyat));
-const similar = all.filter(y => y.id !== l.id && y.durum === l.durum && y.tur === l.tur).sort((a, b) => gap(a) - gap(b)).slice(0, 6);
+// Benzer: aynı satılık/kiralık, önce aynı tür, sonra en yakın mahalle, sonra en yakın fiyat. Üç ilan.
+const near = (a, b = MAHALLE[l.mahalle]) => a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 1;
+const score = y => (y.tur === l.tur ? 0 : 10) + near(MAHALLE[y.mahalle]) * 20 + Math.abs(Math.log(y.fiyat / l.fiyat)) + (y.kapandi ? 5 : 0);
+const similar = all.filter(y => y.id !== l.id && y.durum === l.durum).sort((a, b) => score(a) - score(b)).slice(0, 3);
 const at = MAHALLE[l.mahalle];
 const url = new URL(href(lang, l), Astro.site).href;
 const photos = await Promise.all(l.foto.map(async (f, i) => {
@@ -30,7 +32,7 @@ const photos = await Promise.all(l.foto.map(async (f, i) => {
 }));
 const gt = { open: t.photo, all: t.photos(N), photos: t.photosLabel, close: t.close, prev: t.prev, next: t.next, carousel: t.carousel, slide: t.photo };
 const ogImg = await getImage({ src: l.foto[0], width: 1200, format: 'jpg' });
-const badges = [t[l.durum], l.eskiFiyat && t.down].filter(Boolean);
+const badges = [l.kapandi ? t.closed[l.durum] : t[l.durum], !l.kapandi && l.eskiFiyat && t.down].filter(Boolean);
 const wa = `${WA[0]}?text=${encodeURIComponent(t.wa(x.title, l.id, url))}`;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Offer', url, price: l.fiyat, priceCurrency: 'TRY', availability: 'https://schema.org/InStock',
