@@ -57,7 +57,7 @@ const jsonld = {
       <button class="step prev" type="button" data-step="-1" aria-label={t.prev} hidden><Icon name="back" /></button>
       <button class="step next" type="button" data-step="1" aria-label={t.next}><Icon name="chevron" /></button>
     </>}
-    {at && <a class="street" href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}`} target="_blank" rel="noopener" title={`${l.mahalle} ${t.streetTip}`}>{t.street}</a>}
+    {at && <a class="fav street" href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}`} target="_blank" rel="noopener" aria-label={t.street} title={`${t.street}: ${l.mahalle} ${t.streetTip}`}><Icon name="street" /><span>{t.street}</span></a>}
   </div>
   <div class="d wrap">
     <aside class="d-side">
