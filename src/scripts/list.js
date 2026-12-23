@@ -230,7 +230,7 @@ function layout() {
       const { over, under } = covered(), bounds = L.latLngBounds(ids.map(id => pins[id].getLatLng()));
       const fit = map.getBoundsZoom(bounds.pad(0.3), false, L.point(0, over + under));
       const z = clamp(fit, names.length > 1 ? map.getZoom() + 1 : GROUP_UNTIL, GROUP_UNTIL + 1);
-      map.flyTo(centre(bounds.getCenter(), z), z);
+      map.flyTo(centre(bounds.getCenter(), z), z, { animate: smooth() === 'smooth', duration: .5 }); // süre verilmezse Leaflet uzaklığa göre 1-3 saniye seçer
     });
     g.ids = ids;
     g.addTo(map);
@@ -343,7 +343,7 @@ function fold(on) {
     const [x, y] = box($('.mnu summary'));
     for (const el of bar.children) {
       const [a, b] = box(el);
-      el.style.setProperty('--dx', x - rtl() * 50 - a + 'px');
+      el.style.setProperty('--dx', x - rtl() * 46 - a + 'px');
       el.style.setProperty('--dy', y - b + 'px');
     }
   }
