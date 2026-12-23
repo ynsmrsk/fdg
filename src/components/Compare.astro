@@ -26,7 +26,7 @@ const name = l => `${l.oda || val(lang, l.tur)} · ${l.mahalle}`;
     <p class="cmp-note" id="c-n">{t.cmpPick}</p>
     <div class="picks" role="group" aria-labelledby="c-n">{all.map((l, i) => <button class="pick" type="button" data-pick={l.id} data-deal={l.durum} aria-pressed="false"><img src={imgs[i].src} alt="" loading="lazy"><span>{name(l)}</span></button>)}</div>
     <div class="scroll-x" hidden><div class="cmp" role="table" aria-labelledby="c-h">
-      <div class="tr" role="row" data-more={t.cmpMore}><span class="rh" role="cell"></span>{all.map((l, i) => <div class="ch" role="columnheader" data-fid={l.id}><a href={href(lang, l)}><img src={imgs[i].src} alt="" loading="lazy"><b>{name(l)}</b><span class="go">{t.openIt}<Icon name="chevron" class="flip" /></span></a></div>)}</div>
+      <div class="tr" role="row" data-more={t.cmpMore}><span class="rh" role="cell"></span>{all.map((l, i) => <div class="ch" role="columnheader" data-fid={l.id}><a href={href(lang, l)}><img src={imgs[i].src} alt="" loading="lazy"><b>{name(l)}</b></a></div>)}</div>
       {rows.map(([label, show, num, best]) => <div class="tr" role="row" data-best={best}><span class="rh" role="rowheader">{label}</span>{all.map(l => <span role="cell" data-fid={l.id} data-v={num?.(l)} data-kind={l.durum + l.tur}>{show(l)}</span>)}</div>)}
     </div></div>
   </div>
