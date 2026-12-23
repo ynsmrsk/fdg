@@ -3,9 +3,12 @@ import * as Lightbox from '@ramka/react/lightbox';
 // İlan fotoğrafları ve tam ekran görüntüleyici (Ramka). Sayfanın geri kalanı React'sız.
 const Arrow = ({ d }) => <svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 
+// Sayfadaki galeri tam ekranda bakılan fotoğrafı izler; kapanınca fotoğraf ekranın dışına uçmaz
+const FOLLOW = ['onChange', 'onOpenComplete', 'onClose'].map(type => ({ type, behavior: 'instant', inline: 'center' }));
+
 export default function Gallery({ photos, dir, t }) {
   return (
-    <Lightbox.Root dir={dir}>
+    <Lightbox.Root dir={dir} scrollTriggerIntoView={FOLLOW}>
       <blossom-carousel class="shots" suppressHydrationWarning>
         {photos.map((p, i) => (
           <Lightbox.Trigger key={i} itemId={String(i)} className="shot" aria-label={`${t.open} ${i + 1}`}>
@@ -15,9 +18,10 @@ export default function Gallery({ photos, dir, t }) {
         ))}
       </blossom-carousel>
       {photos.length > 1 && (
-        <Lightbox.Trigger itemId="0" className="btn all">
+        // Trigger değil: ilk fotoğrafın iki açanı olunca kapanış, telefonda gizli olan bu düğmeye gidiyordu
+        <button type="button" className="btn all" aria-haspopup="dialog" onClick={e => e.currentTarget.closest('.gal').querySelector('.shot').click()}>
           <svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg>{t.all}
-        </Lightbox.Trigger>
+        </button>
       )}
       <Lightbox.Portal>
         <Lightbox.Backdrop className="lb-bg" />
