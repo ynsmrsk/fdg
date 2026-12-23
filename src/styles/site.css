@@ -123,19 +123,26 @@ nav a:hover { background: var(--surface-soft); }
   /* Seçili sekmenin zemini sayfa değişince yeni sekmeye yaylanarak kayar */
   .tabs > [aria-current] { color: var(--link); font-weight: 600; }
   .tabs > [aria-current]::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--text) 9%, transparent); view-transition-name: tab-on; }
-  .slim .tabs { scale: .88; }
+  .slim .tabs:not(:has([open])) { scale: .88; }
   .page ~ .foot { padding-bottom: calc(40px + var(--tab) + env(safe-area-inset-bottom)); }
 }
 ::view-transition-group(tab-on) { animation-duration: .5s; animation-timing-function: var(--spring); }
-#p-contact { position: fixed; inset: auto auto calc(84px + env(safe-area-inset-bottom)) 50%; translate: -50% 0; width: min(100% - 28px, 372px); margin: 0; padding: 8px; border: 0; border-radius: 28px; background: color-mix(in srgb, var(--surface) 90%, transparent); color: var(--text); backdrop-filter: var(--glass-blur); box-shadow: 0 12px 40px rgb(0 0 0 / .25), inset 0 0 0 1px var(--glass-line); transform-origin: 85% 100%; }
+/* Menü tarayıcının üst katmanında (popover) değil sayfanın içindedir: üst katman açılınca Safari alttaki çubuğunu düz renge boyar */
+.tabs > .tel { display: block; position: static; padding: 0; }
+.tabs > .tel:active { scale: none; }
+.tel summary { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 50px; border-radius: 999px; list-style: none; cursor: pointer; }
+.tel summary::-webkit-details-marker { display: none; }
+.tel[open] summary { background: color-mix(in srgb, var(--text) 9%, transparent); }
+#p-contact { position: absolute; inset: auto 0 calc(100% + 10px); padding: 8px; border-radius: 28px; font-size: 16px; line-height: 1.5; white-space: normal; transform-origin: 85% 100%; }
+#p-contact::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: var(--glass-blur); box-shadow: 0 12px 40px rgb(0 0 0 / .25), inset 0 0 0 1px var(--glass-line); }
 [dir=rtl] #p-contact { transform-origin: 15% 100%; }
-#p-contact:popover-open { animation: bloom .5s var(--spring); }
+.tel[open] > div { animation: bloom .5s var(--spring); }
 #p-contact a { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 6px 14px; border-radius: 20px; font-weight: 600; }
 #p-contact a:is(:hover, :active) { background: var(--surface-soft); }
 #p-contact small { display: block; font-size: 13px; font-weight: 400; line-height: 1.35; color: var(--text-muted); }
 @supports not (backdrop-filter: blur(1px)) { :root { --glass: var(--surface); } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root { --glass: var(--surface); --glass-line: var(--line); } }
-@media (prefers-reduced-motion: reduce) { .top *, .mbar button, .bottom-actions .btn { transition: none !important; } .slim :is(.top .row > *, .tabs) { scale: none !important; } #p-contact:popover-open { animation: none; } .tabs, .tabs * { transition: none !important; } .lang[open] > div { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .top *, .mbar button, .bottom-actions .btn { transition: none !important; } .slim :is(.top .row > *, .tabs) { scale: none !important; } .tel[open] > div { animation: none; } .tabs, .tabs * { transition: none !important; } .lang[open] > div { animation: none; } }
 .badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; display: inline-grid; place-items: center; }
 /* Sayı simgenin köşesinde durur; belirince yanındakileri itmez */
 .ic { position: relative; display: inline-flex; }

@@ -229,10 +229,10 @@ document.addEventListener('click', e => {
 document.addEventListener('click', e => {
   const a = e.target.closest?.('[data-lang]');
   if (a) a.search = location.search;
-  $$('.lang[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+  $$('.lang[open], .tel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
 }, { capture: true });
 document.addEventListener('keydown', e => {
-  const d = e.key === 'Escape' && $('.lang[open]');
+  const d = e.key === 'Escape' && $('.lang[open], .tel[open]');
   if (d) { d.open = false; $('summary', d).focus(); }
 });
 // Panelin dışına basınca kapanır

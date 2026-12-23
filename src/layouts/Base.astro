@@ -82,13 +82,15 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
       {[['home', 'home', t.home, page === 'home'], [{}, 'search', t.listings, typeof page === 'object'], ['favoriler', 'heart', t.favs, page === 'favoriler']].map(([to, icon, text, on]) => (
         <a href={href(lang, to)} aria-current={on ? 'page' : undefined}><span class="ic"><Icon name={icon} />{icon === 'heart' && <b class="badge favn" hidden transition:persist="favn-tab"></b>}</span>{text}</a>
       ))}
-      <button type="button" popovertarget="p-contact"><Icon name="phone" />{t.contact}</button>
+      <details class="tel">
+        <summary><Icon name="phone" />{t.contact}</summary>
+        <div id="p-contact">
+          <a href={'tel:' + PHONE[0]}><Icon name="phone" /><span>{t.call}<small><bdi dir="ltr">{PHONE[1]}</bdi></small></span></a>
+          <a href={WA[0]}><Icon name="chat" /><span>WhatsApp</span></a>
+          <a href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784"><Icon name="pin" /><span>{t.openMap}<small>{ADDRESS}</small></span></a>
+        </div>
+      </details>
     </nav>
-    <div popover id="p-contact" role="dialog" aria-label={t.contact}>
-      <a href={'tel:' + PHONE[0]}><Icon name="phone" /><span>{t.call}<small><bdi dir="ltr">{PHONE[1]}</bdi></small></span></a>
-      <a href={WA[0]}><Icon name="chat" /><span>WhatsApp</span></a>
-      <a href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784"><Icon name="pin" /><span>{t.openMap}<small>{ADDRESS}</small></span></a>
-    </div>
   )}
   <p class="toast" id="toast" role="status"></p>
   <script>import '../scripts/app.js';</script>

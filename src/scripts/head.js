@@ -27,7 +27,7 @@ document.addEventListener('pointerover', e => {
 // İletişim menüsü açıkken dışarı dokunmak yalnız menüyü kapatır, alttaki ilanı açmaz
 let shut = false;
 document.addEventListener('pointerdown', e => {
-  shut = !!document.querySelector('#p-contact:popover-open') && !e.target.closest('#p-contact, .tabs');
+  shut = !!document.querySelector('.tel[open]') && !e.target.closest('.tabs');
 }, { capture: true });
 document.addEventListener('click', e => {
   if (!shut) return;
