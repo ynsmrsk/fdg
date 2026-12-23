@@ -54,7 +54,7 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
   <i class="tint" aria-hidden="true"></i>
   <div class="page">
     <i class="track" aria-hidden="true"></i>
-    {(typeof page === 'string' || page.id) && <i class="veil" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>}
+    {(typeof page === 'string' || page.id) && <i class="veil" aria-hidden="true"><b></b></i>}
     <header class="top">
       <div class="wrap row">
         {page.id && <a class="round tb" href={href(lang, { durum: page.durum })} data-back aria-label={t.listings}><Icon name="back" class="flip" /></a>}

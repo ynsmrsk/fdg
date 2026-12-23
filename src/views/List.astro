@@ -43,7 +43,7 @@ const chips = [
   <link slot="head" rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <script type="application/json" id="data" set:html={JSON.stringify({ paths, list: data })} />
   <section id="map" aria-label={t.mapLabel} data-list={(page.durum || '') + '/' + (page.tur || '')}>
-    <i class="veil" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>
+    <i class="veil" aria-hidden="true"><b></b></i>
     <div class="mbar" role="group" aria-label={t.filter}>
       <button type="button" id="fbtn" class="phone" aria-haspopup="dialog" aria-label={t.filter}><span class="ic"><Icon name="filter" /><b class="badge" id="fnum" hidden></b></span><span class="hide-s">{t.filter}</span></button>
       <button type="button" id="sbtn" class="phone" aria-haspopup="dialog" aria-label={t.sort}><Icon name="sort" /><span class="hide-s">{t.sort}</span></button>

@@ -60,20 +60,18 @@ button { cursor: pointer; }
 .note { font-size: 13px; color: var(--text-muted); }
 .page { min-height: 100svh; background: var(--bg); }
 
-/* Üst tül: içerik yukarı çıktıkça giderek bulanıklaşır ve zemin rengine karışır, logo ile bağlantılar düz yazı olarak okunur.
+/* Üst tül: içerik yukarı çıktıkça bulanıklaşmadan, yumuşakça zemin rengine karışır; logo ile bağlantılar düz yazı olarak okunur.
    Tarayıcılarda yapışık (sticky) durur. iPhone'da duramaz: Safari yapışık öğeyi saatin altında keser ya da oraya düz renk boyar;
-   orada kaydırma kadar aşağı itilir. --o: saatin payı. Katmanlar --a'dan --z'ye yumuşak bir eğriyle (smoothstep) açılır */
+   orada kaydırma kadar aşağı itilir. --o: saatin payı. Geçiş --a'dan --z'ye yumuşak bir eğriyle (smoothstep) açılır */
 .veil { --o: 0px; --h: calc(var(--o) + 128px); position: sticky; top: 0; display: block; height: var(--h); margin-bottom: calc(-1 * var(--h)); z-index: 4; pointer-events: none; overflow-anchor: none; }
 :is(.veil, .ends) b { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
 .veil b { --m: linear-gradient(var(--s)); position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; -webkit-mask: var(--m); mask: var(--m); }
 :is(.away .veil, #map > .veil) b { opacity: 1; }
-.veil b:nth-child(1) { --a: calc(var(--o) + 44px); --z: calc(var(--o) + 128px); backdrop-filter: blur(1px); }
-.veil b:nth-child(2) { --a: calc(var(--o) + 24px); --z: calc(var(--o) + 108px); backdrop-filter: blur(3px); }
-.veil b:nth-child(3) { --a: calc(var(--o) + 6px); --z: calc(var(--o) + 88px); backdrop-filter: blur(6px); }
-.veil b:nth-child(4) { --a: calc(var(--o) - 12px); --z: calc(var(--o) + 68px); backdrop-filter: blur(12px); }
-.veil b:nth-child(5) { --a: calc(var(--o) - 10px); --z: calc(var(--o) + 122px); background: color-mix(in srgb, var(--bg) 90%, transparent); }
-/* Harita açıkken zemin rengi azalır, harita saatin arkasında da seçilir */
-:root:not(.away) #map > .veil b:nth-child(5) { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+.veil b { --a: calc(var(--o) - 24px); --z: calc(var(--o) + 124px); background: color-mix(in srgb, var(--bg) 94%, transparent); }
+/* Masaüstünde bağlantılar da düz yazıdır; fotoğrafların üstünde okunsunlar diye geçiş biraz daha dolu başlar */
+@media (min-width: 900px) { .veil b { --a: 10px; --z: 116px; } }
+/* Harita açıkken geçiş hafifler, harita saatin arkasında da seçilir */
+:root:not(.away) #map > .veil b { background: color-mix(in srgb, var(--bg) 78%, transparent); }
 /* Kaydırmayı izleyen görünmez şerit. Doğrudan scroll(root) kullanılmaz: Safari çubuğu küçülünce sayfanın kaydırma boyunu
    ekranla aynı anda güncellemez ve izleyen öğe yaklaşık 28px sıçrar. Sapma şeridin boyuna bölünür; 300000px'te 1px'in altındadır */
 .track { position: absolute; top: -300000px; bottom: 0; inset-inline-start: 0; width: 1px; visibility: hidden; pointer-events: none; overflow-anchor: none; view-timeline: --page block; }
@@ -82,7 +80,7 @@ button { cursor: pointer; }
   .veil { --o: 62px; --tl: --page; position: absolute; inset: -62px 0 auto; margin: 0; animation: veil 1s linear both; animation-timeline: var(--tl); animation-range: exit-crossing 300000px exit-crossing 340000px; }
 }
 @keyframes veil { to { translate: 0 40000px; } }
-@media (prefers-reduced-transparency: reduce) { .veil b:nth-child(-n+4), .ends b { backdrop-filter: none; } }
+@media (prefers-reduced-transparency: reduce) { .ends b { backdrop-filter: none; } }
 
 /* Üst: tam genişlikte çubuk yok; menü yüzen bir buzlu camdır, logo ise düğme gibi durmayan düz bir yazıdır */
 .top { position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); pointer-events: none; }
