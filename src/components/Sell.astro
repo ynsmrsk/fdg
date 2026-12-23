@@ -1,16 +1,26 @@
 ---
-import { UI, WA } from '../i18n.js';
-// Mülk sahiplerine kısa form: ne, nerede. Gönderince mesaj hazır yazılmış WhatsApp açılır; sunucu yok.
+import { UI, WA, PHONE } from '../i18n.js';
+import Icon from './Icon.astro';
+// Mülk sahiplerine kart düzeni: bir yanda arama, WhatsApp ve yorumlar, öbür yanda kısa form (yerleşim: allo.joshpuckett.me).
+// Form gönderilince mesaj hazır yazılmış WhatsApp açılır; sunucu yok.
 const { lang } = Astro.props;
 const t = UI[lang], f = t.sf;
 const low = s => s.toLocaleLowerCase(lang);
+const cards = [
+  ['tel:' + PHONE[0], t.call, PHONE[1]],
+  [`${WA[0]}?text=${encodeURIComponent(t.sellWa)}`, f.write, 'WhatsApp'],
+  ['https://www.google.com/maps/search/?api=1&query=Furkan+Demir+Gayrimenkul+Karam%C3%BCrsel', ...f.stars]
+];
 ---
 <aside class="sell" id="sat">
-  <h2>{t.sell}</h2><p>{t.sellText}</p>
-  <form class="sf" action={WA[0]} data-msg={f.msg('{k}', '{d}', '{w}')}>
-      <select name="d" aria-label={f.deal.join(' / ')}>{f.deal.map(d => <option value={low(d)}>{d}</option>)}</select>
-      <select name="k" aria-label={f.what}>{f.kinds.map(k => <option value={low(k)}>{k}</option>)}</select>
-    <input name="w" required placeholder={f.where} aria-label={f.where} autocomplete="address-level2">
-    <button class="btn dark">{f.send}</button>
-  </form>
+  <h2>{t.sell}</h2>
+  <div class="bento">
+    {cards.map(([to, label, big]) => <a class="cell" href={to}><span>{label}<Icon name="arrow" class="flip" /></span><b><bdi>{big}</bdi></b></a>)}
+    <form class="sf" action={WA[0]} data-msg={f.msg('{k}', '{d}', '{w}')}>
+      <div class="deal" role="radiogroup" aria-label={f.deal.join(' / ')}>{f.deal.map((d, i) => <label><input class="vh" type="radio" name="d" value={low(d)} checked={!i}>{d}</label>)}</div>
+      <div class="kinds" role="radiogroup" aria-label={f.what}>{f.kinds.map((k, i) => <label><input class="vh" type="radio" name="k" value={low(k)} checked={!i}>{k}</label>)}</div>
+      <input name="w" required placeholder={f.where} aria-label={f.where} autocomplete="address-level2">
+      <button>{f.send}<Icon name="arrow" class="flip" /></button>
+    </form>
+  </div>
 </aside>

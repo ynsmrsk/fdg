@@ -42,7 +42,7 @@
 
 * { box-sizing: border-box; min-width: 0; }
 /* Kart ve panellerin köşeleri yumuşak kare (squircle); destekleyen tarayıcıda biraz daha büyük. Daire ve haplar yuvarlak kalır */
-:is(.card, .spot, .ph, .gal, .d-side, .sheet, .drawer, .mslide, .sell, .field, .thumbs button, .cmp img, .map iframe, .mapview), .card::before { corner-shape: squircle; }
+:is(.card, .spot, .ph, .gal, .d-side, .sheet, .drawer, .mslide, .bento > *, .field, .thumbs button, .cmp img, .map iframe, .mapview), .card::before { corner-shape: squircle; }
 :root { --k: 1; }
 @supports (corner-shape: squircle) { :root { --k: 1.5; } }
 body { margin: 0; color: var(--text); font-size: 16px; line-height: 1.5; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
@@ -109,7 +109,7 @@ nav a:hover { background: var(--surface-soft); }
 .lang { position: relative; }
 .lang summary { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 9px; border-radius: 999px; font-size: 14px; list-style: none; cursor: pointer; }
 .lang summary::-webkit-details-marker { display: none; }
-.lang summary::after { content: ''; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+.lang summary::after { content: ''; width: 6px; height: 6px; margin-top: -3px; margin-inline-start: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
 .lang summary:hover { background: var(--surface-soft); }
 .lang > div { position: absolute; inset-inline-end: 0; top: calc(100% + 10px); display: grid; min-width: 160px; padding: 6px; border-radius: 24px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: var(--glass-blur); box-shadow: 0 12px 36px rgb(0 0 0 / .22), inset 0 0 0 1px var(--glass-line); transform-origin: 85% 0; }
 [dir=rtl] .lang > div { transform-origin: 15% 0; }
@@ -311,22 +311,6 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .tag { position: absolute; inset-inline-start: 10px; top: 10px; padding: 3px 9px; border-radius: 999px; background: var(--green-900); color: var(--yellow); font-size: 13px; font-weight: 500; }
 .tag.down { background: var(--accent); color: var(--on-accent); }
 .tag.closed { background: #fff; color: var(--green-950); }
-/* Mülk sahibi formu: kart genişse tek satırlık bir çubuk, darsa bölünmüş tek kutu */
-.sf { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 400px; margin: 22px auto 0; padding: 6px; border-radius: 26px; background: var(--surface); color: var(--text); text-align: start; }
-.sf :is(select, input) { min-width: 0; min-height: 50px; padding: 0 16px; border: 0; border-radius: 20px; background-color: transparent; color: var(--text); font: inherit; }
-.sf select { appearance: none; padding-inline-end: 34px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 5px 5px; background-repeat: no-repeat; background-position: right 19px center, right 14px center; cursor: pointer; }
-.sf select:dir(rtl) { background-position: left 14px center, left 19px center; }
-.sf option { background: var(--surface); }
-.sf select + select { border-inline-start: 1px solid var(--line); border-start-start-radius: 0; border-end-start-radius: 0; }
-.sf input { grid-column: 1 / -1; border-top: 1px solid var(--line); border-radius: 0; }
-.sf :is(select, input):focus-visible { outline: 2px solid var(--link); outline-offset: -3px; border-radius: 20px; }
-.sf .btn { grid-column: 1 / -1; min-height: 50px; padding: 0 24px; white-space: nowrap; }
-@container sell (min-width: 700px) {
-  .sf { grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; max-width: 760px; margin-top: 28px; border-radius: 999px; }
-  .sf input { grid-column: auto; border-top: 0; border-inline-start: 1px solid var(--line); }
-  .sf select:first-child { padding-inline-start: 22px; }
-  .sf .btn { grid-column: auto; }
-}
 .fav { position: absolute; inset-inline-end: 8px; top: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; display: grid; place-items: center; }
 .fav[aria-pressed=true] .i { fill: #e0484f; stroke: #e0484f; }
 .meta { display: grid; gap: 1px; padding: 10px 2px 0; }
@@ -342,11 +326,53 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .empty { padding: 32px 0; text-align: center; color: var(--text-muted); display: grid; gap: 12px; justify-items: center; }
 
 /* Mülk sahiplerine */
-.sell { container: sell / inline-size; margin-top: 40px; padding: 32px 14px 14px; border-radius: calc(26px * var(--k)); background: var(--green-800); color: var(--cream); text-align: center; }
-.sell h2 { max-width: 20ch; margin-inline: auto; font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
-.sell p { max-width: 44ch; margin: 10px auto 0; color: #b9c8b6; font-size: 16px; text-wrap: balance; }
-@media (min-width: 900px) { .sell { padding: 56px 32px; } }
-@container sell (min-width: 700px) { .sell h2 { max-width: 24ch; font-size: 38px; } .sell p { font-size: 17px; } }
+.sell { container: sell / inline-size; margin-block: 56px 24px; }
+.sell h2 { max-width: 20ch; margin: 0 auto 24px; font-size: 30px; font-weight: 700; line-height: 1.08; letter-spacing: -.03em; text-align: center; text-wrap: balance; }
+/* Kartların dış köşesi büyük, birbirine bakan köşeleri küçüktür */
+.bento { --out: 32px; --in: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 1080px; margin-inline: auto; }
+.bento > * { border-radius: var(--in); }
+.cell { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-width: 0; padding: 18px; background: var(--surface-soft); transition: background .2s, scale .5s var(--spring); }
+.cell > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.cell .i, .sf .i { flex: none; width: 22px; height: 22px; stroke-width: 2.4; transition: translate .4s var(--spring); }
+.cell b { font-size: min(24px, 6.4cqi); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; }
+.cell:active { scale: .98; }
+@media (hover: hover) { .cell:hover { background: color-mix(in srgb, var(--text) 5%, var(--surface-soft)); } :is(.cell, .sf button):hover .i { translate: 4px 0; } [dir=rtl] :is(.cell, .sf button):hover .i { translate: -4px 0; } }
+.sf { grid-column: 1 / -1; order: -1; display: flex; flex-direction: column; gap: 22px; padding: 18px; background: var(--yellow); color: var(--green-950); }
+.bento > .sf { border-radius: var(--out) var(--out) var(--in) var(--in); }
+.cell:nth-child(1) { grid-column: 1 / -1; }
+.cell:nth-child(2) { border-end-start-radius: var(--out); }
+.cell:nth-child(3) { border-end-end-radius: var(--out); }
+.sf label:not(.hap) { position: relative; cursor: pointer; }
+.sf label:not(.hap):has(:focus-visible), .sf input:focus-visible, .sf button:focus-visible { outline: 2px solid var(--green-950); outline-offset: 2px; }
+/* Satmak / kiraya vermek: koyu tutamak seçilene kayar */
+.deal { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: rgb(0 0 0 / .13); }
+.deal::before { content: ''; position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--green-950); transition: translate .5s var(--spring); }
+[dir=rtl] .deal::before { inset: 4px 4px 4px auto; }
+.deal:has(> label:last-child > [type=radio]:checked)::before { translate: 100% 0; }
+[dir=rtl] .deal:has(> label:last-child > [type=radio]:checked)::before { translate: -100% 0; }
+.deal > label { display: grid; place-items: center; min-height: 46px; border-radius: 999px; font-size: 16px; font-weight: 600; transition: color .25s; }
+.deal > label:has(> [type=radio]:checked) { color: var(--yellow); }
+/* Mülk türü: seçilen kelime koyu, ötekiler soluk */
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; }
+.kinds > label { display: flex; align-items: center; min-height: 48px; border-radius: 10px; font-size: 34px; line-height: 1; letter-spacing: -.035em; color: rgb(23 42 27 / .62); font-weight: 500; transition: color .25s; }
+.kinds > label:has(> [type=radio]:checked) { color: var(--green-950); font-weight: 700; }
+@media (hover: hover) { .kinds > label:hover { color: var(--green-950); } }
+.sf > input { min-height: 48px; padding: 0 2px; border: 0; border-bottom: 2px solid rgb(23 42 27 / .5); border-radius: 0; background: none; color: inherit; font: 500 18px/1.2 var(--font), system-ui, sans-serif; }
+.sf > input::placeholder { color: rgb(23 42 27 / .75); opacity: 1; }
+.sf button { display: flex; align-items: center; justify-content: space-between; min-height: 58px; margin-top: auto; padding: 0 22px; border: 0; border-radius: 999px; background: var(--green-950); color: var(--yellow); font-size: 18px; font-weight: 600; transition: scale .5s var(--spring); }
+.sf button:active { scale: .97; }
+@container sell (min-width: 700px) {
+  .sell h2 { margin-bottom: 40px; font-size: clamp(40px, 5.4cqi, 60px); }
+  .bento { --out: 44px; --in: 14px; gap: 10px; grid-template-rows: repeat(3, 1fr); }
+  .bento > .cell { grid-column: 1; min-height: 150px; padding: 26px 30px; }
+  .cell > span { font-size: 18px; }
+  .cell b { font-size: clamp(28px, 3.8cqi, 42px); }
+  .cell:nth-child(1) { border-start-start-radius: var(--out); }
+  .cell:nth-child(3) { border-end-end-radius: var(--in); border-end-start-radius: var(--out); }
+  .cell:nth-child(2) { border-end-start-radius: var(--in); }
+  .bento > .sf { grid-column: 2; grid-row: 1 / -1; order: 0; gap: 28px; padding: 30px; border-radius: var(--in); border-start-end-radius: var(--out); border-end-end-radius: var(--out); }
+  .kinds > label { min-height: 62px; font-size: clamp(34px, 4.4cqi, 48px); }
+}
 .sell-end { padding-block: 16px 40px; }
 .sell-end .sell { margin: 0; }
 .dbody .sell { margin: 0 0 24px; }
