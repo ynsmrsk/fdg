@@ -1,34 +1,20 @@
 // Dokununca hafif titreşim. Android'de tarayıcı titretir. iPhone'da bunu yalnız gerçek bir anahtar (switch) yapar:
-// kaymayan düğmelerde görünmez anahtara doğrudan dokunulur (yöntem: github.com/Skywt2003/rounded-drawer, MIT).
-// Kayan alanlarda anahtar parmağı yakalayıp kaydırmayı durdurur; orada dokunuşu saydam bir etiket alır, anahtarı o çalıştırır
-const FIXED = '.mnu summary, .close';
-const MOVING = '.sf button, .cell, .sf label:not(.hap), .mnu a, .mbar button, .sheet label:not(.hap):has(> :is([type=checkbox], [type=radio])), .btn, .fav, .round, .more, .tomap, .langs a';
+// düğmenin üstündeki saydam etiket dokunuşu alır, içindeki görünmez anahtarı o çalıştırır.
+// Anahtara doğrudan dokunulmaz, kaydırmayı durdurur. Etiketin üstünü örten katman (::after gibi) titreşimi keser
+const TAPS = '.mnu summary, .close, .sf button, .cell, .sf label:not(.hap), .mnu a, .mbar button, .sheet label:not(.hap):has(> :is([type=checkbox], [type=radio])), .btn, .fav, .round, .more, .tomap, .langs a';
 
-function add(el, fixed) {
+function add(el) {
   if (el.querySelector(':scope > .hap')) return;
   const i = Object.assign(document.createElement('input'), { type: 'checkbox', tabIndex: -1 });
   i.setAttribute('switch', '');
-  i.setAttribute('aria-hidden', 'true');
-  if (!fixed) {
-    const l = Object.assign(document.createElement('label'), { className: 'hap' });
-    l.setAttribute('aria-hidden', 'true');
-    l.append(i);
-    return el.append(l);
-  }
-  i.className = 'hap';
-  // Parmak kayarsa dokunuş sayılmaz; yoksa anahtar sürüklenince de açılır
-  let x, y;
-  i.addEventListener('touchstart', e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
-  i.addEventListener('touchmove', e => { if (Math.hypot(e.touches[0].clientX - x, e.touches[0].clientY - y) > 10) { x = NaN; } if (x !== x) e.preventDefault(); }, { passive: false });
-  i.addEventListener('touchend', e => { if (x !== x && e.cancelable) e.preventDefault(); }, { passive: false });
-  el.append(i);
+  const l = Object.assign(document.createElement('label'), { className: 'hap' });
+  l.setAttribute('aria-hidden', 'true');
+  l.append(i);
+  el.append(l);
 }
 
 if (navigator.userAgent.includes('iPhone')) {
-  const scan = () => {
-    document.querySelectorAll(FIXED).forEach(el => add(el, true));
-    document.querySelectorAll(MOVING).forEach(el => add(el));
-  };
+  const scan = () => document.querySelectorAll(TAPS).forEach(add);
   let raf = 0;
   new MutationObserver(() => { raf ||= requestAnimationFrame(() => { raf = 0; scan(); }); }).observe(document.documentElement, { childList: true, subtree: true });
   scan();
@@ -41,5 +27,5 @@ if (navigator.userAgent.includes('iPhone')) {
     else if (e.target === hap) (hap.parentElement.control || hap.parentElement).click(); // seçenekte doğrudan kutusu
   }, { capture: true });
 } else if (navigator.vibrate) {
-  addEventListener('click', e => { if (e.isTrusted && e.pointerType !== 'mouse' && e.target.closest?.(FIXED + ',' + MOVING)) navigator.vibrate(10); }, { capture: true });
+  addEventListener('click', e => { if (e.isTrusted && e.pointerType !== 'mouse' && e.target.closest?.(TAPS)) navigator.vibrate(10); }, { capture: true });
 }

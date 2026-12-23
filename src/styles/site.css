@@ -215,9 +215,10 @@ nav a:hover { background: var(--surface-soft); }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root { --glass: var(--surface); --glass-line: var(--line); } }
 @media (prefers-reduced-motion: reduce) { .top *, .mbar button, .bottom-actions .btn { transition: none !important; } .lang[open] > div { animation: none; } .mnu > div { clip-path: none !important; opacity: 0; transition: opacity .2s !important; } .mnu.show > div { opacity: 1; } }
 .badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; display: inline-grid; place-items: center; }
-/* Sayı simgenin köşesinde durur; belirince yanındakileri itmez */
-.ic { position: relative; display: inline-flex; }
-.ic .badge { position: absolute; top: -8px; inset-inline-start: 8px; min-width: 17px; height: 17px; padding: 0 4px; font-size: 11px; font-weight: 700; line-height: 1; }
+/* Sayı düğmenin kenarına oturur: simgeyi örtmez, üstten taşmaz (toplanan satır taşanı keser), belirince yanındakileri itmez */
+#fbtn { position: relative; }
+.ic { display: inline-flex; }
+.ic .badge { position: absolute; top: 0; inset-inline-end: -5px; min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; font-weight: 700; line-height: 1; }
 /* Yazısı değişen düğme hep uzun olan yazı kadar yer tutar */
 .swap { display: inline-grid; text-align: start; }
 .swap > * { grid-area: 1 / 1; }
@@ -462,8 +463,10 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 /* iPhone'da gerçek anahtar öğesine dokunmak hafif bir titreşim verir; öğenin üstünde görünmeden durur (haptic.js) */
 :where(:has(> .hap)) { position: relative; }
 .hap.hap.hap { all: unset !important; position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; opacity: 0 !important; cursor: pointer !important; touch-action: manipulation; -webkit-tap-highlight-color: transparent !important; }
-input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
-.hap > input { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Menü düğmesinin ve bağlantılarının geniş dokunma alanı (::after) anahtarın üstünü örtüyordu; anahtar onun üstünde durur */
+.mnu :is(summary, a) > .hap.hap.hap { z-index: 1 !important; }
+.mnu summary > .hap.hap.hap { inset: -6px !important; width: auto !important; height: auto !important; }
+.hap > input { appearance: auto !important; margin: 0; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 :is(:disabled, label:has(> :disabled)) > .hap { display: none !important; }
 .close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--surface-soft); font-size: 21px; line-height: 1; }
 .scroll-y { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; }
@@ -492,7 +495,7 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
 .d-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .d-top .price { font-size: 30px; line-height: 1.1; }
 .d-top div { display: flex; gap: 6px; }
-.d-top .fav { position: static; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
+.d-top .fav { position: relative; inset: auto; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
 .sub { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
 .d h1 { font-size: 19px; font-weight: 500; line-height: 1.3; margin-top: 8px; }
 .d .loc { font-size: 15px; margin-top: 4px; }
@@ -707,6 +710,7 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
   /* Aşağı kaydırınca düğmeler menünün yanındaki tek düğmede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
   .mbar > * { transition: translate .55s var(--spring), scale .55s var(--spring), opacity .28s, filter .28s; }
   .mbar > #fbtn { width: 44px; min-height: 36px; padding: 0; transition: translate .55s var(--spring), min-height .55s var(--spring), width .55s var(--spring), scale .55s var(--spring); }
+  #fbtn .hide-s { display: none; }
   .mbar.mini { overflow: hidden; pointer-events: none; }
   .mbar.mini > * { translate: var(--dx) var(--dy); scale: .3; opacity: 0; filter: blur(4px); pointer-events: none; }
   .mbar.mini > #fbtn { scale: 1; opacity: 1; filter: none; width: 42px; min-height: 42px; pointer-events: auto; z-index: 1; }
