@@ -78,7 +78,7 @@ button { cursor: pointer; }
   .veil { --h: 150px; --tl: scroll(root); position: absolute; inset: -62px 0 auto; margin: 0; animation: veil 1s linear both; animation-timeline: var(--tl); animation-range: 0px 40000px; }
 }
 @keyframes veil { to { translate: 0 40000px; } }
-@media (prefers-reduced-transparency: reduce) { .veil b:nth-child(-n+4) { backdrop-filter: none; } }
+@media (prefers-reduced-transparency: reduce) { .veil b:nth-child(-n+4), .ends b { backdrop-filter: none; } }
 
 /* Üst: tam genişlikte çubuk yok; menü yüzen bir buzlu camdır, logo ise düğme gibi durmayan düz bir yazıdır */
 .top { position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); pointer-events: none; }
@@ -625,7 +625,7 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
 }
 .page:has(#map) .top::before { display: none; }
 #map > .veil { z-index: 1003; } /* listenin üstünde, filtre satırının altında */
-@media (min-width: 900px) { #map > .veil { display: none; } }
+@media (min-width: 900px) { #map > :is(.veil, .ends) { display: none; } }
 .page:has(#map) .top .wrap { max-width: none; }
 .mbar { position: absolute; inset: var(--top-h, 58px) 0 auto; z-index: 1003; display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; pointer-events: none; }
 .mbar::-webkit-scrollbar { display: none; }
@@ -699,25 +699,34 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 @media (max-width: 899px) {
   .mbar .desk { display: none; }
   /* pointer-events: none olan satırı iPhone parmakla kaydırmaz */
-  .mbar { pointer-events: auto; overscroll-behavior-x: contain; -webkit-mask-image: var(--fade); mask-image: var(--fade); --side: to right; --fade: linear-gradient(var(--side), rgb(0 0 0 / calc(1 - var(--f0))), #000 44px calc(100% - 44px), rgb(0 0 0 / calc(1 - var(--f1)))); }
-  [dir=rtl] .mbar { --side: to left; }
+  .mbar { pointer-events: auto; overscroll-behavior-x: contain; }
   /* Aşağı kaydırınca düğmeler menünün yanındaki tek düğmede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
   .mbar > * { transition: translate .55s var(--spring), scale .55s var(--spring), opacity .28s, filter .28s; }
   .mbar > #fbtn { width: 44px; min-height: 36px; padding: 0; transition: translate .55s var(--spring), min-height .55s var(--spring), width .55s var(--spring), scale .55s var(--spring); }
-  .mbar.mini { overflow: hidden; pointer-events: none; -webkit-mask: none; mask: none; }
+  .mbar.mini { overflow: hidden; pointer-events: none; }
   .mbar.mini > * { translate: var(--dx) var(--dy); scale: .3; opacity: 0; filter: blur(4px); pointer-events: none; }
   .mbar.mini > #fbtn { scale: 1; opacity: 1; filter: none; width: 42px; min-height: 42px; pointer-events: auto; z-index: 1; }
-  /* Maske arkadaki bulanıklığı kapatır; düğmeler bu yüzden daha dolu */
-  .mbar > :is(button, .seg) { background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: none; }
-  /* Kaydırılacak yer kaldıkça o kenar solar, uca gelince solma kalkar. Sığan satırda hiç çalışmaz */
-  @supports (animation-timeline: scroll()) {
-    .mbar { animation: fade-start 1s linear both, fade-end 1s linear both; animation-timeline: scroll(self inline); animation-range: 0 40px, calc(100% - 40px) 100%; }
+  /* Satırın iki ucu üst tül gibi giderek bulanıklaşır. Kaydırılacak yer kaldıkça o uçta görünür, uca gelince kalkar.
+     Ayrı katmandır: satırın içinde olsaydı düğmelerle birlikte kayardı */
+  .ends { position: sticky; top: 58px; z-index: 1003; display: block; height: 46px; margin-bottom: -46px; pointer-events: none; transition: visibility 0s .2s; }
+  .ends b { --to: to right; --v: linear-gradient(transparent, #000 7px calc(100% - 7px), transparent); position: absolute; inset-block: 0; inset-inline-start: 0; width: 56px; opacity: 0;
+    -webkit-mask: linear-gradient(var(--to), #000 var(--a), transparent var(--z)), var(--v); -webkit-mask-composite: source-in; mask: linear-gradient(var(--to), #000 var(--a), transparent var(--z)), var(--v); mask-composite: intersect; }
+  .ends b:nth-child(n+4) { --to: to left; inset-inline: auto 0; }
+  [dir=rtl] .ends b { --to: to left; }
+  [dir=rtl] .ends b:nth-child(n+4) { --to: to right; }
+  .ends b:nth-child(3n+1) { --a: 55%; --z: 100%; backdrop-filter: blur(1.5px); }
+  .ends b:nth-child(3n+2) { --a: 30%; --z: 80%; backdrop-filter: blur(4px); }
+  .ends b:nth-child(3n) { --a: 8%; --z: 58%; backdrop-filter: blur(8px); }
+  .mbar.mini + .ends { visibility: hidden; transition: none; }
+  @supports (timeline-scope: --bar) {
+    #map { timeline-scope: --bar; }
+    .mbar { scroll-timeline: --bar inline; }
+    .ends b { --tl: --bar; animation: end-in 1s linear both; animation-timeline: var(--tl); animation-range: 0px 40px; }
+    .ends b:nth-child(n+4) { animation-name: end-out; animation-range: calc(100% - 40px) 100%; }
   }
 }
-@property --f0 { syntax: '<number>'; inherits: false; initial-value: 0; }
-@property --f1 { syntax: '<number>'; inherits: false; initial-value: 0; }
-@keyframes fade-start { from { --f0: 0; } to { --f0: 1; } }
-@keyframes fade-end { from { --f1: 1; } to { --f1: 0; } }
+@keyframes end-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes end-out { from { opacity: 1; } to { opacity: 0; } }
 @media (min-width: 900px) { .mbar .phone { display: none; } }
 .mbar button:disabled { color: color-mix(in srgb, var(--text) 38%, transparent); cursor: default; }
 .mbar .drop { position: relative; font-weight: 500; }
