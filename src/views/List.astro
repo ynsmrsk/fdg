@@ -20,6 +20,8 @@ const early = `(() => { ${[readFilters, filtered, arrange].join('\n')}
   const list = filtered(JSON.parse(document.getElementById('data').textContent).list, readFilters(location.search, document.getElementById('map').dataset.list));
   arrange(list, list.length);
 })()`;
+// Telefonda sayfa ilk çizimde liste yarıya kadar açık başlar
+const place = `if (innerWidth < 900 && !location.hash && !history.state?.scrollY) scrollTo({ top: (document.getElementById('drawer').offsetTop - 112) / 2, behavior: 'instant' })`;
 // Masaüstünde pencere açılmaz: her seçenek kendi düğmesinin altında küçük bir menüdedir ve dokununca uygulanır
 const rooms = ['1+1', '2+1', '3+1', t.rooms4].map((x, i) => [i + 1, x]);
 const bolgeler = BOLGELER.filter(b => all.some(b[2]));
@@ -40,7 +42,7 @@ const chips = [
 <Base {lang} {page} {title} description={`${title}: ${list.length} ${t.n}. ${t.desc}`} footer={false}>
   <link slot="head" rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <script type="application/json" id="data" set:html={JSON.stringify({ paths, list: data })} />
-  <section id="map" data-drawer="half" aria-label={t.mapLabel} data-list={(page.durum || '') + '/' + (page.tur || '')}>
+  <section id="map" aria-label={t.mapLabel} data-list={(page.durum || '') + '/' + (page.tur || '')}>
     <div class="mbar" role="group" aria-label={t.filter}>
       <button type="button" id="fbtn" class="phone" aria-haspopup="dialog" aria-label={t.filter}><span class="ic"><Icon name="filter" /><b class="badge" id="fnum" hidden></b></span><span class="hide-s">{t.filter}</span></button>
       <button type="button" id="sbtn" class="phone" aria-haspopup="dialog" aria-label={t.sort}><Icon name="sort" /><span class="hide-s">{t.sort}</span></button>
@@ -58,7 +60,7 @@ const chips = [
     </div>
     <div class="mapview" id="mapview" transition:persist></div>
     <div class="mfloat" id="mfloat" hidden><blossom-carousel class="mrail" id="mrail"></blossom-carousel></div>
-    <div class="drawer" id="drawer" data-state="half">
+    <div class="drawer" id="drawer">
       <button class="dhead" id="dhead" type="button" aria-expanded="false" aria-controls="mlist"><span class="bar" aria-hidden="true"></span><b id="mcount">{fmt(lang).format(list.length)} {t.n}</b></button>
       <div class="dbody">
         <h1 class="vh">{title}</h1>
@@ -69,6 +71,8 @@ const chips = [
         <nav class="langs langs-list" aria-label={t.lang}>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'page' : undefined} data-astro-reload>{name}</a>)}</nav>
       </div>
     </div>
+    <button class="tomap" id="tomap" type="button"><Icon name="map" />{t.map}</button>
+    <script is:inline set:html={place} />
   </section>
 
   <form id="dform">

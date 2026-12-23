@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { readFilters, filtered, arrange } from './filter.js';
-import { $, $$, clamp, desktop, smooth, onPage, T, openSheet, closeSheet } from './ui.js';
+import { $, $$, desktop, smooth, onPage, T, openSheet, closeSheet } from './ui.js';
 
 /* ---------- Filtreler adreste durur: /kiralik/daire/?oda=2,3&max=30000&sira=artan ---------- */
 let D, S, byId;
@@ -166,7 +166,7 @@ function fitView() {
   const at = spots(list).filter(Boolean);
   if (!at.length) return;
   const box = L.latLngBounds(at).pad(0.05);
-  map.fitBounds(box, { paddingTopLeft: [40, covered().over + 40], paddingBottomRight: [40, desktop() ? 40 : ($('#drawer').offsetHeight + $('#dhead').offsetHeight + bar()) / 2 + 16], maxZoom: GROUP_UNTIL, animate: false });
+  map.fitBounds(box, { paddingTopLeft: [40, covered().over + 40], paddingBottomRight: [40, desktop() ? 40 : map.getSize().y - $('#drawer').offsetTop + stops().half + 16], maxZoom: GROUP_UNTIL, animate: false });
   // Tek mahallelik bölgede fiyatlar görünsün
   if (S.bolge.length && map.getZoom() < GROUP_UNTIL && new Set(list.map(l => l.mahalle)).size === 1)
     map.setZoomAround(map.latLngToContainerPoint(box.getCenter()), GROUP_UNTIL, { animate: false });
@@ -174,7 +174,7 @@ function fitView() {
 // Haritanın üstünü filtre satırı, altını açık kart ya da telefonda liste kapatır; iğneler arada görünen kısmın ortasına gelir
 function covered() {
   const box = map.getContainer().getBoundingClientRect(), card = $('#mfloat');
-  const low = !card.hidden ? card : desktop() ? null : $('#drawer');
+  const low = !card.hidden ? $('#mrail') : desktop() ? null : $('#drawer');
   return { over: Math.max(0, $('.mbar').getBoundingClientRect().bottom - box.top), under: low ? Math.max(0, box.bottom - low.getBoundingClientRect().top) : 0 };
 }
 function centre(at, z = map.getZoom()) {
@@ -261,76 +261,39 @@ function closeCard() {
   return true;
 }
 
-// Ekranın görünen kısmının altında kalan pay (site.css, --bar); listenin alt boşluğuna eklidir
-const bar = () => parseFloat(getComputedStyle($('#drawer .dbody')).paddingBottom) - 24;
-
-// Aşağıdan çekilen liste: peek (yalnız başlık), half (yarım), full (tam ekran)
-function setDrawer(state) {
-  const d = $('#drawer');
-  d.style.transform = '';
-  d.dataset.state = $('#map').dataset.drawer = state;
-  $('#dhead').setAttribute('aria-expanded', state !== 'peek');
-  if (state !== 'peek') closeCard();
+// Telefonda liste sayfayla birlikte haritanın üstüne çıkar; nerede bırakılırsa orada durur.
+// peek: harita açık, yalnız ilan sayısı görünür; half: yarı yarıya; full: liste filtrelerin altında
+function stops() {
+  const full = Math.max(0, $('#drawer').offsetTop - 112);
+  return { peek: 0, half: Math.round(full / 2), full };
+}
+function setDrawer(state, behavior = smooth()) {
+  if (!desktop()) scrollTo({ top: stops()[state], behavior });
 }
 function drawer() {
-  const d = $('#drawer'), head = $('#dhead'), body = $('#drawer .dbody');
-  let dy = 0, h = 0, base = 0, dragging = false;
-  const stops = () => ({ full: 0, half: h / 2, peek: h });
-  const start = () => {
-    dragging = true; dy = 0;
-    h = d.offsetHeight - head.offsetHeight - bar();
-    base = stops()[d.dataset.state];
-    d.style.transition = 'none';
-  };
-  const move = y => { dy = y; d.style.transform = `translateY(${clamp(base + dy, 0, h)}px)`; };
-  const end = () => {
-    if (!dragging) return;
-    dragging = false;
-    d.style.transition = '';
-    if (Math.abs(dy) < 6) return void (d.style.transform = '');
-    // Kısa bir çekiş bile bir sonraki duruma geçirir
-    const order = ['full', 'half', 'peek'], i = order.indexOf(d.dataset.state);
-    const near = Object.entries(stops()).sort((x, y) => Math.abs(x[1] - base - dy) - Math.abs(y[1] - base - dy))[0][0];
-    setDrawer(near !== d.dataset.state ? near : order[clamp(i + (dy > 0 ? 1 : -1), 0, 2)]);
-  };
-  head.addEventListener('click', () => {
-    if (Math.abs(dy) < 6) setDrawer({ peek: 'half', half: 'full', full: 'half' }[d.dataset.state]);
-    dy = 0;
+  $('#dhead').addEventListener('click', () => {
+    const { half, full } = stops();
+    setDrawer(scrollY < half - 8 || scrollY > full - 8 ? 'half' : 'full');
   });
-  let y0 = null;
-  head.addEventListener('pointerdown', e => {
-    if (desktop()) return;
-    y0 = e.clientY;
-    head.setPointerCapture(e.pointerId);
-    start();
-  });
-  head.addEventListener('pointermove', e => { if (y0 != null) move(e.clientY - y0); });
-  const up = () => { y0 = null; end(); };
-  head.addEventListener('pointerup', up);
-  head.addEventListener('pointercancel', up);
-  // Liste en üstteyken aşağı çekmek listeyi indirir, liste tam açık değilken yukarı çekmek önce listeyi açar
-  let t0 = null, mode = null;
-  body.addEventListener('touchstart', e => {
-    if (desktop() || e.touches.length > 1) return;
-    t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    mode = null;
-  }, { passive: true });
-  body.addEventListener('touchmove', e => {
-    if (!t0) return;
-    const x = e.touches[0].clientX - t0.x, y = e.touches[0].clientY - t0.y;
-    if (!mode) {
-      if (Math.abs(x) < 8 && Math.abs(y) < 8) return;
-      mode = Math.abs(y) > Math.abs(x) && ((y > 0 && body.scrollTop <= 0) || (y < 0 && d.dataset.state !== 'full')) ? 'drawer' : 'scroll';
-      if (mode === 'drawer') { t0.y += y; start(); }
-    }
-    if (mode !== 'drawer') return;
-    e.preventDefault();
-    move(e.touches[0].clientY - t0.y);
-  }, { passive: false });
-  const tend = () => { if (mode === 'drawer') end(); t0 = mode = null; };
-  body.addEventListener('touchend', tend);
-  body.addEventListener('touchcancel', tend);
+  $('#tomap').addEventListener('click', () => setDrawer('peek'));
+  slid();
 }
+function slid() {
+  if (!$('#map') || desktop()) return;
+  $('#tomap').classList.toggle('on', scrollY > stops().full + 40);
+  $('#dhead').setAttribute('aria-expanded', scrollY > 8);
+  $('#map').classList.toggle('start', scrollY < 1);
+}
+addEventListener('scroll', slid, { passive: true });
+// Filtre değişince liste durduğu yerde kalır, uzun listede başına döner; başka sayfadan gelince yarım açılır.
+// Geri dönüşte yeri Astro kendi geri koyar
+let from = null, back = false;
+document.addEventListener('astro:before-swap', e => { from = $('#map') ? scrollY : null; back = e.navigationType === 'traverse'; });
+document.addEventListener('astro:after-swap', () => {
+  if (!$('#map') || desktop() || location.hash || back) return;
+  const { half, full } = stops();
+  scrollTo({ top: from === null ? half : Math.min(from, full), behavior: 'instant' });
+});
 
 // Menü kendi düğmesinin altında açılır, sayfa kayınca da onunla gider
 function place(p) {

@@ -67,7 +67,7 @@ button { cursor: pointer; }
 /* Cam ayrı bir katmandadır; üstündeki dil menüsü de kendi camını kullanabilsin */
 .top .row > :not(.logo)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-line); }
 /* Logonun zemini ve gölgesi yoktur. Rengi arkasındakine uyar (head.js): normalde marka yeşili, koyu fotoğrafın üstünde krem */
-.top .logo { color: var(--brand); transition: scale .6s var(--spring), color .25s; }
+.top .logo { color: var(--brand); transition: scale .6s var(--spring), color .25s, opacity .25s; }
 .top .logo[data-on=light] { color: var(--green-800); }
 .top .logo[data-on=dark] { color: var(--cream); }
 .top:has(.mnu.show) .logo { color: var(--brand); }
@@ -357,8 +357,8 @@ dialog.sheet.closing { animation: down .24s cubic-bezier(.4, 0, .8, .4) forwards
 dialog::backdrop, .scrim { background: rgb(0 0 0 / .35); animation: dim .3s ease-out; }
 dialog.closing::backdrop, .closing + .scrim { opacity: 0; transition: opacity .22s; }
 @keyframes dim { from { opacity: 0; } }
-dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: calc(var(--floor) - var(--gap)) var(--gap) auto; translate: 0 -100%; z-index: 2001; max-height: calc(100svh - 24px + var(--floor) - 100dvh); }
-.scrim { position: absolute; inset: 0 0 auto; height: calc(100lvh + 80px); z-index: 2000; touch-action: none; }
+dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: calc(var(--floor) - var(--gap) + var(--y, 0px)) var(--gap) auto; translate: 0 -100%; z-index: 2001; max-height: calc(100svh - 24px + var(--floor) - 100dvh); }
+.scrim { position: absolute; inset: var(--y, 0px) 0 auto; height: calc(100lvh + 80px); z-index: 2000; touch-action: none; }
 /* Safari saatin arkasını da panelin arkası gibi karartır */
 :root:has(.under[open]:not(.closing)) .tint { background-color: color-mix(in srgb, #000 35%, var(--bg)); }
 @keyframes up { from { transform: translateY(calc(100% + 24px)); } }
@@ -507,15 +507,22 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
 
 /* ---------- Harita ---------- */
 /* Harita ekranın en üstünden başlar; menü ve filtreler üstünde yüzer */
-#map { position: fixed; inset: 0; isolation: isolate; overflow: hidden; background: var(--bg); --bar: 0px; }
-/* Telefonda harita ve liste Safari'nin alt çubuğunun altına, ekranın en dibine kadar uzanır; çubuk saydam kalır.
-   Ekrana sabitlenen öğeler çubukta kesildiği için sabit değildir. --bar ekranın görünen kısmının altında kalan paydır */
+#map { position: fixed; inset: 0; isolation: isolate; overflow: hidden; background: var(--bg); }
+/* Telefonda sayfanın kendisi kayar: harita ekranda durur, liste sayfayla birlikte üstüne çıkar. Hareketi betik değil telefon yapar.
+   Harita Safari'nin alt çubuğunun altına da uzanır; sabitlenen (fixed) öğeler çubukta kesildiği için sticky'dir */
 @media (max-width: 899px) {
-  html:has(#map) { overflow: hidden; }
-  /* Logo haritanın üstünde okunsun diye üst kenar sayfa rengine karışır */
-  /* Kart açıkken liste tamamen iner; kart sekmelerin hemen üstünde durur */
-  #map:has(.mfloat:not([hidden])) .drawer[data-state] { transform: translateY(100%); }
-  #map { --bar: calc(100lvh + 80px - 100svh); position: absolute; inset: 0 0 auto; height: calc(100svh + var(--bar)); }
+  #map { position: relative; inset: auto; margin-top: calc(-1 * var(--top-h, 58px)); min-height: 100svh; overflow: visible; }
+  #map > .mapview { position: sticky; inset: auto; top: 0; height: calc(100lvh + 80px); margin-bottom: calc(-100lvh - 80px); }
+  /* Kart açıkken sayfa en baştadır; harita o an sabit değildir ki Safari'nin çubuğunun arkasında da görünsün */
+  #map.start:has(> .mfloat:not([hidden])) > .mapview { position: relative; }
+  #map > .mbar { position: sticky; inset: auto; top: var(--top-h, 58px); margin-bottom: -46px; }
+  #map > .mfloat { position: sticky; inset: auto; top: 0; height: calc(100svh - 18px); margin-bottom: calc(18px - 100svh); display: grid; align-items: end; grid-template-columns: minmax(0, 1fr); pointer-events: none; }
+  #map > .mfloat > * { pointer-events: auto; touch-action: pan-x; }
+  html:has(#map):has(dialog[open]) { overflow: hidden; }
+  /* Liste tam açıkken logo kartların yazısına binmesin */
+  .away .page:has(#map) .top:not(:has(.mnu.show)) .logo { opacity: 0; pointer-events: none; }
+  /* Kart açıkken liste çekilir */
+  #map:has(.mfloat:not([hidden])) .drawer { translate: 0 90px; opacity: 0; visibility: hidden; }
 }
 .page:has(#map) .top::before { display: none; }
 .page:has(#map) .top .wrap { max-width: none; }
@@ -542,21 +549,23 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
 .pin:is(.satilik, .group).on { background: var(--cream); color: var(--green-900); outline: 2px solid var(--green-900); }
 .pin.kiralik.on { background: var(--green-950); color: var(--yellow); outline: 2px solid var(--yellow); }
 /* İğneye dokununca açılan kart */
-.mfloat { position: absolute; inset: auto 0 calc(18px + var(--bar)); z-index: 1001; animation: rise .2s ease-out; }
+.mfloat { position: absolute; inset: auto 0 18px; z-index: 1001; animation: rise .2s ease-out; }
 @keyframes rise { from { opacity: 0; translate: 0 12px; } }
 blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scroll-padding-inline: 24px; scroll-snap-type: x mandatory; }
-.mslide { position: relative; flex: 0 0 min(calc(100% - 48px), 360px); scroll-snap-align: center; border-radius: var(--radius); overflow: hidden; background: var(--green-800); color: var(--cream); --text-muted: #b9c8b6; box-shadow: 0 6px 24px rgb(0 0 0 / .4); }
+.mslide { position: relative; flex: 0 0 min(calc(100% - 48px), 360px); scroll-snap-align: center; border-radius: var(--radius); overflow: hidden; background: var(--green-800); color: var(--cream); --text-muted: #b9c8b6; box-shadow: 0 2px 7px rgb(0 0 0 / .28); }
 .mslide .ph { aspect-ratio: 16 / 9; border-radius: 0; }
 .mslide .meta { padding: 8px 14px 12px; font-size: 14px; }
 .mslide .price { font-size: 17px; }
 .mslide :is(.fav, .tag) { display: none; }
 .mclose { position: absolute; inset-inline-end: 8px; top: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .9); color: var(--green-950); font-size: 20px; line-height: 1; }
-.drawer { position: absolute; inset: auto 0 0; z-index: 1002; height: calc(100% - var(--top-h, 58px) - 52px); display: flex; flex-direction: column; border-radius: calc(28px * var(--k)) calc(28px * var(--k)) 0 0; background: var(--bg); box-shadow: 0 -4px 20px rgb(0 0 0 / .3); transform: translateY(calc((100% - 56px - var(--bar)) / 2)); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
-.drawer[data-state=full] { transform: none; }
-.drawer[data-state=peek] { transform: translateY(calc(100% - 56px - var(--bar))); }
-.dhead { flex: none; display: grid; justify-items: center; gap: 2px; height: 56px; padding: 8px 16px 0; border: 0; background: none; touch-action: none; cursor: grab; }
-.dhead .bar { width: 40px; height: 4px; margin-bottom: 4px; border-radius: 2px; background: var(--line); }
-.dbody { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--gutter) calc(24px + var(--bar)); }
+.drawer { position: relative; z-index: 1002; margin-top: calc(100svh - 64px); min-height: calc(100lvh - var(--top-h, 58px) - 54px); border-radius: calc(24px * var(--k)) calc(24px * var(--k)) 0 0; background: var(--bg); box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .08)), 0 -6px 24px rgb(0 0 0 / .1); transition: translate .35s var(--ease), opacity .25s, visibility .35s; }
+.dhead { position: relative; display: block; width: 100%; height: 64px; padding: 20px var(--gutter) 0; border: 0; background: none; text-align: start; font-size: 20px; line-height: 28px; letter-spacing: -.015em; }
+.dhead .bar { position: absolute; top: 8px; left: 50%; translate: -50% 0; width: 36px; height: 4px; border-radius: 2px; background: var(--line); }
+.dbody { padding: 4px var(--gutter) calc(88px + env(safe-area-inset-bottom)); }
+/* Liste haritayı kapatınca haritaya dönen düğme */
+.tomap { position: fixed; z-index: 1004; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--green-800); color: var(--cream); font-size: 15px; font-weight: 600; box-shadow: 0 2px 8px rgb(0 0 0 / .22); transition: translate .45s var(--spring), opacity .2s, visibility .45s, scale .3s; }
+.tomap:not(.on) { translate: -50% 28px; opacity: 0; visibility: hidden; }
+.tomap:active { scale: .95; }
 .leaflet-container { font: inherit; background: var(--surface-soft); }
 .leaflet-control-attribution { font-size: 10px; }
 @media (min-width: 900px) {
@@ -572,12 +581,13 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
   .mapview .leaflet-control-attribution { margin: 0 14px 6px 0; border-radius: 6px; }
   .mfloat { grid-column: 2; grid-row: 1; inset-inline-end: var(--gutter); bottom: 36px; }
   .mslide { flex-basis: 320px; }
-  .drawer, .drawer[data-state] { position: relative; inset: auto; height: auto; min-height: 0; grid-column: 1; grid-row: 1; padding-top: calc(var(--top-h, 58px) + 46px); scroll-padding-top: calc(var(--top-h, 58px) + 58px); transform: none; border-radius: 0; box-shadow: none; transition: none; display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .tomap { display: none; }
+  .drawer { margin: 0; min-height: 0; grid-column: 1; grid-row: 1; padding-top: calc(var(--top-h, 58px) + 46px); scroll-padding-top: calc(var(--top-h, 58px) + 58px); transform: none; border-radius: 0; box-shadow: none; transition: none; display: block; overflow-y: auto; overscroll-behavior: contain; }
   /* İlan sayısı küçük bir satırdır, kartlarla birlikte kayar */
-  .dhead { height: auto; justify-items: start; padding: 14px var(--gutter) 0; font-size: 14px; line-height: 20px; color: var(--text-muted); cursor: default; }
+  .dhead { height: auto; padding: 14px var(--gutter) 0; letter-spacing: 0; font-size: 14px; line-height: 20px; color: var(--text-muted); cursor: default; }
   .dhead b { font-weight: 500; }
   .dhead .bar { display: none; }
-  .dbody { overflow: visible; padding-inline-end: clamp(24px, 2.5vw, 48px); }
+  .dbody { padding-block: 8px 24px; padding-inline-end: clamp(24px, 2.5vw, 48px); }
   #mlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(16px, 1.4vw, 24px); }
 }
 

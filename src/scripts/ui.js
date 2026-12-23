@@ -114,12 +114,12 @@ document.addEventListener('pointerover', e => {
 });
 
 /* ---------- Alttan açılan paneller ---------- */
-let opener;
+let opener, at = 0;
 export function openSheet(d) {
   $$('dialog[open]').forEach(o => o !== d && o.close());
   d.classList.remove('closing');
   if (d.open) return;
-  // Liste sayfası kaymaz; iPhone Safari'de panel orada sayfanın içinde açılır ki alttaki çubuk saydam kalsın.
+  // Liste sayfasında iPhone Safari'de panel sayfanın içinde, o anki kayma yerinde (--y) açılır ki alttaki çubuk saydam kalsın.
   // Tarayıcının üst katmanında (showModal) açılsaydı Safari çubuğunu düz renge boyardı
   const r = $('#map') ? underBar() : null;
   d.classList.toggle('under', r !== null);
@@ -129,6 +129,8 @@ export function openSheet(d) {
   s.className = 'scrim';
   s.addEventListener('click', () => closeSheet(d));
   d.after(s);
+  at = scrollY;
+  for (const x of [d, s]) x.style.setProperty('--y', at + 'px');
   behind(true);
   // show() odağı kendi verir ve Safari bunun için kaymayan sayfayı da kaydırır; odak burada kaydırmadan verilir
   opener = document.activeElement;
@@ -136,7 +138,7 @@ export function openSheet(d) {
   ($('[autofocus]', d) || d).focus({ preventScroll: true });
 }
 // Klavye alanı göstermek için sayfayı yukarı iter, kapanınca Safari yerine koymaz
-const settle = () => { if ($('.under[open]') && !document.activeElement?.matches('input:not([type=checkbox], [type=radio])')) scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); };
+const settle = () => { if ($('.under[open]') && !document.activeElement?.matches('input:not([type=checkbox], [type=radio])')) scrollTo({ top: at, behavior: reduced() ? 'auto' : 'smooth' }); };
 document.addEventListener('focusout', () => setTimeout(settle, 80));
 window.visualViewport?.addEventListener('resize', settle);
 // Panel açıkken arkadaki sayfaya dokunulmaz, klavyeyle geçilmez
@@ -166,7 +168,7 @@ export function closeSheet(d) {
     }
     const under = d.classList.contains('under');
     d.close();
-    if (under) { opener?.focus?.({ preventScroll: true }); scrollTo(0, 0); }
+    if (under) { opener?.focus?.({ preventScroll: true }); scrollTo({ top: at, behavior: 'instant' }); }
   };
   if (reduced()) return done();
   d.classList.add('closing');

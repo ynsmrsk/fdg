@@ -2,7 +2,7 @@
 // kaymayan düğmelerde görünmez anahtara doğrudan dokunulur (yöntem: github.com/Skywt2003/rounded-drawer, MIT).
 // Kayan alanlarda anahtar parmağı yakalayıp kaydırmayı durdurur; orada dokunuşu saydam bir etiket alır, anahtarı o çalıştırır
 const FIXED = '.mnu summary, .close';
-const MOVING = '.mnu a, .mbar button, .sheet label:not(.hap):has(> :is([type=checkbox], [type=radio])), .btn, .fav, .round, .more, .langs a';
+const MOVING = '.mnu a, .mbar button, .sheet label:not(.hap):has(> :is([type=checkbox], [type=radio])), .btn, .fav, .round, .more, .tomap, .langs a';
 
 function add(el, fixed) {
   if (el.querySelector(':scope > .hap')) return;
