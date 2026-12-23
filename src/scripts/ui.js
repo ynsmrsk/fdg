@@ -1,3 +1,4 @@
+import { menu } from './head.js';
 import { navigate } from 'astro:transitions/client';
 
 export const $ = (s, el = document) => el.querySelector(s);
@@ -118,7 +119,6 @@ export function openSheet(d) {
   $$('dialog[open]').forEach(o => o !== d && o.close());
   d.classList.remove('closing');
   if (d.open) return;
-  navigator.vibrate?.(10);
   // Liste sayfası kaymaz; iPhone Safari'de panel orada sayfanın içinde açılır ki alttaki çubuk saydam kalsın.
   // Tarayıcının üst katmanında (showModal) açılsaydı Safari çubuğunu düz renge boyardı
   const r = $('#map') ? underBar() : null;
@@ -279,13 +279,15 @@ document.addEventListener('click', e => {
   if (a) a.search = location.search;
   // Alt bilgide küçülmüş sayfada forma atlarken yer yanlış hesaplanmasın
   if (e.target.closest?.('.mnu a[href^="#"]')) $('.page').style.transform = '';
-  $$('.lang[open], .mnu[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.mnu a')) d.open = false; });
+  $$('.lang[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+  const m = $('.mnu[open]');
+  if (m && e.target.closest?.('.mnu a')) menu(m, false);
 }, { capture: true });
 document.addEventListener('keydown', e => {
   const u = e.key === 'Escape' && $('.under[open]');
   if (u) return closeSheet(u);
   const d = e.key === 'Escape' && $('.lang[open], .mnu[open]');
-  if (d) { d.open = false; $('summary', d).focus(); }
+  if (d) { d.matches('.mnu') ? menu(d, false) : d.open = false; $('summary', d).focus(); }
 });
 // Panelin dışına basınca kapanır
 document.addEventListener('pointerdown', e => {
@@ -301,15 +303,7 @@ async function share() {
   try { await navigator.clipboard.writeText(url); toast(T.copied); } catch { toast(T.noShare); }
 }
 
-// iPhone'da titreşim yalnız gerçek bir anahtara dokununca olur; düğmenin üstüne görünmez bir anahtar konur
-function haptic(b) {
-  const i = Object.assign(document.createElement('input'), { type: 'checkbox', className: 'hap', tabIndex: -1 });
-  i.setAttribute('switch', '');
-  i.setAttribute('aria-hidden', 'true');
-  b.append(i);
-}
 onPage(() => {
-  if (navigator.userAgent.includes('iPhone')) $$('#fbtn, #sbtn').forEach(haptic);
   T = JSON.parse($('#t').textContent);
   syncFavs();
   $$('.shots').forEach(s => s.dispatchEvent(new Event('scroll')));
@@ -317,7 +311,6 @@ onPage(() => {
   $$('dialog').forEach(d => {
     d.addEventListener('cancel', e => { e.preventDefault(); closeSheet(d); });
     dragToClose(d);
-    if (navigator.userAgent.includes('iPhone')) $$('[data-close]', d).forEach(haptic);
     grabToClose(d);
   });
 });
