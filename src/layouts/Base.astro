@@ -51,6 +51,10 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
           <a href={href(lang, {})} class="wide" aria-current={typeof page === 'object' && !page.id ? 'page' : undefined}>{t.listings}</a>
           <a href={href(lang, 'favoriler')} class="wide" aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><span class="ic"><Icon name="heart" /><b class="badge favn" hidden transition:persist="favn"></b></span><span class="hide-s">{t.favs}</span></a>
           <a class="wide" href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
+          <details class="lang">
+            <summary aria-label={`${t.lang}: ${LANGS[lang]}`}>{lang.toUpperCase()}</summary>
+            <div>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined} data-astro-reload>{name}</a>)}</div>
+          </details>
         </nav>
       </div>
     </header>
