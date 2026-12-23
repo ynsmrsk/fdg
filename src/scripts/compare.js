@@ -75,6 +75,6 @@ for (const type of ['pointerover', 'touchstart']) document.addEventListener(type
 // Kalbe basınca karşılaştırma da öğrenilir
 document.addEventListener('fdg:fav', () => {
   if (document.body.dataset.page === 'favoriler') return;
-  if (favs.size < 2) return toast(T.cmpMore);
-  toast(T.cmpFavs.replace('{n}', favs.size), Object.assign(document.createElement('button'), { type: 'button', textContent: T.compare, onclick: () => open('favs') }));
+  const btn = favs.size > 1 && Object.assign(document.createElement('button'), { type: 'button', textContent: T.compare, onclick: () => open('favs') });
+  toast(T.favAdded, { btn, saved: true });
 });

@@ -19,15 +19,16 @@ export function store(key, value) {
   } catch { return null; }
 }
 
-// Yanına düğme konursa ileti daha uzun durur
-export function toast(text, btn) {
+// Yanına düğme konursa ileti daha uzun durur; saved: başında dolu kalp
+export function toast(text, { btn, saved } = {}) {
   const t = $('#toast');
-  t.textContent = text;
-  t.classList.toggle('act', !!btn);
+  $('span', t).textContent = text;
+  $('button', t)?.remove();
   if (btn) t.append(btn);
+  t.classList.toggle('saved', !!saved);
   t.classList.add('on');
   clearTimeout(t.timer);
-  t.timer = setTimeout(() => t.classList.remove('on'), btn ? 5000 : 1800);
+  t.timer = setTimeout(() => t.classList.remove('on'), btn ? 4000 : 1800);
 }
 
 /* ---------- Favoriler ---------- */
@@ -345,7 +346,9 @@ document.addEventListener('click', e => {
     favs.has(id) ? favs.delete(id) : favs.add(id);
     store('fdg-fav', [...favs]);
     syncFavs();
-    return favs.has(id) && document.dispatchEvent(new Event('fdg:fav'));
+    if (favs.has(id)) document.dispatchEvent(new Event('fdg:fav'));
+    else if ($('#toast.saved')) $('#toast').classList.remove('on');
+    return;
   }
   if ((el = on('[data-step]'))) {
     const s = $('.shots', el.parentElement);
