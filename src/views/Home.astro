@@ -13,9 +13,13 @@ const rows = [
   [t.kiralik, { durum: 'kiralik' }, all.filter(l => l.durum === 'kiralik')],
   [t.arsaRow, { tur: 'arsa' }, all.filter(l => turKey(l.tur) === 'arsa')]
 ].filter(r => r[2].length);
+// Bölgeyi en iyi anlatan fotoğraf: [ilan, kaçıncı fotoğraf]; ilan kalkarsa bölgenin ilk fotoğrafı kullanılır
+const COVER = { kayacik: ['1007', 0], '4temmuz': ['1001', 0], koyler: ['1013', 1], yalova: ['1006', 0] };
 const areas = await Promise.all(BOLGELER.map(async b => {
   const list = all.filter(b[2]);
-  return list.length && { key: b[0], name: bolgeName(lang, b), n: list.length, img: await getImage({ src: list[0].foto[0], width: 160 }) };
+  if (!list.length) return;
+  const [id, i] = COVER[b[0]] || [], src = list.find(l => l.id === id)?.foto[i] || list[0].foto[0];
+  return { key: b[0], name: bolgeName(lang, b), n: list.length, img: await getImage({ src, widths: [400, 800], sizes: '(min-width: 900px) 32vw, 100vw', width: 800 }) };
 })).then(a => a.filter(Boolean));
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href,
@@ -27,9 +31,9 @@ const jsonld = {
   <h1 class="vh">{t.brand} {t.brand2}</h1>
   <section class="rail-sec" aria-labelledby="b-h">
     <div class="wrap rail-head"><h2 id="b-h">{t.areas}</h2></div>
-    <blossom-carousel class="rail areas">{areas.map(a => (
-      <a class="area" href={href(lang, {}) + '?bolge=' + a.key}><img src={a.img.src} width="76" height="76" alt="" loading="lazy" decoding="async"><b>{a.name}</b><span>{a.n} {t.n}</span></a>
-    ))}</blossom-carousel>
+    <div class:list={['wrap spots', { mosaic: areas.length === 4 }]}>{areas.map(a => (
+      <a class={'spot s-' + a.key} href={href(lang, {}) + '?bolge=' + a.key}><img src={a.img.src} srcset={a.img.srcSet.attribute} sizes="(min-width: 900px) 32vw, 60vw" alt="" decoding="async"><span><b><bdi>{a.name}</bdi></b>{a.n} {t.n}</span></a>
+    ))}</div>
   </section>
   {rows.map(([title, page, list], i) => (
     <section class="rail-sec">

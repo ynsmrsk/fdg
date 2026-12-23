@@ -11,7 +11,8 @@ addEventListener('scroll', () => {
 }, { passive: true });
 
 // Sayfanın ya da ilan listesinin başından ayrılınca logo FDG'ye toplanır
-const away = () => root.classList.toggle('away', Math.max(scrollY, ...[...document.querySelectorAll('#drawer, .dbody')].map(x => x.scrollTop)) > 24);
+// Çok dar ekranda geri düğmesinin yanına tam ad sığmaz, hep kısa durur
+const away = () => root.classList.toggle('away', (innerWidth < 375 && !!document.querySelector('.round.tb')) || Math.max(scrollY, ...[...document.querySelectorAll('#drawer, .dbody')].map(x => x.scrollTop)) > 24);
 document.addEventListener('scroll', away, { capture: true, passive: true });
 document.addEventListener('astro:after-swap', away);
 document.addEventListener('astro:page-load', () => { y0 = Math.max(scrollY, 0); root.classList.remove('slim'); away(); });

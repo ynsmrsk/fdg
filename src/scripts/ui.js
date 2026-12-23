@@ -103,7 +103,7 @@ for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventLi
 // Fareyle üstüne gelinen kartın zemini fotoğrafının ortalama renginden açılır
 const tintBox = Object.assign(document.createElement('canvas'), { width: 16, height: 16 }).getContext('2d', { willReadFrequently: true });
 document.addEventListener('pointerover', e => {
-  const el = e.pointerType === 'mouse' && e.target.closest('.card, .area');
+  const el = e.pointerType === 'mouse' && e.target.closest('.card');
   const img = el && !el.style.getPropertyValue('--tint') && $('img', el);
   if (!img?.naturalWidth) return;
   tintBox.drawImage(img, 0, 0, 16, 16);
