@@ -96,8 +96,9 @@ button { cursor: pointer; }
 .top .row > * { position: relative; pointer-events: auto; border-radius: 999px; transition: scale .6s var(--spring); }
 /* Cam ayrı bir katmandadır; üstündeki dil menüsü de kendi camını kullanabilsin */
 .top .row > :not(.logo)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-line); }
-/* Logo her yerde marka sarısıdır, altındaki içeriğe göre değişmez; açık zeminde okunsun diye ince, yumuşak bir gölgesi vardır */
-.top .logo { color: var(--yellow); filter: drop-shadow(0 .5px 1px rgb(0 0 0 / .4)); transition: scale .6s var(--spring), opacity .25s; }
+/* Logo açık temada marka yeşili ve sarı bir noktadır (sarı yazı açık zeminde okunmuyordu), koyu temada marka sarısıdır */
+@media (prefers-color-scheme: light) { .top .logo .lg::after { content: ''; flex: none; align-self: end; width: .3em; height: .3em; margin: 0 0 .22em; margin-inline-start: .12em; border-radius: 50%; background: var(--yellow); } }
+.top .logo { color: light-dark(var(--green-800), var(--yellow)); transition: scale .6s var(--spring), opacity .25s; }
 .top .logo { display: grid; align-content: center; height: 42px; border-radius: 6px; font-size: 22px; letter-spacing: -.025em; white-space: nowrap; }
 .top nav { margin-inline-start: auto; padding: 2px; transform-origin: 100% 0; }
 [dir=rtl] .top nav { transform-origin: 0 0; }
