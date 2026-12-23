@@ -5,7 +5,7 @@
 // Titreşmez: kaydırmak, fotoğrafları yana çevirmek, yazı alanları, oklar (art arda basılır) ve zaten seçili olan seçenek (QUIET)
 const TAPS = [
   '.card .shots, .mslide .shots, .card .meta, .mslide .meta, .round, .spot, .cell, .more, .mnu a',
-  '.fav, .mbar button, .pin-box, .langs a, .sf label:not(.hap), .sheet label:not(.hap):has(> :is([type=checkbox], [type=radio]))',
+  '.fav, .g-btn, .mbar button, .pin-box, .langs a, .sf label:not(.hap), .sheet label:not(.hap):has(> :is([type=checkbox], [type=radio]))',
   '.mnu summary, .close, .dhead, .tomap, .shot',
   '.btn, .sf button'
 ].join();

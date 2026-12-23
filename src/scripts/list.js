@@ -130,7 +130,7 @@ function onFilter(e) {
 /* ---------- Harita: fiyat iğneleri, kart şeridi ve aşağıdan çekilen liste ---------- */
 let leaflet, map, pins = {}, groups = {}, places = {}, picked = null, fitted;
 const GROUP_UNTIL = 15;
-const loadLeaflet = () => leaflet ||= new Promise((ok, fail) => {
+export const loadLeaflet = () => leaflet ||= new Promise((ok, fail) => {
   document.head.append(Object.assign(document.createElement('script'), { src: '/vendor/leaflet/leaflet.js', onload: () => ok(window.L), onerror: fail }));
 });
 // Aynı mahalledeki ilanlar iğnede biraz açılır

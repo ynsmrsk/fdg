@@ -57,7 +57,13 @@ const jsonld = {
       <button class="step prev" type="button" data-step="-1" aria-label={t.prev} hidden><Icon name="back" /></button>
       <button class="step next" type="button" data-step="1" aria-label={t.next}><Icon name="chevron" /></button>
     </>}
-    {at && <a class="fav street" href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}`} target="_blank" rel="noopener" aria-label={t.street} title={`${t.street}: ${l.mahalle} ${t.streetTip}`}><Icon name="street" /><span>{t.street}</span></a>}
+    {at && <>
+      <div class="g-map" data-at={at.join()} role="region" aria-label={t.location} inert></div>
+      <div class="g-tools">
+        <a class="fav street" href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}`} target="_blank" rel="noopener" aria-label={t.street} title={`${t.street}: ${l.mahalle} ${t.streetTip}`}><Icon name="street" /><span>{t.street}</span></a>
+        <button class="g-btn" type="button" aria-pressed="false" aria-label={t.map}><Icon name="map" /><span>{t.map}</span><Icon name="grid" /><span>{t.photosLabel}</span></button>
+      </div>
+    </>}
   </div>
   <div class="d wrap">
     <aside class="d-side">
