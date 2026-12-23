@@ -288,7 +288,7 @@ function closeCard() {
 
 // Telefonda liste sayfayla birlikte haritanın üstüne çıkar; nerede bırakılırsa orada durur.
 // peek: harita açık, yalnız ilan sayısı görünür; half: yarı yarıya; full: liste filtrelerin altında
-// Listenin en aşağıda durduğu yer; üstündeki pay haritayı saatin arkasında gösterir (site.css, #map::before)
+// Listenin en aşağıda durduğu yer; üstündeki pay haritayı saatin arkasında gösterir (site.css)
 const REST = 200;
 function stops() {
   const full = Math.max(REST, $('#drawer').offsetTop - 112);
@@ -339,6 +339,22 @@ function fold(on) {
   turn = scrollY;
 }
 addEventListener('scroll', slid, { passive: true });
+// Hızla aşağı atılan liste durduğu yeri biraz geçer, sonra yaylanır gibi geri gelir. Parmak ekrandayken karışılmaz; üst tarafta kayma bütünüyle telefonundur
+let touching = false, before = 0, idle, rising = false;
+const rest = () => {
+  if (touching || rising || !$('#map') || desktop() || scrollY >= REST - 1 || $('dialog[open], .mnu[open]')) return;
+  rising = true;
+  scrollTo({ top: REST, behavior: smooth() });
+  setTimeout(() => { rising = false; rest(); }, 600);
+};
+addEventListener('scroll', () => {
+  clearTimeout(idle);
+  if (scrollY < before) rest();
+  before = scrollY;
+  idle = setTimeout(rest, 120);
+}, { passive: true });
+addEventListener('touchstart', () => { touching = true; rising = false; }, { passive: true });
+for (const t of ['touchend', 'touchcancel']) addEventListener(t, e => { touching = e.touches.length > 0; clearTimeout(idle); idle = setTimeout(rest, 120); }, { passive: true });
 // Filtre değişince liste durduğu yerde kalır, uzun listede başına döner; başka sayfadan gelince yarım açılır.
 // Geri dönüşte yeri Astro kendi geri koyar
 let from = null, back = false;

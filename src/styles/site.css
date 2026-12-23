@@ -597,12 +597,11 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
   #map:has(> .mfloat:not([hidden])) .drawer { translate: 0 90px; opacity: 0; visibility: hidden; }
   html:has(#map):has(dialog[open]) { overflow: hidden; }
   /* Sayfanın başında 200px görünmez pay vardır (list.js, REST): Safari saatin arkasına ancak yukarıda sayfa varsa haritayı çizer.
-     Liste en aşağıdayken sayfa bu payın sonunda durur; daha aşağı çekilirse tarayıcı kendisi geri getirir */
+     Liste en aşağıdayken sayfa bu payın sonunda durur; daha aşağı kaçarsa list.js geri getirir.
+     scroll-snap kullanılmaz: Safari onunla bütün sayfanın kaymasını erken yavaşlatır */
   #map > .drawer { margin-top: calc(100svh - 64px + 200px); }
-  #map::before { content: ''; position: absolute; top: 200px; width: 1px; height: 1px; scroll-snap-align: start; }
   /* Tarayıcı kaydırmayla birlikte yürüyen haritayı yer tutucu sanıp sayfayı aşağı atmasın */
   html:has(#map), #map > .mapview { overflow-anchor: none; }
-  @media (min-height: 560px) { html:has(#map) { scroll-snap-type: y proximity; } }
 }
 /* Telefonda haritanın ve fotoğrafların üstünde logo marka yeşili bir hapın içinde okunur */
 @media (max-width: 899px) { .page:has(#map) .top .logo { padding: 0 15px; border-radius: 999px; background: var(--green-800); color: #f3c144; font-size: 17px; filter: none; box-shadow: var(--glass-shadow); } }
