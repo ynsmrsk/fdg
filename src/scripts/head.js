@@ -46,30 +46,3 @@ document.addEventListener('click', e => {
   e.preventDefault();
   menu(b.parentElement, !b.parentElement.classList.contains('show'));
 });
-
-// Logonun rengi arkasındakine uyar: fotoğrafın o köşesi koyuysa krem, açıksa marka yeşili. Harita her temada açık renktir
-const dot = Object.assign(document.createElement('canvas'), { width: 6, height: 3 }).getContext('2d', { willReadFrequently: true });
-function behind(l) {
-  const r = l.getBoundingClientRect(), w = Math.min(r.width, 44), x = root.dir === 'rtl' ? r.right - w : r.left, y = r.top + r.height / 2;
-  const under = document.elementsFromPoint(x + w / 2, y);
-  if (under.some(e => e.closest('.leaflet-container'))) return 'light';
-  const img = under.find(e => e.tagName === 'IMG');
-  if (!img?.naturalWidth) return '';
-  // object-fit: cover, ortalı
-  const b = img.getBoundingClientRect(), k = Math.max(b.width / img.naturalWidth, b.height / img.naturalHeight);
-  const sx = (x - b.left - (b.width - img.naturalWidth * k) / 2) / k, sy = (y - 8 - b.top - (b.height - img.naturalHeight * k) / 2) / k;
-  try {
-    dot.clearRect(0, 0, 6, 3);
-    dot.drawImage(img, sx, sy, w / k, 16 / k, 0, 0, 6, 3);
-    const d = dot.getImageData(0, 0, 6, 3).data;
-    let sum = 0;
-    for (let i = 0; i < d.length; i += 4) sum += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11;
-    return sum / 18 < 135 ? 'dark' : 'light';
-  } catch { return 'dark'; }
-}
-let look = 0;
-const adapt = () => { look ||= requestAnimationFrame(() => { look = 0; const l = document.querySelector('.top .logo'); if (l) l.dataset.on = behind(l); }); };
-document.addEventListener('scroll', adapt, { capture: true, passive: true });
-document.addEventListener('load', adapt, { capture: true });
-addEventListener('resize', adapt);
-document.addEventListener('astro:page-load', adapt);

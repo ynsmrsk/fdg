@@ -66,11 +66,8 @@ button { cursor: pointer; }
 .top .row > * { position: relative; pointer-events: auto; border-radius: 999px; transition: scale .6s var(--spring); }
 /* Cam ayrı bir katmandadır; üstündeki dil menüsü de kendi camını kullanabilsin */
 .top .row > :not(.logo)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-line); }
-/* Logonun zemini ve gölgesi yoktur. Rengi arkasındakine uyar (head.js): normalde marka yeşili, koyu fotoğrafın üstünde krem */
-.top .logo { color: var(--brand); transition: scale .6s var(--spring), color .25s, opacity .25s; }
-.top .logo[data-on=light] { color: var(--green-800); }
-.top .logo[data-on=dark] { color: var(--cream); }
-.top:has(.mnu.show) .logo { color: var(--brand); }
+/* Logo her yerde aynı yeşildir; fotoğraf ve harita üstünde okunsun diye arkasında sayfa renginde hafif, yumuşak bir gölge vardır */
+.top .logo { color: var(--brand); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--bg) 80%, transparent)); transition: scale .6s var(--spring), opacity .25s; }
 .top .logo { display: grid; align-content: center; height: 42px; border-radius: 6px; font-size: 22px; letter-spacing: -.025em; white-space: nowrap; }
 .top nav { margin-inline-start: auto; padding: 2px; transform-origin: 100% 0; }
 [dir=rtl] .top nav { transform-origin: 0 0; }
@@ -135,7 +132,9 @@ nav a:hover { background: var(--surface-soft); }
   .mnu.show span { rotate: 45deg; translate: 0 0; }
   .mnu.show span::after { rotate: -90deg; translate: 0 0; }
   .mnu.show summary::before { opacity: 0; }
-  .mnu > div { position: fixed; inset: 0 0 auto; z-index: -2; display: flex; flex-direction: column; height: 100lvh; overflow-y: auto; overscroll-behavior: contain; padding: calc(74px + env(safe-area-inset-top)) var(--gutter) calc(100lvh - 100svh + 20px + env(safe-area-inset-bottom)); background: var(--bg); pointer-events: auto; }
+  /* Safari, ekranın dibine değen sabit öğenin rengini alt çubuğuna boyar ve öğe gidince de geri almaz. Menü bu yüzden dibe 16px kala biter;
+     altındaki sayfa menüyle birlikte zemin rengine solduğu için arada iz görünmez */
+  .mnu > div { position: fixed; inset: 0 0 auto; z-index: -2; display: flex; flex-direction: column; height: calc(100svh - 16px); overflow-y: auto; overscroll-behavior: contain; padding: calc(74px + env(safe-area-inset-top)) var(--gutter) 16px; background: var(--bg); pointer-events: auto; }
   .mnu > div :is(nav, p) { flex: none; margin: 0; display: grid; gap: 0; padding: 0; }
   .mnu > div a { color: var(--text); display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border-radius: 6px; background: none; font-size: 24px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
   .mnu.show > div a:active { opacity: .5 !important; transition: none !important; }
@@ -143,9 +142,8 @@ nav a:hover { background: var(--surface-soft); }
   .mnu > div nav > a[aria-current] { color: light-dark(#35784a, #7fa58b); font-weight: 600; background: none; }
   .mnu > div p { margin-top: auto; padding-top: 20px; }
   .mnu > div p a:not([aria-current]) { color: var(--text-muted); }
-  /* Seçili dil sarı zeminlidir; açık zeminde sarı yazı okunmaz. Yazı öbür satırlarla hizalı kalır */
-  .mnu > div p a[aria-current] { position: relative; isolation: isolate; justify-self: start; color: var(--on-accent); }
-  .mnu > div p a[aria-current]::before { content: ''; position: absolute; inset: 5px -10px; z-index: -1; border-radius: 10px; background: var(--accent); }
+  /* Seçili dil sarı yazılır; açık zeminde marka sarısı okunmadığı için koyu tonu kullanılır */
+  .mnu > div p a[aria-current] { color: light-dark(#b98400, var(--yellow)); }
   .mnu .favn { font: inherit; color: var(--text-muted); }
   /* apple.com'un telefondaki menüsüyle aynı sıra ve süreler: önce sayfa yukarıdan aşağı serilir, .2 sn sonra satırlar 20'şer ms arayla iner.
      Kapanırken satırlar hep birlikte solar, sayfa hemen ardından yukarı toplanır (head.js, .show) */
@@ -153,8 +151,10 @@ nav a:hover { background: var(--surface-soft); }
   .mnu > div { clip-path: inset(0 0 100%); transition: clip-path 0.41s var(--move) .18s; }
   .mnu.show > div { clip-path: inset(0); transition-delay: 0s; }
   /* Menü serilirken arkadaki sayfa bulanıklaşıp solar */
-  .mnu[open]::after { content: ''; position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -3; background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(20px); opacity: 0; transition: opacity .32s var(--move) .18s; }
+  .mnu[open]::after { content: ''; position: fixed; inset: 0 0 auto; height: calc(100svh - 16px); z-index: -3; background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(20px); opacity: 0; transition: opacity .32s var(--move) .18s; }
   .mnu.show::after { opacity: 1; transition-delay: 0s; }
+  :is(main, .foot), body:has(> .foot)::before { transition: opacity .3s .2s; }
+  body:has(.mnu.show) :is(main, .foot), body:has(.mnu.show)::before { opacity: 0; transition: opacity .3s; }
   .mnu > div a { opacity: 0; translate: 0 -8px; transition: opacity .24s var(--move), translate .24s var(--move); }
   .mnu.show > div a { opacity: 1; translate: none; }
   .mnu > div nav a:nth-child(1) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(1) { transition-duration: .24s; transition-delay: 0.22s; }
@@ -355,7 +355,8 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 /* Telefonda dört yanında boşlukla yüzer. --floor panelin oturduğu alt kenar: normalde ekranın görünen altı.
    .under (iPhone Safari 26+, ui.js) panel sayfanın içindedir ve Safari'nin çubuğunun altına, ekranın dibine iner;
    alt köşeleri telefonun köşesiyle eş merkezlidir. Yöntem: github.com/Skywt2003/rounded-drawer (MIT) */
-dialog.sheet { --floor: 100dvh; --gap: 8px; --r: 30px; position: fixed; inset: auto var(--gap) var(--gap); margin: 0 auto; width: auto; max-width: 560px; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 30px 30px var(--r) var(--r); background: var(--bg); color: var(--text); flex-direction: column; overflow: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+/* Koyu temada panel sayfadan bir ton açıktır; yoksa karartılmış arka planla birleşir */
+dialog.sheet { --bg: light-dark(#f7f5ee, #2a2926); --surface: light-dark(#fff, #3a3935); --surface-soft: light-dark(#ebe8de, #363531); --line: light-dark(#dcd8cb, #4a4843); --floor: 100dvh; --gap: 8px; --r: 30px; position: fixed; inset: auto var(--gap) var(--gap); margin: 0 auto; width: auto; max-width: 560px; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 30px 30px var(--r) var(--r); background: var(--bg); color: var(--text); flex-direction: column; overflow: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 dialog.sheet[open] { display: flex; animation: up .42s var(--sheet-spring); }
 dialog.sheet.closing { animation: down .24s cubic-bezier(.4, 0, .8, .4) forwards; }
 dialog::backdrop, .scrim { background: rgb(0 0 0 / .35); animation: dim .3s ease-out; }
@@ -523,6 +524,8 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
   #map > .mfloat { position: sticky; inset: auto; top: 0; height: calc(100svh - 18px); margin-bottom: calc(18px - 100svh); display: grid; align-items: end; grid-template-columns: minmax(0, 1fr); pointer-events: none; }
   #map > .mfloat > * { pointer-events: auto; touch-action: pan-x; }
   html:has(#map):has(dialog[open]) { overflow: hidden; }
+  /* Harita her temada açık renktir */
+  .page:has(#map) .top:not(:has(.mnu.show)) .logo { color: var(--green-800); filter: drop-shadow(0 0 5px rgb(247 245 238 / .8)); }
   /* Liste tam açıkken logo kartların yazısına binmesin */
   .away .page:has(#map) .top:not(:has(.mnu.show)) .logo { opacity: 0; pointer-events: none; }
   /* Kart açıkken liste çekilir */
