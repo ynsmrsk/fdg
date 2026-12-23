@@ -9,7 +9,21 @@ addEventListener('scroll', () => {
   else root.classList.toggle('slim', y > y0);
   y0 = y;
 }, { passive: true });
-document.addEventListener('astro:page-load', () => { y0 = Math.max(scrollY, 0); root.classList.remove('slim'); });
+
+// Sayfanın ya da ilan listesinin başından ayrılınca logo FDG'ye toplanır
+const away = () => root.classList.toggle('away', Math.max(scrollY, ...[...document.querySelectorAll('#drawer, .dbody')].map(x => x.scrollTop)) > 24);
+document.addEventListener('scroll', away, { capture: true, passive: true });
+document.addEventListener('astro:after-swap', away);
+document.addEventListener('astro:page-load', () => { y0 = Math.max(scrollY, 0); root.classList.remove('slim'); away(); });
+// Farede üstüne gelince tam ad açılır; kısa bir gecikme yoldan geçen fareyi saymaz
+let over;
+document.addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse') return;
+  const l = e.target.closest?.('.top .logo');
+  clearTimeout(over);
+  if (l) over = setTimeout(() => l.classList.add('open'), 60);
+  else document.querySelector('.top .logo.open')?.classList.remove('open');
+});
 // İletişim menüsü açıkken dışarı dokunmak yalnız menüyü kapatır, alttaki ilanı açmaz
 let shut = false;
 document.addEventListener('pointerdown', e => {

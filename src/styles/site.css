@@ -68,13 +68,25 @@ button { cursor: pointer; }
 .top nav { padding: 2px; transform-origin: 100% 0; }
 :dir(rtl) > .top .logo, [dir=rtl] .top .logo { transform-origin: 100% 0; }
 [dir=rtl] .top nav { transform-origin: 0 0; }
-.slim .top .row > *:not(:has([open])) { scale: .86; }
+.slim .top .row > *:not(:has([open]), .open) { scale: .9; }
 .top :is(nav > a, summary) { transition: scale .5s var(--spring), background .2s; }
 .top :is(nav > a, summary):active, .top .logo:active, .mbar button:active, .bottom-actions .btn:active { scale: .93; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
 @media (pointer: coarse) { :is(.btn, .close, .fav):not(.drop) { touch-action: manipulation; } .top nav > a { position: relative; } .top nav > a::after { content: ''; position: absolute; inset: -6px 0; } }
 .logo { color: var(--link); font-weight: 700; font-size: 16px; letter-spacing: -.01em; line-height: 1.1; }
-.logo span { display: block; font-weight: 400; font-size: 12px; color: var(--text-muted); }
+/* Farede üstüne gelince tam ad yeniden açılır (head.js, .open). Kaydırınca ad harflerine toplanır: aradaki harfler bulanıklaşıp kayarak solar, F D G birbirine yaklaşır.
+   Sütun genişliği 1fr ile 0fr arasında değişir; ölçmek gerekmez, her an geri dönebilir */
+.lg { display: flex; align-items: baseline; white-space: pre; --ease: cubic-bezier(.35, .3, .1, 1); transition: letter-spacing .55s var(--ease); }
+.lg b { font-weight: inherit; }
+.lg > span { display: inline-grid; grid-template-columns: 1fr; transition: grid-template-columns .55s var(--ease); }
+.lg i { min-width: 0; overflow-x: clip; font-style: normal; transition: opacity .4s .1s, filter .4s .1s, translate .55s var(--ease); }
+.lg .s { grid-template-columns: 0fr; }
+.lg .s i { opacity: 0; filter: blur(5px); translate: 10px 0; transition: opacity .2s, filter .2s, translate .55s var(--ease); }
+.away .logo:not(:focus-visible, .open) .lg { letter-spacing: .03em; }
+.away .logo:not(:focus-visible, .open) .r { grid-template-columns: 0fr; }
+.away .logo:not(:focus-visible, .open) .r i { opacity: 0; filter: blur(5px); translate: -10px 0; transition: opacity .28s, filter .28s, translate .55s var(--ease); }
+.away .logo:not(:focus-visible, .open) .s { grid-template-columns: 1fr; }
+.away .logo:not(:focus-visible, .open) .s i { opacity: 1; filter: none; translate: none; transition: opacity .35s .12s, filter .35s .12s, translate .55s var(--ease); }
 nav { display: flex; gap: 4px; }
 nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 9px; border-radius: 999px; font-size: 14px; }
 nav a:hover { background: var(--surface-soft); }
@@ -149,8 +161,7 @@ body:has(> .foot)::before { content: ''; position: absolute; inset: auto 0 0; he
 html.at-foot .page { will-change: transform; }
 .foot { color: var(--on-under); text-align: center; padding: 44px 0 calc(40px + env(safe-area-inset-bottom)); }
 .foot .wrap { display: grid; justify-items: center; }
-.foot .logo { color: inherit; font-size: 30px; letter-spacing: -.02em; }
-.foot .logo span { margin-top: 4px; font-size: 15px; letter-spacing: 0; color: inherit; }
+.foot .logo { max-width: 13ch; color: inherit; font-size: 30px; letter-spacing: -.02em; text-wrap: balance; }
 .foot .adr { margin-top: 14px; max-width: 34ch; font-size: 15px; text-wrap: balance; }
 .foot .adr:hover { text-decoration: underline; }
 .foot-act { display: flex; gap: 10px; margin-top: 24px; }

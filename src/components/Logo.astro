@@ -1,0 +1,12 @@
+---
+import { UI } from '../i18n.js';
+// Sayfa başında tam ad, kaydırınca FDG. k: hep görünen harf, r: yalnız tam adda, s: yalnız kısaltmada görünen parça
+const { lang } = Astro.props;
+const t = UI[lang], full = `${t.brand} ${t.brand2}`;
+const parts = {
+  tr: [['k', 'F'], ['r', 'urkan '], ['k', 'D'], ['r', 'emir '], ['k', 'G'], ['r', 'ayrimenkul']],
+  en: [['k', 'F'], ['r', 'urkan '], ['k', 'D'], ['r', 'emir '], ['s', 'G'], ['r', 'Real Estate']],
+  ar: [['s', 'FDG'], ['r', full]]
+}[lang];
+---
+<span class="vh">{full}</span><span class="lg" aria-hidden="true">{parts.map(([c, x]) => c === 'k' ? <b>{x}</b> : <span class={c}><i>{x}</i></span>)}</span>

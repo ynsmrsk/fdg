@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
 import { LANGS, UI, href, PHONE, WA, ADDRESS } from '../i18n.js';
 import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
 import Sell from '../components/Sell.astro';
 import '../styles/blossom-carousel.css';
 import '../styles/site.css';
@@ -45,7 +46,7 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
     <header class="top">
       <div class="wrap row">
         {page.id && <a class="round tb" href={href(lang, { durum: page.durum })} data-back aria-label={t.listings}><Icon name="back" class="flip" /></a>}
-        <a class="logo" href={href(lang)}>{t.brand} <span>{t.brand2}</span></a>
+        <a class="logo" href={href(lang)}><Logo {lang} /></a>
         <nav aria-label={t.menu}>
           <a href={href(lang, {})} class="wide" aria-current={typeof page === 'object' && !page.id ? 'page' : undefined}>{t.listings}</a>
           <a href={href(lang, 'favoriler')} class="wide" aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><span class="ic"><Icon name="heart" /><b class="badge favn" hidden transition:persist="favn"></b></span><span class="hide-s">{t.favs}</span></a>
@@ -63,7 +64,7 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
   {footer && (
     <footer id="iletisim" class="foot">
       <div class="wrap">
-        <p class="logo">{t.brand} <span>{t.brand2}</span></p>
+        <p class="logo">{t.brand} {t.brand2}</p>
         <a class="adr" href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784">{ADDRESS}</a>
         <div class="foot-act">
           <a class="btn dark" href={'tel:' + PHONE[0]} aria-label={`${t.call}: ${PHONE[1]}`}><bdi dir="ltr">{PHONE[1]}</bdi></a>
