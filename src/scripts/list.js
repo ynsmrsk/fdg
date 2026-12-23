@@ -166,7 +166,7 @@ function fitView() {
   const at = spots(list).filter(Boolean);
   if (!at.length) return;
   const box = L.latLngBounds(at).pad(0.05);
-  map.fitBounds(box, { paddingTopLeft: [40, 40], paddingBottomRight: [40, desktop() ? 40 : ($('#drawer').offsetHeight + $('#dhead').offsetHeight + bar()) / 2 + 16], maxZoom: GROUP_UNTIL, animate: false });
+  map.fitBounds(box, { paddingTopLeft: [40, covered().over + 40], paddingBottomRight: [40, desktop() ? 40 : ($('#drawer').offsetHeight + $('#dhead').offsetHeight + bar()) / 2 + 16], maxZoom: GROUP_UNTIL, animate: false });
   // Tek mahallelik bölgede fiyatlar görünsün
   if (S.bolge.length && map.getZoom() < GROUP_UNTIL && new Set(list.map(l => l.mahalle)).size === 1)
     map.setZoomAround(map.latLngToContainerPoint(box.getCenter()), GROUP_UNTIL, { animate: false });

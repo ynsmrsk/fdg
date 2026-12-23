@@ -31,7 +31,7 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
   <meta property="og:url" content={alt(lang)}>
   {image && <meta property="og:image" content={new URL(image, Astro.site).href}>}
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ee">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131613">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161513">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <Font cssVariable="--font" preload />
   <slot name="head" />
@@ -44,13 +44,14 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
   <div class="page">
     <header class="top">
       <div class="wrap row">
+        {page.id && <a class="round tb" href={href(lang, { durum: page.durum })} data-back aria-label={t.listings}><Icon name="back" class="flip" /></a>}
         <a class="logo" href={href(lang)}>{t.brand} <span>{t.brand2}</span></a>
         <nav aria-label={t.menu}>
-          <a href={href(lang, {})} class="hide-xs" aria-current={typeof page === 'object' && !page.id ? 'page' : undefined}>{t.listings}</a>
-          <a href={href(lang, 'favoriler')} aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><span class="ic"><Icon name="heart" /><b class="badge favn" hidden transition:persist="favn"></b></span><span class="hide-s">{t.favs}</span></a>
-          <a href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
+          <a href={href(lang, {})} class="wide" aria-current={typeof page === 'object' && !page.id ? 'page' : undefined}>{t.listings}</a>
+          <a href={href(lang, 'favoriler')} class="wide" aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><span class="ic"><Icon name="heart" /><b class="badge favn" hidden transition:persist="favn"></b></span><span class="hide-s">{t.favs}</span></a>
+          <a class="wide" href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
           <details class="lang">
-            <summary aria-label={`${t.lang}: ${LANGS[lang]}`}>{lang.toUpperCase()}</summary>
+            <summary aria-label={`${t.lang}: ${LANGS[lang]}`}><Icon name="globe" class="tb" />{lang.toUpperCase()}</summary>
             <div>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined} data-astro-reload>{name}</a>)}</div>
           </details>
         </nav>
@@ -74,6 +75,19 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
         <p class="note">{t.note}<br>© {new Date().getFullYear()} {t.brand} {t.brand2}</p>
       </div>
     </footer>
+  )}
+  {!page.id && (
+    <nav class="tabs" aria-label={t.menu}>
+      {[['home', 'home', t.home, page === 'home'], [{}, 'search', t.listings, typeof page === 'object'], ['favoriler', 'heart', t.favs, page === 'favoriler']].map(([to, icon, text, on]) => (
+        <a href={href(lang, to)} aria-current={on ? 'page' : undefined}><span class="ic"><Icon name={icon} />{icon === 'heart' && <b class="badge favn" hidden transition:persist="favn-tab"></b>}</span>{text}</a>
+      ))}
+      <button type="button" popovertarget="p-contact"><Icon name="phone" />{t.contact}</button>
+    </nav>
+    <div popover id="p-contact" role="dialog" aria-label={t.contact}>
+      <a href={'tel:' + PHONE[0]}><Icon name="phone" /><span>{t.call}<small><bdi dir="ltr">{PHONE[1]}</bdi></small></span></a>
+      <a href={WA[0]}><Icon name="chat" /><span>WhatsApp</span></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784"><Icon name="pin" /><span>{t.openMap}<small>{ADDRESS}</small></span></a>
+    </div>
   )}
   <p class="toast" id="toast" role="status"></p>
   <script>import '../scripts/app.js';</script>
