@@ -40,7 +40,7 @@ export const UI = {
     compare: 'Karşılaştır', noFavs: 'Henüz favori yok. Bir ilanın kalbine basınca burada görünür.', seeListings: 'İlanlara bak',
     floor: k => /^\d+$/.test(k) ? `${k}. kat` : k.toLocaleLowerCase('tr'),
     reviews: 'Google’da 103 yorumda 5 yıldız', team: 'Danışmanlar', served: 'Hizmet bölgeleri',
-    areasText: 'Karamürsel (Kayacık, 4 Temmuz ve köyler), Altınova, Çiftlikköy, Başiskele, Gölcük ve İzmit',
+    areasText: 'Karamürsel (Kayacık, 4 Temmuz ve köyler), Altınova, Çiftlikköy, Başiskele, Gölcük ve İzmit',
     sell: 'Mülkünüzü satmak veya kiralamak mı istiyorsunuz?', sellWa: 'Merhaba, mülkümü satmak/kiralamak istiyorum.',
     sellMenu: 'Mülkünüzü ilana koyun', callUs: 'Telefonla ara', notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil'
   },
@@ -67,7 +67,7 @@ export const UI = {
     compare: 'Compare', noFavs: 'No favourites yet. Tap the heart on a listing to save it here.', seeListings: 'Browse listings',
     floor: k => /^\d+$/.test(k) ? `floor ${k}` : ({ Zemin: 'ground floor', 'Müstakil': 'detached' }[k] || k),
     reviews: '5 stars from 103 reviews on Google', team: 'Advisors', served: 'Areas we cover',
-    areasText: 'Karamürsel (Kayacık, 4 Temmuz and the villages), Altınova, Çiftlikköy, Başiskele, Gölcük and İzmit',
+    areasText: 'Karamürsel (Kayacık, 4 Temmuz and the villages), Altınova, Çiftlikköy, Başiskele, Gölcük and İzmit',
     sell: 'Want to sell or rent out your property?', sellWa: 'Hello, I’d like to sell/rent out my property.',
     sellMenu: 'List your property', callUs: 'Call us', notFound: 'Page not found', home: 'Home', lang: 'Language'
   },
@@ -94,7 +94,7 @@ export const UI = {
     compare: 'مقارنة', noFavs: 'لا توجد مفضلة بعد. اضغط على القلب في أي إعلان لحفظه هنا.', seeListings: 'تصفح الإعلانات',
     floor: k => /^\d+$/.test(k) ? `الطابق ${k}` : ({ Zemin: 'الطابق الأرضي', 'Müstakil': 'مستقل' }[k] || k),
     reviews: '5 نجوم من 103 تقييمات على Google', team: 'المستشارون', served: 'المناطق التي نخدمها',
-    areasText: 'كارامورسيل (كاياجيك و4 تموز والقرى)، ألتين أوفا، جيفتليك كوي، باشيسكله، غولجوك وإزميت',
+    areasText: 'كارامورسيل (كاياجيك و4 تموز والقرى)، ألتين أوفا، جيفتليك كوي، باشيسكله، غولجوك وإزميت',
     sell: 'هل تريد بيع عقارك أو تأجيره؟', sellWa: 'مرحباً، أريد بيع/تأجير عقاري.',
     sellMenu: 'اعرض عقارك معنا', callUs: 'اتصل بنا', notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة'
   }
@@ -160,4 +160,4 @@ export const MAHALLE = {
 
 export const PHONE = ['+905306206406', '0530 620 64 06'];
 export const WA = ['https://wa.me/905394280683', '0539 428 06 83'];
-export const ADDRESS = 'Selahattin Bey Cad. No:17/1, 4 Temmuz Mah., Karamürsel / Kocaeli';
+export const ADDRESS = 'Selahattin Bey Cad. No:17/1, 4 Temmuz Mah., Karamürsel / Kocaeli';

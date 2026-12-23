@@ -238,9 +238,14 @@ for (const type of ['touchstart', 'pointerdown', 'pointerover', 'focusin']) docu
 }, { passive: true });
 // Ekranda duran kartın sayfası da alınır (23 KB); hızla geçilen kart ve veri tasarrufu sayılmaz
 const slow = () => navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType);
+// Ekranda duran kartın ikinci fotoğrafı, sayfanın kendi fotoğrafları bittikten sonra hazırlanır; parmak kaydırınca boş kutu görülmez
+const second = card => {
+  const show = () => $('.shots', card)?.classList.add('near');
+  if (document.readyState === 'complete') show(); else addEventListener('load', show, { once: true });
+};
 const resting = new Map(), seen = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
   clearTimeout(resting.get(target));
-  if (isIntersecting) resting.set(target, setTimeout(() => { if (!slow()) warm($('a.meta', target)?.href); }, 500));
+  if (isIntersecting) resting.set(target, setTimeout(() => { if (slow()) return; warm($('a.meta', target)?.href); second(target); }, 500));
   else resting.delete(target);
 }), { threshold: .8 });
 onPage(() => {

@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { readFilters, filtered, arrange } from './filter.js';
-import { $, $$, desktop, smooth, onPage, T, openSheet, closeSheet, settled } from './ui.js';
+import { $, $$, clamp, desktop, smooth, onPage, T, openSheet, closeSheet, settled } from './ui.js';
 
 /* ---------- Filtreler adreste durur: /kiralik/daire/?oda=2,3&max=30000&sira=artan ---------- */
 let D, S, byId;
@@ -128,7 +128,7 @@ function onFilter(e) {
 }
 
 /* ---------- Harita: fiyat iğneleri, kart şeridi ve aşağıdan çekilen liste ---------- */
-let leaflet, map, pins = {}, groups = {}, picked = null, fitted;
+let leaflet, map, pins = {}, groups = {}, places = {}, picked = null, fitted;
 const GROUP_UNTIL = 15;
 const loadLeaflet = () => leaflet ||= new Promise((ok, fail) => {
   document.head.append(Object.assign(document.createElement('script'), { src: '/vendor/leaflet/leaflet.js', onload: () => ok(window.L), onerror: fail }));
@@ -196,34 +196,47 @@ function show(m) {
 function drawPins(list) {
   for (const m of [...Object.values(pins), ...Object.values(groups)]) m.remove();
   pins = {}; groups = {};
-  const icon = (cls, text) => L.divIcon({ className: 'pin-box', html: `<span class="pin ${cls}">${text}</span>`, iconSize: null });
   const short = new Intl.NumberFormat(T.lang === 'ar' ? 'ar-u-nu-latn' : T.lang, { notation: 'compact', maximumFractionDigits: 2 });
-  const byMahalle = {}, at = spots(list);
+  const at = spots(list);
+  places = {};
   list.forEach((l, i) => {
     if (!at[i]) return;
-    (byMahalle[l.mahalle] ||= []).push(l.id);
+    (places[l.mahalle] ||= []).push(l.id);
     pins[l.id] = L.marker(at[i], { icon: icon(l.durum, short.format(l.fiyat)), title: l.title, riseOnHover: true }).on('click', () => pick(l.id, true));
   });
-  for (const [name, ids] of Object.entries(byMahalle)) {
-    if (ids.length < 2) continue;
-    const bounds = L.latLngBounds(ids.map(id => pins[id].getLatLng()));
-    groups[name] = L.marker(byId[ids[0]].ll, { icon: icon('group', `${num(ids.length)} ${T.n}`), title: name, riseOnHover: true }).on('click', () => {
-      closeCard();
-      const { over, under } = covered();
-      const z = Math.max(GROUP_UNTIL, Math.min(GROUP_UNTIL + 1, map.getBoundsZoom(bounds.pad(0.3), false, L.point(0, over + under))));
-      map.flyTo(centre(bounds.getCenter(), z), z);
-    });
-    groups[name].ids = ids;
-  }
   layout();
 }
-function layout() {
-  const near = map.getZoom() >= GROUP_UNTIL, grouped = new Set();
-  for (const g of Object.values(groups)) {
-    near ? g.remove() : g.addTo(map);
-    for (const id of g.ids) { grouped.add(id); near ? pins[id].addTo(map) : pins[id].remove(); }
+const icon = (cls, text) => L.divIcon({ className: 'pin-box', html: `<span class="pin ${cls}">${text}</span>`, iconSize: null });
+// Uzaktan bakınca aynı mahalledekiler, iğneleri üst üste binen komşu mahalleler de, tek iğnede toplanır: [ilanlar, yer]
+function clusters() {
+  const all = Object.values(places).map(ids => ({ ids, p: map.project(ids.length > 1 ? byId[ids[0]].ll : pins[ids[0]].getLatLng()) }));
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+    const a = all[i], b = all[j], n = a.ids.length, k = b.ids.length;
+    if (Math.abs(a.p.x - b.p.x) > 60 || Math.abs(a.p.y - b.p.y) > 30) continue;
+    all.splice(j, 1);
+    all[i] = { ids: [...a.ids, ...b.ids], p: a.p.multiplyBy(n).add(b.p.multiplyBy(k)).divideBy(n + k) };
+    i = -1; break; // yeni yeri başkasına değiyor olabilir
   }
-  for (const [id, m] of Object.entries(pins)) if (!grouped.has(id)) m.addTo(map);
+  return all.filter(c => c.ids.length > 1);
+}
+function layout() {
+  const now = map.getZoom() < GROUP_UNTIL ? clusters() : [], keys = now.map(c => c.ids.join());
+  for (const k in groups) if (!keys.includes(k)) { groups[k].remove(); delete groups[k]; }
+  now.forEach(({ ids, p }, i) => {
+    if (groups[keys[i]]) return void groups[keys[i]].setLatLng(map.unproject(p));
+    const names = [...new Set(ids.map(id => byId[id].mahalle))];
+    const g = groups[keys[i]] = L.marker(map.unproject(p), { icon: icon('group', `${num(ids.length)} ${T.n}`), title: names.join(', '), riseOnHover: true }).on('click', () => {
+      closeCard();
+      const { over, under } = covered(), bounds = L.latLngBounds(ids.map(id => pins[id].getLatLng()));
+      const fit = map.getBoundsZoom(bounds.pad(0.3), false, L.point(0, over + under));
+      const z = clamp(fit, names.length > 1 ? map.getZoom() + 1 : GROUP_UNTIL, GROUP_UNTIL + 1);
+      map.flyTo(centre(bounds.getCenter(), z), z);
+    });
+    g.ids = ids;
+    g.addTo(map);
+  });
+  const grouped = new Set(now.flatMap(c => c.ids));
+  for (const [id, m] of Object.entries(pins)) grouped.has(id) || grouped.has(+id) ? m.remove() : m.addTo(map);
   // Uzaklaşınca iğnesi mahalle iğnesine karışan kart kapanır
   if (picked && pop && !map.hasLayer(pins[picked] ?? pop)) closeCard();
   if (picked) mark(picked);

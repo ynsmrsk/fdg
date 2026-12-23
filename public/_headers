@@ -1,0 +1,7 @@
+# Adında içeriğinin özeti olan dosyalar değişmez: tarayıcı bir yıl saklar, bir daha sormaz
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

@@ -6,7 +6,7 @@ import { UI, FIELDS, href, texts, val, fmt } from '../i18n.js';
 
 const { lang, all } = Astro.props;
 const t = UI[lang], n = fmt(lang);
-const imgs = await Promise.all(all.map(l => getImage({ src: l.foto[0], width: 320 })));
+const imgs = await Promise.all(all.map(l => getImage({ src: l.foto[0], format: 'avif', width: 320 })));
 const m2 = l => l.durum === 'satilik' && l.brut ? Math.round(l.fiyat / l.brut) : null;
 // Satır: başlık, gösterilen değer, karşılaştırılan sayı ve hangisi iyi
 const rows = [

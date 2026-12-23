@@ -16,11 +16,13 @@ const rows = [
 ].filter(r => r[2].length);
 // Bölgeyi en iyi anlatan fotoğraf: [ilan, kaçıncı fotoğraf]; ilan kalkarsa bölgenin ilk fotoğrafı kullanılır
 const COVER = { kayacik: ['1007', 0], '4temmuz': ['1001', 0], koyler: ['1013', 1], yalova: ['1006', 0] };
+// Kutuların genişliği farklıdır; her biri kendine yeten boyu indirir. Yoğun ekranda iki kat keskinlik yeter
+const SIZES = { koyler: '(min-width: 700px) 32vw, (min-resolution: 2.5dppx) 62vw, 100vw', kayacik: '(min-width: 700px) 320px, (min-resolution: 2.5dppx) 210px, 80vw' };
 const areas = await Promise.all(BOLGELER.map(async b => {
   const list = all.filter(b[2]);
   if (!list.length) return;
   const [id, i] = COVER[b[0]] || [], src = list.find(l => l.id === id)?.foto[i] || list[0].foto[0];
-  return { key: b[0], name: bolgeName(lang, b), n: list.length, img: await getImage({ src, widths: [400, 800], sizes: '(min-width: 900px) 32vw, 100vw', width: 800 }) };
+  return { key: b[0], name: bolgeName(lang, b), n: list.length, img: await getImage({ src, format: 'avif', quality: 50, widths: [400, 640, 800], width: 800 }) };
 })).then(a => a.filter(Boolean));
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href,
@@ -33,28 +35,23 @@ const jsonld = {
   <section class="rail-sec" aria-labelledby="b-h">
     <div class="wrap rail-head"><h2 id="b-h">{t.areas}</h2></div>
     <div class:list={['wrap spots', { mosaic: areas.length === 4 }]}>{areas.map(a => (
-      <a class={'spot s-' + a.key} href={href(lang, {}) + '?bolge=' + a.key}><img src={a.img.src} srcset={a.img.srcSet.attribute} sizes="(min-width: 900px) 32vw, 60vw" alt="" decoding="async"><span><b><bdi>{a.name}</bdi></b>{a.n} {t.n}</span></a>
+      <a class={'spot s-' + a.key} href={href(lang, {}) + '?bolge=' + a.key}><img src={a.img.src} srcset={a.img.srcSet.attribute} sizes={SIZES[a.key] || '(min-width: 700px) 320px, (min-resolution: 2.5dppx) 130px, 45vw'} alt="" fetchpriority="high" decoding="async"><span><b><bdi>{a.name}</bdi></b>{a.n} {t.n}</span></a>
     ))}</div>
   </section>
   {rows.map(([title, page, list], i) => (
     <section class="rail-sec">
       <div class="wrap rail-head"><h2>{title}</h2><a class="more" href={href(lang, page)} aria-label={`${t.all}: ${title}`}>{t.all}<span><Icon name="chevron" class="flip" /></span></a></div>
-      <blossom-carousel class="rail">{list.map((l, k) => <Card {lang} {l} eager={!i && k < 2} />)}</blossom-carousel>
+      <blossom-carousel class="rail">{list.map((l, k) => <Card {lang} {l} eager={!i && !k} />)}</blossom-carousel>
     </section>
   ))}
   <div class="wrap"><Sell {lang} /></div>
   <section class="wrap about" aria-labelledby="about-h">
     <h2 id="about-h">{t.brand} {t.brand2}</h2>
     <p>{t.about}</p>
-    <a class="stars" href="https://www.google.com/maps/search/?api=1&query=Furkan+Demir+Gayrimenkul+Karam%C3%BCrsel"><span aria-hidden="true">★★★★★</span> {t.reviews}</a>
     <dl class="contact facts-list">
       <dt>{t.served}</dt><dd>{t.areasText}</dd>
       <dt>{t.team}</dt><dd>Furkan Demir, Behçet Türköz, Hakkı Demir</dd>
     </dl>
-    <div class="actions">
-      <a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a>
-      <a class="btn" href={WA[0]}>WhatsApp</a>
-    </div>
     <figure class="map">
       <iframe src={`https://maps.google.com/maps?q=40.69318,29.61784&z=17&hl=${lang}&output=embed`} title={t.officeMap} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <figcaption>{ADDRESS} · <a href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784">{t.openMap}</a></figcaption>

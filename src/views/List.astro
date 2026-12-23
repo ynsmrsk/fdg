@@ -68,7 +68,7 @@ const chips = [
       <button class="dhead" id="dhead" type="button" aria-expanded="false" aria-controls="mlist"><span class="bar" aria-hidden="true"></span><b id="mcount">{fmt(lang).format(list.length)} {t.n}</b></button>
       <div class="dbody">
         <h1 class="vh">{title}</h1>
-        <div class="grid" id="mlist">{list.map((l, i) => <Card {lang} {l} eager={i < 2} />)}</div>
+        <div class="grid" id="mlist">{list.map((l, i) => <Card {lang} {l} eager={!i} />)}</div>
         <div class="empty" id="empty" hidden><p>{t.noMatch}</p><button class="btn" type="button" data-reset>{t.resetFilters}</button></div>
         <script is:inline set:html={early} />
         <Sell {lang} />
