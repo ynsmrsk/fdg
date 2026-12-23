@@ -395,6 +395,7 @@ export function readySheet(d) {
   d.addEventListener('cancel', e => { e.preventDefault(); closeSheet(d); });
   dragToClose(d);
   grabToClose(d);
+  d.addEventListener('scroll', e => { if (e.target.matches('.scroll-y')) d.classList.toggle('slid', e.target.scrollTop > 4); }, { capture: true, passive: true });
 }
 onPage(() => {
   T = JSON.parse($('#t').textContent);

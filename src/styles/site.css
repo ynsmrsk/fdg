@@ -68,7 +68,7 @@ button { cursor: pointer; }
    Tarayıcılarda yapışık (sticky) durur. iPhone'da duramaz: Safari yapışık öğeyi saatin altında keser ya da oraya düz renk boyar;
    orada kaydırma kadar aşağı itilir. --o: saatin payı. Geçiş --a'dan --z'ye yumuşak bir eğriyle (smoothstep) açılır */
 .veil { --o: 0px; --h: calc(var(--o) + 128px); position: sticky; top: 0; display: block; height: var(--h); margin-bottom: calc(-1 * var(--h)); z-index: 4; pointer-events: none; overflow-anchor: none; }
-:is(.veil b, .drawer) { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
+.veil b, .drawer, .shead::before { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
 .veil b { --m: linear-gradient(var(--s)); position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; -webkit-mask: var(--m); mask: var(--m); }
 :is(.away .veil, #map > .veil) b { opacity: 1; }
 .veil b { --a: calc(var(--o) - 24px); --z: calc(var(--o) + 124px); background: color-mix(in srgb, var(--bg) 94%, transparent); }
@@ -481,9 +481,11 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .grab { position: relative; z-index: 2; flex: none; align-self: center; width: 120px; height: 26px; margin-bottom: -26px; padding-top: 6px; display: grid; place-items: start center; touch-action: none; }
 .grab::before { content: ""; width: 40px; height: 5px; border-radius: 3px; background: var(--line); }
 .shead { position: relative; z-index: 1; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 4px; }
-/* İçerik başlığın altına sert bir çizgiyle değil, yumuşakça girer */
-.shead::after { content: ''; position: absolute; inset: 100% 0 auto; height: 14px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
-.shead + .scroll-y:not(#fform) { padding-top: 10px; }
+/* İçerik başlığın arkasına girer ve sitenin üst tülüyle (.veil) aynı eğriyle solar; en baştayken tül yoktur (ui.js, .slid) */
+.shead::before { content: ''; --a: 22px; --z: 112px; --m: linear-gradient(var(--s)); position: absolute; inset: 0 0 auto; z-index: -1; height: var(--z); background: var(--bg); -webkit-mask: var(--m); mask: var(--m); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.slid .shead::before { opacity: 1; }
+.shead + .scroll-y { margin-top: -56px; padding-top: 66px; scroll-padding-top: 66px; }
+.shead + #fform { padding-top: 56px; }
 .shead h2 { font-size: 20px; font-weight: 600; line-height: 36px; }
 /* iPhone'da gerçek anahtar öğesine dokunmak hafif bir titreşim verir; öğenin üstünde görünmeden durur (haptic.js) */
 :where(:has(> .hap)) { position: relative; }
