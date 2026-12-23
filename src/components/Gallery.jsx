@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import * as Lightbox from '@ramka/react/lightbox';
 
 // İlan fotoğrafları ve tam ekran görüntüleyici (Ramka). Sayfanın geri kalanı React'sız.
@@ -6,13 +7,35 @@ const Arrow = ({ d }) => <svg className="i" viewBox="0 0 24 24" aria-hidden="tru
 // Sayfadaki galeri tam ekranda bakılan fotoğrafı izler; kapanınca fotoğraf ekranın dışına uçmaz
 const FOLLOW = ['onChange', 'onOpenComplete', 'onClose'].map(type => ({ type, behavior: 'instant', inline: 'center' }));
 
+// Ramka uçan fotoğrafın köşesini fotoğrafın kendisinden okur; bizde köşeyi dıştaki kutu (.gal) keser. Görüntüleyici açıkken
+// kutunun köşesine denk gelen fotoğraf köşeleri kutununkiyle aynı olur, yoksa fotoğraf köşeli uçup sonunda birden yuvarlanır.
+// Hep dursaydı galeri parmakla kayarken fotoğrafların arasında boşluk görünürdü
+const CORNERS = [['TopLeft', 'left', 'top'], ['TopRight', 'right', 'top'], ['BottomRight', 'right', 'bottom'], ['BottomLeft', 'left', 'bottom']];
+function round(shots) {
+  const gal = shots.closest('.gal'), box = gal.getBoundingClientRect(), look = getComputedStyle(gal);
+  for (const img of shots.querySelectorAll('.shot img')) {
+    const b = img.getBoundingClientRect();
+    const whole = Math.abs(b.width - box.width) < 2 && Math.abs(b.height - box.height) < 2; // telefonda her fotoğraf kutuyu doldurur; galeri henüz ona kaymamış olabilir
+    img.style.borderRadius = CORNERS.map(([name, x, y]) => whole || Math.abs(b[x] - box[x]) < 2 && Math.abs(b[y] - box[y]) < 2 ? look[`border${name}Radius`] : '0px').join(' ');
+  }
+}
+const square = shots => shots.querySelectorAll('.shot img').forEach(img => { img.style.borderRadius = ''; });
+
+// imageRef yalnız önizlemenin kaynağıdır; ekrana uçan öğeyi morphRef belirler. Verilmezse fotoğraf yerine köşesiz düğme uçar
+function Photo({ imageRef, morphRef, open, active, ...img }) {
+  const ref = useCallback(el => { imageRef(el); morphRef(el); }, [imageRef, morphRef]);
+  return <img ref={ref} {...img} />;
+}
+
 export default function Gallery({ photos, dir, t }) {
   return (
     <Lightbox.Root dir={dir} scrollTriggerIntoView={FOLLOW}>
-      <blossom-carousel class="shots" suppressHydrationWarning>
+      <blossom-carousel class="shots" suppressHydrationWarning
+        onClickCapture={e => round(e.currentTarget)}
+        onScroll={e => (document.querySelector('.lb') ? round : square)(e.currentTarget)}>
         {photos.map((p, i) => (
           <Lightbox.Trigger key={i} itemId={String(i)} className="shot" aria-label={`${t.open} ${i + 1}`}>
-            {({ imageRef }) => <img ref={imageRef} src={p.src} srcSet={p.srcset} sizes={p.sizes} width={p.w} height={p.h} alt={p.alt}
+            {refs => <Photo {...refs} src={p.src} srcSet={p.srcset} sizes={p.sizes} width={p.w} height={p.h} alt={p.alt}
               loading={i ? 'lazy' : 'eager'} fetchPriority={i ? undefined : 'high'} decoding="async" />}
           </Lightbox.Trigger>
         ))}
