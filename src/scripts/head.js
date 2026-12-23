@@ -2,9 +2,9 @@ const root = document.documentElement;
 // Liste sayfasında telefonda sayfanın başı haritadır; liste filtrelerin altına varana dek kaydırılmış sayılmaz
 const top0 = () => innerWidth < 900 ? Math.max(0, (document.querySelector('#drawer')?.offsetTop ?? 0) - 112) : 0;
 
-// Sayfanın ya da ilan listesinin başından ayrılınca logo FDG'ye toplanır
+// Sayfanın başından ayrılınca logo FDG'ye toplanır
 // Çok dar ekranda geri düğmesinin yanına tam ad sığmaz, hep kısa durur
-const away = () => root.classList.toggle('away', (innerWidth < 375 && !!document.querySelector('.round.tb')) || Math.max(scrollY - top0(), document.querySelector('#drawer')?.scrollTop ?? 0) > 24);
+const away = () => root.classList.toggle('away', (innerWidth < 375 && !!document.querySelector('.round.tb')) || scrollY - top0() > 24);
 document.addEventListener('scroll', away, { capture: true, passive: true });
 document.addEventListener('astro:after-swap', away);
 document.addEventListener('astro:page-load', away);

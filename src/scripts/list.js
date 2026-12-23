@@ -159,6 +159,8 @@ async function renderMap() {
 }
 // Filtre değişince harita kalan ilanlara yakınlaşır; bölge seçili değilse uzaktaki tek tük ilanlar sayılmaz; telefonda alttaki yarım liste hesaba katılır
 const fitKey = () => toUrl({ ...S, sira: 'yeni' });
+const seen = () => { const c = map.getCenter(); return [map.getZoom(), c.lat.toFixed(3), c.lng.toFixed(3)].join(); };
+let view;
 function fitView() {
   fitted = fitKey();
   const all = results(), near = all.filter(l => l.bolge && l.bolge !== 'yalova' && l.bolge !== 'basiskele');
@@ -170,6 +172,7 @@ function fitView() {
   // Tek mahallelik bölgede fiyatlar görünsün
   if (S.bolge.length && map.getZoom() < GROUP_UNTIL && new Set(list.map(l => l.mahalle)).size === 1)
     map.setZoomAround(map.latLngToContainerPoint(box.getCenter()), GROUP_UNTIL, { animate: false });
+  view = seen();
 }
 // Haritanın üstünü filtre satırı, altını açık kart ya da telefonda liste kapatır; iğneler arada görünen kısmın ortasına gelir
 function covered() {
@@ -305,6 +308,12 @@ function place(p) {
 const follow = () => { const p = $('.pop:popover-open'); if (p) desktop() ? place(p) : p.hidePopover(); };
 addEventListener('scroll', follow, { passive: true });
 addEventListener('resize', follow);
+// Pencere boyu değişince iğneler kenarda kalmasın; haritayı elle oynatanın görünümü bozulmaz
+let sizing;
+addEventListener('resize', () => {
+  clearTimeout(sizing);
+  sizing = setTimeout(() => { if (map && $('#mapview') === map.getContainer() && desktop() && view === seen()) fitView(); }, 200);
+});
 
 function load() {
   D = JSON.parse($('#data').textContent);

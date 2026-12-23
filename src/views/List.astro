@@ -56,6 +56,7 @@ const chips = [
         <button type="button" class="desk drop" popovertarget={'p-' + k} data-menu={k}>{x}<b class="badge" hidden></b></button>
       ))}
       <button type="button" class="desk clear" id="dclear" data-reset hidden>{t.clear}</button>
+      <span class="desk total" id="dcount">{fmt(lang).format(list.length)} {t.n}</span>
       <button type="button" class="desk drop end" popovertarget="p-sira" data-menu="sira" aria-label={t.sort}><Icon name="sort" /><span id="dsort">{t.sorts.yeni}</span></button>
     </div>
     <div class="mapview" id="mapview" transition:persist></div>

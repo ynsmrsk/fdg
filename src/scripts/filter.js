@@ -20,5 +20,6 @@ export function arrange(list, count) {
   for (const c of grid.children) { cards[c.dataset.id] = c; c.hidden = true; }
   for (const l of list) if (cards[l.id]) { cards[l.id].hidden = false; grid.append(cards[l.id]); }
   document.getElementById('empty').hidden = list.length > 0;
-  n.textContent = `${count} ${n.textContent.replace(/^[\d.,\s]+/, '')}`;
+  // Telefonda listenin başında, masaüstünde filtre satırında
+  document.getElementById('dcount').textContent = n.textContent = `${count} ${n.textContent.replace(/^[\d.,\s]+/, '')}`;
 }
