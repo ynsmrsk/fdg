@@ -139,11 +139,10 @@ nav a:hover { background: var(--surface-soft); }
   .mnu > div a { color: var(--text); display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border-radius: 6px; background: none; font-size: 24px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
   .mnu.show > div a:active { opacity: .5 !important; transition: none !important; }
   /* Diller menünün en altında, alt alta */
-  .mnu > div nav > a[aria-current] { color: light-dark(#35784a, #7fa58b); font-weight: 600; background: none; }
+  .mnu > div nav > a[aria-current] { color: var(--text); font-weight: 600; background: none; }
   .mnu > div p { margin-top: auto; padding-top: 20px; }
-  .mnu > div p a:not([aria-current]) { color: var(--text-muted); }
-  /* Seçili dil sarı yazılır; açık zeminde marka sarısı okunmadığı için koyu tonu kullanılır */
-  .mnu > div p a[aria-current] { color: light-dark(#b98400, var(--yellow)); }
+  /* Bağlantılar renksizdir; seçili dil soluk yazılır, basılacak olanlar öne çıkar */
+  .mnu > div p a[aria-current] { color: var(--text-muted); }
   .mnu .favn { font: inherit; color: var(--text-muted); }
   /* apple.com'un telefondaki menüsüyle aynı sıra ve süreler: önce sayfa yukarıdan aşağı serilir, .2 sn sonra satırlar 20'şer ms arayla iner.
      Kapanırken satırlar hep birlikte solar, sayfa hemen ardından yukarı toplanır (head.js, .show) */
