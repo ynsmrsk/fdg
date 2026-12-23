@@ -61,21 +61,25 @@ button { cursor: pointer; }
 .page { min-height: 100svh; background: var(--bg); }
 
 /* Üst tül: içerik yukarı çıktıkça giderek bulanıklaşır ve zemin rengine karışır, logo ile bağlantılar düz yazı olarak okunur.
-   iPhone'da sabit değildir: Safari sabit öğeleri saatin altında keser ya da oraya düz renk boyar; bu yüzden kaydırma kadar aşağı itilerek ekranda durur.
-   Öteki tarayıcılarda yapışık (sticky) durur */
-.veil { --h: 104px; position: sticky; top: 0; display: block; height: var(--h); margin-bottom: calc(-1 * var(--h)); z-index: 4; pointer-events: none; overflow-anchor: none; }
-.veil b { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+   Tarayıcılarda yapışık (sticky) durur. iPhone'da duramaz: Safari yapışık öğeyi saatin altında keser ya da oraya düz renk boyar;
+   orada kaydırma kadar aşağı itilir. --o: saatin payı. Katmanlar --a'dan --z'ye yumuşak bir eğriyle (smoothstep) açılır */
+.veil { --o: 0px; --h: calc(var(--o) + 128px); position: sticky; top: 0; display: block; height: var(--h); margin-bottom: calc(-1 * var(--h)); z-index: 4; pointer-events: none; overflow-anchor: none; }
+:is(.veil, .ends) b { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
+.veil b { --m: linear-gradient(var(--s)); position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; -webkit-mask: var(--m); mask: var(--m); }
 :is(.away .veil, #map > .veil) b { opacity: 1; }
-.veil b:nth-child(1) { --m: linear-gradient(#000 70%, transparent); backdrop-filter: blur(1px); }
-.veil b:nth-child(2) { --m: linear-gradient(#000 55%, transparent 88%); backdrop-filter: blur(2px); }
-.veil b:nth-child(3) { --m: linear-gradient(#000 42%, transparent 76%); backdrop-filter: blur(5px); }
-.veil b:nth-child(4) { --m: linear-gradient(#000 30%, transparent 66%); backdrop-filter: blur(10px); }
-.veil b:nth-child(-n+4) { -webkit-mask: var(--m); mask: var(--m); }
-.veil b:nth-child(5) { --at: calc(var(--t, 1) * 1%); background: linear-gradient(color-mix(in srgb, var(--bg) calc(88 * var(--at)), transparent) 30%, color-mix(in srgb, var(--bg) calc(70 * var(--at)), transparent) 58%, color-mix(in srgb, var(--bg) calc(28 * var(--at)), transparent) 82%, transparent); }
+.veil b:nth-child(1) { --a: calc(var(--o) + 44px); --z: calc(var(--o) + 128px); backdrop-filter: blur(1px); }
+.veil b:nth-child(2) { --a: calc(var(--o) + 24px); --z: calc(var(--o) + 108px); backdrop-filter: blur(3px); }
+.veil b:nth-child(3) { --a: calc(var(--o) + 6px); --z: calc(var(--o) + 88px); backdrop-filter: blur(6px); }
+.veil b:nth-child(4) { --a: calc(var(--o) - 12px); --z: calc(var(--o) + 68px); backdrop-filter: blur(12px); }
+.veil b:nth-child(5) { --a: calc(var(--o) - 10px); --z: calc(var(--o) + 122px); background: color-mix(in srgb, var(--bg) 90%, transparent); }
 /* Harita açıkken zemin rengi azalır, harita saatin arkasında da seçilir */
-:root:not(.away) #map > .veil { --t: .6; }
-@supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
-  .veil { --h: 150px; --tl: scroll(root); position: absolute; inset: -62px 0 auto; margin: 0; animation: veil 1s linear both; animation-timeline: var(--tl); animation-range: 0px 40000px; }
+:root:not(.away) #map > .veil b:nth-child(5) { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+/* Kaydırmayı izleyen görünmez şerit. Doğrudan scroll(root) kullanılmaz: Safari çubuğu küçülünce sayfanın kaydırma boyunu
+   ekranla aynı anda güncellemez ve izleyen öğe yaklaşık 28px sıçrar. Sapma şeridin boyuna bölünür; 300000px'te 1px'in altındadır */
+.track { position: absolute; top: -300000px; bottom: 0; inset-inline-start: 0; width: 1px; visibility: hidden; pointer-events: none; overflow-anchor: none; view-timeline: --page block; }
+@supports (timeline-scope: --page) { .page { timeline-scope: --page; } }
+@supports (-webkit-touch-callout: none) and (timeline-scope: --page) {
+  .veil { --o: 62px; --tl: --page; position: absolute; inset: -62px 0 auto; margin: 0; animation: veil 1s linear both; animation-timeline: var(--tl); animation-range: exit-crossing 300000px exit-crossing 340000px; }
 }
 @keyframes veil { to { translate: 0 40000px; } }
 @media (prefers-reduced-transparency: reduce) { .veil b:nth-child(-n+4), .ends b { backdrop-filter: none; } }
@@ -602,10 +606,10 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
   /* Harita sabit (sticky) olsaydı saatin ve çubuğun kenarında kesilirdi. Bunun yerine kaydırma kadar aşağı itilir, ekranda durur;
      liste onu bütünüyle örtünce bırakılır, sayfanın dibinde altından görünmez */
   /* --tl: doğrudan yazılınca derleyici kısaltmaya katıp geçersiz kılıyor */
-  @supports (animation-timeline: scroll()) {
-    #map > .mapview { --tl: scroll(root); animation: stay 1s linear both; animation-timeline: var(--tl); animation-range: 0px 1400px; }
+  @supports (timeline-scope: --page) {
+    #map > .mapview { --tl: --page; animation: stay 1s linear both; animation-timeline: var(--tl); animation-range: exit-crossing 300000px exit-crossing 301400px; }
   }
-  @supports not (animation-timeline: scroll()) {
+  @supports not (timeline-scope: --page) {
     #map > .mapview { position: sticky; }
   }
   /* Satır üst menünün hizasını da kaplar: kaydırınca düğmeler oradaki tek düğmede toplanır */
@@ -710,13 +714,13 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
      Ayrı katmandır: satırın içinde olsaydı düğmelerle birlikte kayardı */
   .ends { position: sticky; top: 58px; z-index: 1003; display: block; height: 46px; margin-bottom: -46px; pointer-events: none; transition: visibility 0s .2s; }
   .ends b { --to: to right; --v: linear-gradient(transparent, #000 7px calc(100% - 7px), transparent); position: absolute; inset-block: 0; inset-inline-start: 0; width: 56px; opacity: 0;
-    -webkit-mask: linear-gradient(var(--to), #000 var(--a), transparent var(--z)), var(--v); -webkit-mask-composite: source-in; mask: linear-gradient(var(--to), #000 var(--a), transparent var(--z)), var(--v); mask-composite: intersect; }
+    -webkit-mask: linear-gradient(var(--to), var(--s)), var(--v); -webkit-mask-composite: source-in; mask: linear-gradient(var(--to), var(--s)), var(--v); mask-composite: intersect; }
   .ends b:nth-child(n+4) { --to: to left; inset-inline: auto 0; }
   [dir=rtl] .ends b { --to: to left; }
   [dir=rtl] .ends b:nth-child(n+4) { --to: to right; }
-  .ends b:nth-child(3n+1) { --a: 55%; --z: 100%; backdrop-filter: blur(1.5px); }
-  .ends b:nth-child(3n+2) { --a: 30%; --z: 80%; backdrop-filter: blur(4px); }
-  .ends b:nth-child(3n) { --a: 8%; --z: 58%; backdrop-filter: blur(8px); }
+  .ends b:nth-child(3n+1) { --a: 30%; --z: 100%; backdrop-filter: blur(1.5px); }
+  .ends b:nth-child(3n+2) { --a: 10%; --z: 82%; backdrop-filter: blur(4px); }
+  .ends b:nth-child(3n) { --a: -10%; --z: 62%; backdrop-filter: blur(8px); }
   .mbar.mini + .ends { visibility: hidden; transition: none; }
   @supports (timeline-scope: --bar) {
     #map { timeline-scope: --bar; }
