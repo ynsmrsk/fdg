@@ -1,23 +1,42 @@
 // Dokununca hafif titreşim. Android'de tarayıcı titretir. iPhone'da bunu yalnız gerçek bir anahtar (switch) yapar:
 // düğmenin üstündeki saydam etiket dokunuşu alır, içindeki görünmez anahtarı o çalıştırır.
 // Anahtara doğrudan dokunulmaz, kaydırmayı durdurur. Etiketin üstünü örten katman (::after gibi) titreşimi keser
-const TAPS = '.mnu summary, .close, .sf button, .cell, .sf label:not(.hap), .mnu a, .mbar button, .sheet label:not(.hap):has(> :is([type=checkbox], [type=radio])), .btn, .fav, .round, .more, .tomap, .langs a';
+// Titreşir: sonucu olan her dokunuş. Sayfa açan (kart, geri, bölge, menü), seçen (kalp, filtre, iğne, dil), panel ya da fotoğraf açıp kapatan, arayan.
+// Titreşmez: kaydırmak, fotoğrafları yana çevirmek, yazı alanları, oklar (art arda basılır) ve zaten seçili olan seçenek (QUIET)
+const TAPS = [
+  '.card .shots, .mslide .shots, .card .meta, .mslide .meta, .round, .spot, .cell, .more, .mnu a',
+  '.fav, .mbar button, .pin-box, .langs a, .sf label:not(.hap), .sheet label:not(.hap):has(> :is([type=checkbox], [type=radio]))',
+  '.mnu summary, .close, .dhead, .tomap, .shot',
+  '.btn, .sf button'
+].join();
+const QUIET = '.seg [aria-pressed=true], .langs [aria-current]';
 
 function add(el) {
-  if (el.querySelector(':scope > .hap')) return;
+  // React'ın kurmadığı galeriye dokunulmaz: fazladan öğe görürse bütün galeriyi baştan çizer
+  if (el.querySelector(':scope > .hap') || el.closest('astro-island[ssr]')) return;
   const i = Object.assign(document.createElement('input'), { type: 'checkbox', tabIndex: -1 });
   i.setAttribute('switch', '');
   const l = Object.assign(document.createElement('label'), { className: 'hap' });
   l.setAttribute('aria-hidden', 'true');
   l.append(i);
   el.append(l);
+  if (el.matches('.shots')) follow(el);
 }
+const follow = el => el.querySelector(':scope > .hap')?.style.setProperty('--x', el.scrollLeft + 'px');
 
 if (navigator.userAgent.includes('iPhone')) {
   const scan = () => document.querySelectorAll(TAPS).forEach(add);
-  let raf = 0;
-  new MutationObserver(() => { raf ||= requestAnimationFrame(() => { raf = 0; scan(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  let raf = 0, busy = null;
+  const soon = () => { raf ||= requestAnimationFrame(() => { raf = 0; if (!busy) scan(); }); };
+  // Sayfa geçişi oynarken beklenir
+  document.addEventListener('astro:before-swap', e => {
+    const mine = busy = e.viewTransition, done = () => { if (busy === mine) { busy = null; soon(); } };
+    mine.finished.then(done, done);
+  });
+  document.addEventListener('astro:hydrate', () => setTimeout(soon, 100), { capture: true });
+  new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true });
   scan();
+  addEventListener('scroll', e => { if (e.target.matches?.('.ph .shots')) follow(e.target); }, { capture: true, passive: true });
   // Öbür dinleyicilerden önce yakalanır; sayfa yalnız asıl öğenin tıklamasını görür
   for (const type of ['click', 'input', 'change']) addEventListener(type, e => {
     const hap = e.target.closest?.('.hap');
@@ -27,5 +46,5 @@ if (navigator.userAgent.includes('iPhone')) {
     else if (e.target === hap) (hap.parentElement.control || hap.parentElement).click(); // seçenekte doğrudan kutusu
   }, { capture: true });
 } else if (navigator.vibrate) {
-  addEventListener('click', e => { if (e.isTrusted && e.pointerType !== 'mouse' && e.target.closest?.(TAPS)) navigator.vibrate(10); }, { capture: true });
+  addEventListener('click', e => { if (e.isTrusted && e.pointerType !== 'mouse' && e.target.closest?.(TAPS) && !e.target.closest('.step, ' + QUIET)) navigator.vibrate(10); }, { capture: true });
 }

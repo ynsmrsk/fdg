@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { readFilters, filtered, arrange } from './filter.js';
-import { $, $$, desktop, smooth, onPage, T, openSheet, closeSheet } from './ui.js';
+import { $, $$, desktop, smooth, onPage, T, openSheet, closeSheet, settled } from './ui.js';
 
 /* ---------- Filtreler adreste durur: /kiralik/daire/?oda=2,3&max=30000&sira=artan ---------- */
 let D, S, byId;
@@ -141,14 +141,15 @@ function spots(list) {
     return l.ll && [l.ll[0] + r * Math.sin(a), l.ll[1] + r * 1.3 * Math.cos(a)];
   });
 }
+const topH = () => $('#map').style.setProperty('--top-h', $('.top').offsetHeight + (desktop() ? 0 : 8) + 'px');
 async function renderMap() {
-  $('#map').style.setProperty('--top-h', $('.top').offsetHeight + (desktop() ? 0 : 8) + 'px');
-  // Haritasız bir sayfadan dönülünce yeni kutuya yeniden kurulur
+  topH();
   if (map && map.getContainer() !== $('#mapview')) { map.remove(); map = null; }
   if (map) { map.invalidateSize(); return apply(); }
   const L = await loadLeaflet();
   if (map || !$('#mapview')) return;
   map = L.map('mapview', { zoomControl: false });
+  map.wide = desktop();
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   if (desktop()) L.control.zoom({ position: 'topright' }).addTo(map);
   map.on('zoomend', layout);
@@ -389,6 +390,10 @@ function load() {
 // Yeni sayfa daha çizilmeden kartlar ve filtre satırı yerini alır; sonradan kaymaz
 document.addEventListener('astro:after-swap', () => {
   if (!$('#map') || (want && want !== location.pathname + location.search)) return;
+  topH();
+  // Haritasız bir sayfadan dönülünce eski harita yerine konur; yeniden kurulmaz, bir an boş kalmaz
+  const box = map?.getContainer();
+  if (box && map.wide === desktop() && box !== $('#mapview')) $('#mapview').replaceWith(box);
   load();
   S = readUrl();
   paintBar();
@@ -437,7 +442,7 @@ onPage(() => {
     lastChip = null;
   }
   apply();
-  requestAnimationFrame(renderMap);
+  settled().then(() => requestAnimationFrame(() => { if ($('#map')) renderMap(); }));
 });
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#map')) closeCard(); });

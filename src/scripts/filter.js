@@ -17,8 +17,12 @@ export function filtered(all, s) {
 // Sayfadaki kartlar seçimlere göre gizlenir ve sıralanır
 export function arrange(list, count) {
   const grid = document.getElementById('mlist'), n = document.getElementById('mcount'), cards = {};
-  for (const c of grid.children) { cards[c.dataset.id] = c; c.hidden = true; }
-  for (const l of list) if (cards[l.id]) { cards[l.id].hidden = false; grid.append(cards[l.id]); }
+  for (const c of grid.children) cards[c.dataset.id] = c;
+  const shown = list.map(l => cards[l.id]).filter(Boolean), rest = [...grid.children].filter(c => !shown.includes(c)), order = [...rest, ...shown];
+  for (const c of rest) c.hidden = true;
+  for (const c of shown) c.hidden = false;
+  // Sırası değişmeyen karta dokunulmaz: yerinden sökülen karta büyüyen fotoğrafın geçişi yarıda kesilir
+  if (order.some((c, i) => c !== grid.children[i])) grid.append(...order);
   document.getElementById('empty').hidden = list.length > 0;
   // Telefonda listenin başında, masaüstünde filtre satırında
   document.getElementById('dcount').textContent = n.textContent = `${count} ${n.textContent.replace(/^[\d.,\s]+/, '')}`;

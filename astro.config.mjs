@@ -7,6 +7,7 @@ const font = (file, unicodeRange) => ({ src: [`./src/fonts/schibsted-grotesk-${f
 export default defineConfig({
   site: 'https://furkandemirgayrimenkul.com',
   trailingSlash: 'always',
+  prefetch: false, // sayfaları ui.js alır (warm)
   integrations: [react()],
   build: { inlineStylesheets: 'always' },
   i18n: { locales: ['tr', 'en', 'ar'], defaultLocale: 'tr' },

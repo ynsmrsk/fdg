@@ -64,7 +64,7 @@ button { cursor: pointer; }
    Tarayıcılarda yapışık (sticky) durur. iPhone'da duramaz: Safari yapışık öğeyi saatin altında keser ya da oraya düz renk boyar;
    orada kaydırma kadar aşağı itilir. --o: saatin payı. Geçiş --a'dan --z'ye yumuşak bir eğriyle (smoothstep) açılır */
 .veil { --o: 0px; --h: calc(var(--o) + 128px); position: sticky; top: 0; display: block; height: var(--h); margin-bottom: calc(-1 * var(--h)); z-index: 4; pointer-events: none; overflow-anchor: none; }
-.veil b { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
+:is(.veil b, .drawer) { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
 .veil b { --m: linear-gradient(var(--s)); position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; -webkit-mask: var(--m); mask: var(--m); }
 :is(.away .veil, #map > .veil) b { opacity: 1; }
 .veil b { --a: calc(var(--o) - 24px); --z: calc(var(--o) + 124px); background: color-mix(in srgb, var(--bg) 94%, transparent); }
@@ -319,6 +319,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .shots::-webkit-scrollbar { display: none; }
 /* Kartta yalnız ilk iki fotoğraf yüklenir; kalanı kart kaydırılmaya başlanınca */
 .ph .shots:not(.on) img:nth-child(n+3) { display: none; }
+/* Basınca küçülen kart denenmişti: dokunuş sırasında değişen ölçek iPhone'da fotoğrafların parmakla kaymasını keser */
 .shots img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; display: block; }
 /* Oklar masaüstünde kartın üzerine gelince görünür */
 .step { display: none; position: absolute; top: 50%; width: 32px; height: 32px; margin-top: -16px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; place-items: center; box-shadow: 0 1px 4px rgb(0 0 0 / .15); opacity: 0; transition: opacity .15s, scale .15s; }
@@ -468,6 +469,10 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 /* Menü düğmesinin ve bağlantılarının geniş dokunma alanı (::after) anahtarın üstünü örtüyordu; anahtar onun üstünde durur */
 .mnu :is(summary, a) > .hap.hap.hap { z-index: 1 !important; }
 .mnu summary > .hap.hap.hap { inset: -6px !important; width: auto !important; height: auto !important; }
+/* Kart fotoğrafında etiket şeridin içindedir ki parmakla kaydırma bozulmasın; --x onu görünen fotoğrafın üstüne taşır (haptic.js) */
+.shots > .hap.hap.hap { translate: var(--x, 0px) 0 !important; }
+/* Zaten seçili seçenek titreşmez */
+:is(.seg [aria-pressed=true], .langs [aria-current]) > .hap { display: none !important; }
 .hap > input { appearance: auto !important; margin: 0; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 :is(:disabled, label:has(> :disabled)) > .hap { display: none !important; }
 .close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--surface-soft); font-size: 21px; line-height: 1; }
@@ -585,10 +590,17 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 
 /* Sayfa geçişleri: kartın fotoğrafı ilanın galerisine büyür, sayfa yumuşakça gelir */
 ::view-transition-group(*) { animation-duration: .28s; }
-::view-transition-group(hero) { animation-duration: .34s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-group(hero) { animation-duration: .36s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); transform-origin: 0 0; }
 ::view-transition-old(hero), ::view-transition-new(hero) { height: 100%; object-fit: cover; }
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: fade .2s ease-out; }
+/* Fotoğraf yerine otururken yazılar arkasından sırayla, hafifçe belirir (.arriving: ui.js) */
+@keyframes settle { from { opacity: 0; translate: 0 10px; } }
+.arriving :is(.d-side, .d-main > *, .similar, .d-bar) { animation: settle .34s cubic-bezier(.2, .8, .2, 1) .06s backwards; }
+.arriving .d-main > .loc { animation-delay: .1s; }
+.arriving .d-main > .kv { animation-delay: .14s; }
+.arriving :is(.d-main > .kv ~ *, .similar) { animation-delay: .18s; }
+.arriving .bottom-actions .btn { animation: settle .34s cubic-bezier(.2, .8, .2, 1) .16s backwards; }
 
 /* Karşılaştırma */
 .scroll-x { overflow-x: auto; padding: 0 16px 24px; }
@@ -684,9 +696,9 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 .leaflet-control-attribution { font-size: 10px; }
 @media (min-width: 900px) {
   /* Masaüstünde üstte menü, altında filtre satırı durur; liste ve harita aynı hizadan başlar, haritanın üstünde düğme yüzmez */
-  #map { top: var(--top-h, 58px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .mbar { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 1; height: 52px; }
-  .mapview { position: relative; inset: auto; grid-column: 2; grid-row: 2; margin: 10px 0 20px; margin-inline-end: var(--gutter); border-radius: var(--radius); isolation: isolate; }
+  #map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: var(--top-h, 58px) auto minmax(0, 1fr); }
+  .mbar { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 2; height: 52px; }
+  .mapview { position: relative; inset: auto; grid-column: 2; grid-row: 3; margin: 10px 0 20px; margin-inline-end: var(--gutter); border-radius: var(--radius); isolation: isolate; }
   .mapview .leaflet-right { right: 2px; }
   .mapview .leaflet-control-zoom { border: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 6px rgb(0 0 0 / .25); }
   .mapview .leaflet-control-zoom a { width: 38px; height: 38px; line-height: 38px; }
@@ -698,8 +710,8 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
   .mpop .mslide { box-shadow: 0 6px 24px rgb(0 0 0 / .32); }
   .mpop a.meta { color: inherit; }
   .tomap { display: none; }
-  /* Kartlar filtrelerin altına girmez, satıra varınca solar */
-  .drawer { margin: 0; min-height: 0; grid-column: 1; grid-row: 2; padding-top: 10px; scroll-padding-top: 20px; transform: none; border-radius: 0; box-shadow: none; background: none; transition: none; display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(transparent, #000 10px); mask-image: linear-gradient(transparent, #000 10px); }
+  /* Kartlar filtrelerin ve menünün arkasına kayar, üst tülle aynı eğriyle solar. Solma ilk kartın üstünde biter: kaydırılmamış listede hiçbir şey soluk değildir */
+  .drawer { --a: 60px; --z: calc(var(--top-h, 58px) + 60px); margin: 0; min-height: 0; grid-column: 1; grid-row: 1 / -1; padding-top: calc(var(--top-h, 58px) + 62px); scroll-padding-top: calc(var(--top-h, 58px) + 72px); transform: none; border-radius: 0; box-shadow: none; background: none; transition: none; display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-mask: linear-gradient(#000 0 0), linear-gradient(var(--s)); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) exclude, linear-gradient(var(--s)); }
   .dhead { display: none; }
   .dbody { padding-block: 0 24px; padding-inline-end: clamp(24px, 2.5vw, 48px); }
   #mlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(16px, 1.4vw, 24px); }

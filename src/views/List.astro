@@ -1,4 +1,6 @@
 ---
+// Sayfanın içinde gelir: sonradan yüklenirse biçimsiz harita ekrandan taşar ve tarayıcı sayfa geçişini iptal eder
+import leafletCss from '../styles/leaflet.css?raw';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
@@ -40,7 +42,7 @@ const chips = [
 ];
 ---
 <Base {lang} {page} {title} description={`${title}: ${list.length} ${t.n}. ${t.desc}`} footer={false}>
-  <link slot="head" rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <style slot="head" is:inline set:html={leafletCss} />
   <script type="application/json" id="data" set:html={JSON.stringify({ paths, list: data })} />
   <section id="map" aria-label={t.mapLabel} data-list={(page.durum || '') + '/' + (page.tur || '')}>
     <i class="veil" aria-hidden="true"><b></b></i>

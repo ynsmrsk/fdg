@@ -38,6 +38,7 @@ function syncFavs() {
 
 /* ---------- Kart fotoğrafları ---------- */
 export const shotIndex = el => el ? Math.round(Math.abs(el.scrollLeft) / (el.clientWidth || 1)) : 0;
+const shotCount = el => el.children.length - $$(':scope > .hap', el).length; // titreşim etiketi fotoğraf sayılmaz
 export const goToShot = (el, i, behavior = 'instant') => el?.scrollTo({ left: rtl() * i * el.clientWidth, behavior });
 
 // Airbnb'deki gibi en çok 5 nokta görünür; kenardakiler küçülür, sıra fotoğrafla birlikte kayar
@@ -63,10 +64,10 @@ document.addEventListener('scroll', e => {
   }
   const prev = $('.step.prev', box), next = $('.step.next', box);
   if (prev) prev.hidden = i === 0;
-  if (next) next.hidden = i >= el.children.length - 1;
+  if (next) next.hidden = i >= shotCount(el) - 1;
   dots(box, i);
   const count = $('.count', box);
-  if (count) count.textContent = `${i + 1} / ${el.children.length}`;
+  if (count) count.textContent = `${i + 1} / ${shotCount(el)}`;
 }, { capture: true, passive: true });
 
 for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(type, e => e.target.closest?.('.ph')?.querySelector('.shots').classList.add('on'), { passive: true });
@@ -76,7 +77,7 @@ for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventLi
   let drag = null;
   document.addEventListener('pointerdown', e => {
     const shots = e.pointerType === 'mouse' && !e.button && e.target.closest('.card .shots');
-    if (!shots || shots.closest('blossom-carousel') || shots.children.length < 2) return;
+    if (!shots || shots.closest('blossom-carousel') || shotCount(shots) < 2) return;
     e.preventDefault();
     drag = { shots, x: e.clientX, left: shots.scrollLeft, moved: 0 };
     shots.style.scrollSnapType = 'none';
@@ -94,7 +95,7 @@ for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventLi
     // Kısa bir çekiş de bir sonraki fotoğrafa geçirir
     const start = Math.round(Math.abs(left) / w);
     const i = Math.abs(moved) > 40 ? start - rtl() * Math.sign(moved) : shotIndex(shots);
-    goToShot(shots, clamp(i, 0, shots.children.length - 1), smooth());
+    goToShot(shots, clamp(i, 0, shotCount(shots) - 1), smooth());
     setTimeout(() => { shots.style.scrollSnapType = ''; }, 400);
     // Sürüklemeden sonra gelen tıklama ilanı açmasın
     if (Math.abs(moved) > 6) addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); }, { capture: true, once: true });
@@ -219,45 +220,100 @@ function grabToClose(d) {
   grab.addEventListener('pointercancel', end);
 }
 
-/* ---------- Sayfa geçişleri: kartın fotoğrafı ilanın ilk fotoğrafına büyür ---------- */
-let fromId = null, vt = null;
-const galImg = (doc = document) => doc.querySelector('.gal img');
-const cardImg = (id, doc = document) => [...doc.querySelectorAll(`.card[data-id="${id}"] .ph`)].find(el => doc !== document || el.getClientRects().length);
+/* ---------- Sayfa geçişleri: kartın fotoğrafı ilanın fotoğrafına büyür ----------
+   Dokununca hemen başlasın diye: sayfa önceden alınır (warm) ve büyük fotoğraf beklenmez, yerine karttaki konur (cover) */
+const pages = new Map(), FRESH = 3e5;
+const pathOf = href => { const url = new URL(href, location.href); return url.origin === location.origin ? url.pathname : null; };
+function warm(href) {
+  const path = href && pathOf(href), had = pages.get(path);
+  if (!path || path === location.pathname || (had && Date.now() - had.at < FRESH)) return;
+  const text = fetch(path).then(r => r.ok && !r.redirected && /html/.test(r.headers.get('content-type')) ? r.text() : null).catch(() => null);
+  pages.set(path, { at: Date.now(), text });
+  text.then(x => { if (!x) pages.delete(path); });
+}
+// Parmak değdiği an (tıklama daha sonra gelir), farede üstüne gelince
+for (const type of ['touchstart', 'pointerdown', 'pointerover', 'focusin']) document.addEventListener(type, e => {
+  const el = e.target.closest?.('.card, .mslide, a[href]'), a = el && (el.matches('a') ? el : $('a.meta', el));
+  if (a && !a.target && !a.hasAttribute('data-astro-reload')) warm(a.href);
+}, { passive: true });
+// Ekranda duran kartın sayfası da alınır (23 KB); hızla geçilen kart ve veri tasarrufu sayılmaz
+const slow = () => navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType);
+const resting = new Map(), seen = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+  clearTimeout(resting.get(target));
+  if (isIntersecting) resting.set(target, setTimeout(() => { if (!slow()) warm($('a.meta', target)?.href); }, 500));
+  else resting.delete(target);
+}), { threshold: .8 });
+onPage(() => {
+  seen.disconnect();
+  $$('.card').forEach(c => seen.observe(c));
+  const back = $('.round.tb');
+  if (back && !slow()) setTimeout(() => warm(back.href), 900);
+});
+
+let fromId = null, vt = null, photo = null; // photo: açık olan fotoğrafın sırası ve ekrandaki dosyası
+// Fotoğraf uçarken ağır iş yapılmaz (harita kurmak gibi); geçiş yoksa hemen çözülür
+export const settled = () => photo && vt ? vt.finished.catch(() => {}) : Promise.resolve();
+const cardOf = id => $$(`.card[data-id="${id}"] .ph`).find(el => el.getClientRects().length);
+const shotsIn = box => $$('.shots img', box);
+const atShot = box => { const el = $('.shots', box), i = desktop() && box.matches('.gal') ? 0 : shotIndex(el); return { i, src: shotsIn(box)[i]?.currentSrc }; };
 // Telefonda galerinin kendisi büyür: köşeleri ve etiketleri de onunla gelir. Masaüstünde galeri birkaç fotoğraftır, ilki büyür
-const galBox = () => innerWidth < 900 ? $('.gal') : galImg();
+const galBox = () => innerWidth < 900 ? $('.gal') : $('.gal img');
 // Ekranda görünmeyen fotoğraf uçup gelmesin, sayfa yalnızca solarak geçer
 const hero = el => {
   const r = el?.getBoundingClientRect();
   if (r && r.bottom > 80 && r.top < innerHeight - 40 && r.right > 40 && r.left < innerWidth - 40) el.style.viewTransitionName = 'hero';
 };
-// Yeni sayfadaki fotoğraf çözülmeden geçiş başlamasın, yoksa boş kutuya büyür (en çok 400 ms beklenir)
-function decode(img) {
+// Aynı fotoğraf açılır; büyüğü çözülene kadar ekrandaki küçüğü arkasında durur, boş kutu görünmez
+function cover(box) {
+  if (!photo || !box) return;
+  const el = $('.shots', box), i = desktop() && box.matches('.gal') ? 0 : photo.i, img = shotsIn(box)[i];
   if (!img) return;
-  const i = Object.assign(new Image(), { sizes: img.sizes, srcset: img.srcset, src: img.src });
-  return Promise.race([i.decode().catch(() => {}), new Promise(r => setTimeout(r, 400))]);
+  el.classList.add('on');
+  if (i) goToShot(el, i);
+  img.loading = 'eager';
+  if (!photo.src || photo.i !== i) return;
+  img.style.background = `url("${photo.src}") center / cover`;
+  const clear = () => { img.style.background = ''; };
+  img.decode().then(clear, clear);
 }
 document.addEventListener('astro:before-preparation', e => {
   const card = e.sourceElement?.closest('.card, .mslide');
   fromId = document.body.dataset.page === 'ilan' ? $('.gal').dataset.id : null;
   $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; });
-  if (card) hero($('.ph', card));
-  else if (fromId) hero(galBox());
-  const load = e.loader;
-  e.loader = async () => {
-    await load();
-    const doc = e.newDocument;
-    if (card || fromId) await decode(doc.body.dataset.page === 'ilan' ? galImg(doc) : fromId && cardImg(fromId, doc)?.querySelector('img'));
+  const box = card ? $('.ph', card) : fromId && $('.gal');
+  photo = box ? atShot(box) : null;
+  if (box) hero(card ? box : galBox());
+  const load = e.loader, had = !e.formData && pages.get(e.to.pathname);
+  if (had && Date.now() - had.at < FRESH) e.loader = async () => {
+    const text = await had.text;
+    if (e.signal.aborted) return;
+    if (!text) return load();
+    const doc = new DOMParser().parseFromString(text, 'text/html');
+    if (!doc.querySelector('[name="astro-view-transitions-enabled"]')) return load();
+    doc.querySelectorAll('noscript').forEach(n => n.remove());
+    e.newDocument = doc;
   };
 });
 document.addEventListener('astro:after-swap', () => {
+  const page = document.body.dataset.page === 'ilan', box = page ? $('.gal') : fromId && cardOf(fromId);
+  document.documentElement.classList.toggle('arriving', page && !!photo);
+  cover(box);
   // Ekrandaki fotoğraflar beklemeden çizilir; yoksa geri dönünce bir an boş kutu görünür
   for (const i of document.images) {
+    if (i.style.background) continue;
     const r = i.getBoundingClientRect();
     if (r.width && r.bottom > -100 && r.top < innerHeight + 200 && r.right > 0 && r.left < innerWidth) { i.loading = 'eager'; i.decoding = 'sync'; }
   }
-  if (document.body.dataset.page === 'ilan') return hero(galBox());
-  if (fromId) hero(cardImg(fromId));
+  if (box) hero(page ? galBox() : box);
 });
+// Tarayıcı büyüyen kutunun enini ve boyunu değiştirir, her karede yeniden yerleşim ister.
+// En boy oranı aynıysa kutu baştan son boyunda durur, yalnız ölçeklenip kayar: işi ekran kartı yapar
+function scaleOnly() {
+  const el = $('[style*="view-transition-name"]'), a = el && document.getAnimations().find(a => a.effect?.pseudoElement === '::view-transition-group(hero)');
+  const k = a?.effect.getKeyframes()[0], w = parseFloat(k?.width), h = parseFloat(k?.height), to = [el?.offsetWidth, el?.offsetHeight];
+  if (!w || !h || !k.transform || Math.abs(w / h / (to[0] / to[1]) - 1) > .03) return;
+  a.effect.setKeyframes([{ offset: 0, easing: k.easing, transform: `${k.transform === 'none' ? '' : k.transform} scale(${w / to[0]}, ${h / to[1]})` }]);
+}
 
 /* ---------- Tıklamalar ---------- */
 let fromList = false;
@@ -331,6 +387,7 @@ onPage(() => {
 document.addEventListener('astro:before-swap', e => {
   const clear = () => { if (vt === e.viewTransition) $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; }); };
   vt = e.viewTransition;
+  vt.ready?.then(scaleOnly).catch(() => {});
   vt.finished.then(clear, clear);
 });
 
