@@ -86,7 +86,9 @@ button { cursor: pointer; }
 .track { position: absolute; top: -300000px; bottom: 0; inset-inline-start: 0; width: 1px; visibility: hidden; pointer-events: none; overflow-anchor: none; view-timeline: --page block; }
 @supports (timeline-scope: --page) { .page { timeline-scope: --page; } }
 @supports (-webkit-touch-callout: none) and (timeline-scope: --page) {
-  .veil { --o: 62px; --tl: --page; position: absolute; inset: -62px 0 auto; margin: 0; animation: veil 1s linear both; animation-timeline: var(--tl); animation-range: exit-crossing 300000px exit-crossing 340000px; }
+  /* Dıştaki öğe sayfa boyunca durur ve taşanı keser: kesmezse aşağı itilen tül sayfayı uzatır, liste kısalınca ekran boşlukta kalır */
+  .veil { --o: 62px; position: absolute; inset: -62px 0 0; height: auto; margin: 0; overflow: clip; }
+  .veil b { --tl: --page; bottom: auto; height: var(--h); animation: veil 1s linear both; animation-timeline: var(--tl); animation-range: exit-crossing 300000px exit-crossing 340000px; }
 }
 @keyframes veil { to { translate: 0 40000px; } }
 
@@ -369,11 +371,17 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .empty { padding: 40px 0 0; text-align: center; color: var(--text-muted); display: grid; gap: 18px; justify-items: center; }
 .empty .btn { color: var(--text); }
 .sum .btn[hidden] { display: none; }
-/* Aradığını bulamayan WhatsApp'tan haber ister (list.js, paintWant) */
-.want { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; padding: 18px; border: 1px solid var(--line); border-radius: calc(18px * var(--k)); corner-shape: squircle; background: var(--surface); }
-.want b { display: block; font-weight: 600; line-height: 1.3; }
-.want span { display: block; margin-top: 3px; color: var(--text-muted); font-size: 14px; line-height: 1.4; }
-.want .btn { flex: none; border-color: transparent; background: var(--accent); color: var(--on-accent); }
+/* Uygun ilan yok: ne olduğu, ne yapılabileceği ve iki düğme (list.js, paintWant iletiyi yazar) */
+.none { gap: 6px; padding-top: 28px; }
+.none h2 { color: var(--text); font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
+.none p { max-width: 32ch; text-wrap: balance; }
+.none div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.none .btn.wa { color: #fff; }
+.want { margin-top: 32px; }
+.want > span { flex: 1; }
+.want small { display: block; margin-top: 2px; line-height: 1.4; }
+#fnone { flex: 0 0 100%; color: var(--text-muted); font-size: 14px; text-align: center; }
+.actions:has(> #fnone:not([hidden])) { flex-wrap: wrap; }
 
 /* Mülk sahiplerine */
 .sell { container: sell / inline-size; margin-block: var(--gap-topic) 0; }
@@ -734,7 +742,7 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h, 58
      liste onu bütünüyle örtünce bırakılır, sayfanın dibinde altından görünmez */
   /* --tl: doğrudan yazılınca derleyici kısaltmaya katıp geçersiz kılıyor */
   @supports (timeline-scope: --page) {
-    #map > .mapview { --tl: --page; animation: stay 1s linear both; animation-timeline: var(--tl); animation-range: exit-crossing 300000px exit-crossing 301400px; }
+    #map > .mapview { --tl: --page; animation: stay 1s linear both; animation-timeline: var(--tl); animation-range: exit-crossing 300000px exit-crossing calc(300200px + 100svh); }
   }
   @supports not (timeline-scope: --page) {
     #map > .mapview { position: sticky; }
@@ -782,7 +790,7 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h, 58
 .pin.kiralik.on { background: var(--green-950); color: var(--yellow); outline: 2px solid var(--yellow); }
 /* İğneye dokununca açılan kart */
 .mfloat { position: absolute; inset: auto 0 18px; z-index: 1001; animation: rise .2s ease-out; }
-@keyframes stay { to { translate: 0 1400px; } }
+@keyframes stay { to { translate: 0 calc(200px + 100svh); } } /* liste haritayı tam burada örter; daha uzarsa kısa listede sayfanın dibini aşar */
 @keyframes rise { from { opacity: 0; translate: 0 12px; } }
 blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll-padding-inline: 24px; scroll-snap-type: x mandatory; }
 .mslide { position: relative; flex: 0 0 min(calc(100% - 48px), 360px); scroll-snap-align: center; padding: var(--pad); border-radius: var(--r); background: var(--green-800); color: var(--cream); --text-muted: #b9c8b6; box-shadow: 0 2px 7px rgb(0 0 0 / .28); }

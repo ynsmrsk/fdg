@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { readFilters, filtered, arrange } from './filter.js';
-import { $, $$, clamp, desktop, smooth, onPage, T, openSheet, closeSheet, settled } from './ui.js';
+import { $, $$, clamp, desktop, smooth, onPage, repin, T, openSheet, closeSheet, settled } from './ui.js';
 
 /* ---------- Filtreler adreste durur: /kiralik/daire/?oda=2,3&max=30000&sira=artan ---------- */
 let D, S, byId;
@@ -20,7 +20,7 @@ const odaFits = tur => !tur.length || tur.some(t => t === 'daire' || t === 'vill
 const left = (k, v) => results(k === 'tur' ? { ...S, tur: [v], oda: odaFits([v]) ? S.oda : [] }
   : k === 'oda' ? { ...S, oda: [+v], tur: S.tur.filter(t => odaFits([t])) } : { ...S, [k]: [v] }).length;
 function fillInputs(f) {
-  for (const i of f.querySelectorAll('input[type=radio], input[type=checkbox]')) {
+  for (const i of f.querySelectorAll('input[name]:is([type=radio], [type=checkbox])')) {
     const v = S[i.name];
     i.checked = Array.isArray(v) ? v.includes(i.name === 'oda' ? +i.value : i.value) : String(v) === i.value;
     if (i.type === 'radio') continue;
@@ -61,11 +61,12 @@ function paintBar() {
 }
 // "Haber ver": seçili filtreler WhatsApp iletisine yazılır
 function paintWant() {
-  const a = $('#want'), f = $('#fform'), low = x => x.toLocaleLowerCase(T.lang);
+  const f = $('#fform'), low = x => x.toLocaleLowerCase(T.lang);
   const pick = (k, vals) => vals.map(v => $(`input[name=${k}][value="${v}"]`, f)?.parentElement.textContent.trim()).filter(Boolean).join(' / ');
   const parts = [S.durum && pick('durum', [S.durum]), pick('tur', S.tur), pick('oda', S.oda), pick('bolge', S.bolge),
     S.min && `${low(T.min)} ${num(S.min)} TL`, S.max && `${low(T.max)} ${num(S.max)} TL`].filter(Boolean);
-  a.href = `${a.dataset.wa}?text=${encodeURIComponent(parts.length ? T.wantMsg.replace('{s}', parts.join(T.lang === 'ar' ? '، ' : ', ')) : T.wantAny)}`;
+  const text = encodeURIComponent(parts.length ? T.wantMsg.replace('{s}', parts.join(T.lang === 'ar' ? '، ' : ', ')) : T.wantAny);
+  for (const a of $$('[data-want]')) a.href = `${a.dataset.want}?text=${text}`;
 }
 function apply() {
   paintBar();
@@ -85,7 +86,9 @@ function commit() {
   const url = toUrl(S), path = url.split('?')[0];
   if (want || path !== location.pathname) { want = url; paintBar(); return navigate(url); }
   if (url !== location.pathname + location.search) history.replaceState(history.state, '', url);
+  toStart();
   apply();
+  if (!desktop()) repin();
 }
 
 // Hızlı filtre: dokununca açılır ya da kapanır; satılık/kiralıktan biri hep seçili kalır. Sayfa değişirse satırın yeri ve odak korunur
@@ -115,7 +118,11 @@ function fillForm() {
   fillInputs(f);
   $('#f-oda').hidden = !odaFits(S.tur);
   const n = results().length;
-  $('#fgo').textContent = n ? T.show.replace('{n}', num(n)) : T.none;
+  // Uygun ilan yoksa "göster" düğmesinin yerini haber isteme alır
+  $('#fgo').hidden = !n;
+  $('#fnone').hidden = $('#fwant').hidden = n > 0;
+  $('#fgo').textContent = T.show.replace('{n}', num(n));
+  paintWant();
 }
 let typing;
 // Sayfadan ayrılınca yarım kalan fiyat uygulanmaz
@@ -318,6 +325,10 @@ function stops() {
   const full = Math.max(REST, $('#drawer').offsetTop - 112);
   return { peek: REST, half: Math.round((REST + full) / 2), full };
 }
+// Liste kısalmadan önce başına dönülür; yoksa sayfanın dibinden aşağıda kalınır
+function toStart() {
+  if (!desktop() && scrollY > stops().full) scrollTo({ top: stops().full, behavior: 'instant' });
+}
 function setDrawer(state, behavior = smooth()) {
   if (!desktop()) scrollTo({ top: stops()[state], behavior });
 }
@@ -382,11 +393,12 @@ for (const t of ['touchend', 'touchcancel']) addEventListener(t, e => { touching
 // Filtre değişince liste durduğu yerde kalır, uzun listede başına döner; başka sayfadan gelince yarım açılır.
 // Geri dönüşte yeri Astro kendi geri koyar
 let from = null, back = false;
-document.addEventListener('astro:before-swap', e => { from = $('#map') ? scrollY : null; back = e.navigationType === 'traverse'; });
+document.addEventListener('astro:before-swap', e => { from = $('#map') ? scrollY : null; back = e.navigationType === 'traverse'; if ($('#map') && !back && e.newDocument.querySelector('#map')) toStart(); });
 document.addEventListener('astro:after-swap', () => {
   if (!$('#map') || desktop() || location.hash || back) return;
   const { half, full } = stops();
   scrollTo({ top: from === null ? half : Math.min(from, full), behavior: 'instant' });
+  repin();
 });
 
 // Menü kendi düğmesinin altında açılır, sayfa kayınca da onunla gider

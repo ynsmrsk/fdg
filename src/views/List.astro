@@ -17,6 +17,7 @@ for (const d of ['', 'satilik', 'kiralik']) for (const k of ['', ...Object.keys(
   if (!k && !d || all.some(l => (!d || l.durum === d) && (!k || turKey(l.tur) === k))) paths[d + '/' + k] = href(lang, { durum: d, tur: k });
 const data = all.map(l => ({ id: l.id, durum: l.durum, tur: turKey(l.tur), fiyat: l.fiyat, oda: parseInt(l.oda) || 0, bolge: bolgeOf(l), mahalle: l.mahalle, tarih: l.tarih, title: l.baslik[lang], ll: MAHALLE[l.mahalle] }));
 // Filtreli adreste kartlar ilk çizimden önce ayıklanır
+const ask = `${WA[0]}?text=${encodeURIComponent(t.wantAny)}`;
 const early = `(() => { ${[readFilters, filtered, arrange].join('\n')}
   if (!location.search) return;
   const list = filtered(JSON.parse(document.getElementById('data').textContent).list, readFilters(location.search, document.getElementById('map').dataset.list));
@@ -71,9 +72,9 @@ const chips = [
       <div class="dbody">
         <h1 class="vh">{title}</h1>
         <div class="grid" id="mlist">{list.map((l, i) => <Card {lang} {l} eager={!i} />)}</div>
-        <div class="empty" id="empty" hidden><p>{t.noMatch}</p><button class="btn" type="button" data-reset>{t.resetFilters}</button></div>
+        <a class="recent want" href={ask} data-want={WA[0]}><span><b>{t.want[0]}</b><small>{t.want[1]}</small></span><Icon name="chevron" class="flip" /></a>
+        <div class="empty none" id="empty" hidden><h2>{t.none}</h2><p>{t.want[1]}</p><div><a class="btn wa" href={ask} data-want={WA[0]}>{t.want[2]}</a><button class="btn" type="button" data-reset>{t.resetFilters}</button></div></div>
         <script is:inline set:html={early} />
-        <aside class="want"><p><b>{t.want[0]}</b><span>{t.want[1]}</span></p><a class="btn" id="want" href={`${WA[0]}?text=${encodeURIComponent(t.wantAny)}`} data-wa={WA[0]}>{t.want[2]}</a></aside>
         <Sell {lang} />
       </div>
     </div>
@@ -115,8 +116,10 @@ const chips = [
       </div></fieldset>
     </form>
     <div class="actions sticky">
+      <p id="fnone" role="status" hidden>{t.noMatch}</p>
       <button class="btn" type="button" data-reset>{t.clear}</button>
       <button class="btn dark grow" type="submit" form="fform" id="fgo"></button>
+      <a class="btn wa grow" id="fwant" href={ask} data-want={WA[0]} hidden>{t.want[2]}</a>
     </div>
   </dialog>
 

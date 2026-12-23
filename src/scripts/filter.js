@@ -24,6 +24,7 @@ export function arrange(list, count) {
   // Sırası değişmeyen karta dokunulmaz: yerinden sökülen karta büyüyen fotoğrafın geçişi yarıda kesilir
   if (order.some((c, i) => c !== grid.children[i])) grid.append(...order);
   document.getElementById('empty').hidden = list.length > 0;
+  for (const x of document.querySelectorAll('.want, .dcmp')) x.hidden = !list.length;
   // Telefonda listenin başında, masaüstünde filtre satırında
   document.getElementById('dcount').textContent = n.textContent = `${count} ${n.textContent.replace(/^[\d.,\s]+/, '')}`;
 }

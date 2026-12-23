@@ -160,6 +160,14 @@ function underBar() {
   p.remove();
   return clock >= 18 && clock <= 72;
 }
+/* iPhone Safari, sayfa birden kısalınca ya da başka yere atlayınca kaydırmayı izleyen katmanları (üst tül, harita)
+   eski yerinde bırakabiliyor: tül ekranın ortasına düşüyor. Canlandırma yeniden kurulunca yerini baştan ölçer */
+export function repin() {
+  const all = $$('.veil b, .mapview').filter(x => getComputedStyle(x).animationName !== 'none');
+  for (const x of all) x.style.animationName = 'none';
+  if (all.length) all[0].offsetWidth;
+  for (const x of all) x.style.animationName = '';
+}
 export function closeSheet(d) {
   if (!d.open || d.classList.contains('closing')) return;
   const done = () => {
@@ -171,7 +179,7 @@ export function closeSheet(d) {
     }
     const under = d.classList.contains('under');
     d.close();
-    if (under) { opener?.focus?.({ preventScroll: true }); scrollTo({ top: at, behavior: 'instant' }); }
+    if (under) { opener?.focus?.({ preventScroll: true }); scrollTo({ top: at, behavior: 'instant' }); repin(); }
   };
   if (reduced()) return done();
   d.classList.add('closing');
