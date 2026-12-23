@@ -658,7 +658,10 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .adds { padding: 0 16px calc(16px + env(safe-area-inset-bottom)); }
 .adds p { padding-bottom: 8px; color: var(--text-muted); font-size: 15px; }
 .add { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
-.add:last-child { border: 0; }
+.adds h3 { margin-top: 22px; padding-bottom: 4px; font-size: 16px; font-weight: 700; }
+.adds h3[hidden] { display: none; }
+.adds p + h3 { margin-top: 6px; }
+.add:last-child, .add:has(+ h3:not([hidden])) { border: 0; }
 .add img { flex: none; width: 92px; height: 69px; object-fit: cover; border-radius: calc(12px * var(--k)); corner-shape: squircle; }
 .add > span { flex: 1; min-width: 0; line-height: 1.35; }
 .add > span > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

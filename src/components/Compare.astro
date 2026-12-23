@@ -25,6 +25,7 @@ const name = l => `${l.oda || val(lang, l.tur)} · ${l.mahalle}`;
   <div class="scroll-y" tabindex="-1" autofocus>
     <div class="adds" role="group" aria-labelledby="c-n">
       <p id="c-n" data-two={t.cmpPick} data-one={t.cmpMore}></p>
+      {t.cmpGroups.map(g => <h3 hidden>{g}</h3>)}
       {all.map((l, i) => <button class="add" type="button" data-pick={l.id} data-deal={l.durum} aria-pressed="false"><img src={imgs[i].src} alt="" loading="lazy"><span><b>{texts(lang, l).price} {texts(lang, l).month}</b><span>{texts(lang, l).facts}</span><small>{texts(lang, l).loc}</small></span><i aria-hidden="true"></i></button>)}
     </div>
     <div class="scroll-x" hidden><div class="cmp" role="table" aria-labelledby="c-h">

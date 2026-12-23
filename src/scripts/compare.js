@@ -29,9 +29,23 @@ function choose(from, d) {
   if (me) return known([...same.slice(0, 3), ...(same.length < 2 ? near : [])]).slice(0, Math.max(2, Math.min(3, same.length)));
   return (same.length > 1 ? same : pool).slice(0, 3);
 }
+// Liste: seçilenler, favoriler, son bakılanlar, ötekiler. Her ilan bir kez geçer; boş grubun başlığı görünmez
+function group(d) {
+  const box = $('.adds', d), heads = $$('h3', box), rows = new Map($$('.add', box).map(b => [b.dataset.pick, b]));
+  [picks, [...favs].reverse(), seen, [...rows.keys()]].forEach((ids, i) => {
+    const own = ids.filter(id => rows.has(id)).map(id => { const b = rows.get(id); rows.delete(id); return b; });
+    heads[i].hidden = !own.length;
+    box.append(heads[i], ...own);
+  });
+  // Tek grup varsa başlığa gerek yok
+  const shown = heads.filter(h => !h.hidden);
+  if (shown.length === 1) shown[0].hidden = true;
+}
 function draw(d) {
   const list = adding || picks.length < 2, add = $('[data-cmp-add]', d), note = $('#c-n', d);
   for (const b of $$('.add', d)) b.setAttribute('aria-pressed', picks.includes(b.dataset.pick));
+  // Sıra yalnız liste açılırken kurulur; seçerken satırlar yer değiştirmez
+  if (list && ($('.adds', d).hidden || !d.open)) group(d);
   $('.adds', d).hidden = !list;
   note.textContent = picks.length ? note.dataset.one : note.dataset.two;
   add.hidden = picks.length < 2 || (!list && picks.length >= MAX);
@@ -59,8 +73,6 @@ async function open(from, back) {
   if (!d) return void (location.href = home());
   picks = back ? back.picks : choose(from, d);
   adding = false;
-  const box = $('.adds', d), rank = id => { const i = [...picks, ...seen, ...favs].indexOf(id); return i < 0 ? 99 : i; };
-  box.append(...$$('.add', box).sort((a, b) => rank(a.dataset.pick) - rank(b.dataset.pick)));
   draw(d);
   d.classList.toggle('still', !!back);
   if (!d.open) openSheet(d);
