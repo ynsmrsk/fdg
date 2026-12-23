@@ -1,3 +1,5 @@
+import MAHALLE from './data/mahalle.json' with { type: 'json' };
+
 export const LANGS = { tr: 'Türkçe', en: 'English', ar: 'العربية' };
 export const LOCALE = { tr: 'tr-TR', en: 'en-GB', ar: 'ar-u-nu-latn' };
 
@@ -65,7 +67,7 @@ export const UI = {
     locText: (m, i, il) => `${m}, ${i} / ${il}. The exact address is shared when you get in touch.`, mah: '',
     wa: (t, no, url) => `I’d like more information about listing ${no}: ${url}`,
     compare: 'Compare', cmpThis: 'Compare with another listing', cmpPick: 'Choose two listings to compare', cmpMore: 'Choose one more listing', cmpAdd: 'Add', cmpCancel: 'Cancel', cmpDrop: 'Remove', cmpGroups: ['Selected', 'Your favourites', 'Recently viewed', 'Other listings'], want: ['Not what you’re looking for?', 'We’ll message you on WhatsApp when one comes in.', 'Notify me'], wantMsg: 'Hello, I’m looking for: {s}. Could you let me know when a match comes in?', wantAny: 'Hello, I’m looking for a property. Could you let me know about new listings?', favAdded: 'Saved to favourites', cmpSeen: 'Compare the last {n} listings you viewed', cmpSub: 'All side by side', noFavs: 'No favourites yet. Tap the heart on a listing to save it here.', seeListings: 'Browse listings',
-    floor: k => /^\d+$/.test(k) ? `floor ${k}` : ({ Zemin: 'ground floor', 'Müstakil': 'detached' }[k] || k),
+    floor: k => /^\d+$/.test(k) ? `floor ${k}` : ({ Zemin: 'ground floor', 'Yüksek giriş': 'raised ground floor', 'Bahçe katı': 'garden floor', 'Çatı katı': 'top floor', 'Müstakil': 'detached' }[k] || k),
     reviews: '5 stars from 103 reviews on Google', team: 'Advisors', served: 'Areas we cover',
     areasText: 'Karamürsel (Kayacık, 4 Temmuz and the villages), Altınova, Çiftlikköy, Başiskele, Gölcük and İzmit',
     sell: 'Want to sell or rent out your property?', sellWa: 'Hello, I’d like to sell/rent out my property.',
@@ -92,7 +94,7 @@ export const UI = {
     locText: (m, i, il) => `${m}، ${i} / ${il}. نشارك العنوان الدقيق عند التواصل.`, mah: '',
     wa: (t, no, url) => `أريد معلومات عن الإعلان ${no}: ${url}`,
     compare: 'مقارنة', cmpThis: 'قارن مع إعلان آخر', cmpPick: 'اختر إعلانين للمقارنة', cmpMore: 'اختر إعلانًا آخر', cmpAdd: 'إضافة', cmpCancel: 'إلغاء', cmpDrop: 'إزالة', cmpGroups: ['اختياراتك', 'المفضلة لديك', 'شاهدتها مؤخرًا', 'إعلانات أخرى'], want: ['لم تجد ما تبحث عنه؟', 'سنخبرك عبر واتساب عند توفر إعلان مناسب.', 'أخبرني'], wantMsg: 'مرحبًا، أبحث عن: {s}. هل يمكنكم إخباري عند توفر إعلان مناسب؟', wantAny: 'مرحبًا، أبحث عن عقار. هل يمكنكم إخباري بالإعلانات الجديدة؟', favAdded: 'أُضيف إلى المفضلة', cmpSeen: 'قارن آخر {n} إعلانات شاهدتها', cmpSub: 'جنبًا إلى جنب', noFavs: 'لا توجد مفضلة بعد. اضغط على القلب في أي إعلان لحفظه هنا.', seeListings: 'تصفح الإعلانات',
-    floor: k => /^\d+$/.test(k) ? `الطابق ${k}` : ({ Zemin: 'الطابق الأرضي', 'Müstakil': 'مستقل' }[k] || k),
+    floor: k => /^\d+$/.test(k) ? `الطابق ${k}` : ({ Zemin: 'الطابق الأرضي', 'Yüksek giriş': 'طابق أرضي مرتفع', 'Bahçe katı': 'طابق الحديقة', 'Çatı katı': 'الطابق الأخير', 'Müstakil': 'مستقل' }[k] || k),
     reviews: '5 نجوم من 103 تقييمات على Google', team: 'المستشارون', served: 'المناطق التي نخدمها',
     areasText: 'كارامورسيل (كاياجيك و4 تموز والقرى)، ألتين أوفا، جيفتليك كوي، باشيسكله، غولجوك وإزميت',
     sell: 'هل تريد بيع عقارك أو تأجيره؟', sellWa: 'مرحباً، أريد بيع/تأجير عقاري.',
@@ -113,15 +115,17 @@ export const FIELDS = [
 ];
 
 // Veri Türkçe; diğer dillerde değerler buradan çevrilir
-const VAL = {
+export const VAL = {
   Daire: ['Apartment', 'شقة'], Villa: ['Villa', 'فيلا'], Arsa: ['Land', 'أرض'], 'İşyeri': ['Commercial', 'محل تجاري'],
-  Zemin: ['Ground', 'أرضي'], 'Müstakil': ['Detached', 'مستقل'], '0 (oturuma hazır)': ['New (ready to move in)', 'جديد (جاهز للسكن)'], '31 ve üzeri': ['31+', '31 فأكثر'],
+  Zemin: ['Ground', 'أرضي'], 'Yüksek giriş': ['Raised ground', 'أرضي مرتفع'], 'Bahçe katı': ['Garden floor', 'طابق الحديقة'], 'Çatı katı': ['Top floor', 'الأخير'], 'Müstakil': ['Detached', 'مستقل'], '0 (oturuma hazır)': ['New (ready to move in)', 'جديد (جاهز للسكن)'], '31 ve üzeri': ['31+', '31 فأكثر'],
   'Kombi (doğalgaz)': ['Gas combi boiler', 'غلاية غاز'], Yok: ['None', 'لا يوجد'], Var: ['Yes', 'يوجد'], 'Yerden ısıtma': ['Underfloor heating', 'تدفئة أرضية'],
   'Doğalgaz sobası': ['Gas stove', 'مدفأة غاز'], Soba: ['Stove', 'مدفأة'], 'Kapalı': ['Closed', 'مغلق'], 'Açık (Amerikan)': ['Open plan', 'مفتوح'],
   'Açık otopark': ['Open parking', 'موقف مكشوف'], 'Eşyasız': ['Unfurnished', 'غير مفروش'], 'Eşyalı': ['Furnished', 'مفروش'],
   'Mülk sahibi': ['Owner-occupied', 'يسكنه المالك'], 'Kiracılı': ['Tenanted', 'مؤجر'], 'Boş': ['Vacant', 'شاغر'], 'Hayır': ['No', 'لا'], Evet: ['Yes', 'نعم'],
   'Kat mülkiyetli': ['Freehold flat title', 'ملكية طابقية'], 'Müstakil tapulu': ['Separate title', 'سند مستقل'], 'Kat irtifaklı': ['Construction servitude', 'حق ارتفاق طابقي'],
-  Tarla: ['Farmland', 'أرض زراعية'], Konut: ['Residential', 'سكني'], Zeytinlik: ['Olive grove', 'بستان زيتون']
+  Tarla: ['Farmland', 'أرض زراعية'], Konut: ['Residential', 'سكني'], Zeytinlik: ['Olive grove', 'بستان زيتون'], 'Bağ ve bahçe': ['Garden plot', 'أرض بستان'], 'Konut ve ticari': ['Mixed use', 'سكني وتجاري'], 'Diğer': ['Other', 'أخرى'],
+  'Kapalı otopark': ['Indoor parking', 'موقف مغلق'], 'Açık ve kapalı otopark': ['Open and indoor parking', 'موقف مكشوف ومغلق'], 'Hisseli tapu': ['Shared title', 'سند مشترك'], 'Arsa tapulu': ['Land title', 'سند أرض'],
+  'İntifa hakkı tesisli': ['Usufruct title', 'سند انتفاع'], Merkezi: ['Central heating', 'تدفئة مركزية'], Klima: ['Air conditioning', 'تكييف']
 };
 export const val = (lang, v) => lang === 'tr' || !VAL[v] ? v : VAL[v][lang === 'en' ? 0 : 1];
 
@@ -152,10 +156,7 @@ export const bolgeOf = l => BOLGELER.find(b => b[2](l))?.[0] || '';
 export const bolgeName = (lang, b) => typeof b[1] === 'string' ? b[1] : b[1][lang];
 
 // Tam adres paylaşılmadığı için iğne mahallenin ortasına konur
-export const MAHALLE = {
-  'Kayacık': [40.68343, 29.58906], '4 Temmuz': [40.68921, 29.61804], 'Avcıköy': [40.60305, 29.57817],
-  'Tepeköy': [40.69528, 29.64693], 'Dereköy': [40.66985, 29.56297], 'Sahil': [40.66736, 29.31777], 'Donanma': [40.71413, 29.80919]
-};
+export { MAHALLE };
 
 export const PHONE = ['+905306206406', '0530 620 64 06'];
 export const WA = ['https://wa.me/905394280683', '0539 428 06 83'];

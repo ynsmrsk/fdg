@@ -19,3 +19,6 @@ npm-debug.log*
 
 # wrangler
 .wrangler/
+
+# eklentiden gelen, henüz uygulanmamış fotoğraflar
+src/data/.gelen/

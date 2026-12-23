@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "FDG İlan Eşitleme",
+  "version": "0.1.0",
+  "description": "Emlakjet'teki ofis ilanlarını web sitesiyle karşılaştırır ve değişenleri aktarır.",
+  "minimum_chrome_version": "116",
+  "icons": { "128": "ikon.png" },
+  "action": { "default_title": "İlanları eşitle" },
+  "background": { "service_worker": "arka.js" },
+  "side_panel": { "default_path": "panel.html" },
+  "permissions": ["sidePanel"],
+  "host_permissions": [
+    "https://www.emlakjet.com/*",
+    "http://127.0.0.1:4480/*"
+  ]
+}

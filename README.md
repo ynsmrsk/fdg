@@ -25,6 +25,13 @@ Beklemeden yayınlamak için: önce `git push`, sonra `npm run deploy` (yerelde 
 - `/ilan/1001/`: ilan sayfası
 - Eski `#ilan-…` ve `#ilanlar-…` bağlantıları ana sayfada yeni adreslere yönlenir
 
+## İlanları eşitleme
+
+`eklenti/` bir Chrome eklentisidir: simgesine dokununca ofisin herkese açık Emlakjet sayfasını okur (giriş gerekmez), siteyle farkını gösterir. Fiyatlar ve kalkan ilanlar tek dokunuşla, yeni ilanlar fotoğrafları seçilince geçer. Emlakjet görselleri eklentilere kapalı olduğu için fotoğraflar oradan alınmaz.
+
+1. `npm run al` (eklentinin gönderdiklerini `src/data/` içine yazar, yayınlamaz)
+2. Chrome'da `chrome://extensions` → Geliştirici modu → Paketlenmemiş öğe yükle → `eklenti/`
+
 ## Yerelde
 
 ```sh
