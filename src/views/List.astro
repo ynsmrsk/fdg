@@ -4,7 +4,7 @@ import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Sell from '../components/Sell.astro';
 import { readFilters, filtered, arrange } from '../scripts/filter.js';
-import { UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, fmt } from '../i18n.js';
+import { UI, LANGS, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, fmt } from '../i18n.js';
 
 const { lang, all, page, list } = Astro.props;
 const t = UI[lang];
@@ -66,6 +66,7 @@ const chips = [
         <div class="empty" id="empty" hidden><p>{t.noMatch}</p><button class="btn" type="button" data-reset>{t.resetFilters}</button></div>
         <script is:inline set:html={early} />
         <Sell {lang} />
+        <nav class="langs langs-list" aria-label={t.lang}>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'page' : undefined} data-astro-reload>{name}</a>)}</nav>
       </div>
     </div>
   </section>

@@ -90,27 +90,14 @@ nav { display: flex; gap: 4px; }
 nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 9px; border-radius: 999px; font-size: 14px; }
 nav a:hover { background: var(--surface-soft); }
 .top nav > a[aria-current] { color: var(--link); font-weight: 600; background: color-mix(in srgb, var(--text) 7%, transparent); }
-.top .lang a[aria-current] { color: var(--link); font-weight: 600; }
-.lang { position: relative; }
-.lang summary { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 9px; border-radius: 999px; font-size: 14px; list-style: none; cursor: pointer; }
-.lang summary::-webkit-details-marker { display: none; }
-.lang summary::after { content: ''; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
-.lang summary:hover { background: var(--surface-soft); }
-.lang > div { position: absolute; inset-inline-end: 0; top: calc(100% + 10px); display: grid; min-width: 160px; padding: 6px; border-radius: 24px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: var(--glass-blur); box-shadow: 0 12px 36px rgb(0 0 0 / .22), inset 0 0 0 1px var(--glass-line); transform-origin: 85% 0; }
-[dir=rtl] .lang > div { transform-origin: 15% 0; }
-.lang[open] > div { animation: bloom .5s var(--spring); }
 @keyframes bloom { from { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } }
-.lang > div a { padding: 0 14px; border-radius: 18px; }
-/* Telefonda gezinme alttaki yüzen sekmelerdedir; üstte yalnız logo ve dil kalır */
+/* Telefonda gezinme alttaki yüzen sekmelerdedir; üstte yalnız logo kalır */
 :root { --tab: 0px; }
-.tabs, .round.tb, .i.tb { display: none; }
+.tabs, .round.tb { display: none; }
 @media (max-width: 899px) {
   body:has(> .tabs) { --tab: 72px; }
   .top { --gutter: 14px; }
-  .top nav > .wide { display: none; }
-  .i.tb { display: block; width: 18px; height: 18px; }
-  .lang summary { padding: 0 12px; }
-  .lang summary::after { display: none; }
+  .top nav { display: none; }
   .top .row > .round { display: grid; place-items: center; width: 42px; height: 42px; margin-inline-end: -4px; }
   .top .row > .logo { margin-inline-end: auto; }
   .top .logo { font-size: 17px; }
@@ -146,7 +133,7 @@ nav a:hover { background: var(--surface-soft); }
 #p-contact small { display: block; font-size: 13px; font-weight: 400; line-height: 1.35; color: var(--text-muted); }
 @supports not (backdrop-filter: blur(1px)) { :root { --glass: var(--surface); } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root { --glass: var(--surface); --glass-line: var(--line); } }
-@media (prefers-reduced-motion: reduce) { .top *, .mbar button, .bottom-actions .btn { transition: none !important; } .slim :is(.top .row > *, .tabs) { scale: none !important; } .tel[open] > div { animation: none; } .tabs, .tabs * { transition: none !important; } .lang[open] > div { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .top *, .mbar button, .bottom-actions .btn { transition: none !important; } .slim :is(.top .row > *, .tabs) { scale: none !important; } .tel[open] > div { animation: none; } .tabs, .tabs * { transition: none !important; } }
 .badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; display: inline-grid; place-items: center; }
 /* Sayı simgenin köşesinde durur; belirince yanındakileri itmez */
 .ic { position: relative; display: inline-flex; }
@@ -181,6 +168,10 @@ html.at-foot .page { will-change: transform; }
 .foot .langs { gap: 4px; margin-top: 36px; }
 .foot .langs a { padding: 0 14px; }
 .foot .langs a:is(:hover, [aria-current]) { background: color-mix(in srgb, var(--on-under) 10%, transparent); }
+/* Harita sayfasında alt bilgi yoktur; diller listenin sonundadır */
+.langs-list { justify-content: center; margin-top: 28px; }
+.langs-list a { padding: 0 14px; color: var(--text-muted); }
+.langs-list [aria-current] { background: var(--surface-soft); color: var(--text); font-weight: 600; }
 .foot .note { margin-top: 12px; max-width: 52ch; color: inherit; text-wrap: balance; }
 .contact { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
 .contact dt { color: var(--text-muted); }
