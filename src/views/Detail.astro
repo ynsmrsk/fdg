@@ -69,7 +69,7 @@ const jsonld = {
         </div>
       </div>
       {(m2 || l.eskiFiyat) && <p class="sub">{l.eskiFiyat && <s>{n.format(l.eskiFiyat)} TL</s>}{l.eskiFiyat && m2 && ' · '}{m2 && `${t.perM2} ${n.format(m2)} TL`}</p>}
-      <div class="actions side-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn" href={wa}>WhatsApp</a></div>
+      <div class="actions side-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn wa" href={wa}>WhatsApp</a></div>
     </aside>
     <div class="d-main">
       <h1>{x.title}</h1>
@@ -87,6 +87,6 @@ const jsonld = {
     <h2 class="wrap">{t.similar}</h2>
     <blossom-carousel class="rail">{similar.map(y => <Card {lang} l={y} />)}</blossom-carousel>
   </section>}
-  <div class="actions sticky bottom-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn" href={wa}>WhatsApp</a></div>
+  <div class="actions sticky bottom-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn wa" href={wa}>WhatsApp</a></div>
 
 </Base>

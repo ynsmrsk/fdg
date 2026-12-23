@@ -220,10 +220,16 @@ function grabToClose(d) {
 }
 
 /* ---------- Sayfa geçişleri: kartın fotoğrafı ilanın ilk fotoğrafına büyür ---------- */
-let fromId = null;
+let fromId = null, vt = null;
 const galImg = (doc = document) => doc.querySelector('.gal img');
 const cardImg = (id, doc = document) => [...doc.querySelectorAll(`.card[data-id="${id}"] .ph`)].find(el => doc !== document || el.getClientRects().length);
-const hero = el => { if (el) el.style.viewTransitionName = 'hero'; };
+// Telefonda galerinin kendisi büyür: köşeleri ve etiketleri de onunla gelir. Masaüstünde galeri birkaç fotoğraftır, ilki büyür
+const galBox = () => innerWidth < 900 ? $('.gal') : galImg();
+// Ekranda görünmeyen fotoğraf uçup gelmesin, sayfa yalnızca solarak geçer
+const hero = el => {
+  const r = el?.getBoundingClientRect();
+  if (r && r.bottom > 80 && r.top < innerHeight - 40 && r.right > 40 && r.left < innerWidth - 40) el.style.viewTransitionName = 'hero';
+};
 // Yeni sayfadaki fotoğraf çözülmeden geçiş başlamasın, yoksa boş kutuya büyür (en çok 400 ms beklenir)
 function decode(img) {
   if (!img) return;
@@ -235,7 +241,7 @@ document.addEventListener('astro:before-preparation', e => {
   fromId = document.body.dataset.page === 'ilan' ? $('.gal').dataset.id : null;
   $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; });
   if (card) hero($('.ph', card));
-  else if (fromId) hero(galImg());
+  else if (fromId) hero(galBox());
   const load = e.loader;
   e.loader = async () => {
     await load();
@@ -244,7 +250,12 @@ document.addEventListener('astro:before-preparation', e => {
   };
 });
 document.addEventListener('astro:after-swap', () => {
-  if (document.body.dataset.page === 'ilan') return hero(galImg());
+  // Ekrandaki fotoğraflar beklemeden çizilir; yoksa geri dönünce bir an boş kutu görünür
+  for (const i of document.images) {
+    const r = i.getBoundingClientRect();
+    if (r.width && r.bottom > -100 && r.top < innerHeight + 200 && r.right > 0 && r.left < innerWidth) { i.loading = 'eager'; i.decoding = 'sync'; }
+  }
+  if (document.body.dataset.page === 'ilan') return hero(galBox());
   if (fromId) hero(cardImg(fromId));
 });
 
@@ -316,7 +327,12 @@ onPage(() => {
     grabToClose(d);
   });
 });
-document.addEventListener('astro:page-load', () => requestAnimationFrame(() => $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; })));
+// Ad geçiş bitince kalkar; Safari ad erken kalkarsa fotoğrafı geçişin ortasında siler
+document.addEventListener('astro:before-swap', e => {
+  const clear = () => { if (vt === e.viewTransition) $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; }); };
+  vt = e.viewTransition;
+  vt.finished.then(clear, clear);
+});
 
 // Mülk sahibi formu: alanlardan mesajı yazıp WhatsApp'ı açar
 document.addEventListener('submit', e => {
