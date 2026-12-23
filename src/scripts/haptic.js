@@ -7,7 +7,7 @@ const TAPS = [
   '.card .shots, .mslide .shots, .card .meta, .mslide .meta, .round, .spot, .cell, .more, .mnu a',
   '.fav, .g-btn, .mbar button, .pin-box, .langs a, .sf label:not(.hap), .sheet label:not(.hap):has(> :is([type=checkbox], [type=radio]))',
   '.mnu summary, .close, .dhead, .tomap, .shot',
-  '.btn, .sf button, .recent, .pick, .toast button, .cmp a'
+  '.btn, .sf button, .recent, .add, .drop-it, .toast button, .cmp a'
 ].join();
 const QUIET = '.seg [aria-pressed=true], .langs [aria-current]';
 

@@ -337,7 +337,9 @@ function scaleOnly() {
 /* ---------- Tıklamalar ---------- */
 let fromList = false;
 // Geri düğmesi yalnız bir önceki sayfa liste ise geri gider; ana sayfadan gelindiyse listeyi açar
-document.addEventListener('astro:before-preparation', e => { fromList = e.navigationType === 'push' && document.body.dataset.page === 'liste'; });
+document.addEventListener('astro:before-preparation', e => { fromList = e.navigationType === 'push' && (document.body.dataset.page === 'liste' || !!$('#compare[open]')); });
+// Bilgi geçmişteki adımda durur; geri gidip gelince de sayfa yenilenince de unutulmaz
+document.addEventListener('astro:page-load', () => { if (fromList) history.replaceState({ ...history.state, back: true }, ''); fromList = false; });
 document.addEventListener('click', e => {
   const on = s => e.target.closest(s);
   let el;
@@ -360,7 +362,7 @@ document.addEventListener('click', e => {
 });
 // Astro bağlantıyı açmadan önce yakalanır; yoksa liste filtresiz açılır
 document.addEventListener('click', e => {
-  if (!fromList || e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest?.('[data-back]')) return;
+  if (!history.state?.back || e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest?.('[data-back]')) return;
   e.preventDefault();
   history.back();
 }, { capture: true });

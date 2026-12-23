@@ -1,9 +1,9 @@
 // Karşılaştırma. Favori gerekmez: ilan sayfasında o ilan, listede son bakılanlar, favorilerde favoriler seçili açılır.
-// Paneldeki küçük fotoğraflara basarak ilan eklenir, çıkarılır (en çok 4)
-import { $, $$, T, onPage, favs, store, toast, openSheet, readySheet, pageText, warm } from './ui.js';
+// Panel ya tabloyu ya da ilan listesini gösterir: iki ilan seçiliyse tablo, değilse ya da Ekle'ye basılınca liste (en çok 4 ilan)
+import { $, $$, T, onPage, favs, store, toast, openSheet, closeSheet, readySheet, pageText, warm } from './ui.js';
 
 const MAX = 4;
-let seen = store('fdg-seen') || [], picks = [];
+let seen = store('fdg-seen') || [], picks = [], adding = false;
 onPage(() => {
   const id = document.body.dataset.page === 'ilan' && $('.gal')?.dataset.id;
   if (id) store('fdg-seen', seen = [id, ...seen.filter(x => x !== id)].slice(0, 6));
@@ -30,14 +30,14 @@ function choose(from, d) {
   return (same.length > 1 ? same : pool).slice(0, 3);
 }
 function draw(d) {
-  for (const b of $$('.pick', d)) {
-    const on = picks.includes(b.dataset.pick);
-    b.setAttribute('aria-pressed', on);
-    b.disabled = !on && picks.length >= MAX;
-  }
+  const list = adding || picks.length < 2, add = $('[data-cmp-add]', d), note = $('#c-n', d);
+  for (const b of $$('.add', d)) b.setAttribute('aria-pressed', picks.includes(b.dataset.pick));
+  $('.adds', d).hidden = !list;
+  note.textContent = picks.length ? note.dataset.one : note.dataset.two;
+  add.hidden = picks.length < 2 || (!list && picks.length >= MAX);
+  add.textContent = list ? add.dataset.cancel : add.dataset.add;
   const box = $('.scroll-x', d), table = $('.cmp', d);
-  box.hidden = !picks.length;
-  table.classList.toggle('one', picks.length === 1);
+  box.hidden = list;
   table.style.setProperty('--n', Math.max(2, picks.length));
   for (const c of $$('[data-fid]', table)) {
     const i = picks.indexOf(c.dataset.fid);
@@ -53,23 +53,56 @@ function draw(d) {
     cells.forEach(c => c.classList.toggle('best', +c.dataset.v === best));
   }
 }
-async function open(from) {
+// back: ilandan geri dönülünce aynı ilanlar aynı yerde, yeniden kaymadan açılır
+async function open(from, back) {
   const d = await sheet();
   if (!d) return void (location.href = home());
-  picks = choose(from, d);
-  const row = $('.picks', d), rank = id => { const i = [...picks, ...seen, ...favs].indexOf(id); return i < 0 ? 99 : i; };
-  row.append(...$$('.pick', row).sort((a, b) => rank(a.dataset.pick) - rank(b.dataset.pick)));
+  picks = back ? back.picks : choose(from, d);
+  adding = false;
+  const box = $('.adds', d), rank = id => { const i = [...picks, ...seen, ...favs].indexOf(id); return i < 0 ? 99 : i; };
+  box.append(...$$('.add', box).sort((a, b) => rank(a.dataset.pick) - rank(b.dataset.pick)));
   draw(d);
-  openSheet(d);
-  row.scrollLeft = $('.scroll-x', d).scrollLeft = $('.scroll-y', d).scrollTop = 0;
+  d.classList.toggle('still', !!back);
+  if (!d.open) openSheet(d);
+  $('.scroll-x', d).scrollLeft = back?.x || 0;
+  $('.scroll-y', d).scrollTop = back?.y || 0;
+}
+function set(next, more = false) {
+  const d = $('#compare');
+  picks = next;
+  adding = more;
+  draw(d);
+  $('.scroll-y', d).scrollTop = 0;
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest?.('[data-cmp]'), p = e.target.closest?.('[data-pick]');
-  if (b) { $('#toast').classList.remove('on'); open(b.dataset.cmp); }
-  if (!p) return;
-  const id = p.dataset.pick;
-  picks = picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id];
-  draw($('#compare'));
+  const on = s => e.target.closest?.(s);
+  let b;
+  if ((b = on('[data-cmp]'))) {
+    $('#toast').classList.remove('on');
+    open(b.dataset.cmp);
+  } else if ((b = on('[data-pick]'))) {
+    const id = b.dataset.pick;
+    set(picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id]);
+  } else if ((b = on('[data-drop]'))) set(picks.filter(x => x !== b.dataset.drop));
+  else if (on('[data-cmp-add]')) set(picks, !adding);
+});
+// Tablodan açılan ilandan geri dönünce karşılaştırma kaldığı yerden sürer; bilgi tarayıcı geçmişinin o adımında durur
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('.cmp a');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const d = $('#compare');
+  if (a.pathname === location.pathname) {
+    e.preventDefault();
+    e.stopPropagation();
+    return closeSheet(d);
+  }
+  history.replaceState({ ...history.state, cmp: { picks, x: $('.scroll-x', d).scrollLeft, y: $('.scroll-y', d).scrollTop } }, '');
+}, { capture: true });
+document.addEventListener('astro:page-load', () => {
+  const { cmp, ...rest } = history.state || {};
+  if (!cmp) return;
+  history.replaceState(rest, '');
+  requestAnimationFrame(() => open('', cmp));
 });
 for (const type of ['pointerover', 'touchstart']) document.addEventListener(type, e => { if (e.target.closest?.('[data-cmp]') && !$('#compare')) warm(home()); }, { passive: true });
 // Kalbe basınca karşılaştırma da öğrenilir

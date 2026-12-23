@@ -653,15 +653,24 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .arriving .bottom-actions .btn { animation: settle .34s cubic-bezier(.2, .8, .2, 1) .16s backwards; }
 
 /* Karşılaştırma: satır adı değerlerin üstünde durur, telefonda iki ilan ekrana sığar */
-.cmp-note { padding: 0 16px; color: var(--text-muted); font-size: 14px; }
-.picks { display: flex; gap: 10px; overflow-x: auto; padding: 10px 16px 14px; scrollbar-width: none; }
-.pick { flex: 0 0 76px; padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: 12px; line-height: 1.25; text-align: center; cursor: pointer; }
-.pick img { display: block; width: 76px; height: 57px; margin-bottom: 5px; object-fit: cover; border-radius: calc(12px * var(--k)); corner-shape: squircle; transition: opacity .2s; }
-.picks:has([aria-pressed=true]) .pick[aria-pressed=false] img { opacity: .6; }
-.pick span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pick[aria-pressed=true] { color: var(--text); font-weight: 600; }
-.pick[aria-pressed=true] img { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--link); }
-.pick:disabled { opacity: .45; cursor: default; }
+.cmp-add { min-height: 36px; margin-inline: auto 8px; padding: 0 14px; font-size: 14px; }
+.cmp-add[hidden], .adds[hidden] { display: none; }
+.adds { padding: 0 16px calc(16px + env(safe-area-inset-bottom)); }
+.adds p { padding-bottom: 8px; color: var(--text-muted); font-size: 15px; }
+.add { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.add:last-child { border: 0; }
+.add img { flex: none; width: 92px; height: 69px; object-fit: cover; border-radius: calc(12px * var(--k)); corner-shape: squircle; }
+.add > span { flex: 1; min-width: 0; line-height: 1.35; }
+.add > span > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.add b { font-size: 16px; font-weight: 700; }
+.add span span { font-size: 15px; }
+.add small { color: var(--text-muted); font-size: 14px; }
+.add > i { position: relative; flex: none; width: 24px; height: 24px; border: 1.5px solid color-mix(in srgb, var(--text) 30%, transparent); border-radius: 50%; }
+.add[aria-pressed=true] > i { border-color: var(--accent); background: var(--accent); }
+.add[aria-pressed=true] > i::after { content: ''; position: absolute; inset: 4px 7.5px 6.5px; border: solid var(--on-accent); border-width: 0 2px 2px 0; rotate: 45deg; }
+.ch { position: relative; }
+.drop-it { position: absolute; top: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+dialog.sheet.still[open]:not(.closing) { animation: none; }
 .scroll-x { overflow-x: auto; padding: 0 16px 24px; }
 .cmp { width: max(100%, var(--n) * 50% - 12px); font-size: 15px; }
 .cmp .tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 14px; padding: 9px 0 11px; border-bottom: 1px solid var(--line); }
@@ -670,7 +679,6 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .cmp .tr:last-child { border: 0; }
 .cmp .rh { grid-column: 1 / -1; justify-self: start; position: sticky; inset-inline-start: 0; color: var(--text-muted); font-size: 13px; }
 .cmp [data-fid][hidden] { display: none; }
-.cmp.one .tr:first-child::after { content: attr(data-more); order: 9; display: grid; place-items: center; align-self: start; aspect-ratio: 4 / 3; padding: 12px; border: 1.5px dashed var(--line); border-radius: calc(14px * var(--k)); corner-shape: squircle; color: var(--text-muted); font-size: 14px; text-align: center; }
 .cmp a { display: block; }
 .cmp img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(14px * var(--k)); display: block; margin-bottom: 8px; }
 .cmp b { display: block; font-weight: 600; line-height: 1.3; }
