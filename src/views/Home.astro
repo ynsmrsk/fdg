@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import Card from '../components/Card.astro';
 import Sell from '../components/Sell.astro';
 import { UI, href, turKey, BOLGELER, bolgeName, PHONE, WA, ADDRESS } from '../i18n.js';
@@ -37,7 +38,7 @@ const jsonld = {
   </section>
   {rows.map(([title, page, list], i) => (
     <section class="rail-sec">
-      <div class="wrap rail-head"><h2>{title}</h2><a href={href(lang, page)}>{t.all}</a></div>
+      <div class="wrap rail-head"><h2>{title}</h2><a class="more" href={href(lang, page)} aria-label={`${t.all}: ${title}`}>{t.all}<span><Icon name="chevron" class="flip" /></span></a></div>
       <blossom-carousel class="rail">{list.map((l, k) => <Card {lang} {l} eager={!i && k < 2} />)}</blossom-carousel>
     </section>
   ))}

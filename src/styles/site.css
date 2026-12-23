@@ -51,7 +51,7 @@ button { cursor: pointer; }
 [hidden] { display: none !important; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; flex: none; }
-:dir(rtl) :is(.flip, .step, .tnav) > .i { scale: -1 1; }
+:dir(rtl) :is(.flip, .step, .tnav) > .i, [dir=rtl] .i.flip { scale: -1 1; }
 .wrap { max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .note { font-size: 13px; color: var(--text-muted); }
 .page { min-height: 100svh; background: var(--bg); }
@@ -189,7 +189,17 @@ html.at-foot .page { will-change: transform; }
 .rail-sec:first-of-type { margin-top: 20px; }
 .rail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .rail-head h2 { font-size: 20px; font-weight: 600; }
-.rail-head a { color: var(--link); font-weight: 500; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+.more { color: var(--link); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-block: -6px; font-size: 15px; font-weight: 600; }
+/* Ok küçük bir dairededir; üstüne gelince daire marka sarısına döner, ok ileri kayar */
+.more span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--text) 8%, transparent); transition: background .25s, color .25s, scale .5s var(--spring); }
+.more .i { width: 15px; height: 15px; stroke-width: 2.5; stroke-linejoin: round; transition: translate .5s var(--spring); }
+@media (hover: hover) {
+  .more:hover span { background: var(--accent); color: var(--on-accent); }
+  .more:hover .i { translate: 2px 0; }
+  [dir=rtl] .more:hover .i { translate: -2px 0; }
+}
+.more:active span { scale: .88; background: var(--accent); color: var(--on-accent); }
+@media (prefers-reduced-motion: reduce) { .more span, .more .i { transition: none; } }
 /* Satır ekranın iki kenarına kadar uzanır; ilk kart yazılarla aynı hizada başlar */
 .rail { --edge: max(var(--gutter), (100% - var(--max)) / 2); display: flex; gap: clamp(12px, 1.4vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px var(--edge); margin-block: -8px; scroll-padding-inline: var(--edge); }
 .rail::-webkit-scrollbar { display: none; }
