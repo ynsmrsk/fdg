@@ -225,14 +225,16 @@ document.addEventListener('click', e => {
   e.preventDefault();
   history.back();
 }, { capture: true });
-// Dil ve iletişim menüleri dışarı basınca ya da Escape ile kapanır; dil değişince filtreler korunur
+// Dil menüsü ve telefondaki menü dışarı basınca ya da Escape ile kapanır; dil değişince filtreler korunur
 document.addEventListener('click', e => {
   const a = e.target.closest?.('[data-lang]');
   if (a) a.search = location.search;
-  $$('.lang[open], .tel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+  // Alt bilgide küçülmüş sayfada forma atlarken yer yanlış hesaplanmasın
+  if (e.target.closest?.('.mnu a[href^="#"]')) $('.page').style.transform = '';
+  $$('.lang[open], .mnu[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.mnu a')) d.open = false; });
 }, { capture: true });
 document.addEventListener('keydown', e => {
-  const d = e.key === 'Escape' && $('.lang[open], .tel[open]');
+  const d = e.key === 'Escape' && $('.lang[open], .mnu[open]');
   if (d) { d.open = false; $('summary', d).focus(); }
 });
 // Panelin dışına basınca kapanır

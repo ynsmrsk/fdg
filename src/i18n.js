@@ -43,7 +43,7 @@ export const UI = {
     reviews: 'Google’da 103 yorumda 5 yıldız', team: 'Danışmanlar', served: 'Hizmet bölgeleri',
     areasText: 'Karamürsel (Kayacık, 4 Temmuz ve köyler), Altınova, Çiftlikköy, Başiskele, Gölcük ve İzmit',
     sell: 'Mülkünüzü satmak veya kiralamak mı istiyorsunuz?', sellText: 'Evinizi, arsanızı ya da işyerinizi ilana koyalım. WhatsApp’tan yazmanız yeterli.', sellWa: 'Merhaba, mülkümü satmak/kiralamak istiyorum.',
-    notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil'
+    sellMenu: 'Mülkünüzü ilana koyun', callUs: 'Telefonla ara', notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil'
   },
   en: {
     brand: 'Furkan Demir', brand2: 'Real Estate',
@@ -71,7 +71,7 @@ export const UI = {
     reviews: '5 stars from 103 reviews on Google', team: 'Advisors', served: 'Areas we cover',
     areasText: 'Karamürsel (Kayacık, 4 Temmuz and the villages), Altınova, Çiftlikköy, Başiskele, Gölcük and İzmit',
     sell: 'Want to sell or rent out your property?', sellText: 'We’ll list your home, land or shop. Just message us on WhatsApp.', sellWa: 'Hello, I’d like to sell/rent out my property.',
-    notFound: 'Page not found', home: 'Home', lang: 'Language'
+    sellMenu: 'List your property', callUs: 'Call us', notFound: 'Page not found', home: 'Home', lang: 'Language'
   },
   ar: {
     brand: 'فرقان دمير', brand2: 'للعقارات',
@@ -99,7 +99,7 @@ export const UI = {
     reviews: '5 نجوم من 103 تقييمات على Google', team: 'المستشارون', served: 'المناطق التي نخدمها',
     areasText: 'كارامورسيل (كاياجيك و4 تموز والقرى)، ألتين أوفا، جيفتليك كوي، باشيسكله، غولجوك وإزميت',
     sell: 'هل تريد بيع عقارك أو تأجيره؟', sellText: 'نعرض منزلك أو أرضك أو محلك. يكفي أن تراسلنا على واتساب.', sellWa: 'مرحباً، أريد بيع/تأجير عقاري.',
-    notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة'
+    sellMenu: 'اعرض عقارك معنا', callUs: 'اتصل بنا', notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة'
   }
 };
 

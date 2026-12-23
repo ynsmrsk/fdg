@@ -13,6 +13,15 @@ const t = UI[lang];
 const fullTitle = page === 'home' ? `${t.brand} ${t.brand2}` : `${title} · ${t.brand} ${t.brand2}`;
 const desc = description || t.desc;
 const alt = l => new URL(href(l, page), Astro.site).href;
+// Telefondaki menü. Harita sayfasında form listenin içinde olduğu için ana sayfadakine gider
+const menu = [
+  [href(lang), t.home, page === 'home'],
+  [href(lang, {}), t.listings, typeof page === 'object' && !page.id],
+  [href(lang, 'favoriler'), t.favs, page === 'favoriler', true],
+  [footer ? '#sat' : href(lang) + '#sat', t.sellMenu],
+  ['tel:' + PHONE[0], t.callUs],
+  [WA[0], 'WhatsApp']
+];
 // İstemcideki küçük yazılar
 const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copied, noShare: t.noShare, prev: t.prev, next: t.next, closeCard: t.closeCard };
 ---
@@ -42,6 +51,7 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
   <ClientRouter />
 </head>
 <body data-page={typeof page === 'string' ? page : page.id ? 'ilan' : 'liste'}>
+  <i class="tint" aria-hidden="true"></i>
   <div class="page">
     <header class="top">
       <div class="wrap row">
@@ -56,6 +66,15 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
             <div>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined} data-astro-reload>{name}</a>)}</div>
           </details>
         </nav>
+        <details class="mnu">
+          <summary aria-label={t.menu}><span aria-hidden="true"></span></summary>
+          <div>
+            <nav aria-label={t.menu}>
+              {menu.map(([to, text, on, count]) => <a href={to} aria-current={on ? 'page' : undefined}>{text}{count && <b class="favn" hidden transition:persist="favn-menu"></b>}</a>)}
+            </nav>
+            <p>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined} data-astro-reload>{name}</a>)}</p>
+          </div>
+        </details>
       </div>
     </header>
     <main><slot /></main>
@@ -76,21 +95,6 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
         <p class="note">{t.note}<br>© {new Date().getFullYear()} {t.brand} {t.brand2}</p>
       </div>
     </footer>
-  )}
-  {!page.id && (
-    <nav class="tabs" aria-label={t.menu}>
-      {[['home', 'home', t.home, page === 'home'], [{}, 'search', t.listings, typeof page === 'object'], ['favoriler', 'heart', t.favs, page === 'favoriler']].map(([to, icon, text, on]) => (
-        <a href={href(lang, to)} aria-current={on ? 'page' : undefined}><span class="ic"><Icon name={icon} />{icon === 'heart' && <b class="badge favn" hidden transition:persist="favn-tab"></b>}</span>{text}</a>
-      ))}
-      <details class="tel">
-        <summary><Icon name="phone" />{t.contact}</summary>
-        <div id="p-contact">
-          <a href={'tel:' + PHONE[0]}><Icon name="phone" /><span>{t.call}<small><bdi dir="ltr">{PHONE[1]}</bdi></small></span></a>
-          <a href={WA[0]}><Icon name="chat" /><span>WhatsApp</span></a>
-          <a href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784"><Icon name="pin" /><span>{t.openMap}<small>{ADDRESS}</small></span></a>
-        </div>
-      </details>
-    </nav>
   )}
   <p class="toast" id="toast" role="status"></p>
   <script>import '../scripts/app.js';</script>

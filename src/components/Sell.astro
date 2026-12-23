@@ -5,7 +5,7 @@ const { lang } = Astro.props;
 const t = UI[lang], f = t.sf;
 const low = s => s.toLocaleLowerCase(lang);
 ---
-<aside class="sell">
+<aside class="sell" id="sat">
   <div><h2>{t.sell}</h2><p>{t.sellText}</p></div>
   <form class="sf" action={WA[0]} data-msg={f.msg('{k}', '{d}', '{w}', '{p}')}>
     <div class="row">

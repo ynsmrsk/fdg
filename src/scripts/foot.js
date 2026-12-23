@@ -1,10 +1,10 @@
-// Alt bilgi ekrana girdikçe sayfa bir kart gibi küçülür: iki yanda aynı boşluk açılır, üst çubuk yukarı çekilir.
+// Alt bilgi ekrana girdikçe sayfa bir kart gibi küçülür: iki yanda aynı boşluk açılır.
 // Safari'nin sondaki esnemesinde küçülme de sürer ve onunla geri gelir. Safari hızlı kaydırmada yeri saniyede
 // yaklaşık 10 kez bildirir; kısa bir yay aradaki kareleri doldurur. Fare tekerleği basamaklı olduğundan yay orada daha yumuşaktır.
 const touch = matchMedia('(pointer: coarse)').matches, W = touch ? 24 : 14;
-// Hareketi azalt açıksa kart küçülmez, yalnız Safari çubuğunun altındaki renk alt bilgiye uyar
+// Hareketi azalt açıksa kart küçülmez
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let page, foot, top, k = 0, h = 0, x = 0, v = 0, t0 = 0, raf = 0;
+let page, foot, k = 0, h = 0, x = 0, v = 0, t0 = 0, raf = 0;
 function target() {
   if (!foot?.offsetHeight) return 0;
   const f = foot.getBoundingClientRect(), range = Math.min(f.height, innerHeight * .6);
@@ -14,14 +14,6 @@ function target() {
 function draw() {
   document.documentElement.classList.toggle('at-foot', x > 1e-4);
   if (still) return;
-  // Üst çubuk kart küçülürken yukarı çekilir; durum çubuğunun arkasında düz renkli şerit kalmaz
-  top.style.translate = x < 1e-4 ? '' : `0 ${-130 * Math.min(1, x * 1.6)}%`;
-  // Safari durum çubuğunu ekrana yapışan öğenin rengine boyar ve ancak öğe düzenden çıkınca bırakır; yeri boşlukla korunur
-  const off = touch && x > .62;
-  if (off !== (top.style.display === 'none')) {
-    page.style.paddingTop = off ? top.offsetHeight + 'px' : '';
-    top.style.display = off ? 'none' : '';
-  }
   if (x < 1e-4) { page.style.transform = page.style.transformOrigin = ''; return; }
   // Küçülme ekranın üst kenarından olur; ne kadar uzun olursa olsun her sayfada aynı görünür
   page.style.transformOrigin = `50% ${h - foot.getBoundingClientRect().top}px`;
@@ -53,7 +45,6 @@ function set() {
   watch.disconnect();
   page = document.querySelector('.page');
   foot = document.querySelector('.foot');
-  top = document.querySelector('.top');
   if (!foot) return void document.documentElement.classList.remove('at-foot');
   size();
   x = target(); v = 0;

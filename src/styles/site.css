@@ -58,16 +58,16 @@ button { cursor: pointer; }
 
 /* Üst: tam genişlikte çubuk yok; menü yüzen bir buzlu camdır, logo ise düğme gibi durmayan düz bir yazıdır */
 .top { position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); pointer-events: none; }
-/* İçerik düğmelerin arkasından geçerken yumuşakça solar */
-.top::before { content: ''; position: absolute; inset: 0 0 -20px; background: linear-gradient(var(--bg) 58%, transparent); opacity: .96; }
 .top .row { position: relative; min-height: 58px; }
 .top .row > * { position: relative; pointer-events: auto; border-radius: 999px; transition: scale .6s var(--spring); }
 /* Cam ayrı bir katmandadır; üstündeki dil menüsü de kendi camını kullanabilsin */
 .top .row > :not(.logo)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-line); }
+/* Logonun arkasında zemin yoktur. Fotoğraf ve harita üstünde okunsun diye harflerin çevresinde sayfa renginde ince bir ışık vardır; düz zeminde görünmez */
+.top .logo { filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 4px var(--bg)) drop-shadow(0 0 4px var(--bg)); }
 .top .logo { display: grid; align-content: center; height: 42px; border-radius: 6px; font-size: 19px; letter-spacing: -.025em; white-space: nowrap; }
-.top nav { padding: 2px; transform-origin: 100% 0; }
+.top nav { margin-inline-start: auto; padding: 2px; transform-origin: 100% 0; }
 [dir=rtl] .top nav { transform-origin: 0 0; }
-.slim .top .row > :not(:has([open]), .logo) { scale: .9; }
+.slim .top .row > :not(:has([open]), .logo, .mnu) { scale: .9; }
 .top :is(nav > a, summary) { transition: scale .5s var(--spring), background .2s; }
 .top :is(nav > a, summary):active, .top .logo:active, .mbar button:active, .bottom-actions .btn:active { scale: .93; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
@@ -102,49 +102,61 @@ nav a:hover { background: var(--surface-soft); }
 .lang[open] > div { animation: bloom .5s var(--spring); }
 @keyframes bloom { from { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } }
 .lang > div a { padding: 0 14px; border-radius: 18px; }
-/* Telefonda gezinme alttaki yüzen sekmelerdedir; üstte yalnız logo kalır */
-:root { --tab: 0px; }
-.tabs, .round.tb { display: none; }
+/* Telefonda üstte yalnız logo ve menü düğmesi kalır */
+.mnu, .round.tb { display: none; }
 @media (max-width: 899px) {
-  body:has(> .tabs) { --tab: 72px; }
   .top { --gutter: 14px; }
   .top nav { display: none; }
   .top .row > .round { display: grid; place-items: center; width: 42px; height: 42px; margin-inline-end: -4px; }
-  .top .row > .logo { margin-inline-end: auto; }
   .top .logo { font-size: 17px; }
   .top .row > .round ~ .logo { margin-inline-start: 2px; }
   /* Dar ekranda tam ad sıkışmasın */
   @media (max-width: 359px) { .top .logo { font-size: 14px; } }
   @media (max-width: 399px) { .round.tb ~ .logo { font-size: 14px; } }
-  .tabs { position: fixed; bottom: calc(10px + env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; z-index: 10; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; width: min(100% - 28px, 372px); padding: 4px; border-radius: 999px; transform-origin: 50% 100%; transition: scale .6s var(--spring); }
-  .tabs::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-line); }
-  .tabs > * { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 50px; padding: 0 4px; border: 0; border-radius: 999px; background: none; font-size: 11px; font-weight: 500; line-height: 1.1; white-space: nowrap; transition: scale .5s var(--spring); }
-  .tabs > *:hover { background: none; }
-  .tabs > *:active { scale: .9; }
-  .tabs .i { width: 22px; height: 22px; }
-  /* Seçili sekmenin zemini sayfa değişince yeni sekmeye yaylanarak kayar */
-  .tabs > [aria-current] { color: var(--link); font-weight: 600; }
-  .tabs > [aria-current]::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--text) 9%, transparent); view-transition-name: tab-on; }
-  .slim .tabs:not(:has([open])) { scale: .88; }
-  .page ~ .foot { padding-bottom: calc(40px + var(--tab) + env(safe-area-inset-bottom)); }
+  /* Menü: apple.com'un telefondaki menüsü gibi bütün sayfayı kaplar, bütün satırlar aynı boydadır */
+  .mnu { display: block; margin-inline: auto -4px; }
+  /* .mnu küçültülmez: ölçeklenen öğe, içindeki tam ekran menüyü kendi boyuna sıkıştırır; yalnız düğmesi küçülür */
+  .top .row > .mnu::before { display: none; }
+  .mnu summary { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; list-style: none; cursor: pointer; }
+  .mnu summary::-webkit-details-marker { display: none; }
+  .mnu summary::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-line); transition: opacity .3s; }
+  .mnu summary::after { content: ''; position: absolute; inset: -6px; }
+  .slim .mnu:not([open]) summary { scale: .9; }
+  /* İki çizgi açılınca çarpıya döner */
+  .mnu span, .mnu span::after { width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: rotate .4s var(--ease-menu), translate .4s var(--ease-menu); }
+  .mnu { --ease-menu: cubic-bezier(.4, 0, .1, 1); }
+  .mnu span { translate: 0 -3px; }
+  .mnu span::after { content: ''; display: block; translate: 0 6px; }
+  .mnu[open] span { rotate: 45deg; translate: 0 0; }
+  .mnu[open] span::after { rotate: -90deg; translate: 0 0; }
+  .mnu[open] summary::before { opacity: 0; }
+  .mnu::details-content { position: relative; z-index: -2; opacity: 0; transition: opacity .3s, content-visibility .3s allow-discrete; }
+  .mnu[open]::details-content { opacity: 1; }
+  .mnu > div { position: fixed; inset: 0 0 auto; z-index: -2; height: 100lvh; overflow-y: auto; overscroll-behavior: contain; padding: calc(74px + env(safe-area-inset-top)) var(--gutter) calc(110px + env(safe-area-inset-bottom)); background: var(--bg); pointer-events: auto; }
+  .mnu > div :is(nav, p) { display: grid; gap: 0; padding: 0; }
+  .mnu > div a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border-radius: 6px; background: none; font-size: 24px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
+  .mnu > div a:active { opacity: .5; }
+  .mnu > div a[aria-current] { color: var(--link); background: none; }
+  .mnu > div p { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .mnu > div p a:not([aria-current]) { color: var(--text-muted); }
+  .mnu .favn { font: inherit; color: var(--text-muted); }
+  .mnu[open] > div :is(nav a, p) { animation: item .45s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .mnu[open] > div nav a:nth-child(2) { animation-delay: .03s; }
+  .mnu[open] > div nav a:nth-child(3) { animation-delay: .06s; }
+  .mnu[open] > div nav a:nth-child(4) { animation-delay: .09s; }
+  .mnu[open] > div nav a:nth-child(5) { animation-delay: .12s; }
+  .mnu[open] > div nav a:nth-child(6) { animation-delay: .15s; }
+  .mnu[open] > div p { animation-delay: .18s; }
+  .top:has(.mnu[open]) { z-index: 1010; }
+  html:is(.at-foot, :root):has(.mnu[open]) { overflow: hidden; background: var(--bg); }
+  /* Alt bilgide küçülen sayfa, içindeki menüyü de küçültüp ekranın dışında bırakırdı */
+  html .page:has(.mnu[open]) { transform: none !important; will-change: auto !important; overflow: visible; }
 }
-::view-transition-group(tab-on) { animation-duration: .5s; animation-timing-function: var(--spring); }
-/* Menü tarayıcının üst katmanında (popover) değil sayfanın içindedir: üst katman açılınca Safari alttaki çubuğunu düz renge boyar */
-.tabs > .tel { display: block; position: static; padding: 0; }
-.tabs > .tel:active { scale: none; }
-.tel summary { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 50px; border-radius: 999px; list-style: none; cursor: pointer; }
-.tel summary::-webkit-details-marker { display: none; }
-.tel[open] summary { background: color-mix(in srgb, var(--text) 9%, transparent); }
-#p-contact { position: absolute; inset: auto 0 calc(100% + 10px); padding: 8px; border-radius: 28px; font-size: 16px; line-height: 1.5; white-space: normal; transform-origin: 85% 100%; }
-#p-contact::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: var(--glass-blur); box-shadow: 0 12px 40px rgb(0 0 0 / .25), inset 0 0 0 1px var(--glass-line); }
-[dir=rtl] #p-contact { transform-origin: 15% 100%; }
-.tel[open] > div { animation: bloom .5s var(--spring); }
-#p-contact a { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 6px 14px; border-radius: 20px; font-weight: 600; }
-#p-contact a:is(:hover, :active) { background: var(--surface-soft); }
-#p-contact small { display: block; font-size: 13px; font-weight: 400; line-height: 1.35; color: var(--text-muted); }
+@keyframes item { from { opacity: 0; translate: 0 -10px; } }
+.sell { scroll-margin-top: 84px; }
 @supports not (backdrop-filter: blur(1px)) { :root { --glass: var(--surface); } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root { --glass: var(--surface); --glass-line: var(--line); } }
-@media (prefers-reduced-motion: reduce) { .top *, .mbar button, .bottom-actions .btn { transition: none !important; } .slim :is(.top .row > *, .tabs) { scale: none !important; } :is(.lang, .tel)[open] > div { animation: none; } .tabs, .tabs * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .top *, .mbar button, .bottom-actions .btn { transition: none !important; } .slim .top .row > *, .slim .mnu summary { scale: none !important; } .lang[open] > div, .mnu[open] > div * { animation: none !important; } }
 .badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; display: inline-grid; place-items: center; }
 /* Sayı simgenin köşesinde durur; belirince yanındakileri itmez */
 .ic { position: relative; display: inline-flex; }
@@ -160,8 +172,10 @@ nav a:hover { background: var(--surface-soft); }
 :root { --under: linear-gradient(#7fa58b calc(100% - 100lvh), #b9cba0 calc(100% - 45lvh), #f3d58a); --under-end: #f3d58a; --on-under: #172a1b; }
 @media (prefers-color-scheme: dark) { :root { --under: linear-gradient(#2f4d36 calc(100% - 100lvh), #435e3b calc(100% - 45lvh), #5f6a37); --under-end: #5f6a37; --on-under: #f4efe4; } }
 html { background: var(--bg); }
-/* Alt bilgi görünürken Safari'nin çubukları ve esneme boşluğu geçişin son rengini alır */
+/* Alt bilgi görünürken Safari'nin alt çubuğu ve esneme boşluğu geçişin son rengini alır.
+   Saatin arkasını ise .tint belirler: yazıya kırpıldığı için görünmez ama Safari rengini okur (yöntem: github.com/Skywt2003/rounded-drawer) */
 html.at-foot { background: var(--under-end); }
+.tint { position: fixed; inset: 0 0 auto; height: 12px; z-index: 6; background-color: var(--bg); -webkit-background-clip: text; background-clip: text; pointer-events: none; }
 /* Geçiş sayfayla birlikte kayar: sabit olsaydı Safari onu çubukların kenarında keserdi */
 body:has(> .foot) { position: relative; }
 body:has(> .foot)::before { content: ''; position: absolute; inset: auto 0 0; height: min(100%, 200lvh); z-index: -1; background: var(--under); }
@@ -192,17 +206,15 @@ html.at-foot .page { will-change: transform; }
 .rail-sec:first-of-type { margin-top: 20px; }
 .rail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .rail-head h2 { font-size: 20px; font-weight: 600; }
-.more { color: var(--link); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-block: -6px; font-size: 15px; font-weight: 600; }
-/* Ok küçük bir dairededir; üstüne gelince daire marka sarısına döner, ok ileri kayar */
-.more span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--text) 8%, transparent); transition: background .25s, color .25s, scale .5s var(--spring); }
-.more .i { width: 15px; height: 15px; stroke-width: 2.5; stroke-linejoin: round; transition: translate .5s var(--spring); }
+.more { color: var(--link); display: inline-flex; align-items: center; gap: 3px; min-height: 44px; margin-block: -6px; font-size: 15px; font-weight: 600; }
+.more span { display: grid; }
+.more .i { width: 17px; height: 17px; stroke-width: 2.25; stroke-linejoin: round; margin-inline-end: -4px; transition: translate .5s var(--spring); }
 @media (hover: hover) {
-  .more:hover span { background: var(--accent); color: var(--on-accent); }
-  .more:hover .i { translate: 2px 0; }
-  [dir=rtl] .more:hover .i { translate: -2px 0; }
+  .more:hover .i { translate: 3px 0; }
+  [dir=rtl] .more:hover .i { translate: -3px 0; }
 }
-.more:active span { scale: .88; background: var(--accent); color: var(--on-accent); }
-@media (prefers-reduced-motion: reduce) { .more span, .more .i { transition: none; } }
+.more:active { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .more .i { transition: none; } }
 /* Satır ekranın iki kenarına kadar uzanır; ilk kart yazılarla aynı hizada başlar */
 .rail { --edge: max(var(--gutter), (100% - var(--max)) / 2); display: flex; gap: clamp(12px, 1.4vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px var(--edge); margin-block: -8px; scroll-padding-inline: var(--edge); }
 .rail::-webkit-scrollbar { display: none; }
@@ -466,7 +478,6 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 @media (max-width: 899px) {
   html:has(#map) { overflow: hidden; }
   /* Logo haritanın üstünde okunsun diye üst kenar sayfa rengine karışır */
-  #map::before { content: ''; position: absolute; inset: 0 0 auto; height: calc(var(--top-h, 58px) + 34px); z-index: 1003; background: linear-gradient(var(--bg) 42%, transparent); pointer-events: none; }
   /* Kart açıkken liste tamamen iner; kart sekmelerin hemen üstünde durur */
   #map:has(.mfloat:not([hidden])) .drawer[data-state] { transform: translateY(100%); }
   #map { --bar: calc(100lvh + 80px - 100svh); position: absolute; inset: 0 0 auto; height: calc(100svh + var(--bar)); }
@@ -496,7 +507,7 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 .pin:is(.satilik, .group).on { background: var(--cream); color: var(--green-900); outline: 2px solid var(--green-900); }
 .pin.kiralik.on { background: var(--green-950); color: var(--yellow); outline: 2px solid var(--yellow); }
 /* İğneye dokununca açılan kart */
-.mfloat { position: absolute; inset: auto 0 calc(4px + var(--bar) + var(--tab)); z-index: 1001; animation: rise .2s ease-out; }
+.mfloat { position: absolute; inset: auto 0 calc(18px + var(--bar)); z-index: 1001; animation: rise .2s ease-out; }
 @keyframes rise { from { opacity: 0; translate: 0 12px; } }
 blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scroll-padding-inline: 24px; scroll-snap-type: x mandatory; }
 .mslide { position: relative; flex: 0 0 min(calc(100% - 48px), 360px); scroll-snap-align: center; border-radius: var(--radius); overflow: hidden; background: var(--green-800); color: var(--cream); --text-muted: #b9c8b6; box-shadow: 0 6px 24px rgb(0 0 0 / .4); }
@@ -505,20 +516,18 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
 .mslide .price { font-size: 17px; }
 .mslide :is(.fav, .tag) { display: none; }
 .mclose { position: absolute; inset-inline-end: 8px; top: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .9); color: var(--green-950); font-size: 20px; line-height: 1; }
-.drawer { position: absolute; inset: auto 0 0; z-index: 1002; height: calc(100% - var(--top-h, 58px) - 52px); display: flex; flex-direction: column; border-radius: calc(28px * var(--k)) calc(28px * var(--k)) 0 0; background: var(--bg); box-shadow: 0 -4px 20px rgb(0 0 0 / .3); transform: translateY(calc((100% - 56px - var(--bar) - var(--tab)) / 2)); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.drawer { position: absolute; inset: auto 0 0; z-index: 1002; height: calc(100% - var(--top-h, 58px) - 52px); display: flex; flex-direction: column; border-radius: calc(28px * var(--k)) calc(28px * var(--k)) 0 0; background: var(--bg); box-shadow: 0 -4px 20px rgb(0 0 0 / .3); transform: translateY(calc((100% - 56px - var(--bar)) / 2)); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .drawer[data-state=full] { transform: none; }
-.drawer[data-state=peek] { transform: translateY(calc(100% - 56px - var(--bar) - var(--tab))); }
+.drawer[data-state=peek] { transform: translateY(calc(100% - 56px - var(--bar))); }
 .dhead { flex: none; display: grid; justify-items: center; gap: 2px; height: 56px; padding: 8px 16px 0; border: 0; background: none; touch-action: none; cursor: grab; }
 .dhead .bar { width: 40px; height: 4px; margin-bottom: 4px; border-radius: 2px; background: var(--line); }
-.dbody { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--gutter) calc(24px + var(--bar) + var(--tab)); }
+.dbody { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--gutter) calc(24px + var(--bar)); }
 .leaflet-container { font: inherit; background: var(--surface-soft); }
 .leaflet-control-attribution { font-size: 10px; }
 @media (min-width: 900px) {
   /* Masaüstünde liste solda, harita sağda; harita kenarlardan içeride ve köşeleri yuvarlak */
   #map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
   /* Liste düğmelerin arkasından geçerken solar */
-  #map::before { content: ''; position: absolute; inset: 0 auto auto 0; width: 50%; height: calc(var(--top-h, 58px) + 66px); z-index: 1003; background: linear-gradient(var(--bg) 60%, transparent); pointer-events: none; }
-  [dir=rtl] #map::before { inset: 0 0 auto auto; }
   .mbar { height: 48px; }
   .mapview { position: relative; inset: auto; grid-column: 2; grid-row: 1; margin: 12px 0 12px; margin-inline-end: var(--gutter); border-radius: var(--radius); isolation: isolate; }
   .mapview .leaflet-top { top: calc(var(--top-h, 58px) + 42px); }

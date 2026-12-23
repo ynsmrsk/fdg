@@ -25,13 +25,8 @@ document.addEventListener('pointerover', e => {
   if (l) over = setTimeout(() => l.classList.add('open'), 60);
   else document.querySelector('.top .logo.open')?.classList.remove('open');
 });
-// İletişim menüsü açıkken dışarı dokunmak yalnız menüyü kapatır, alttaki ilanı açmaz
-let shut = false;
-document.addEventListener('pointerdown', e => {
-  shut = !!document.querySelector('.tel[open]') && !e.target.closest('.tabs');
+// Telefondaki menü bütün ekranı kaplar; açıkken arkadaki sayfaya klavyeyle de geçilmez
+document.addEventListener('toggle', e => {
+  if (e.target.matches('.mnu')) document.querySelectorAll('main, .foot, .sell-end').forEach(x => { x.inert = e.target.open; });
 }, { capture: true });
-document.addEventListener('click', e => {
-  if (!shut) return;
-  shut = false;
-  e.preventDefault(); e.stopPropagation();
-}, { capture: true });
+matchMedia('(min-width: 900px)').addEventListener('change', () => document.querySelector('.mnu[open]')?.removeAttribute('open'));
