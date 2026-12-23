@@ -38,7 +38,7 @@ export function menu(m, on) {
     m.open = false;
     // Alt bilgide küçülmüş sayfa eski boyuna sıçramadan döner
     if (at) page.animate([{ transform: 'none' }, { transform: at }], { duration: 220, easing: 'ease-out' });
-  }, 620);
+  }, 520);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest?.('.mnu summary');

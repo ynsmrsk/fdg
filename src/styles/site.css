@@ -66,8 +66,8 @@ button { cursor: pointer; }
 .top .row > * { position: relative; pointer-events: auto; border-radius: 999px; transition: scale .6s var(--spring); }
 /* Cam ayrı bir katmandadır; üstündeki dil menüsü de kendi camını kullanabilsin */
 .top .row > :not(.logo)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-line); }
-/* Logo her yerde aynı yeşildir; fotoğraf ve harita üstünde okunsun diye arkasında sayfa renginde hafif, yumuşak bir gölge vardır */
-.top .logo { color: var(--brand); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--bg) 80%, transparent)); transition: scale .6s var(--spring), opacity .25s; }
+/* Logo açık temada yeşil, koyu temada sarıdır; altındaki içeriğe göre değişmez; fotoğraf ve harita üstünde okunsun diye arkasında sayfa renginde hafif, yumuşak bir gölge vardır */
+.top .logo { color: light-dark(var(--green-800), var(--yellow)); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--bg) 80%, transparent)); transition: scale .6s var(--spring), opacity .25s; }
 .top .logo { display: grid; align-content: center; height: 42px; border-radius: 6px; font-size: 22px; letter-spacing: -.025em; white-space: nowrap; }
 .top nav { margin-inline-start: auto; padding: 2px; transform-origin: 100% 0; }
 [dir=rtl] .top nav { transform-origin: 0 0; }
@@ -148,24 +148,26 @@ nav a:hover { background: var(--surface-soft); }
   /* apple.com'un telefondaki menüsüyle aynı sıra ve süreler: önce sayfa yukarıdan aşağı serilir, .2 sn sonra satırlar 20'şer ms arayla iner.
      Kapanırken satırlar hep birlikte solar, sayfa hemen ardından yukarı toplanır (head.js, .show) */
   .mnu { --move: cubic-bezier(.4, 0, .6, 1); }
-  .mnu > div { clip-path: inset(0 0 100%); transition: clip-path 0.41s var(--move) .18s; }
-  .mnu.show > div { clip-path: inset(0); transition-delay: 0s; }
+  /* Panelin altındaki boşluğu gölgesi doldurur: Safari çubuğunu gölgeden boyamaz */
+  .mnu > div { clip-path: inset(0 0 100%); background: color-mix(in srgb, var(--bg) 80%, transparent); box-shadow: 0 240px 0 color-mix(in srgb, var(--bg) 80%, transparent); transition: clip-path .406s var(--move) .08s, background-color .406s var(--move) .08s, box-shadow .406s var(--move) .08s; }
+  .mnu.show > div { clip-path: inset(0 0 -240px); background: var(--bg); box-shadow: 0 240px 0 var(--bg); transition-delay: 0s; }
   /* Menü serilirken arkadaki sayfa bulanıklaşıp solar */
-  .mnu[open]::after { content: ''; position: fixed; inset: 0 0 auto; height: calc(100svh - 16px); z-index: -3; background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(20px); opacity: 0; transition: opacity .32s var(--move) .18s; }
-  .mnu.show::after { opacity: 1; transition-delay: 0s; }
-  :is(main, .foot), body:has(> .foot)::before { transition: opacity .3s .2s; }
-  body:has(.mnu.show) :is(main, .foot), body:has(.mnu.show)::before { opacity: 0; transition: opacity .3s; }
+  .mnu[open]::after { content: ''; position: fixed; inset: 0 0 auto; height: calc(100svh - 16px); z-index: -3; background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(20px); opacity: 0; transition: opacity .32s var(--move) .08s; }
+  .mnu.show::after { opacity: 1; }
+  /* Sayfa perdenin arkasında bulanık görünür; ancak panel onu örtünce solar, panel kalkmadan geri gelir */
+  :is(main, .foot, .sell-end), body:has(> .foot)::before { transition: opacity .08s; }
+  body:has(.mnu.show) :is(main, .foot, .sell-end), body:has(.mnu.show)::before { opacity: 0; transition: opacity .14s .27s; }
   .mnu > div a { opacity: 0; translate: 0 -8px; transition: opacity .24s var(--move), translate .24s var(--move); }
   .mnu.show > div a { opacity: 1; translate: none; }
-  .mnu > div nav a:nth-child(1) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(1) { transition-duration: .24s; transition-delay: 0.22s; }
-  .mnu > div nav a:nth-child(2) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(2) { transition-duration: .24s; transition-delay: 0.24s; }
-  .mnu > div nav a:nth-child(3) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(3) { transition-duration: .24s; transition-delay: 0.26s; }
-  .mnu > div nav a:nth-child(4) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(4) { transition-duration: .24s; transition-delay: 0.28s; }
-  .mnu > div nav a:nth-child(5) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(5) { transition-duration: .24s; transition-delay: 0.30s; }
-  .mnu > div nav a:nth-child(6) { transition-duration: 0.22s; } .mnu.show > div nav a:nth-child(6) { transition-duration: .24s; transition-delay: 0.32s; }
-  .mnu > div p a:nth-child(1) { transition-duration: 0.20s; } .mnu.show > div p a:nth-child(1) { transition-duration: .24s; transition-delay: 0.34s; }
-  .mnu > div p a:nth-child(2) { transition-duration: 0.18s; } .mnu.show > div p a:nth-child(2) { transition-duration: .24s; transition-delay: 0.36s; }
-  .mnu > div p a:nth-child(3) { transition-duration: 0.16s; } .mnu.show > div p a:nth-child(3) { transition-duration: .24s; transition-delay: 0.38s; }
+  .mnu > div nav a:nth-child(1) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(1) { transition-duration: .24s; transition-delay: 0.20s; }
+  .mnu > div nav a:nth-child(2) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(2) { transition-duration: .24s; transition-delay: 0.22s; }
+  .mnu > div nav a:nth-child(3) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(3) { transition-duration: .24s; transition-delay: 0.24s; }
+  .mnu > div nav a:nth-child(4) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(4) { transition-duration: .24s; transition-delay: 0.26s; }
+  .mnu > div nav a:nth-child(5) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(5) { transition-duration: .24s; transition-delay: 0.28s; }
+  .mnu > div nav a:nth-child(6) { transition-duration: 0.22s; } .mnu.show > div nav a:nth-child(6) { transition-duration: .24s; transition-delay: 0.30s; }
+  .mnu > div p a:nth-child(1) { transition-duration: 0.20s; } .mnu.show > div p a:nth-child(1) { transition-duration: .24s; transition-delay: 0.32s; }
+  .mnu > div p a:nth-child(2) { transition-duration: 0.18s; } .mnu.show > div p a:nth-child(2) { transition-duration: .24s; transition-delay: 0.34s; }
+  .mnu > div p a:nth-child(3) { transition-duration: 0.16s; } .mnu.show > div p a:nth-child(3) { transition-duration: .24s; transition-delay: 0.36s; }
   .top:has(.mnu[open]) { z-index: 1010; }
   html:is(.at-foot, :root):has(.mnu[open]) { overflow: hidden; background: var(--bg); }
   /* Alt bilgide küçülen sayfa, içindeki menüyü de küçültüp ekranın dışında bırakırdı */
@@ -417,19 +419,19 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
 .d h1 { font-size: 19px; font-weight: 500; line-height: 1.3; margin-top: 8px; }
 .d .loc { font-size: 15px; margin-top: 4px; }
 .d h2 { font-size: 17px; font-weight: 600; margin: 26px 0 6px; }
+.kv, .oz { --line: light-dark(#e9e6db, #292724); }
 .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; margin-top: 20px; border-top: 1px solid var(--line); }
 .kv div { display: flex; justify-content: space-between; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .kv dt { color: var(--text-muted); }
 .kv dd { font-weight: 500; text-align: end; }
-@media (max-width: 380px) { .kv { grid-template-columns: minmax(0, 1fr); } }
-/* Telefonda iki sütun: ad üstte, değer altta; uzun değerler satırı büyütmez, yazı tipi gelince kaymaz */
-@media (min-width: 381px) and (max-width: 599px) { .kv div { display: grid; gap: 0; align-content: start; } .kv dt { font-size: 14px; } .kv dd { text-align: start; } }
 .oz div { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .oz dt { font-weight: 600; font-size: 15px; }
 .oz dd { color: var(--text-muted); font-size: 15px; }
 .similar { padding-bottom: 24px; }
 .similar h2 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
 .similar .rail > .card { flex-basis: clamp(220px, 64vw, 280px); }
+/* Telefonda tek sütun */
+@media (max-width: 899px) { .kv { grid-template-columns: minmax(0, 1fr); } .kv div { gap: 16px; } }
 .actions.bottom-actions { position: sticky; bottom: 0; z-index: 4; padding-top: 0; pointer-events: none; }
 .bottom-actions .btn { pointer-events: auto; box-shadow: var(--glass-shadow); transition: scale .5s var(--spring); }
 .bottom-actions .btn:not(.dark) { background: var(--glass); border-color: var(--glass-line); backdrop-filter: var(--glass-blur); }
