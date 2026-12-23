@@ -99,7 +99,7 @@ button { cursor: pointer; }
 /* Logo açık temada marka yeşili ve sarı bir noktadır (sarı yazı açık zeminde okunmuyordu), koyu temada marka sarısıdır */
 @media (prefers-color-scheme: light) { .top .logo .lg::after { content: ''; flex: none; align-self: end; width: .3em; height: .3em; margin: 0 0 .22em; margin-inline-start: .12em; border-radius: 50%; background: var(--yellow); } }
 .top .logo { color: light-dark(var(--green-800), var(--yellow)); transition: scale .6s var(--spring), opacity .25s; }
-.top .logo { display: grid; align-content: center; height: 42px; border-radius: 6px; font-size: 24px; letter-spacing: -.025em; white-space: nowrap; }
+.top .logo { display: grid; align-content: center; min-width: 0; height: 42px; border-radius: 6px; font-size: 24px; letter-spacing: -.025em; white-space: nowrap; }
 .top nav { margin-inline-start: auto; padding: 2px; transform-origin: 100% 0; }
 [dir=rtl] .top nav { transform-origin: 0 0; }
 .top :is(nav > a, summary) { transition: scale .5s var(--spring), background .2s; }
@@ -107,19 +107,23 @@ button { cursor: pointer; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
 @media (pointer: coarse) { :is(.btn, .close, .fav):not(.drop) { touch-action: manipulation; } .top nav > a { position: relative; } .top nav > a::after { content: ''; position: absolute; inset: -6px 0; } }
 .logo { color: var(--link); font-weight: 700; font-size: 16px; letter-spacing: -.01em; line-height: 1.1; }
-/* Farede üstüne gelince tam ad yeniden açılır (head.js, .open). Kaydırınca ad harflerine toplanır: aradaki harfler bulanıklaşıp kayarak solar, F D G birbirine yaklaşır.
-   Sütun genişliği 1fr ile 0fr arasında değişir; ölçmek gerekmez, her an geri dönebilir */
-.lg { display: flex; align-items: baseline; white-space: pre; --ease: var(--spring); transition: letter-spacing .55s var(--ease); }
-.lg b { font-weight: inherit; }
-.lg > span { display: inline-grid; grid-template-columns: 1fr; transition: grid-template-columns .55s var(--ease); }
-.lg i { min-width: 0; overflow-x: clip; font-style: normal; transition: opacity .4s .1s, filter .4s .1s, translate .55s var(--ease); }
-.lg .s { grid-template-columns: 0fr; }
-.lg .s i { opacity: 0; filter: blur(5px); translate: 10px 0; transition: opacity .2s, filter .2s, translate .55s var(--ease); }
-.away .logo:not(:focus-visible, .open) .lg { letter-spacing: .03em; }
-.away .logo:not(:focus-visible, .open) .r { grid-template-columns: 0fr; }
-.away .logo:not(:focus-visible, .open) .r i { opacity: 0; filter: blur(5px); translate: -10px 0; transition: opacity .28s, filter .28s, translate .55s var(--ease); }
-.away .logo:not(:focus-visible, .open) .s { grid-template-columns: 1fr; }
-.away .logo:not(:focus-visible, .open) .s i { opacity: 1; filter: none; translate: none; transition: opacity .35s .12s, filter .35s .12s, translate .55s var(--ease); }
+/* Kaydırınca ad harflerine toplanır, farede üstüne gelince yeniden açılır (head.js: .away, .open).
+   Yalnız konum ve saydamlık değişir, yazı her karede yeniden dizilmez: D ile G kayar, aradaki harfler yerinde durur ve gelen harfin altında silinir.
+   --x: parçanın kısa addaki yeri, --w: kısa adın eni (head.js ölçer, em cinsinden) */
+.lg { display: flex; align-items: baseline; white-space: pre; --move: .5s cubic-bezier(.4, 0, .1, 1); }
+.lg > * { flex: none; font-weight: inherit; }
+.lg > *, .lg i, .top .logo .lg::after { transition: translate var(--move), opacity .22s ease-out; will-change: translate; }
+.lg .r { overflow-x: clip; }
+.lg i { display: block; font-style: normal; }
+.lg .r i { transition: translate var(--move), opacity .3s .12s ease-out; }
+.lg .s { width: 0; opacity: 0; transition: translate var(--move), opacity .1s ease-out; }
+.lg .s i { width: max-content; letter-spacing: .03em; }
+.away .logo:not(:focus-visible, .open) { pointer-events: none; }
+.away .logo:not(:focus-visible, .open)::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--w, 3em) + 8px); pointer-events: auto; }
+.away .logo:not(:focus-visible, .open) .lg > *, .away .logo:not(:focus-visible, .open) .lg::after { translate: var(--x) 0; }
+.away .logo:not(:focus-visible, .open) .r i { translate: 100% 0; opacity: 0; transition: translate var(--move), opacity .24s ease-out; }
+[dir=rtl].away .logo:not(:focus-visible, .open) .r i { translate: -100% 0; }
+.away .logo:not(:focus-visible, .open) .s { opacity: 1; transition: translate var(--move), opacity .3s .14s ease-out; }
 nav { display: flex; gap: 4px; }
 nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 9px; border-radius: 999px; font-size: 14px; }
 nav a:hover { background: var(--surface-soft); }
@@ -223,7 +227,7 @@ nav a:hover { background: var(--surface-soft); }
 .sell { scroll-margin-top: 84px; }
 @supports not (backdrop-filter: blur(1px)) { :root { --glass: var(--surface); } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root { --glass: var(--surface); --glass-line: var(--line); } }
-@media (prefers-reduced-motion: reduce) { .top *, .mbar button, .bottom-actions .btn { transition: none !important; } .lang[open] > div { animation: none; } .mnu > div { clip-path: none !important; opacity: 0; transition: opacity .2s !important; } .mnu.show > div { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .top *, .top .lg::after, .mbar > *, .mbar button, .bottom-actions .btn { transition: none !important; } .lang[open] > div { animation: none; } .mnu > div { clip-path: none !important; opacity: 0; transition: opacity .2s !important; } .mnu.show > div { opacity: 1; } }
 .badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; display: inline-grid; place-items: center; }
 /* Sayı düğmenin kenarına oturur: simgeyi örtmez, üstten taşmaz (toplanan satır taşanı keser), belirince yanındakileri itmez */
 #fbtn { position: relative; }
@@ -796,12 +800,12 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
   /* pointer-events: none olan satırı iPhone parmakla kaydırmaz */
   .mbar { pointer-events: auto; overscroll-behavior-x: contain; }
   /* Aşağı kaydırınca düğmeler menünün yanındaki tek düğmede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
-  .mbar > * { transition: translate .55s var(--spring), scale .55s var(--spring), opacity .28s, filter .28s; }
-  .mbar > #fbtn { width: 44px; min-height: 36px; padding: 0; transition: translate .55s var(--spring), min-height .55s var(--spring), width .55s var(--spring), scale .55s var(--spring); }
+  .mbar > * { --move: .5s cubic-bezier(.4, 0, .1, 1); transition: translate var(--move), scale var(--move), opacity .24s; }
+  .mbar > #fbtn { width: 44px; min-height: 36px; padding: 0; transition: translate var(--move), min-height var(--move), width var(--move), scale var(--move); }
   #fbtn .hide-s { display: none; }
   .mbar.mini { overflow: hidden; pointer-events: none; }
-  .mbar.mini > * { translate: var(--dx) var(--dy); scale: .3; opacity: 0; filter: blur(4px); pointer-events: none; }
-  .mbar.mini > #fbtn { scale: 1; opacity: 1; filter: none; width: 38px; min-height: 38px; height: 38px; pointer-events: auto; z-index: 1; }
+  .mbar.mini > * { translate: var(--dx) var(--dy); scale: .5; opacity: 0; pointer-events: none; }
+  .mbar.mini > #fbtn { scale: 1; opacity: 1; width: 38px; min-height: 38px; height: 38px; pointer-events: auto; z-index: 1; }
   /* Kaydırılacak yer kaldıkça satırın o ucundaki düğmeler yumuşakça solar, harita temiz kalır; uca gelince solma kalkar.
      --e0 / --e1: baştaki ve sondaki solmanın genişliği. Toplanmış düğme (.mini) maskelenmez, camı bulanık kalır */
   @supports (scroll-timeline: --bar inline) {
