@@ -417,12 +417,13 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
   .bento > .sf { grid-column: 2; grid-row: 1 / -1; order: 0; gap: 28px; padding: 30px; border-radius: var(--in); border-start-end-radius: var(--out); border-end-end-radius: var(--out); }
   .kinds > label { min-height: 62px; font-size: clamp(34px, 4.4cqi, 48px); }
 }
-.sell-end { padding-block: var(--gap-topic) var(--gap-sec); }
+/* Sayfanın altındaki boşluk yanlardakiyle aynıdır */
+.sell-end { padding-block: var(--gap-topic) var(--gutter); }
 .sell-end .sell { margin: 0; }
 .dbody .sell { margin: var(--gap-topic) 0 24px; }
 
 /* Hakkımızda */
-.about { margin-top: var(--gap-topic); padding-block: var(--gap-sec); border-top: 1px solid var(--line); }
+.about { margin-top: var(--gap-topic); padding-block: var(--gap-sec) max(var(--gutter), 30px); border-top: 1px solid var(--line); }
 .about h2 { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
 .about > p { margin-top: 14px; color: var(--text-muted); max-width: 60ch; }
 .facts-list { margin-top: 24px; max-width: 70ch; }
