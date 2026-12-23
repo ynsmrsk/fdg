@@ -122,10 +122,9 @@ export function openSheet(d) {
   if (d.open) return;
   // Liste sayfasında iPhone Safari'de panel sayfanın içinde, o anki kayma yerinde (--y) açılır ki alttaki çubuk saydam kalsın.
   // Tarayıcının üst katmanında (showModal) açılsaydı Safari çubuğunu düz renge boyardı
-  const r = $('#map') ? underBar() : null;
-  d.classList.toggle('under', r !== null);
-  if (r === null) return d.showModal();
-  d.style.setProperty('--r', Math.max(12, r - 8) + 'px');
+  const under = !!$('#map') && underBar();
+  d.classList.toggle('under', under);
+  if (!under) return d.showModal();
   const s = document.createElement('div');
   s.className = 'scrim';
   s.addEventListener('click', () => closeSheet(d));
@@ -144,19 +143,18 @@ document.addEventListener('focusout', () => setTimeout(settle, 80));
 window.visualViewport?.addEventListener('resize', settle);
 // Panel açıkken arkadaki sayfaya dokunulmaz, klavyeyle geçilmez
 const behind = on => $$('.top, #map, #dform').forEach(x => { x.inert = on; });
-// iPhone Safari 26+ altta yüzen çubukla çalışıyorsa ekranın köşe yarıçapını, değilse null verir.
+// iPhone Safari 26+ altta yüzen çubukla mı çalışıyor?
 // Chrome, Firefox ve Edge'in iPhone sürümleri çubuğun altına çizmez; onlarda panel görünen alanda kalır
-const CORNERS = { '402x874': 62, '440x956': 62, '420x912': 62, '393x852': 55, '430x932': 55, '390x844': 47, '428x926': 53, '375x812': 42, '414x896': 41, '375x667': 0 };
 function underBar() {
   const ua = navigator.userAgent, v = Number(ua.split('Version/')[1]?.split('.')[0]);
-  if (!ua.includes('iPhone') || !ua.includes(' Safari/') || !(v >= 26) || navigator.standalone || innerWidth > innerHeight) return null;
-  if (Math.abs((visualViewport?.scale ?? 1) - 1) > .01) return null;
+  if (!ua.includes('iPhone') || !ua.includes(' Safari/') || !(v >= 26) || navigator.standalone || innerWidth > innerHeight) return false;
+  if (Math.abs((visualViewport?.scale ?? 1) - 1) > .01) return false;
   const p = document.createElement('i');
   p.style.cssText = 'position:absolute;visibility:hidden;height:100lvh';
   document.body.append(p);
   const clock = screen.height - p.offsetHeight - 58; // geriye saatin yüksekliği kalmalı; adres çubuğu üstteyse kalmaz
   p.remove();
-  return clock < 18 || clock > 72 ? null : CORNERS[screen.width + 'x' + screen.height] ?? 44;
+  return clock >= 18 && clock <= 72;
 }
 export function closeSheet(d) {
   if (!d.open || d.classList.contains('closing')) return;
