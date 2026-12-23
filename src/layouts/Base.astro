@@ -53,6 +53,7 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
 <body data-page={typeof page === 'string' ? page : page.id ? 'ilan' : 'liste'}>
   <i class="tint" aria-hidden="true"></i>
   <div class="page">
+    {(typeof page === 'string' || page.id) && <i class="veil" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>}
     <header class="top">
       <div class="wrap row">
         {page.id && <a class="round tb" href={href(lang, { durum: page.durum })} data-back aria-label={t.listings}><Icon name="back" class="flip" /></a>}

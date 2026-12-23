@@ -60,6 +60,26 @@ button { cursor: pointer; }
 .note { font-size: 13px; color: var(--text-muted); }
 .page { min-height: 100svh; background: var(--bg); }
 
+/* Üst tül: içerik yukarı çıktıkça giderek bulanıklaşır ve zemin rengine karışır, logo ile bağlantılar düz yazı olarak okunur.
+   iPhone'da sabit değildir: Safari sabit öğeleri saatin altında keser ya da oraya düz renk boyar; bu yüzden kaydırma kadar aşağı itilerek ekranda durur.
+   Öteki tarayıcılarda yapışık (sticky) durur */
+.veil { --h: 104px; position: sticky; top: 0; display: block; height: var(--h); margin-bottom: calc(-1 * var(--h)); z-index: 4; pointer-events: none; overflow-anchor: none; }
+.veil b { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+:is(.away .veil, #map > .veil) b { opacity: 1; }
+.veil b:nth-child(1) { --m: linear-gradient(#000 70%, transparent); backdrop-filter: blur(1px); }
+.veil b:nth-child(2) { --m: linear-gradient(#000 55%, transparent 88%); backdrop-filter: blur(2px); }
+.veil b:nth-child(3) { --m: linear-gradient(#000 42%, transparent 76%); backdrop-filter: blur(5px); }
+.veil b:nth-child(4) { --m: linear-gradient(#000 30%, transparent 66%); backdrop-filter: blur(10px); }
+.veil b:nth-child(-n+4) { -webkit-mask: var(--m); mask: var(--m); }
+.veil b:nth-child(5) { --at: calc(var(--t, 1) * 1%); background: linear-gradient(color-mix(in srgb, var(--bg) calc(88 * var(--at)), transparent) 30%, color-mix(in srgb, var(--bg) calc(70 * var(--at)), transparent) 58%, color-mix(in srgb, var(--bg) calc(28 * var(--at)), transparent) 82%, transparent); }
+/* Harita açıkken zemin rengi azalır, harita saatin arkasında da seçilir */
+:root:not(.away) #map > .veil { --t: .6; }
+@supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+  .veil { --h: 150px; --tl: scroll(root); position: absolute; inset: -62px 0 auto; margin: 0; animation: veil 1s linear both; animation-timeline: var(--tl); animation-range: 0px 40000px; }
+}
+@keyframes veil { to { translate: 0 40000px; } }
+@media (prefers-reduced-transparency: reduce) { .veil b:nth-child(-n+4) { backdrop-filter: none; } }
+
 /* Üst: tam genişlikte çubuk yok; menü yüzen bir buzlu camdır, logo ise düğme gibi durmayan düz bir yazıdır */
 .top { position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); pointer-events: none; }
 .top .row { position: relative; min-height: 58px; }
@@ -92,7 +112,7 @@ button { cursor: pointer; }
 nav { display: flex; gap: 4px; }
 nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 9px; border-radius: 999px; font-size: 14px; }
 nav a:hover { background: var(--surface-soft); }
-/* Masaüstünde menü düz bağlantılardır; camı yalnız sayfa kayıp altına fotoğraf girince belirir. Dil ayrı bir düğmedir */
+/* Masaüstünde menü düz bağlantılardır; arkalarını üst tül (.veil) okunur kılar. Dil ayrı bir düğmedir */
 .top nav { align-items: center; }
 .top .row > nav > a { padding: 0 12px; }
 .top .row > nav > a:hover { background: none; }
@@ -100,8 +120,7 @@ nav a:hover { background: var(--surface-soft); }
 .top .row > nav > a { position: relative; }
 .top .row > nav > a:is(:hover, [aria-current])::before { scale: 1; }
 .top .row > nav > a[aria-current] { font-weight: 600; }
-.top .row > nav::before { opacity: 0; transition: opacity .25s; }
-.away .top .row > nav::before { opacity: 1; }
+.top .row > nav:not(.logo)::before { content: none; }
 .top .lang summary { padding: 0 12px; margin-inline-start: 6px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
 .top .lang summary .i { width: 17px; height: 17px; }
 /* Dil: masaüstünde üst menüde, her yerde sayfanın altında */
@@ -216,7 +235,8 @@ html.at-foot { background: var(--under-end); }
 body:has(> .foot) { position: relative; }
 body:has(> .foot)::before { content: ''; position: absolute; inset: auto 0 0; height: min(100%, 200lvh); z-index: -1; background: var(--under); }
 .page { position: relative; z-index: 1; transform-origin: 50% 0; }
-.page:has(~ .foot) { border-radius: 0 0 28px 28px; overflow: clip; }
+/* overflow: clip konmaz: yuvarlak köşeyle birlikte Chrome'da üst tülün (.veil) geçişini bozar */
+.page:has(~ .foot) { border-radius: 0 0 28px 28px; }
 html.at-foot .page { will-change: transform; }
 .foot { color: var(--on-under); text-align: center; padding: 44px 0 calc(40px + env(safe-area-inset-bottom)); }
 .foot .wrap { display: grid; justify-items: center; }
@@ -603,9 +623,9 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
   /* Tarayıcı kaydırmayla birlikte yürüyen haritayı yer tutucu sanıp sayfayı aşağı atmasın */
   html:has(#map), #map > .mapview { overflow-anchor: none; }
 }
-/* Telefonda haritanın ve fotoğrafların üstünde logo marka yeşili bir hapın içinde okunur */
-@media (max-width: 899px) { .page:has(#map) .top .logo { padding: 0 15px; border-radius: 999px; background: var(--green-800); color: #f3c144; font-size: 17px; filter: none; box-shadow: var(--glass-shadow); } }
 .page:has(#map) .top::before { display: none; }
+#map > .veil { z-index: 1003; } /* listenin üstünde, filtre satırının altında */
+@media (min-width: 900px) { #map > .veil { display: none; } }
 .page:has(#map) .top .wrap { max-width: none; }
 .mbar { position: absolute; inset: var(--top-h, 58px) 0 auto; z-index: 1003; display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; pointer-events: none; }
 .mbar::-webkit-scrollbar { display: none; }
