@@ -368,6 +368,12 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 @media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 40px clamp(16px, 1.6vw, 28px); } }
 .empty { padding: 40px 0 0; text-align: center; color: var(--text-muted); display: grid; gap: 18px; justify-items: center; }
 .empty .btn { color: var(--text); }
+.sum .btn[hidden] { display: none; }
+/* Aradığını bulamayan WhatsApp'tan haber ister (list.js, paintWant) */
+.want { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; padding: 18px; border: 1px solid var(--line); border-radius: calc(18px * var(--k)); corner-shape: squircle; background: var(--surface); }
+.want b { display: block; font-weight: 600; line-height: 1.3; }
+.want span { display: block; margin-top: 3px; color: var(--text-muted); font-size: 14px; line-height: 1.4; }
+.want .btn { flex: none; border-color: transparent; background: var(--accent); color: var(--on-accent); }
 
 /* Mülk sahiplerine */
 .sell { container: sell / inline-size; margin-block: var(--gap-topic) 0; }

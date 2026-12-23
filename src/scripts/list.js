@@ -59,8 +59,17 @@ function paintBar() {
   $('#dclear').hidden = !n;
   $('#dsort').textContent = $('input[name=sira]:checked', f).parentElement.textContent;
 }
+// "Haber ver": seçili filtreler WhatsApp iletisine yazılır
+function paintWant() {
+  const a = $('#want'), f = $('#fform'), low = x => x.toLocaleLowerCase(T.lang);
+  const pick = (k, vals) => vals.map(v => $(`input[name=${k}][value="${v}"]`, f)?.parentElement.textContent.trim()).filter(Boolean).join(' / ');
+  const parts = [S.durum && pick('durum', [S.durum]), pick('tur', S.tur), pick('oda', S.oda), pick('bolge', S.bolge),
+    S.min && `${low(T.min)} ${num(S.min)} TL`, S.max && `${low(T.max)} ${num(S.max)} TL`].filter(Boolean);
+  a.href = `${a.dataset.wa}?text=${encodeURIComponent(parts.length ? T.wantMsg.replace('{s}', parts.join(T.lang === 'ar' ? '، ' : ', ')) : T.wantAny)}`;
+}
 function apply() {
   paintBar();
+  paintWant();
   const list = results();
   arrange(list, num(list.length));
   closeCard();
@@ -164,7 +173,8 @@ const seen = () => { const c = map.getCenter(); return [map.getZoom(), c.lat.toF
 let view;
 function fitView() {
   fitted = fitKey();
-  const all = results(), near = all.filter(l => l.bolge && l.bolge !== 'yalova' && l.bolge !== 'basiskele');
+  // Uygun ilan yoksa harita boş kalmaz: seçili bölge, o da yoksa bütün ilanların çevresi görünür
+  const found = results(), all = found.length ? found : D.list.filter(l => !S.bolge.length || S.bolge.includes(l.bolge)), near = all.filter(l => l.bolge && l.bolge !== 'yalova' && l.bolge !== 'basiskele');
   const list = !S.bolge.length && near.length ? near : all;
   const at = spots(list).filter(Boolean);
   if (!at.length) return;

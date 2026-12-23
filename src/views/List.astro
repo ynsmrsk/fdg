@@ -6,7 +6,7 @@ import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Sell from '../components/Sell.astro';
 import { readFilters, filtered, arrange } from '../scripts/filter.js';
-import { UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, fmt } from '../i18n.js';
+import { WA, UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, fmt } from '../i18n.js';
 
 const { lang, all, page, list } = Astro.props;
 const t = UI[lang];
@@ -73,6 +73,7 @@ const chips = [
         <div class="grid" id="mlist">{list.map((l, i) => <Card {lang} {l} eager={!i} />)}</div>
         <div class="empty" id="empty" hidden><p>{t.noMatch}</p><button class="btn" type="button" data-reset>{t.resetFilters}</button></div>
         <script is:inline set:html={early} />
+        <aside class="want"><p><b>{t.want[0]}</b><span>{t.want[1]}</span></p><a class="btn" id="want" href={`${WA[0]}?text=${encodeURIComponent(t.wantAny)}`} data-wa={WA[0]}>{t.want[2]}</a></aside>
         <Sell {lang} />
       </div>
     </div>

@@ -5,6 +5,7 @@ function show() {
   if (!$('#favlist')) return;
   $$('[data-fid]', $('#favlist')).forEach(c => { c.hidden = !favs.has(c.dataset.fid); });
   $('#nofav').hidden = favs.size > 0;
+  $('.sum [data-cmp]').hidden = !favs.size;
 }
 onPage(show);
 document.addEventListener('astro:after-swap', show);

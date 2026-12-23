@@ -24,6 +24,7 @@ const t = UI[lang];
         try { f = JSON.parse(localStorage.getItem('fdg-fav')) || []; } catch {}
         for (const c of document.querySelectorAll('#favlist > [data-fid]')) c.hidden = !f.includes(c.dataset.fid);
         document.getElementById('nofav').hidden = f.length > 0;
+        document.querySelector('.sum [data-cmp]').hidden = !f.length;
       })();
     </script>
   </div>
