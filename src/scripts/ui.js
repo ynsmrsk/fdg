@@ -300,6 +300,7 @@ document.addEventListener('astro:before-preparation', e => {
 document.addEventListener('astro:after-swap', () => {
   const page = document.body.dataset.page === 'ilan', box = page ? $('.gal') : fromId && cardOf(fromId);
   document.documentElement.classList.toggle('arriving', page && !!photo);
+  document.documentElement.classList.toggle('turned', !box || !photo);
   cover(box);
   // Ekrandaki fotoğraflar beklemeden çizilir; yoksa geri dönünce bir an boş kutu görünür
   for (const i of document.images) {
@@ -308,7 +309,17 @@ document.addEventListener('astro:after-swap', () => {
     if (r.width && r.bottom > -100 && r.top < innerHeight + 200 && r.right > 0 && r.left < innerWidth) { i.loading = 'eager'; i.decoding = 'sync'; }
   }
   if (box) hero(page ? galBox() : box);
+  if (box && !page) tail(box);
 });
+// iPhone uçan fotoğrafı Safari'nin alt çubuğunun üstünde keser: çubuğun altında kalan parçayı sayfa kendisi çizer, sonda birden belirmez
+function tail(box) {
+  const r = box.getBoundingClientRect(), cut = innerHeight - r.top;
+  if (!box.style.viewTransitionName || !photo?.src || cut <= 0 || cut >= r.height) return;
+  const el = box.cloneNode(false);
+  el.className = 'ph tail';
+  el.style.cssText = `inset: ${box.offsetTop}px auto auto ${box.offsetLeft}px; width: ${r.width}px; height: ${r.height}px; clip-path: inset(${cut}px 0 0); background: url("${photo.src}") center / cover`;
+  box.after(el);
+}
 // Tarayıcı büyüyen kutunun enini ve boyunu değiştirir, her karede yeniden yerleşim ister.
 // En boy oranı aynıysa kutu baştan son boyunda durur, yalnız ölçeklenip kayar: işi ekran kartı yapar
 function scaleOnly() {
@@ -388,7 +399,7 @@ onPage(() => {
 });
 // Ad geçiş bitince kalkar; Safari ad erken kalkarsa fotoğrafı geçişin ortasında siler
 document.addEventListener('astro:before-swap', e => {
-  const clear = () => { if (vt === e.viewTransition) $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; }); };
+  const clear = () => { if (vt === e.viewTransition) $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; }), $('.tail')?.remove(); };
   vt = e.viewTransition;
   vt.ready?.then(scaleOnly).catch(() => {});
   vt.finished.then(clear, clear);
