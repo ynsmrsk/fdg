@@ -1,10 +1,10 @@
 const root = document.documentElement;
-// Liste sayfasında telefonda sayfanın başı haritadır; liste yarım açıkken kaydırılmış sayılmaz, filtreler toplanınca logo da toplanır
-const top0 = () => innerWidth < 900 ? Math.max(0, (document.querySelector('#drawer')?.offsetTop ?? 0) - 112) / 2 : 0;
+// Telefonda liste sayfasında logoyu filtrelerle birlikte list.js toplar
+const byList = () => innerWidth < 900 && document.querySelector('.mbar');
 
 // Sayfanın başından ayrılınca logo FDG'ye toplanır
 // Çok dar ekranda geri düğmesinin yanına tam ad sığmaz, hep kısa durur
-const away = () => root.classList.toggle('away', (innerWidth < 375 && !!document.querySelector('.round.tb')) || scrollY - top0() > 24);
+const away = () => root.classList.toggle('away', byList() ? byList().classList.contains('mini') : (innerWidth < 375 && !!document.querySelector('.round.tb')) || scrollY > 24);
 document.addEventListener('scroll', away, { capture: true, passive: true });
 document.addEventListener('astro:after-swap', away);
 document.addEventListener('astro:page-load', away);

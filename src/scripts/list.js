@@ -288,9 +288,11 @@ function closeCard() {
 
 // Telefonda liste sayfayla birlikte haritanın üstüne çıkar; nerede bırakılırsa orada durur.
 // peek: harita açık, yalnız ilan sayısı görünür; half: yarı yarıya; full: liste filtrelerin altında
+// Listenin en aşağıda durduğu yer; üstündeki pay haritayı saatin arkasında gösterir (site.css, #map::before)
+const REST = 200;
 function stops() {
-  const full = Math.max(0, $('#drawer').offsetTop - 112);
-  return { peek: 0, half: Math.round(full / 2), full };
+  const full = Math.max(REST, $('#drawer').offsetTop - 112);
+  return { peek: REST, half: Math.round((REST + full) / 2), full };
 }
 function setDrawer(state, behavior = smooth()) {
   if (!desktop()) scrollTo({ top: stops()[state], behavior });
@@ -307,9 +309,9 @@ function drawer() {
 function slid() {
   if (!$('#map') || desktop()) return;
   $('#tomap').classList.toggle('on', scrollY > stops().full + 40);
-  $('#dhead').setAttribute('aria-expanded', scrollY > 8);
+  $('#dhead').setAttribute('aria-expanded', scrollY > REST + 8);
   // Kart açıkken yukarı itmek listeyi geri getirir
-  if (scrollY > last && scrollY > 24 && !$('#mfloat').hidden) closeCard();
+  if (scrollY > last && scrollY > REST + 24 && !$('#mfloat').hidden) closeCard();
   last = scrollY;
   // Dipte esneyip geri gelmek yukarı kaydırma sayılmaz
   const y = Math.min(scrollY, root.scrollHeight - innerHeight), bar = $('.mbar'), mini = bar.classList.contains('mini');
@@ -332,6 +334,7 @@ function fold(on) {
     }
   }
   bar.classList.toggle('mini', on);
+  root.classList.toggle('away', on); // logo da aynı anda toplanır
   for (const el of bar.children) if (el.id !== 'fbtn') el.inert = on;
   turn = scrollY;
 }
