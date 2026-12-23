@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Card from '../components/Card.astro';
+import Recent from '../components/Recent.astro';
 import Sell from '../components/Sell.astro';
 import { UI, href, turKey, BOLGELER, bolgeName, PHONE, WA, ADDRESS } from '../i18n.js';
 
@@ -38,6 +39,7 @@ const jsonld = {
       <a class={'spot s-' + a.key} href={href(lang, {}) + '?bolge=' + a.key}><img src={a.img.src} srcset={a.img.srcSet.attribute} sizes={SIZES[a.key] || '(min-width: 700px) 320px, (min-resolution: 2.5dppx) 130px, 45vw'} alt="" fetchpriority="high" decoding="async"><span><b><bdi>{a.name}</bdi></b>{a.n} {t.n}</span></a>
     ))}</div>
   </section>
+  <div class="wrap"><Recent {lang} {all} /></div>
   {rows.map(([title, page, list], i) => (
     <section class="rail-sec">
       <div class="wrap rail-head"><h2>{title}</h2><a class="more" href={href(lang, page)} aria-label={`${t.all}: ${title}`}>{t.all}<span><Icon name="chevron" class="flip" /></span></a></div>

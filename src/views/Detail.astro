@@ -45,6 +45,7 @@ const jsonld = {
     <a class="btn ghost" href={href(lang, { durum: l.durum })} data-back><Icon name="back" class="flip" />{t.listings}</a>
     <div>
       <button class="btn ghost" type="button" data-fav={l.id} aria-pressed="false"><Icon name="heart" /><span class="swap"><span>{t.save}</span><span>{t.saved}</span></span></button>
+      <button class="btn ghost" type="button" data-cmp="this"><Icon name="compare" />{t.compare}</button>
       <button class="btn ghost" type="button" data-share><Icon name="share" />{t.share}</button>
     </div>
   </div>
@@ -81,6 +82,7 @@ const jsonld = {
       <h1>{x.title}</h1>
       <p class="loc"><bdi>{l.mahalle} {t.mah} {l.ilce} / {l.il}</bdi></p>
       <dl class="kv">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <button class="btn cmp-this" type="button" data-cmp="this"><Icon name="compare" />{t.cmpThis}</button>
       {l.ozellikler && <>
         <h2>{t.features}</h2>
         <dl class="oz">{Object.entries(l.ozellikler[lang]).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

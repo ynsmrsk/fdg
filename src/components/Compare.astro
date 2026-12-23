@@ -1,0 +1,33 @@
+---
+// Yan yana karşılaştırma paneli. Yalnız favoriler sayfasında durur; öteki sayfalar ilk açılışta oradan alır (compare.js)
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import { UI, FIELDS, href, texts, val, fmt } from '../i18n.js';
+
+const { lang, all } = Astro.props;
+const t = UI[lang], n = fmt(lang);
+const imgs = await Promise.all(all.map(l => getImage({ src: l.foto[0], format: 'avif', width: 320 })));
+const m2 = l => l.durum === 'satilik' && l.brut ? Math.round(l.fiyat / l.brut) : null;
+// Satır: başlık, gösterilen değer, karşılaştırılan sayı ve hangisi iyi
+const rows = [
+  [t.price.replace(/ \(.*\)/, ''), l => `${texts(lang, l).price} ${texts(lang, l).month}`, l => l.fiyat, 'low'],
+  ['m²', l => n.format(l.brut), l => l.brut, 'high'],
+  [t.perM2, l => m2(l) ? n.format(m2(l)) + ' TL' : '–', m2, 'low'],
+  ...['oda', 'kat', 'binaYasi', 'isitma', 'aidat'].map(k => [FIELDS.find(f => f[0] === k)[{ tr: 1, en: 2, ar: 3 }[lang]],
+    l => l[k] == null ? '–' : k === 'kat' ? t.floor(l[k]) : k === 'aidat' ? n.format(l[k]) + ' TL' : val(lang, l[k])]),
+  [t.location, l => texts(lang, l).loc]
+];
+const name = l => `${l.oda || val(lang, l.tur)} · ${l.mahalle}`;
+---
+<dialog id="compare" class="sheet fit" aria-labelledby="c-h">
+  <div class="grab" data-grab></div>
+  <div class="shead"><h2 id="c-h">{t.compare}</h2><button class="close" type="button" data-close aria-label={t.close}>×</button></div>
+  <div class="scroll-y" tabindex="-1" autofocus>
+    <p class="cmp-note" id="c-n">{t.cmpPick}</p>
+    <div class="picks" role="group" aria-labelledby="c-n">{all.map((l, i) => <button class="pick" type="button" data-pick={l.id} data-deal={l.durum} aria-pressed="false"><img src={imgs[i].src} alt="" loading="lazy"><span>{name(l)}</span></button>)}</div>
+    <div class="scroll-x" hidden><div class="cmp" role="table" aria-labelledby="c-h">
+      <div class="tr" role="row" data-more={t.cmpMore}><span class="rh" role="cell"></span>{all.map((l, i) => <div class="ch" role="columnheader" data-fid={l.id}><a href={href(lang, l)}><img src={imgs[i].src} alt="" loading="lazy"><b>{name(l)}</b><span class="go">{t.openIt}<Icon name="chevron" class="flip" /></span></a></div>)}</div>
+      {rows.map(([label, show, num, best]) => <div class="tr" role="row" data-best={best}><span class="rh" role="rowheader">{label}</span>{all.map(l => <span role="cell" data-fid={l.id} data-v={num?.(l)} data-kind={l.durum + l.tur}>{show(l)}</span>)}</div>)}
+    </div></div>
+  </div>
+</dialog>

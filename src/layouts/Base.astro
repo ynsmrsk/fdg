@@ -23,7 +23,7 @@ const menu = [
   [WA[0], 'WhatsApp']
 ];
 // İstemcideki küçük yazılar
-const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copied, noShare: t.noShare, prev: t.prev, next: t.next, closeCard: t.closeCard };
+const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copied, noShare: t.noShare, prev: t.prev, next: t.next, closeCard: t.closeCard, compare: t.compare, cmpMore: t.cmpMore, cmpFavs: t.cmpFavs };
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -98,7 +98,7 @@ const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copi
       </div>
     </footer>
   )}
-  <p class="toast" id="toast" role="status"></p>
+  <p class="toast" id="toast" role="status" data-favs={href(lang, 'favoriler')}></p>
   <script>import '../scripts/app.js';</script>
 </body>
 </html>

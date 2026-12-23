@@ -1,0 +1,30 @@
+---
+// "Son baktığınız 3 ilanı karşılaştırın" kartı; en az iki ilana bakılmışsa görünür
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import { UI } from '../i18n.js';
+
+const { lang, all } = Astro.props;
+const t = UI[lang];
+const imgs = await Promise.all(all.map(l => getImage({ src: l.foto[0], format: 'avif', width: 120 })));
+---
+<button class="recent" type="button" data-cmp="seen" hidden>
+  <span class="stack">{all.map((l, i) => <img src={imgs[i].src} alt="" data-rid={l.id} loading="lazy" hidden />)}</span>
+  <span><b data-text={t.cmpSeen}></b><small>{t.cmpSub}</small></span>
+  <Icon name="chevron" class="flip" />
+</button>
+<script is:inline>
+  // İlk çizimden önce çalışır, sayfa sonradan kaymaz
+  window.fdgRecent = () => {
+    const box = document.querySelector('.recent');
+    if (!box) return;
+    let ids = [];
+    try { ids = JSON.parse(localStorage.getItem('fdg-seen')) || []; } catch {}
+    ids = ids.filter(id => box.querySelector(`[data-rid="${id}"]`)).slice(0, 3);
+    for (const i of box.querySelectorAll('img')) { const k = ids.indexOf(i.dataset.rid); i.hidden = k < 0; i.style.order = k; }
+    const text = box.querySelector('b');
+    text.textContent = text.dataset.text.replace('{n}', ids.length);
+    box.hidden = ids.length < 2;
+  };
+  fdgRecent();
+</script>

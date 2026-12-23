@@ -12,19 +12,22 @@ export const rtl = () => document.dir === 'rtl' ? -1 : 1;
 export let T = {};
 export const onPage = fn => document.addEventListener('astro:page-load', fn);
 
-function store(key, value) {
+export function store(key, value) {
   try {
     if (value === undefined) return JSON.parse(localStorage.getItem(key));
     localStorage.setItem(key, JSON.stringify(value));
   } catch { return null; }
 }
 
-export function toast(text) {
+// Yanına düğme konursa ileti daha uzun durur
+export function toast(text, btn) {
   const t = $('#toast');
   t.textContent = text;
+  t.classList.toggle('act', !!btn);
+  if (btn) t.append(btn);
   t.classList.add('on');
   clearTimeout(t.timer);
-  t.timer = setTimeout(() => t.classList.remove('on'), 1800);
+  t.timer = setTimeout(() => t.classList.remove('on'), btn ? 5000 : 1800);
 }
 
 /* ---------- Favoriler ---------- */
@@ -222,13 +225,14 @@ function grabToClose(d) {
    Dokununca hemen başlasın diye: sayfa önceden alınır (warm) ve büyük fotoğraf beklenmez, yerine karttaki konur (cover) */
 const pages = new Map(), FRESH = 3e5;
 const pathOf = href => { const url = new URL(href, location.href); return url.origin === location.origin ? url.pathname : null; };
-function warm(href) {
+export function warm(href) {
   const path = href && pathOf(href), had = pages.get(path);
   if (!path || path === location.pathname || (had && Date.now() - had.at < FRESH)) return;
   const text = fetch(path).then(r => r.ok && !r.redirected && /html/.test(r.headers.get('content-type')) ? r.text() : null).catch(() => null);
   pages.set(path, { at: Date.now(), text });
   text.then(x => { if (!x) pages.delete(path); });
 }
+export const pageText = href => { warm(href); return pages.get(pathOf(href))?.text; };
 // Parmak değdiği an (tıklama daha sonra gelir), farede üstüne gelince
 for (const type of ['touchstart', 'pointerdown', 'pointerover', 'focusin']) document.addEventListener(type, e => {
   const el = e.target.closest?.('.card, .mslide, a[href]'), a = el && (el.matches('a') ? el : $('a.meta', el));
@@ -340,7 +344,8 @@ document.addEventListener('click', e => {
     const id = el.dataset.fav;
     favs.has(id) ? favs.delete(id) : favs.add(id);
     store('fdg-fav', [...favs]);
-    return syncFavs();
+    syncFavs();
+    return favs.has(id) && document.dispatchEvent(new Event('fdg:fav'));
   }
   if ((el = on('[data-step]'))) {
     const s = $('.shots', el.parentElement);
@@ -386,16 +391,17 @@ async function share() {
   try { await navigator.clipboard.writeText(url); toast(T.copied); } catch { toast(T.noShare); }
 }
 
+export function readySheet(d) {
+  d.addEventListener('cancel', e => { e.preventDefault(); closeSheet(d); });
+  dragToClose(d);
+  grabToClose(d);
+}
 onPage(() => {
   T = JSON.parse($('#t').textContent);
   syncFavs();
   $$('.shots').forEach(s => s.dispatchEvent(new Event('scroll')));
   $$('[data-new]').forEach(t => { t.hidden = (Date.now() - new Date(t.dataset.new + 'T00:00')) / 864e5 > 3; });
-  $$('dialog').forEach(d => {
-    d.addEventListener('cancel', e => { e.preventDefault(); closeSheet(d); });
-    dragToClose(d);
-    grabToClose(d);
-  });
+  $$('dialog').forEach(readySheet);
 });
 // Ad geçiş bitince kalkar; Safari ad erken kalkarsa fotoğrafı geçişin ortasında siler
 document.addEventListener('astro:before-swap', e => {

@@ -60,12 +60,14 @@ const chips = [
       ))}
       <button type="button" class="desk clear" id="dclear" data-reset hidden>{t.clear}</button>
       <span class="desk total" id="dcount">{fmt(lang).format(list.length)} {t.n}</span>
+      <button type="button" class="desk end" data-cmp="seen"><Icon name="compare" /><span>{t.compare}</span></button>
       <button type="button" class="desk drop end" popovertarget="p-sira" data-menu="sira" aria-label={t.sort}><Icon name="sort" /><span id="dsort">{t.sorts.yeni}</span></button>
     </div>
     <div class="mapview" id="mapview" transition:persist></div>
     <div class="mfloat" id="mfloat" hidden><button class="vh" type="button" data-mclose>{t.closeCard}</button><blossom-carousel class="mrail" id="mrail"></blossom-carousel></div>
     <div class="drawer" id="drawer">
       <button class="dhead" id="dhead" type="button" aria-expanded="false" aria-controls="mlist"><span class="bar" aria-hidden="true"></span><b id="mcount">{fmt(lang).format(list.length)} {t.n}</b></button>
+      <button class="btn dcmp" type="button" data-cmp="seen"><Icon name="compare" />{t.compare}</button>
       <div class="dbody">
         <h1 class="vh">{title}</h1>
         <div class="grid" id="mlist">{list.map((l, i) => <Card {lang} {l} eager={!i} />)}</div>
