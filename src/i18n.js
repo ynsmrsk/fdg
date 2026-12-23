@@ -22,7 +22,7 @@ export const UI = {
     desc: 'Karamürsel’de satılık ve kiralık daire, villa, arsa ve işyeri ilanları. Haritada bakın, filtreleyin, arayın ya da WhatsApp’tan yazın.',
     listings: 'İlanlar', favs: 'Favoriler', contact: 'İletişim', all: 'Tümü', areas: 'Bölgeler', menu: 'Ana menü',
     satilik: 'Satılık', kiralik: 'Kiralık', closed: { satilik: 'Satıldı', kiralik: 'Kiralandı' },
-    sf: { what: 'Mülk', where: 'Nerede', phone: 'Telefonunuz', send: 'WhatsApp’tan gönder', kinds: ['Daire', 'Villa', 'Arsa', 'İşyeri'], deal: ['Satmak', 'Kiraya vermek'], msg: (k, d, w, p) => `Merhaba, ${w} bölgesindeki ${k} mülkümü ${d} istiyorum. Telefonum: ${p}` }, arsaRow: 'Arsa ve tarla', n: 'ilan', perMonth: '/ ay',
+    sf: { what: 'Mülk', where: 'Nerede', send: 'WhatsApp’tan gönder', kinds: ['Daire', 'Villa', 'Arsa', 'İşyeri'], deal: ['Satmak', 'Kiraya vermek'], msg: (k, d, w) => `Merhaba, ${w} bölgesindeki ${k} mülkümü ${d} istiyorum.` }, arsaRow: 'Arsa ve tarla', n: 'ilan', perMonth: '/ ay',
     tur: { daire: 'Daire', villa: 'Villa', arsa: 'Arsa', isyeri: 'İşyeri' },
     listTitle: (d, t) => [d, t].filter(Boolean).join(' ') + ' ilanları', allTitle: 'Tüm ilanlar',
     about: 'Karamürsel’de satılık ve kiralık daire, villa, arsa ve işyeri. Beğendiğiniz ilan için arayın ya da WhatsApp’tan yazın.',
@@ -42,7 +42,7 @@ export const UI = {
     floor: k => /^\d+$/.test(k) ? `${k}. kat` : k.toLocaleLowerCase('tr'),
     reviews: 'Google’da 103 yorumda 5 yıldız', team: 'Danışmanlar', served: 'Hizmet bölgeleri',
     areasText: 'Karamürsel (Kayacık, 4 Temmuz ve köyler), Altınova, Çiftlikköy, Başiskele, Gölcük ve İzmit',
-    sell: 'Mülkünüzü satmak veya kiralamak mı istiyorsunuz?', sellText: 'Evinizi, arsanızı ya da işyerinizi ilana koyalım. WhatsApp’tan yazmanız yeterli.', sellWa: 'Merhaba, mülkümü satmak/kiralamak istiyorum.',
+    sell: 'Mülkünüzü satmak veya kiralamak mı istiyorsunuz?', sellText: 'Birkaç bilgi verin, gerisini WhatsApp’ta konuşalım.', sellWa: 'Merhaba, mülkümü satmak/kiralamak istiyorum.',
     sellMenu: 'Mülkünüzü ilana koyun', callUs: 'Telefonla ara', notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil'
   },
   en: {
@@ -50,7 +50,7 @@ export const UI = {
     desc: 'Apartments, villas, land and commercial property for sale and rent in Karamürsel, Kocaeli. Browse on the map, filter, call or message on WhatsApp.',
     listings: 'Listings', favs: 'Favourites', contact: 'Contact', all: 'All', areas: 'Areas', menu: 'Main menu',
     satilik: 'For sale', kiralik: 'For rent', closed: { satilik: 'Sold', kiralik: 'Rented' },
-    sf: { what: 'Property', where: 'Where', phone: 'Your phone', send: 'Send on WhatsApp', kinds: ['Apartment', 'Villa', 'Land', 'Shop'], deal: ['Sell', 'Rent out'], msg: (k, d, w, p) => `Hello, I’d like to ${d} my ${k} in ${w}. My phone: ${p}` }, arsaRow: 'Land and fields', n: 'listings', perMonth: '/ month',
+    sf: { what: 'Property', where: 'Where', send: 'Send on WhatsApp', kinds: ['Apartment', 'Villa', 'Land', 'Shop'], deal: ['Sell', 'Rent out'], msg: (k, d, w) => `Hello, I’d like to ${d} my ${k} in ${w}.` }, arsaRow: 'Land and fields', n: 'listings', perMonth: '/ month',
     tur: { daire: 'Apartments', villa: 'Villas', arsa: 'Land', isyeri: 'Commercial' },
     listTitle: (d, t) => [t || 'Property', d && d.toLowerCase()].filter(Boolean).join(' '), allTitle: 'All listings',
     about: 'Apartments, villas, land and commercial property for sale and rent in Karamürsel. Call or message us on WhatsApp about any listing.',
@@ -70,7 +70,7 @@ export const UI = {
     floor: k => /^\d+$/.test(k) ? `floor ${k}` : ({ Zemin: 'ground floor', 'Müstakil': 'detached' }[k] || k),
     reviews: '5 stars from 103 reviews on Google', team: 'Advisors', served: 'Areas we cover',
     areasText: 'Karamürsel (Kayacık, 4 Temmuz and the villages), Altınova, Çiftlikköy, Başiskele, Gölcük and İzmit',
-    sell: 'Want to sell or rent out your property?', sellText: 'We’ll list your home, land or shop. Just message us on WhatsApp.', sellWa: 'Hello, I’d like to sell/rent out my property.',
+    sell: 'Want to sell or rent out your property?', sellText: 'Give us a few details and we’ll take it from there on WhatsApp.', sellWa: 'Hello, I’d like to sell/rent out my property.',
     sellMenu: 'List your property', callUs: 'Call us', notFound: 'Page not found', home: 'Home', lang: 'Language'
   },
   ar: {
@@ -78,7 +78,7 @@ export const UI = {
     desc: 'شقق وفلل وأراضٍ ومحلات للبيع والإيجار في كارامورسيل، كوجالي. تصفح على الخريطة، استخدم الفلاتر، اتصل أو راسلنا على واتساب.',
     listings: 'الإعلانات', favs: 'المفضلة', contact: 'اتصل بنا', all: 'الكل', areas: 'المناطق', menu: 'القائمة الرئيسية',
     satilik: 'للبيع', kiralik: 'للإيجار', closed: { satilik: 'تم البيع', kiralik: 'تم التأجير' },
-    sf: { what: 'العقار', where: 'المكان', phone: 'رقم هاتفك', send: 'إرسال عبر واتساب', kinds: ['شقة', 'فيلا', 'أرض', 'محل'], deal: ['بيع', 'تأجير'], msg: (k, d, w, p) => `مرحباً، أريد ${d} ${k} في ${w}. رقم هاتفي: ${p}` }, arsaRow: 'أراضٍ وحقول', n: 'إعلان', perMonth: '/ شهرياً',
+    sf: { what: 'العقار', where: 'المكان', send: 'إرسال عبر واتساب', kinds: ['شقة', 'فيلا', 'أرض', 'محل'], deal: ['بيع', 'تأجير'], msg: (k, d, w) => `مرحباً، أريد ${d} ${k} في ${w}.` }, arsaRow: 'أراضٍ وحقول', n: 'إعلان', perMonth: '/ شهرياً',
     tur: { daire: 'شقق', villa: 'فلل', arsa: 'أراضٍ', isyeri: 'محلات تجارية' },
     listTitle: (d, t) => [t || 'عقارات', d].filter(Boolean).join(' '), allTitle: 'كل الإعلانات',
     about: 'شقق وفلل وأراضٍ ومحلات للبيع والإيجار في كارامورسيل. اتصل بنا أو راسلنا على واتساب بخصوص أي إعلان.',
@@ -98,7 +98,7 @@ export const UI = {
     floor: k => /^\d+$/.test(k) ? `الطابق ${k}` : ({ Zemin: 'الطابق الأرضي', 'Müstakil': 'مستقل' }[k] || k),
     reviews: '5 نجوم من 103 تقييمات على Google', team: 'المستشارون', served: 'المناطق التي نخدمها',
     areasText: 'كارامورسيل (كاياجيك و4 تموز والقرى)، ألتين أوفا، جيفتليك كوي، باشيسكله، غولجوك وإزميت',
-    sell: 'هل تريد بيع عقارك أو تأجيره؟', sellText: 'نعرض منزلك أو أرضك أو محلك. يكفي أن تراسلنا على واتساب.', sellWa: 'مرحباً، أريد بيع/تأجير عقاري.',
+    sell: 'هل تريد بيع عقارك أو تأجيره؟', sellText: 'أخبرنا ببعض التفاصيل ونكمل الباقي على واتساب.', sellWa: 'مرحباً، أريد بيع/تأجير عقاري.',
     sellMenu: 'اعرض عقارك معنا', callUs: 'اتصل بنا', notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة'
   }
 };

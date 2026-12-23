@@ -92,7 +92,18 @@ button { cursor: pointer; }
 nav { display: flex; gap: 4px; }
 nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 9px; border-radius: 999px; font-size: 14px; }
 nav a:hover { background: var(--surface-soft); }
-.top nav > a[aria-current] { color: var(--link); font-weight: 600; background: color-mix(in srgb, var(--text) 7%, transparent); }
+/* Masaüstünde menü düz bağlantılardır; camı yalnız sayfa kayıp altına fotoğraf girince belirir. Dil ayrı bir düğmedir */
+.top nav { align-items: center; }
+.top .row > nav > a { padding: 0 12px; }
+.top .row > nav > a:hover { background: none; }
+.top .row > nav > a::before { content: ''; position: absolute; inset: auto 12px 7px; height: 1.5px; border-radius: 1px; background: currentColor; scale: 0 1; transition: scale .25s var(--ease); }
+.top .row > nav > a { position: relative; }
+.top .row > nav > a:is(:hover, [aria-current])::before { scale: 1; }
+.top .row > nav > a[aria-current] { font-weight: 600; }
+.top .row > nav::before { opacity: 0; transition: opacity .25s; }
+.away .top .row > nav::before { opacity: 1; }
+.top .lang summary { padding: 0 12px; margin-inline-start: 6px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+.top .lang summary .i { width: 17px; height: 17px; }
 /* Dil: masaüstünde üst menüde, her yerde sayfanın altında */
 .top .lang a[aria-current] { color: var(--link); font-weight: 600; }
 .lang { position: relative; }
@@ -108,7 +119,11 @@ nav a:hover { background: var(--surface-soft); }
 /* Telefonda üstte yalnız logo ve menü düğmesi kalır */
 .mnu, .round.tb { display: none; }
 @media (max-width: 899px) {
-  .top { --gutter: 14px; }
+  /* Safari, ekranın kenarına yapışan öğenin rengini saatin ve alt çubuğun arkasına boyar. Üst satır bu yüzden kenardan 8px içeride durur;
+     sayfa saatin arkasında görünür */
+  .page { padding-top: 8px; }
+  .top { --gutter: 14px; top: 8px; }
+  .top .row { min-height: 50px; align-items: start; }
   .top nav { display: none; }
   .top .row > .round { display: grid; place-items: center; width: 42px; height: 42px; margin-inline-end: -4px; }
   .top .logo { font-size: 20px; }
@@ -134,7 +149,7 @@ nav a:hover { background: var(--surface-soft); }
   .mnu.show summary::before { opacity: 0; }
   /* Safari, ekranın dibine değen sabit öğenin rengini alt çubuğuna boyar ve öğe gidince de geri almaz. Menü bu yüzden dibe 16px kala biter;
      altındaki sayfa menüyle birlikte zemin rengine solduğu için arada iz görünmez */
-  .mnu > div { position: fixed; inset: 0 0 auto; z-index: -2; display: flex; flex-direction: column; height: calc(100svh - 16px); overflow-y: auto; overscroll-behavior: contain; padding: calc(74px + env(safe-area-inset-top)) var(--gutter) 16px; background: var(--bg); pointer-events: auto; }
+  .mnu > div { position: fixed; inset: 12px 0 auto; z-index: -2; display: flex; flex-direction: column; height: calc(100svh - 28px); overflow-y: auto; overscroll-behavior: contain; padding: calc(62px + env(safe-area-inset-top)) var(--gutter) 16px; background: var(--bg); pointer-events: auto; }
   .mnu > div :is(nav, p) { flex: none; margin: 0; display: grid; gap: 0; padding: 0; }
   .mnu > div a { color: var(--text); display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border-radius: 6px; background: none; font-size: 24px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
   .mnu.show > div a:active { opacity: .5 !important; transition: none !important; }
@@ -148,10 +163,10 @@ nav a:hover { background: var(--surface-soft); }
      Kapanırken satırlar hep birlikte solar, sayfa hemen ardından yukarı toplanır (head.js, .show) */
   .mnu { --move: cubic-bezier(.4, 0, .6, 1); }
   /* Panelin altındaki boşluğu gölgesi doldurur: Safari çubuğunu gölgeden boyamaz */
-  .mnu > div { clip-path: inset(0 0 100%); background: color-mix(in srgb, var(--bg) 80%, transparent); box-shadow: 0 240px 0 color-mix(in srgb, var(--bg) 80%, transparent); transition: clip-path .406s var(--move) .08s, background-color .406s var(--move) .08s, box-shadow .406s var(--move) .08s; }
-  .mnu.show > div { clip-path: inset(0 0 -240px); background: var(--bg); box-shadow: 0 240px 0 var(--bg); transition-delay: 0s; }
+  .mnu > div { clip-path: inset(-90px 0 100%); background: color-mix(in srgb, var(--bg) 80%, transparent); box-shadow: 0 240px 0 color-mix(in srgb, var(--bg) 80%, transparent), 0 -90px 0 color-mix(in srgb, var(--bg) 80%, transparent); transition: clip-path .406s var(--move) .08s, background-color .406s var(--move) .08s, box-shadow .406s var(--move) .08s; }
+  .mnu.show > div { clip-path: inset(-90px 0 -240px); background: var(--bg); box-shadow: 0 240px 0 var(--bg), 0 -90px 0 var(--bg); transition-delay: 0s; }
   /* Menü serilirken arkadaki sayfa bulanıklaşıp solar */
-  .mnu[open]::after { content: ''; position: fixed; inset: 0 0 auto; height: calc(100svh - 16px); z-index: -3; background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(20px); opacity: 0; transition: opacity .32s var(--move) .08s; }
+  .mnu[open]::after { content: ''; position: fixed; inset: 12px 0 auto; height: calc(100svh - 28px); z-index: -3; background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(20px); opacity: 0; transition: opacity .32s var(--move) .08s; }
   .mnu.show::after { opacity: 1; }
   /* Sayfa perdenin arkasında bulanık görünür; ancak panel onu örtünce solar, panel kalkmadan geri gelir */
   :is(main, .foot, .sell-end), body:has(> .foot)::before { transition: opacity .08s; }
@@ -194,6 +209,8 @@ html { background: var(--bg); }
 /* Alt bilgi görünürken Safari'nin alt çubuğu ve esneme boşluğu geçişin son rengini alır.
    Saatin arkasını ise .tint belirler: yazıya kırpıldığı için görünmez ama Safari rengini okur (yöntem: github.com/Skywt2003/rounded-drawer) */
 html.at-foot { background: var(--under-end); }
+/* Yalnız panel açıkken vardır; hep dursa saatin arkası düz renge boyanırdı */
+:root:not(:has(.under[open])) .tint { display: none; }
 .tint { position: fixed; inset: 0 0 auto; height: 12px; z-index: 6; background-color: var(--bg); -webkit-background-clip: text; background-clip: text; pointer-events: none; }
 /* Geçiş sayfayla birlikte kayar: sabit olsaydı Safari onu çubukların kenarında keserdi */
 body:has(> .foot) { position: relative; }
@@ -216,9 +233,6 @@ html.at-foot .page { will-change: transform; }
 .foot .langs { --track: color-mix(in srgb, var(--on-under) 12%, transparent); --thumb: light-dark(rgb(255 255 255 / .75), rgb(255 255 255 / .16)); }
 .foot .langs a:not([aria-current]) { opacity: .75; }
 @media (hover: hover) { .langs a:not([aria-current]):hover { background: color-mix(in srgb, currentColor 8%, transparent); opacity: 1; } }
-/* Harita sayfasında alt bilgi yoktur; diller listenin sonundadır */
-.langs-list { --track: var(--surface-soft); --thumb: light-dark(#fff, rgb(255 255 255 / .14)); margin-top: 28px; }
-.langs-list a:not([aria-current]) { color: var(--text-muted); }
 .foot .note { margin-top: 12px; max-width: 52ch; color: inherit; text-wrap: balance; }
 .contact { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
 .contact dt { color: var(--text-muted); }
@@ -297,11 +311,22 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .tag { position: absolute; inset-inline-start: 10px; top: 10px; padding: 3px 9px; border-radius: 999px; background: var(--green-900); color: var(--yellow); font-size: 13px; font-weight: 500; }
 .tag.down { background: var(--accent); color: var(--on-accent); }
 .tag.closed { background: #fff; color: var(--green-950); }
-.sf { display: grid; gap: 8px; width: 100%; max-width: 420px; }
-.sf :is(select, input) { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; }
-.sf .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-height: 0; }
-.sf select { appearance: none; padding-inline-end: 34px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 5px 5px; background-repeat: no-repeat; background-position: right 19px center, right 14px center; }
+/* Mülk sahibi formu: kart genişse tek satırlık bir çubuk, darsa bölünmüş tek kutu */
+.sf { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 400px; margin: 22px auto 0; padding: 6px; border-radius: 26px; background: var(--surface); color: var(--text); text-align: start; }
+.sf :is(select, input) { min-width: 0; min-height: 50px; padding: 0 16px; border: 0; border-radius: 20px; background-color: transparent; color: var(--text); font: inherit; }
+.sf select { appearance: none; padding-inline-end: 34px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 5px 5px; background-repeat: no-repeat; background-position: right 19px center, right 14px center; cursor: pointer; }
 .sf select:dir(rtl) { background-position: left 14px center, left 19px center; }
+.sf option { background: var(--surface); }
+.sf select + select { border-inline-start: 1px solid var(--line); border-start-start-radius: 0; border-end-start-radius: 0; }
+.sf input { grid-column: 1 / -1; border-top: 1px solid var(--line); border-radius: 0; }
+.sf :is(select, input):focus-visible { outline: 2px solid var(--link); outline-offset: -3px; border-radius: 20px; }
+.sf .btn { grid-column: 1 / -1; min-height: 50px; padding: 0 24px; white-space: nowrap; }
+@container sell (min-width: 700px) {
+  .sf { grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; max-width: 760px; margin-top: 28px; border-radius: 999px; }
+  .sf input { grid-column: auto; border-top: 0; border-inline-start: 1px solid var(--line); }
+  .sf select:first-child { padding-inline-start: 22px; }
+  .sf .btn { grid-column: auto; }
+}
 .fav { position: absolute; inset-inline-end: 8px; top: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; display: grid; place-items: center; }
 .fav[aria-pressed=true] .i { fill: #e0484f; stroke: #e0484f; }
 .meta { display: grid; gap: 1px; padding: 10px 2px 0; }
@@ -317,9 +342,11 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .empty { padding: 32px 0; text-align: center; color: var(--text-muted); display: grid; gap: 12px; justify-items: center; }
 
 /* Mülk sahiplerine */
-.sell { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 40px; padding: 20px 24px; border-radius: calc(22px * var(--k)); background: var(--surface-soft); }
-.sell h2 { font-size: 18px; font-weight: 600; line-height: 1.3; }
-.sell p { color: var(--text-muted); font-size: 15px; }
+.sell { container: sell / inline-size; margin-top: 40px; padding: 32px 14px 14px; border-radius: calc(26px * var(--k)); background: var(--green-800); color: var(--cream); text-align: center; }
+.sell h2 { max-width: 20ch; margin-inline: auto; font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.sell p { max-width: 44ch; margin: 10px auto 0; color: #b9c8b6; font-size: 16px; text-wrap: balance; }
+@media (min-width: 900px) { .sell { padding: 56px 32px; } }
+@container sell (min-width: 700px) { .sell h2 { max-width: 24ch; font-size: 38px; } .sell p { font-size: 17px; } }
 .sell-end { padding-block: 16px 40px; }
 .sell-end .sell { margin: 0; }
 .dbody .sell { margin: 0 0 24px; }
@@ -433,7 +460,7 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
 .similar .rail > .card { flex-basis: clamp(220px, 64vw, 280px); }
 /* Telefonda tek sütun */
 @media (max-width: 899px) { .kv { grid-template-columns: minmax(0, 1fr); } .kv div { gap: 16px; } }
-.actions.bottom-actions { position: sticky; bottom: 0; z-index: 4; padding-top: 0; pointer-events: none; }
+.actions.bottom-actions { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 4; padding-block: 0; margin-bottom: 12px; pointer-events: none; } /* kenara değmez, yoksa Safari alt çubuğunu boyar */
 .bottom-actions .btn { pointer-events: auto; box-shadow: var(--glass-shadow); transition: scale .5s var(--spring); }
 .bottom-actions .btn:not(.dark, .wa) { background: var(--glass); border-color: var(--glass-line); backdrop-filter: var(--glass-blur); }
 @media (min-width: 900px) {
@@ -525,18 +552,24 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
    Harita Safari'nin alt çubuğunun altına da uzanır; sabitlenen (fixed) öğeler çubukta kesildiği için sticky'dir */
 @media (max-width: 899px) {
   #map { position: relative; inset: auto; margin-top: calc(-1 * var(--top-h, 58px)); min-height: 100svh; overflow: visible; }
-  #map > .mapview { position: sticky; inset: auto; top: 0; height: calc(100lvh + 80px); margin-bottom: calc(-100lvh - 80px); }
-  /* Kart açıkken sayfa en baştadır; harita o an sabit değildir ki Safari'nin çubuğunun arkasında da görünsün */
-  #map.start:has(> .mfloat:not([hidden])) > .mapview { position: relative; }
-  #map > .mbar { position: sticky; inset: auto; top: var(--top-h, 58px); margin-bottom: -46px; }
-  #map > .mfloat { position: sticky; inset: auto; top: 0; height: calc(100svh - 18px); margin-bottom: calc(18px - 100svh); display: grid; align-items: end; grid-template-columns: minmax(0, 1fr); pointer-events: none; }
-  #map > .mfloat > * { pointer-events: auto; touch-action: pan-x; }
+  #map > .mapview { position: relative; inset: auto; top: -62px; height: calc(100lvh + 142px); margin-bottom: calc(-100lvh - 142px); background: none; }
+  /* Harita sabit (sticky) olsaydı saatin ve çubuğun kenarında kesilirdi. Bunun yerine kaydırma kadar aşağı itilir, ekranda durur;
+     liste onu bütünüyle örtünce bırakılır, sayfanın dibinde altından görünmez */
+  /* --tl: doğrudan yazılınca derleyici kısaltmaya katıp geçersiz kılıyor */
+  @supports (animation-timeline: scroll()) {
+    #map > .mapview { --tl: scroll(root); animation: stay 1s linear both; animation-timeline: var(--tl); animation-range: 0px 1200px; }
+  }
+  @supports not (animation-timeline: scroll()) {
+    #map > .mapview { position: sticky; }
+  }
+  /* Satır üst menünün hizasını da kaplar: kaydırınca düğmeler oradaki tek düğmede toplanır */
+  #map > .mbar { position: sticky; inset: auto; top: 8px; height: 96px; margin-bottom: -96px; padding-top: 50px; }
+  #map > .mfloat { position: sticky; inset: auto; top: 16px; height: calc(100svh - 86px); margin-bottom: calc(86px - 100svh); display: grid; align-items: end; grid-template-columns: minmax(0, 1fr); pointer-events: none; }
+  #map > .mfloat > * { pointer-events: auto; }
   html:has(#map):has(dialog[open]) { overflow: hidden; }
-  /* Liste tam açıkken logo kartların yazısına binmesin */
-  .away .page:has(#map) .top:not(:has(.mnu.show)) .logo { opacity: 0; pointer-events: none; }
-  /* Kart açıkken liste çekilir */
-  #map:has(.mfloat:not([hidden])) .drawer { translate: 0 90px; opacity: 0; visibility: hidden; }
 }
+/* Telefonda haritanın ve fotoğrafların üstünde logo marka yeşili bir hapın içinde okunur */
+@media (max-width: 899px) { .page:has(#map) .top .logo { padding: 0 15px; border-radius: 999px; background: var(--green-800); color: #f3c144; font-size: 17px; filter: none; box-shadow: var(--glass-shadow); } }
 .page:has(#map) .top::before { display: none; }
 .page:has(#map) .top .wrap { max-width: none; }
 .mbar { position: absolute; inset: var(--top-h, 58px) 0 auto; z-index: 1003; display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; pointer-events: none; }
@@ -563,15 +596,15 @@ input.hap.hap.hap, .hap > input { appearance: auto !important; margin: 0; }
 .pin.kiralik.on { background: var(--green-950); color: var(--yellow); outline: 2px solid var(--yellow); }
 /* İğneye dokununca açılan kart */
 .mfloat { position: absolute; inset: auto 0 18px; z-index: 1001; animation: rise .2s ease-out; }
+@keyframes stay { to { translate: 0 1200px; } }
 @keyframes rise { from { opacity: 0; translate: 0 12px; } }
 blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scroll-padding-inline: 24px; scroll-snap-type: x mandatory; }
 .mslide { position: relative; flex: 0 0 min(calc(100% - 48px), 360px); scroll-snap-align: center; border-radius: var(--radius); overflow: hidden; background: var(--green-800); color: var(--cream); --text-muted: #b9c8b6; box-shadow: 0 2px 7px rgb(0 0 0 / .28); }
 .mslide .ph { aspect-ratio: 16 / 9; border-radius: var(--radius) var(--radius) 0 0; }
 .mslide .meta { padding: 8px 14px 12px; font-size: 14px; }
 .mslide .price { font-size: 17px; }
-.mslide :is(.fav, .tag) { display: none; }
-.mclose { position: absolute; inset-inline-end: 8px; top: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .9); color: var(--green-950); font-size: 20px; line-height: 1; }
-.drawer { position: relative; z-index: 1002; margin-top: calc(100svh - 64px); min-height: calc(100lvh - var(--top-h, 58px) - 54px); border-radius: calc(24px * var(--k)) calc(24px * var(--k)) 0 0; background: var(--bg); box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .08)), 0 -6px 24px rgb(0 0 0 / .1); transition: translate .35s var(--ease), opacity .25s, visibility .35s; }
+.mslide .tag { display: none; }
+.drawer { position: relative; z-index: 1002; margin-top: calc(100svh - 64px); min-height: calc(100lvh - var(--top-h, 58px) - 54px); border-radius: calc(24px * var(--k)) calc(24px * var(--k)) 0 0; background: var(--bg); box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .08)), 0 -6px 24px rgb(0 0 0 / .1), 0 60vh 0 var(--bg); } /* son gölge: sayfa dibinde esneyince altından harita görünmez */
 .dhead { position: relative; display: block; width: 100%; height: 64px; padding: 20px var(--gutter) 0; border: 0; background: none; text-align: start; font-size: 20px; line-height: 28px; letter-spacing: -.015em; }
 .dhead .bar { position: absolute; top: 8px; left: 50%; translate: -50% 0; width: 36px; height: 4px; border-radius: 2px; background: var(--line); }
 .dbody { padding: 4px var(--gutter) calc(88px + env(safe-area-inset-bottom)); }
@@ -583,15 +616,19 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
 .leaflet-control-attribution { font-size: 10px; }
 @media (min-width: 900px) {
   /* Masaüstünde üstte menü, altında filtre satırı durur; liste ve harita aynı hizadan başlar, haritanın üstünde düğme yüzmez */
-  #map { top: var(--top-h, 58px); display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-rows: auto minmax(0, 1fr); }
+  #map { top: var(--top-h, 58px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .mbar { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 1; height: 52px; }
   .mapview { position: relative; inset: auto; grid-column: 2; grid-row: 2; margin: 10px 0 20px; margin-inline-end: var(--gutter); border-radius: var(--radius); isolation: isolate; }
   .mapview .leaflet-right { right: 2px; }
   .mapview .leaflet-control-zoom { border: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 6px rgb(0 0 0 / .25); }
   .mapview .leaflet-control-zoom a { width: 38px; height: 38px; line-height: 38px; }
   .mapview .leaflet-control-attribution { margin: 0 14px 6px 0; border-radius: 6px; }
-  .mfloat { grid-column: 2; grid-row: 2; inset-inline-end: var(--gutter); bottom: 44px; }
-  .mslide { flex-basis: 320px; }
+  /* Masaüstünde kart iğnenin üstünde açılır */
+  .mpop .leaflet-popup-content-wrapper { padding: 0; border-radius: var(--radius); background: none; color: inherit; box-shadow: none; }
+  .mpop .leaflet-popup-content { margin: 0; font: inherit; }
+  .mpop .leaflet-popup-tip-container { display: none; }
+  .mpop .mslide { box-shadow: 0 6px 24px rgb(0 0 0 / .32); }
+  .mpop a.meta { color: inherit; }
   .tomap { display: none; }
   /* Kartlar filtrelerin altına girmez, satıra varınca solar */
   .drawer { margin: 0; min-height: 0; grid-column: 1; grid-row: 2; padding-top: 10px; scroll-padding-top: 20px; transform: none; border-radius: 0; box-shadow: none; background: none; transition: none; display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(transparent, #000 10px); mask-image: linear-gradient(transparent, #000 10px); }
@@ -607,6 +644,12 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
   /* pointer-events: none olan satırı iPhone parmakla kaydırmaz */
   .mbar { pointer-events: auto; overscroll-behavior-x: contain; -webkit-mask-image: var(--fade); mask-image: var(--fade); --side: to right; --fade: linear-gradient(var(--side), rgb(0 0 0 / calc(1 - var(--f0))), #000 44px calc(100% - 44px), rgb(0 0 0 / calc(1 - var(--f1)))); }
   [dir=rtl] .mbar { --side: to left; }
+  /* Aşağı kaydırınca düğmeler menünün yanındaki tek düğmede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
+  .mbar > * { transition: translate .5s var(--spring), scale .5s var(--spring), opacity .25s, filter .25s; }
+  .mbar > #fbtn { width: 44px; min-height: 36px; padding: 0; transition: translate .5s var(--spring), min-height .3s, width .3s, scale .5s var(--spring); }
+  .mbar.mini { overflow: hidden; pointer-events: none; -webkit-mask: none; mask: none; }
+  .mbar.mini > * { translate: var(--dx) var(--dy); scale: .3; opacity: 0; filter: blur(4px); pointer-events: none; }
+  .mbar.mini > #fbtn { scale: 1; opacity: 1; filter: none; width: 42px; min-height: 42px; pointer-events: auto; z-index: 1; }
   /* Maske arkadaki bulanıklığı kapatır; düğmeler bu yüzden daha dolu */
   .mbar > :is(button, .seg) { background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: none; }
   /* Kaydırılacak yer kaldıkça o kenar solar, uca gelince solma kalkar. Sığan satırda hiç çalışmaz */
@@ -626,7 +669,7 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 12px; scrol
 .mbar .drop .badge { position: absolute; top: -5px; inset-inline-end: -3px; min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; font-weight: 700; line-height: 1; }
 .mbar .clear { padding: 0 10px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .mbar .total { margin-inline: auto 8px; font-size: 14px; color: var(--text-muted); white-space: nowrap; }
-@media (min-width: 1600px) { #map { grid-template-columns: minmax(0, 13fr) minmax(0, 9fr); } #mlist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1800px) { #map { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #mlist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 900px) and (max-width: 1339px) {
   .mbar { gap: 5px; }
   .mbar button, .mbar [data-chip] { padding: 0 11px; font-size: 14px; }

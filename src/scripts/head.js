@@ -1,6 +1,6 @@
 const root = document.documentElement;
-// Liste sayfasında telefonda sayfanın başı haritadır; liste filtrelerin altına varana dek kaydırılmış sayılmaz
-const top0 = () => innerWidth < 900 ? Math.max(0, (document.querySelector('#drawer')?.offsetTop ?? 0) - 112) : 0;
+// Liste sayfasında telefonda sayfanın başı haritadır; liste yarım açıkken kaydırılmış sayılmaz, filtreler toplanınca logo da toplanır
+const top0 = () => innerWidth < 900 ? Math.max(0, (document.querySelector('#drawer')?.offsetTop ?? 0) - 112) / 2 : 0;
 
 // Sayfanın başından ayrılınca logo FDG'ye toplanır
 // Çok dar ekranda geri düğmesinin yanına tam ad sığmaz, hep kısa durur

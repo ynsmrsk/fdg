@@ -142,7 +142,7 @@ function spots(list) {
   });
 }
 async function renderMap() {
-  $('#map').style.setProperty('--top-h', $('.top').offsetHeight + 'px');
+  $('#map').style.setProperty('--top-h', $('.top').offsetHeight + (desktop() ? 0 : 8) + 'px');
   // Haritasız bir sayfadan dönülünce yeni kutuya yeniden kurulur
   if (map && map.getContainer() !== $('#mapview')) { map.remove(); map = null; }
   if (map) { map.invalidateSize(); return apply(); }
@@ -168,7 +168,7 @@ function fitView() {
   const at = spots(list).filter(Boolean);
   if (!at.length) return;
   const box = L.latLngBounds(at).pad(0.05);
-  map.fitBounds(box, { paddingTopLeft: [40, covered().over + 40], paddingBottomRight: [40, desktop() ? 40 : map.getSize().y - $('#drawer').offsetTop + stops().half + 16], maxZoom: GROUP_UNTIL, animate: false });
+  map.fitBounds(box, { paddingTopLeft: [40, covered().over + 40], paddingBottomRight: [40, desktop() ? 40 : map.getSize().y - 62 - $('#drawer').offsetTop + stops().half + 16], maxZoom: GROUP_UNTIL, animate: false });
   // Tek mahallelik bölgede fiyatlar görünsün
   if (S.bolge.length && map.getZoom() < GROUP_UNTIL && new Set(list.map(l => l.mahalle)).size === 1)
     map.setZoomAround(map.latLngToContainerPoint(box.getCenter()), GROUP_UNTIL, { animate: false });
@@ -176,9 +176,11 @@ function fitView() {
 }
 // Haritanın üstünü filtre satırı, altını açık kart ya da telefonda liste kapatır; iğneler arada görünen kısmın ortasına gelir
 function covered() {
-  const box = map.getContainer().getBoundingClientRect(), card = $('#mfloat');
+  const el = map.getContainer(), card = $('#mfloat');
+  // Telefonda harita ekranın 62px üstünden başlar; ölçmek yerine bilinir, sayfa kayarken ölçü şaşabilir
+  const box = desktop() ? el.getBoundingClientRect() : { top: -62, bottom: el.offsetHeight - 62 };
   const low = !card.hidden ? $('#mrail') : desktop() ? null : $('#drawer');
-  return { over: Math.max(0, $('.mbar').getBoundingClientRect().bottom - box.top), under: low ? Math.max(0, box.bottom - low.getBoundingClientRect().top) : 0 };
+  return { over: Math.max(0, (desktop() ? $('.mbar').getBoundingClientRect().bottom : 104) - box.top), under: low ? Math.max(0, box.bottom - low.getBoundingClientRect().top) : 0 };
 }
 function centre(at, z = map.getZoom()) {
   const { over, under } = covered();
@@ -221,6 +223,8 @@ function layout() {
     for (const id of g.ids) { grouped.add(id); near ? pins[id].addTo(map) : pins[id].remove(); }
   }
   for (const [id, m] of Object.entries(pins)) if (!grouped.has(id)) m.addTo(map);
+  // Uzaklaşınca iğnesi mahalle iğnesine karışan kart kapanır
+  if (picked && pop && !map.hasLayer(pins[picked] ?? pop)) closeCard();
   if (picked) mark(picked);
 }
 // Seçilen ilanın iğnesi, ya da toplandığı mahalle iğnesi, öne çıkar
@@ -235,14 +239,17 @@ function mark(id) {
 }
 // İğneye dokununca altta o ilanın kartı açılır; yana kaydırınca sıradaki ilana geçer
 function pick(id, fromPin) {
+  // Seçili iğneye yeniden dokunmak kartı kapatır
+  if (fromPin && id === picked) return closeCard();
   picked = id;
   const m = mark(id);
   if (!fromPin) return void (m && show(m));
+  if (desktop()) return popup(id, m);
   const rail = $('#mrail');
   if (!rail.children.length) rail.replaceChildren(...$$('#mlist .card:not([hidden])').map(c => {
     const s = Object.assign(document.createElement('div'), { className: 'mslide' });
     s.dataset.id = c.dataset.id;
-    s.innerHTML = c.innerHTML + `<button class="mclose" type="button" data-mclose aria-label="${T.closeCard}">×</button>`;
+    s.innerHTML = c.innerHTML;
     return s;
   }));
   $('#mfloat').hidden = false;
@@ -251,10 +258,25 @@ function pick(id, fromPin) {
   // Dokunulan iğne açılan kartın altında kalıyorsa yukarı alınır
   const y = m && map.latLngToContainerPoint(m.getLatLng()).y, { over, under } = covered();
   if (m && (y < over + 40 || y > map.getSize().y - under - 8)) show(m);
-  if (!desktop()) setDrawer('peek');
-  else $(`#mlist [data-id="${id}"]`)?.scrollIntoView({ block: 'nearest', behavior: smooth() });
+  setDrawer('peek');
+}
+// Masaüstünde tek kart iğnenin üstünde açılır; haritaya, iğnesine ya da Esc'ye basınca kapanır
+let pop = null;
+function popup(id, m) {
+  const c = $(`#mlist .card[data-id="${id}"]`), s = Object.assign(document.createElement('div'), { className: 'mslide' });
+  s.dataset.id = id;
+  s.innerHTML = c.innerHTML;
+  pop = null;
+  const p = L.popup({ closeButton: false, closeOnClick: false, className: 'mpop', minWidth: 290, maxWidth: 290, offset: [0, -22], autoPanPadding: [16, 16] })
+    .setLatLng(m.getLatLng()).setContent(s).openOn(map);
+  picked = id;
+  mark(id);
+  pop = p;
+  p.on('remove', () => { if (pop === p) { pop = null; picked = null; mark(null); } });
+  c.scrollIntoView({ block: 'nearest', behavior: smooth() });
 }
 function closeCard() {
+  if (pop) { pop.remove(); return true; }
   const f = $('#mfloat');
   if (!f || f.hidden) return false;
   f.hidden = true;
@@ -279,13 +301,36 @@ function drawer() {
     setDrawer(scrollY < half - 8 || scrollY > full - 8 ? 'half' : 'full');
   });
   $('#tomap').addEventListener('click', () => setDrawer('peek'));
+  turn = scrollY;
   slid();
 }
 function slid() {
   if (!$('#map') || desktop()) return;
   $('#tomap').classList.toggle('on', scrollY > stops().full + 40);
   $('#dhead').setAttribute('aria-expanded', scrollY > 8);
-  $('#map').classList.toggle('start', scrollY < 1);
+  // Dipte esneyip geri gelmek yukarı kaydırma sayılmaz
+  const y = Math.min(scrollY, root.scrollHeight - innerHeight), bar = $('.mbar'), mini = bar.classList.contains('mini');
+  if (y <= stops().half + 24) { turn = y; return mini && fold(false); }
+  turn = mini ? Math.max(turn, y) : Math.min(turn, y);
+  if (!mini && y - turn > 12) fold(true);
+  else if (mini && turn - y > 40) fold(false);
+}
+// Filtre satırı menünün yanındaki tek düğmeye toplanır
+const root = document.documentElement, rtl = () => document.dir === 'rtl' ? -1 : 1;
+let turn = 0;
+function fold(on) {
+  const bar = $('.mbar'), box = el => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
+  if (on) {
+    const [x, y] = box($('.mnu summary'));
+    for (const el of bar.children) {
+      const [a, b] = box(el);
+      el.style.setProperty('--dx', x - rtl() * 50 - a + 'px');
+      el.style.setProperty('--dy', y - b + 'px');
+    }
+  }
+  bar.classList.toggle('mini', on);
+  for (const el of bar.children) if (el.id !== 'fbtn') el.inert = on;
+  turn = scrollY;
 }
 addEventListener('scroll', slid, { passive: true });
 // Filtre değişince liste durduğu yerde kalır, uzun listede başına döner; başka sayfadan gelince yarım açılır.
@@ -341,6 +386,7 @@ onPage(() => {
   $('#mrail').addEventListener('scroll', e => {
     clearTimeout(wait);
     wait = setTimeout(() => {
+      if (!e.target.children.length) return;
       const rail = e.target, mid = rail.scrollLeft + rail.clientWidth / 2;
       const c = [...rail.children].reduce((x, y) => Math.abs(y.offsetLeft + y.offsetWidth / 2 - mid) < Math.abs(x.offsetLeft + x.offsetWidth / 2 - mid) ? y : x);
       if (c.dataset.id !== picked && !$('#mfloat').hidden) pick(c.dataset.id);
@@ -372,11 +418,13 @@ onPage(() => {
   requestAnimationFrame(renderMap);
 });
 
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#map')) closeCard(); });
 document.addEventListener('click', e => {
   const on = s => e.target.closest(s);
   if (!$('#map')) return;
   if (on('[data-mclose]')) return closeCard();
   if (on('[data-chip]')) return toggleChip(on('[data-chip]'));
+  if (on('#fbtn') && $('.mbar').classList.contains('mini')) return fold(false);
   if (on('#fbtn')) { fillForm(); return openSheet($('#filters')); }
   if (on('#sbtn')) { $$('#sform input').forEach(i => { i.checked = i.value === S.sira; }); return openSheet($('#sorts')); }
   if (on('[data-reset]')) {

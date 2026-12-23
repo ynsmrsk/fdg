@@ -4,7 +4,7 @@ import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Sell from '../components/Sell.astro';
 import { readFilters, filtered, arrange } from '../scripts/filter.js';
-import { UI, LANGS, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, fmt } from '../i18n.js';
+import { UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, fmt } from '../i18n.js';
 
 const { lang, all, page, list } = Astro.props;
 const t = UI[lang];
@@ -60,7 +60,7 @@ const chips = [
       <button type="button" class="desk drop end" popovertarget="p-sira" data-menu="sira" aria-label={t.sort}><Icon name="sort" /><span id="dsort">{t.sorts.yeni}</span></button>
     </div>
     <div class="mapview" id="mapview" transition:persist></div>
-    <div class="mfloat" id="mfloat" hidden><blossom-carousel class="mrail" id="mrail"></blossom-carousel></div>
+    <div class="mfloat" id="mfloat" hidden><button class="vh" type="button" data-mclose>{t.closeCard}</button><blossom-carousel class="mrail" id="mrail"></blossom-carousel></div>
     <div class="drawer" id="drawer">
       <button class="dhead" id="dhead" type="button" aria-expanded="false" aria-controls="mlist"><span class="bar" aria-hidden="true"></span><b id="mcount">{fmt(lang).format(list.length)} {t.n}</b></button>
       <div class="dbody">
@@ -69,7 +69,6 @@ const chips = [
         <div class="empty" id="empty" hidden><p>{t.noMatch}</p><button class="btn" type="button" data-reset>{t.resetFilters}</button></div>
         <script is:inline set:html={early} />
         <Sell {lang} />
-        <nav class="langs langs-list" aria-label={t.lang}>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'page' : undefined} data-astro-reload>{name}</a>)}</nav>
       </div>
     </div>
     <button class="tomap" id="tomap" type="button"><Icon name="map" />{t.map}</button>
