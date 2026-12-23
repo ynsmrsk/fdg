@@ -70,8 +70,13 @@ button { cursor: pointer; }
 .veil b { --a: calc(var(--o) - 24px); --z: calc(var(--o) + 124px); background: color-mix(in srgb, var(--bg) 94%, transparent); }
 /* Masaüstünde bağlantılar da düz yazıdır; fotoğrafların üstünde okunsunlar diye geçiş biraz daha dolu başlar */
 @media (min-width: 900px) { .veil b { --a: 10px; --z: 116px; } }
-/* Harita açıkken geçiş hafifler, harita saatin arkasında da seçilir */
-:root:not(.away) #map > .veil b { background: color-mix(in srgb, var(--bg) 78%, transparent); }
+/* Harita açıkken geçiş filtre satırının altına kadar iner: satırın uçları açık renkli haritaya değil, üst çubukla aynı tona solar.
+   Satır toplanınca eski boyuna yumuşakça döner (--a ve --z uzunluk olarak tanımlı olduğu için canlanır) */
+@property --a { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --z { syntax: '<length>'; inherits: false; initial-value: 0px; }
+#map > .veil { --h: calc(var(--o) + 184px); }
+#map > .veil b { transition: --a .5s ease, --z .5s ease, background .5s ease; }
+:root:not(.away) #map > .veil b { --a: calc(var(--o) + 36px); --z: calc(var(--o) + 184px); background: color-mix(in srgb, var(--bg) 84%, transparent); }
 /* Kaydırmayı izleyen görünmez şerit. Doğrudan scroll(root) kullanılmaz: Safari çubuğu küçülünce sayfanın kaydırma boyunu
    ekranla aynı anda güncellemez ve izleyen öğe yaklaşık 28px sıçrar. Sapma şeridin boyuna bölünür; 300000px'te 1px'in altındadır */
 .track { position: absolute; top: -300000px; bottom: 0; inset-inline-start: 0; width: 1px; visibility: hidden; pointer-events: none; overflow-anchor: none; view-timeline: --page block; }
