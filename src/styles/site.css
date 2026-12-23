@@ -29,6 +29,9 @@
   --glass-shadow: 0 6px 20px light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .4)), 0 1px 2px light-dark(rgb(0 0 0 / .08), rgb(0 0 0 / .3));
   --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
 
+  /* Sönümlü yay (kütle 1, sertlik 400): taşmadan oturur */
+  --sheet-spring: linear(0, .09 6.25%, .264 12.5%, .594 25%, .801 37.5%, .908 50%, .96 62.5%, .983 75%, .993 87.5%, 1);
+
   --radius: calc(20px * var(--k));
   --gutter: clamp(16px, 4vw, 80px);
   --max: 1760px;
@@ -331,14 +334,23 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .grow { flex: 1; }
 
 /* Alttan açılan paneller */
-dialog.sheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 720px; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: calc(30px * var(--k)) calc(30px * var(--k)) 0 0; background: var(--bg); color: var(--text); flex-direction: column; overflow: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
-dialog.sheet[open] { display: flex; animation: up .32s cubic-bezier(.2, .8, .2, 1); }
-dialog.sheet.closing { animation: down .22s ease-in forwards; }
-dialog::backdrop { background: rgb(0 0 0 / .35); }
-@keyframes up { from { transform: translateY(100%); } }
-@keyframes down { to { transform: translateY(100%); } }
+/* Telefonda dört yanında boşlukla yüzer. --floor panelin oturduğu alt kenar: normalde ekranın görünen altı.
+   .under (iPhone Safari 26+, ui.js) panel sayfanın içindedir ve Safari'nin çubuğunun altına, ekranın dibine iner;
+   alt köşeleri telefonun köşesiyle eş merkezlidir. Yöntem: github.com/Skywt2003/rounded-drawer (MIT) */
+dialog.sheet { --floor: 100dvh; --gap: 8px; --r: 30px; position: fixed; inset: auto var(--gap) var(--gap); margin: 0 auto; width: auto; max-width: 560px; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 30px 30px var(--r) var(--r); background: var(--bg); color: var(--text); flex-direction: column; overflow: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+dialog.sheet[open] { display: flex; animation: up .42s var(--sheet-spring); }
+dialog.sheet.closing { animation: down .24s cubic-bezier(.4, 0, .8, .4) forwards; }
+dialog::backdrop, .scrim { background: rgb(0 0 0 / .35); animation: dim .3s ease-out; }
+dialog.closing::backdrop, .closing + .scrim { opacity: 0; transition: opacity .22s; }
+@keyframes dim { from { opacity: 0; } }
+dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: calc(var(--floor) - var(--gap)) var(--gap) auto; translate: 0 -100%; z-index: 2001; max-height: calc(100svh - 24px + var(--floor) - 100dvh); }
+.scrim { position: absolute; inset: 0 0 auto; height: calc(100lvh + 80px); z-index: 2000; touch-action: none; }
+/* Safari saatin arkasını da panelin arkası gibi karartır */
+:root:has(.under[open]:not(.closing)) .tint { background-color: color-mix(in srgb, #000 35%, var(--bg)); }
+@keyframes up { from { transform: translateY(calc(100% + 24px)); } }
+@keyframes down { to { transform: translateY(calc(100% + 24px)); } }
 @media (min-width: 900px) {
-  dialog.sheet { inset: 0; margin: auto; border-radius: calc(28px * var(--k)); max-height: 88dvh; }
+  dialog.sheet { inset: 0; margin: auto; width: 100%; max-width: 720px; border-radius: calc(28px * var(--k)); max-height: 88dvh; }
   dialog.sheet[open] { animation: pop .2s ease-out; }
   dialog.sheet.closing { animation: pop .15s ease-in reverse forwards; }
   .grab { visibility: hidden; height: 12px !important; }
@@ -348,6 +360,9 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 .grab::before { content: ""; width: 40px; height: 5px; border-radius: 3px; background: var(--line); }
 .shead { display: flex; align-items: center; justify-content: space-between; padding: 0 16px 8px; }
 .shead h2 { font-size: 20px; font-weight: 600; }
+/* iPhone'da gerçek anahtar öğesine dokunmak hafif bir titreşim verir; düğmenin üstünde görünmeden durur */
+.hap { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; clip-path: inset(0 round 999px); cursor: pointer; }
+button:has(> .hap) { position: relative; }
 .close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--surface-soft); font-size: 21px; line-height: 1; }
 .scroll-y { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; }
 .actions.sticky { margin: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
@@ -355,6 +370,9 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 .sheet .actions.sticky { position: relative; margin-top: -88px; padding-top: 36px; background: linear-gradient(transparent, var(--bg) 62%); pointer-events: none; }
 .sheet .actions.sticky .btn { pointer-events: auto; box-shadow: var(--glass-shadow); }
 .sheet .scroll-y:has(+ .actions.sticky) { padding-bottom: 96px; }
+/* Düğmeler ve son satır Safari'nin çubuğunun üstünde kalır */
+.sheet.under .actions.sticky { padding-bottom: calc(var(--floor) - var(--gap) - 100dvh + 10px); }
+.sheet.under .scroll-y:last-child { padding-bottom: calc(var(--floor) - var(--gap) - 100dvh + 4px); }
 .actions.sticky .btn { flex: 1; }
 .actions.sticky .grow { flex: 2; }
 

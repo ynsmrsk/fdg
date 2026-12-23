@@ -113,14 +113,61 @@ document.addEventListener('pointerover', e => {
 });
 
 /* ---------- Alttan açılan paneller ---------- */
+let opener;
 export function openSheet(d) {
   $$('dialog[open]').forEach(o => o !== d && o.close());
   d.classList.remove('closing');
-  if (!d.open) d.showModal();
+  if (d.open) return;
+  navigator.vibrate?.(10);
+  // Liste sayfası kaymaz; iPhone Safari'de panel orada sayfanın içinde açılır ki alttaki çubuk saydam kalsın.
+  // Tarayıcının üst katmanında (showModal) açılsaydı Safari çubuğunu düz renge boyardı
+  const r = $('#map') ? underBar() : null;
+  d.classList.toggle('under', r !== null);
+  if (r === null) return d.showModal();
+  d.style.setProperty('--r', Math.max(12, r - 8) + 'px');
+  const s = document.createElement('div');
+  s.className = 'scrim';
+  s.addEventListener('click', () => closeSheet(d));
+  d.after(s);
+  behind(true);
+  // show() odağı kendi verir ve Safari bunun için kaymayan sayfayı da kaydırır; odak burada kaydırmadan verilir
+  opener = document.activeElement;
+  d.setAttribute('open', '');
+  ($('[autofocus]', d) || d).focus({ preventScroll: true });
+}
+// Klavye alanı göstermek için sayfayı yukarı iter, kapanınca Safari yerine koymaz
+const settle = () => { if ($('.under[open]') && !document.activeElement?.matches('input:not([type=checkbox], [type=radio])')) scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); };
+document.addEventListener('focusout', () => setTimeout(settle, 80));
+window.visualViewport?.addEventListener('resize', settle);
+// Panel açıkken arkadaki sayfaya dokunulmaz, klavyeyle geçilmez
+const behind = on => $$('.top, #map, #dform').forEach(x => { x.inert = on; });
+// iPhone Safari 26+ altta yüzen çubukla çalışıyorsa ekranın köşe yarıçapını, değilse null verir.
+// Chrome, Firefox ve Edge'in iPhone sürümleri çubuğun altına çizmez; onlarda panel görünen alanda kalır
+const CORNERS = { '402x874': 62, '440x956': 62, '420x912': 62, '393x852': 55, '430x932': 55, '390x844': 47, '428x926': 53, '375x812': 42, '414x896': 41, '375x667': 0 };
+function underBar() {
+  const ua = navigator.userAgent, v = Number(ua.split('Version/')[1]?.split('.')[0]);
+  if (!ua.includes('iPhone') || !ua.includes(' Safari/') || !(v >= 26) || navigator.standalone || innerWidth > innerHeight) return null;
+  if (Math.abs((visualViewport?.scale ?? 1) - 1) > .01) return null;
+  const p = document.createElement('i');
+  p.style.cssText = 'position:absolute;visibility:hidden;height:100lvh';
+  document.body.append(p);
+  const clock = screen.height - p.offsetHeight - 58; // geriye saatin yüksekliği kalmalı; adres çubuğu üstteyse kalmaz
+  p.remove();
+  return clock < 18 || clock > 72 ? null : CORNERS[screen.width + 'x' + screen.height] ?? 44;
 }
 export function closeSheet(d) {
   if (!d.open || d.classList.contains('closing')) return;
-  const done = () => { d.classList.remove('closing'); d.close(); d.style.transform = ''; };
+  const done = () => {
+    d.classList.remove('closing');
+    d.style.transform = '';
+    if (d.classList.contains('under')) {
+      behind(false);
+      if (d.nextElementSibling?.matches('.scrim')) d.nextElementSibling.remove();
+    }
+    const under = d.classList.contains('under');
+    d.close();
+    if (under) { opener?.focus?.({ preventScroll: true }); scrollTo(0, 0); }
+  };
   if (reduced()) return done();
   d.classList.add('closing');
   setTimeout(done, 200);
@@ -152,9 +199,10 @@ function dragToClose(d) {
   d.addEventListener('touchend', () => {
     if (state !== 'drag') return void (state = 'off');
     state = 'off';
-    d.style.transition = d.style.transform = '';
-    // Yeterince çekildiyse ya da hızla aşağı fırlatıldıysa kapanır
+    d.style.transition = '';
+    // Yeterince çekildiyse ya da hızla aşağı fırlatıldıysa olduğu yerden kapanır
     if (dy > 140 || (speed > 0.8 && dy > 40)) closeSheet(d);
+    else d.style.transform = '';
   });
 }
 // Fareyle tutamaktan çekmek için
@@ -234,6 +282,8 @@ document.addEventListener('click', e => {
   $$('.lang[open], .mnu[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.mnu a')) d.open = false; });
 }, { capture: true });
 document.addEventListener('keydown', e => {
+  const u = e.key === 'Escape' && $('.under[open]');
+  if (u) return closeSheet(u);
   const d = e.key === 'Escape' && $('.lang[open], .mnu[open]');
   if (d) { d.open = false; $('summary', d).focus(); }
 });
@@ -251,7 +301,15 @@ async function share() {
   try { await navigator.clipboard.writeText(url); toast(T.copied); } catch { toast(T.noShare); }
 }
 
+// iPhone'da titreşim yalnız gerçek bir anahtara dokununca olur; düğmenin üstüne görünmez bir anahtar konur
+function haptic(b) {
+  const i = Object.assign(document.createElement('input'), { type: 'checkbox', className: 'hap', tabIndex: -1 });
+  i.setAttribute('switch', '');
+  i.setAttribute('aria-hidden', 'true');
+  b.append(i);
+}
 onPage(() => {
+  if (navigator.userAgent.includes('iPhone')) $$('#fbtn, #sbtn').forEach(haptic);
   T = JSON.parse($('#t').textContent);
   syncFavs();
   $$('.shots').forEach(s => s.dispatchEvent(new Event('scroll')));
@@ -259,6 +317,7 @@ onPage(() => {
   $$('dialog').forEach(d => {
     d.addEventListener('cancel', e => { e.preventDefault(); closeSheet(d); });
     dragToClose(d);
+    if (navigator.userAgent.includes('iPhone')) $$('[data-close]', d).forEach(haptic);
     grabToClose(d);
   });
 });
