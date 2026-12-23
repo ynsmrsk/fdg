@@ -109,8 +109,7 @@ export const FIELDS = [
   ['banyo', 'Banyo', 'Bathrooms', 'الحمامات'], ['mutfak', 'Mutfak', 'Kitchen', 'المطبخ'], ['balkon', 'Balkon', 'Balcony', 'الشرفة'],
   ['asansor', 'Asansör', 'Lift', 'المصعد'], ['otopark', 'Otopark', 'Parking', 'موقف السيارات'], ['esya', 'Eşya', 'Furnishing', 'الأثاث'],
   ['kullanim', 'Kullanım durumu', 'Occupancy', 'الإشغال'], ['site', 'Site içinde', 'In a complex', 'ضمن مجمع'], ['aidat', 'Aidat', 'Service charge', 'رسوم الخدمة'],
-  ['depozito', 'Depozito', 'Deposit', 'التأمين'], ['kredi', 'Krediye uygun', 'Mortgage eligible', 'مناسب للقرض'], ['tapu', 'Tapu durumu', 'Title deed', 'سند الملكية'],
-  ['takas', 'Takas', 'Trade-in', 'مقايضة']
+  ['depozito', 'Depozito', 'Deposit', 'التأمين'], ['kredi', 'Krediye uygun', 'Mortgage eligible', 'مناسب للقرض'], ['tapu', 'Tapu durumu', 'Title deed', 'سند الملكية']
 ];
 
 // Veri Türkçe; diğer dillerde değerler buradan çevrilir
