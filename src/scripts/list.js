@@ -308,6 +308,9 @@ function slid() {
   if (!$('#map') || desktop()) return;
   $('#tomap').classList.toggle('on', scrollY > stops().full + 40);
   $('#dhead').setAttribute('aria-expanded', scrollY > 8);
+  // Kart açıkken yukarı itmek listeyi geri getirir
+  if (scrollY > last && scrollY > 24 && !$('#mfloat').hidden) closeCard();
+  last = scrollY;
   // Dipte esneyip geri gelmek yukarı kaydırma sayılmaz
   const y = Math.min(scrollY, root.scrollHeight - innerHeight), bar = $('.mbar'), mini = bar.classList.contains('mini');
   if (y <= stops().half + 24) { turn = y; return mini && fold(false); }
@@ -317,7 +320,7 @@ function slid() {
 }
 // Filtre satırı menünün yanındaki tek düğmeye toplanır
 const root = document.documentElement, rtl = () => document.dir === 'rtl' ? -1 : 1;
-let turn = 0;
+let turn = 0, last = 0;
 function fold(on) {
   const bar = $('.mbar'), box = el => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
   if (on) {
