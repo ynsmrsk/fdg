@@ -20,7 +20,7 @@ const value = k => {
 };
 const rows = FIELDS.map(f => [f[col], value(f[0])]).filter(r => r[1] != null);
 const m2 = l.durum === 'satilik' && l.brut ? Math.round(l.fiyat / l.brut) : null;
-// Benzer: aynı satılık/kiralık, önce aynı tür, sonra en yakın mahalle, sonra en yakın fiyat. Dört ilan; telefonda üçü görünür.
+// Benzer: aynı satılık/kiralık, önce aynı tür, sonra en yakın mahalle, sonra en yakın fiyat. Dört ilan; telefonda üst üste durur (deck.js).
 const near = (a, b = MAHALLE[l.mahalle]) => a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 1;
 const score = y => (y.tur === l.tur ? 0 : 10) + near(MAHALLE[y.mahalle]) * 20 + Math.abs(Math.log(y.fiyat / l.fiyat)) + (y.kapandi ? 5 : 0);
 const similar = all.filter(y => y.id !== l.id && y.durum === l.durum).sort((a, b) => score(a) - score(b)).slice(0, 4);
@@ -95,7 +95,7 @@ const jsonld = {
   </div>
   {similar.length > 0 && <section class="similar">
     <h2 class="wrap">{t.similar}</h2>
-    <blossom-carousel class="rail">{similar.map(y => <Card {lang} l={y} />)}</blossom-carousel>
+    <blossom-carousel class="rail deck">{similar.map(y => <Card {lang} l={y} />)}</blossom-carousel>
   </section>}
   <div class="actions sticky bottom-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn wa" href={wa}>WhatsApp</a></div>
 

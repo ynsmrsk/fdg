@@ -598,8 +598,24 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .similar { padding-bottom: 32px; }
 .similar h2 { font-size: 20px; font-weight: 600; margin-bottom: var(--gap-head); }
 .similar .rail > .card { flex-basis: clamp(220px, 64vw, 280px); }
+/* Telefonda kartlar üst üste durur, parmakla yana atılır (deck.js). İlk duruş burada da yazılıdır, betik gelmeden de aynı görünür */
+@media (max-width: 899px) {
+  .similar .deck { display: grid; justify-items: center; isolation: isolate; overflow: visible; overflow-x: clip; padding: 24px 0 32px; margin-block: -24px -8px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .similar .deck > .card { --i: 0; --s: 1; grid-area: 1 / 1; width: min(100% - 60px, 360px); overflow: hidden; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); z-index: calc(9 - 2 * var(--i)); transform: perspective(300px) translateZ(calc(var(--i) * -45px)) rotate(calc(var(--s) * var(--i) * 2deg)) translateX(calc(var(--s) * var(--i) * 33px)); -webkit-touch-callout: none; }
+  [dir=rtl] .similar .deck > .card { --s: -1; }
+  .similar .deck > .card:nth-child(2) { --i: 1; }
+  .similar .deck > .card:nth-child(3) { --i: 2; }
+  .similar .deck > .card:nth-child(4) { --i: 3; }
+  .similar .deck .ph { border-radius: 0; }
+  .similar .deck .meta { padding: 14px 18px 18px; -webkit-user-drag: none; }
+  .similar .deck .shots { overflow: hidden; }
+  /* Kalp yalnız üstteki kartta: arkadakilerin kenardan görünen parçası leke gibi durur */
+  .similar .deck .fav { transition: scale .5s var(--spring), opacity .2s; }
+  .similar .deck:not(.live) .card:nth-child(n+2) .fav, .similar .deck.live .card:not(.front) .fav { opacity: 0; pointer-events: none; }
+  .similar .deck .shots img:nth-of-type(n+2), .similar .deck .shots::after, .similar .deck :is(.dots, .step), .similar .deck .card::before { display: none; }
+}
 /* Telefonda tek sütun */
-@media (max-width: 899px) { .similar .card:nth-child(4) { display: none; } .kv { grid-template-columns: minmax(0, 1fr); } .kv div { gap: 16px; } }
+@media (max-width: 899px) { .kv { grid-template-columns: minmax(0, 1fr); } .kv div { gap: 16px; } }
 .actions.bottom-actions { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 4; padding-block: 0; margin-bottom: 12px; pointer-events: none; } /* kenara değmez, yoksa Safari alt çubuğunu boyar */
 .bottom-actions .btn { pointer-events: auto; box-shadow: var(--glass-shadow); transition: scale .5s var(--spring); }
 .bottom-actions .btn:not(.dark, .wa) { background: var(--glass); border-color: var(--glass-line); backdrop-filter: var(--glass-blur); }
