@@ -363,16 +363,16 @@ function slid() {
   if (!mini && y - turn > 12) fold(true);
   else if (mini && turn - y > 40) fold(false);
 }
-// Filtre satırı menünün yanındaki tek düğmeye toplanır
+// Filtre satırı başlangıç kenarında, menünün karşısında tek simgeye toplanır; simgenin çizgisi sayfanın kenarıyla hizalıdır
 const root = document.documentElement, rtl = () => document.dir === 'rtl' ? -1 : 1;
 let turn = 0, last = 0;
 function fold(on) {
   const bar = $('.mbar'), box = el => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
   if (on) {
-    const [x, y] = box($('.mnu summary'));
+    const y = box($('.mnu summary'))[1], edge = parseFloat(getComputedStyle(bar).paddingInlineStart) + 10.5, x = rtl() < 0 ? innerWidth - edge : edge;
     for (const el of bar.children) {
       const [a, b] = box(el);
-      el.style.setProperty('--dx', x - rtl() * 46 - a + 'px');
+      el.style.setProperty('--dx', x - a + 'px');
       el.style.setProperty('--dy', y - b + 'px');
     }
   }

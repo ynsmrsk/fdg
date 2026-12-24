@@ -173,23 +173,23 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; p
   .top .row { min-height: 50px; align-items: start; }
   .top nav { display: none; }
   /* Geri ve menü yalın simgedir: çizgileri sayfanın kenarıyla hizalı, basma alanları görünmeden 50px */
-  .top .row > .round { display: grid; place-items: center; width: var(--rb); height: var(--rb); margin-inline-start: -15px; }
+  .top .row > .round { display: grid; place-items: center; width: var(--rb); height: var(--rb); margin-inline-start: -14px; }
   .top .row > .round::after { content: ''; position: absolute; inset: -6px; pointer-events: auto; z-index: -1; }
   /* Ekranla büyür: iki yandaki düğmelerin arasına tam ad (13 harf boyu) her ekranda sığar */
   .top .logo { height: var(--rb); font-size: clamp(14px, (100vw - 128px) / 13, 23px); }
-  .top .round.tb svg { width: 23px; height: 23px; }
+  .top .round.tb svg { width: 28px; height: 28px; }
   /* Menü: apple.com'un telefondaki menüsü gibi bütün sayfayı kaplar, bütün satırlar aynı boydadır */
-  .mnu { display: block; margin-inline: auto -10px; }
+  .mnu { display: block; margin-inline: auto -8px; }
   /* .mnu küçültülmez: ölçeklenen öğe, içindeki tam ekran menüyü kendi boyuna sıkıştırır; yalnız düğmesi küçülür */
   .top .row > :is(.mnu, .round)::before { display: none; }
   .mnu summary { position: relative; display: grid; place-items: center; width: var(--rb); height: var(--rb); border-radius: 50%; list-style: none; cursor: pointer; }
   .mnu summary::-webkit-details-marker { display: none; }
   .mnu summary::after { content: ''; position: absolute; inset: -6px; }
   /* apple.com'daki gibi: iki çizgi önce ortada birleşir, sonra çarpıya döner; kapanırken tersi */
-  .mnu span, .mnu span::after { width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: rotate .13s cubic-bezier(.42, 0, 1, 1), translate .13s cubic-bezier(0, 0, .58, 1) .13s; }
-  .mnu span { translate: 0 -3px; }
+  .mnu span, .mnu span::after { width: 22px; height: 2.33px; border-radius: 2px; background: var(--text); transition: rotate .13s cubic-bezier(.42, 0, 1, 1), translate .13s cubic-bezier(0, 0, .58, 1) .13s; }
+  .mnu span { translate: 0 -3.5px; }
   /* Alt çizgi kısadır; çarpıya dönerken önce boyu eşitlenir */
-  .mnu span::after { content: ''; display: block; translate: 0 6px; clip-path: inset(0 0 0 35% round 2px); transition: rotate .13s cubic-bezier(.42, 0, 1, 1), translate .13s cubic-bezier(0, 0, .58, 1) .13s, clip-path .13s cubic-bezier(0, 0, .58, 1) .13s; }
+  .mnu span::after { content: ''; display: block; translate: 0 7px; clip-path: inset(0 0 0 35% round 2px); transition: rotate .13s cubic-bezier(.42, 0, 1, 1), translate .13s cubic-bezier(0, 0, .58, 1) .13s, clip-path .13s cubic-bezier(0, 0, .58, 1) .13s; }
   [dir=rtl] .mnu span::after { clip-path: inset(0 35% 0 0 round 2px); }
   .mnu.show span, .mnu.show span::after { transition: translate .13s cubic-bezier(.42, 0, 1, 1), rotate .13s cubic-bezier(0, 0, .58, 1) .13s; }
   .mnu.show span { rotate: 45deg; translate: 0 0; }
@@ -928,15 +928,18 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
   .mbar .desk { display: none; }
   /* pointer-events: none olan satırı iPhone parmakla kaydırmaz */
   .mbar { pointer-events: auto; overscroll-behavior-x: contain; }
-  /* Aşağı kaydırınca düğmeler menünün yanındaki tek düğmede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
+  /* Aşağı kaydırınca düğmeler sol üstte, geri okunun yerinde yalın bir simgede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
   .mbar > * { --move: .5s cubic-bezier(.4, 0, .1, 1); transition: translate var(--move), scale var(--move), opacity .24s; }
-  .mbar > #fbtn { width: 44px; min-height: 36px; padding: 0; transition: translate var(--move), min-height var(--move), width var(--move), scale var(--move); }
+  .mbar > #fbtn { width: 44px; min-height: 36px; padding: 0; transition: translate var(--move), min-height var(--move), scale var(--move), background-color .3s, box-shadow .3s; }
+  #fbtn .ic > .i { transition: scale .5s cubic-bezier(.4, 0, .1, 1); }
   #fbtn .hide-s { display: none; }
   .mbar.mini { overflow: hidden; pointer-events: none; }
   .mbar.mini > * { translate: var(--dx) var(--dy); scale: .5; opacity: 0; pointer-events: none; }
-  .mbar.mini > #fbtn { scale: 1; opacity: 1; width: 38px; min-height: 38px; height: 38px; pointer-events: auto; z-index: 1; }
+  .mbar.mini > #fbtn { scale: 1; opacity: 1; min-height: 44px; pointer-events: auto; z-index: 1; background: transparent; backdrop-filter: none; box-shadow: none; }
+  .mbar.mini #fbtn .ic > .i { scale: 1.4; } /* menü ve geri simgesiyle aynı boy */
+  .mbar.mini #fbtn .badge { top: 3px; inset-inline-end: -10px; min-width: 16px; height: 16px; padding: 0 4px; }
   /* Kaydırılacak yer kaldıkça satırın o ucundaki düğmeler yumuşakça solar, harita temiz kalır; uca gelince solma kalkar.
-     --e0 / --e1: baştaki ve sondaki solmanın genişliği. Toplanmış düğme (.mini) maskelenmez, camı bulanık kalır */
+     --e0 / --e1: baştaki ve sondaki solmanın genişliği. Toplanmış düğme (.mini) maskelenmez */
   @supports (scroll-timeline: --bar inline) {
     .mbar { --to: to right; --tl: --bar; scroll-timeline: --bar inline; animation: end-in 1s linear both, end-out 1s linear both; animation-timeline: var(--tl); animation-range: 0px 40px, calc(100% - 40px) 100%; }
     [dir=rtl] .mbar { --to: to left; }
