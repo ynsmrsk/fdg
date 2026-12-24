@@ -4,12 +4,12 @@ import { foto } from '../lib/foto.js';
 import Icon from './Icon.astro';
 
 // Yana kayan fotoğraflar, Airbnb'deki gibi noktalar ve masaüstünde oklar.
-// Sayfada ilk iki fotoğraf durur; ötekilerin yalnız adı yazılır, karta dokununca ui.js ekler (fill). Yoksa liste binlerce fotoğraf satırı taşır
+// Sayfada ilk fotoğraf durur; ötekilerin yalnız adı yazılır, kart yaklaşınca ui.js yerlerini açar (fill). Yoksa liste binlerce fotoğraf satırı taşır
 const { lang, l, alt, sizes, eager = false } = Astro.props;
-const t = UI[lang], n = l.foto.length, rest = l.foto.slice(2);
+const t = UI[lang], n = l.foto.length, rest = l.foto.slice(1);
 ---
 <div class="shots" data-more={rest.length ? rest.join(' ') : undefined}>
-  {l.foto.slice(0, 2).map(foto).map((f, i) => <img src={f.src(720)} srcset={f.kart} sizes={sizes} width={f.w} height={f.h} alt={`${alt} ${t.photo} ${i + 1}`} decoding="async"
+  {l.foto.slice(0, 1).map(foto).map((f, i) => <img src={f.src(720)} srcset={f.kart} sizes={sizes} width={f.w} height={f.h} alt={`${alt} ${t.photo} ${i + 1}`} decoding="async"
     loading={eager && !i ? 'eager' : 'lazy'} fetchpriority={eager && !i ? 'high' : undefined} />)}
 </div>
 {n > 1 && <div class="dots" aria-hidden="true" style={`--n: ${Math.min(n, 5)}`}><div>{l.foto.slice(0, 5).map((_, i) => <i class:list={{ on: !i, small: i === 4 && n > 5 }}></i>)}</div></div>}

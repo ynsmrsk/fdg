@@ -22,7 +22,11 @@ function add(el) {
   el.append(l);
   if (el.matches('.shots')) follow(el);
 }
-const follow = el => el.querySelector(':scope > .hap')?.style.setProperty('--x', el.scrollLeft + 'px');
+// Etiket son fotoğrafı geçmez: uçta esnerken peşinden giderse satırı uzatır, Safari de kartı boşlukta bırakır
+const follow = el => {
+  const end = [...el.querySelectorAll(':scope > img')].at(-1)?.offsetLeft || 0;
+  el.querySelector(':scope > .hap')?.style.setProperty('--x', Math.max(Math.min(0, end), Math.min(Math.max(0, end), el.scrollLeft)) + 'px');
+};
 
 if (navigator.userAgent.includes('iPhone')) {
   const scan = () => document.querySelectorAll(TAPS).forEach(add);

@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { readFilters, filtered, arrange, noun } from './filter.js';
-import { $, $$, clamp, desktop, smooth, onPage, repin, T, openSheet, closeSheet, settled } from './ui.js';
+import { $, $$, clamp, desktop, smooth, onPage, repin, ready, T, openSheet, closeSheet, settled } from './ui.js';
 
 /* ---------- Filtreler adreste durur: /kiralik/daire/?oda=2,3&max=30000&sira=artan ---------- */
 let D, S, byId;
@@ -274,6 +274,8 @@ function mark(id) {
   return m;
 }
 // İğneye dokununca altta o ilanın kartı açılır; yana kaydırınca sıradaki ilana geçer
+// Listede kaydırılmış kartın kopyası ilk fotoğraftan başlar; noktaları ve okları da oradan başlasın
+const resync = box => $$('.shots', box).forEach(s => s.dispatchEvent(new Event('scroll')));
 function pick(id, fromPin) {
   // Seçili iğneye yeniden dokunmak kartı kapatır
   if (fromPin && id === picked) return closeCard();
@@ -294,6 +296,8 @@ function pick(id, fromPin) {
     return s;
   }));
   $('#mfloat').hidden = false;
+  ready($$('.mslide', rail));
+  resync(rail);
   const c = $(`.mslide[data-id="${id}"]`, rail);
   rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: 'instant' });
   // Dokunulan iğne açılan kartın altında kalıyorsa yukarı alınır
@@ -310,6 +314,8 @@ function popup(id, m) {
   pop = null;
   const p = L.popup({ closeButton: false, closeOnClick: false, className: 'mpop', minWidth: 290, maxWidth: 290, offset: [0, -22], autoPanPadding: [16, 16] })
     .setLatLng(m.getLatLng()).setContent(s).openOn(map);
+  ready([s]);
+  resync(s);
   picked = id;
   mark(id);
   pop = p;
@@ -410,6 +416,17 @@ document.addEventListener('astro:after-swap', () => {
   scrollTo({ top: from === null ? half : Math.min(from, full), behavior: 'instant' });
   repin();
 });
+
+// Sayfa doğrudan açılınca Safari baştaki kaydırmayı bazen unutuyor, bazen de haritayı kaydırılmamış gibi eski yerinde çiziyor
+// (iğneler ekranın üstünde kalıyor). Yükleme bitince ikisi de düzeltilir; o arada dokunulduysa liste oynatılmaz
+let touched = false;
+addEventListener('touchstart', () => { touched = true; }, { once: true, passive: true });
+const opened = () => setTimeout(() => {
+  if (!$('#map') || desktop()) return;
+  if (!touched && scrollY <= REST && 'half' in $('#map').dataset) setDrawer('half', 'instant');
+  repin();
+}, 400);
+document.readyState === 'complete' ? opened() : addEventListener('load', opened, { once: true });
 
 // Menü kendi düğmesinin altında açılır, sayfa kayınca da onunla gider
 function place(p) {

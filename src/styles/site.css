@@ -361,12 +361,11 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .ph { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--surface-soft); cursor: pointer; }
 .shots { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .shots::-webkit-scrollbar { display: none; }
-/* Kartta önce yalnız ilk fotoğraf yüklenir; ikincisi kart ekranda durunca (.near), kalanı kaydırılmaya başlanınca (.on: ui.js).
-   Boş ikinci yer şeridi baştan kaydırılabilir tutar; yoksa iPhone ilk kaydırışı yok sayar */
-.ph .shots:not(.on) img:nth-of-type(n+3), .ph .shots:not(.on, .near) img:nth-of-type(n+2) { display: none; }
-.ph .shots:not(.on, .near):has(img + img)::after { content: ''; flex: 0 0 100%; } /* durak değildir: olsaydı satır fareyle tutulunca Chrome kenardaki kartları ikinci fotoğrafa atlatıyordu */
+/* Öteki fotoğrafların yerleri açılana kadar (ui.js, fill) boş ikinci yer şeridi kaydırılabilir tutar; yoksa iPhone ilk kaydırışı yok sayar.
+   Durak değildir: olsaydı satır fareyle tutulunca Chrome kenardaki kartları ikinci fotoğrafa atlatıyordu */
+.ph .shots[data-more]::after { content: ''; flex: 0 0 100%; }
 /* Basınca küçülen kart denenmişti: dokunuş sırasında değişen ölçek iPhone'da fotoğrafların parmakla kaymasını keser */
-.shots img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; display: block; }
+.shots img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; scroll-snap-stop: always; display: block; } /* hızlı kaydırış fotoğraf atlamasın */
 /* Oklar masaüstünde kartın üzerine gelince görünür */
 .step { display: none; position: absolute; top: 50%; width: 32px; height: 32px; margin-top: -16px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; place-items: center; box-shadow: 0 1px 4px rgb(0 0 0 / .15); opacity: 0; transition: opacity .15s, scale .15s; }
 .step .i { width: 16px; height: 16px; }
@@ -655,7 +654,7 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
   .gal .street { position: static; display: inline-flex; align-items: center; gap: 8px; width: auto; height: 36px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 15px; font-weight: 600; }
   .street span { display: inline; }
   blossom-carousel.shots:where(.gal *) { display: grid; gap: 8px; grid-auto-flow: column; grid-template-rows: 1fr 1fr; grid-auto-columns: calc((100% - 40px) / 6); }
-  .gal .shot { grid-row: span 1; scroll-snap-align: start; }
+  .gal .shot { grid-row: span 1; scroll-snap-align: start; scroll-snap-stop: normal; }
   @media (hover: hover) { .gal .shot:hover { filter: brightness(.92); } }
   /* Köşe fotoğrafın kendisindedir: ilk fotoğraf sayfa geçişinde galeriden ayrı büyür */
   .gal .shot:first-child img { border-start-start-radius: calc(22px * var(--k)); border-end-start-radius: calc(22px * var(--k)); corner-shape: squircle; }
@@ -685,7 +684,7 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 }
 
 /* Tam ekran fotoğraflar (Ramka) */
-.shot { flex: 0 0 100%; display: block; padding: 0; border: 0; background: none; scroll-snap-align: center; }
+.shot { flex: 0 0 100%; display: block; padding: 0; border: 0; background: none; scroll-snap-align: center; scroll-snap-stop: always; }
 .gal .shots img, .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gal astro-island { display: contents; }
 /* Uçan fotoğrafın köşesi de sayfadaki gibi squircle çizilir (Gallery.jsx: round) */

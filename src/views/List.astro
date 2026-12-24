@@ -24,7 +24,7 @@ const early = `(() => { ${[readFilters, filtered, noun, arrange].join('\n')}
   arrange(list, list.length);
 })()`;
 // Telefonda sayfa ilk çizimde liste yarıya kadar açık başlar
-const place = `if (innerWidth < 900 && !location.hash && !history.state?.scrollY) scrollTo({ top: (document.getElementById('drawer').offsetTop + 88) / 2, behavior: 'instant' })`;
+const place = `if (innerWidth < 900 && !location.hash && !history.state?.scrollY) { document.getElementById('map').dataset.half = ''; scrollTo({ top: (document.getElementById('drawer').offsetTop + 88) / 2, behavior: 'instant' }); }`;
 // Masaüstünde pencere açılmaz: her seçenek kendi düğmesinin altında küçük bir menüdedir ve dokununca uygulanır
 const rooms = ['1+1', '2+1', '3+1', t.rooms4].map((x, i) => [i + 1, x]);
 const bolgeler = BOLGELER.filter(b => all.some(b[2]));

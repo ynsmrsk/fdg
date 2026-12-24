@@ -42,7 +42,8 @@ function syncFavs() {
 
 /* ---------- Kart fotoğrafları ---------- */
 export const shotIndex = el => el ? Math.round(Math.abs(el.scrollLeft) / (el.clientWidth || 1)) : 0;
-const shotCount = el => el.children.length - $$(':scope > .hap', el).length; // titreşim etiketi fotoğraf sayılmaz
+// Titreşim etiketi fotoğraf sayılmaz; yeri daha açılmamış fotoğraflar sayılır
+const shotCount = el => el.children.length - $$(':scope > .hap', el).length + (el.dataset.more?.split(' ').length || 0);
 export const goToShot = (el, i, behavior = 'instant') => el?.scrollTo({ left: rtl() * i * el.clientWidth, behavior });
 
 // Airbnb'deki gibi en çok 5 nokta görünür; kenardakiler küçülür, sıra fotoğrafla birlikte kayar
@@ -56,32 +57,41 @@ function dots(box, i) {
     d.classList.toggle('small', (k === from && from > 0) || (k === from + 4 && from + 5 < n));
   });
 }
-// Kartta ilk iki fotoğraf hazır gelir; ötekiler karta dokununca ya da üstüne gelince eklenir (Shots.astro)
+// Kartta ilk fotoğraf hazır gelir (Shots.astro). Kart ekrana yaklaşınca ötekilerin boş yerleri açılır, dosyaları sonra iner:
+// parmak değdiği an sıraya fotoğraf eklenirse iPhone o ilk kaydırışı yok sayıyor
 function fill(shots) {
   const more = shots?.dataset.more?.split(' ');
   if (!more) return;
   delete shots.dataset.more;
-  const imgs = $$('img', shots), first = imgs[0], old = first.getAttribute('src').match(/[0-9a-f]{10}/)[0], alt = first.alt.replace(/\d+$/, '');
-  let last = imgs.at(-1), n = imgs.length;
-  for (const ad of more) {
-    const img = first.cloneNode();
-    img.loading = 'lazy';
-    img.removeAttribute('fetchpriority');
-    img.removeAttribute('style');
+  shots.append(...more.map(ad => Object.assign(document.createElement('img'), { alt: '', decoding: 'async', loading: 'lazy' })));
+  $$('img', shots).slice(1).forEach((img, k) => { img.dataset.ad = more[k]; });
+  const row = $('.dots > div', shots.parentElement);
+  while (row && row.children.length <= more.length) row.append(document.createElement('i'));
+  sync(shots);
+}
+// Boş yerlerin dosyaları istenir: kart ekranda durunca ikincisi, dokununca hepsi
+function load(shots, upTo = Infinity) {
+  if (!shots) return;
+  fill(shots);
+  const imgs = $$('img', shots), first = imgs[0], old = first?.getAttribute('src').match(/[0-9a-f]{10}/)?.[0];
+  imgs.slice(0, upTo).forEach((img, i) => {
+    const { ad } = img.dataset;
+    if (!ad) return;
+    delete img.dataset.ad;
+    for (const k of ['sizes', 'width', 'height']) img.setAttribute(k, first.getAttribute(k));
     img.srcset = first.getAttribute('srcset').replaceAll(old, ad);
     img.src = first.getAttribute('src').replace(old, ad);
-    img.alt = alt + ++n;
-    last.after(img);
-    last = img;
-  }
-  const row = $('.dots > div', shots.parentElement);
-  while (row && row.children.length < n) row.append(document.createElement('i'));
-  dots(shots.parentElement, shotIndex(shots));
+    img.alt = first.alt.replace(/\d+$/, i + 1);
+  });
 }
+const nearing = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+  if (!isIntersecting) return;
+  nearing.unobserve(target);
+  fill($('.shots', target));
+}), { rootMargin: '100%' });
+export const ready = cards => cards.forEach(c => nearing.observe(c));
 // Fotoğraf kaydıkça noktalar, sayaç ve oklar güncellenir
-document.addEventListener('scroll', e => {
-  const el = e.target;
-  if (!el.classList?.contains('shots')) return;
+function sync(el) {
   const box = el.closest('.gal, .ph') || el.parentElement, i = shotIndex(el);
   const prev = $('.step.prev', box), next = $('.step.next', box);
   if (!next) return; // tek fotoğraf
@@ -95,11 +105,12 @@ document.addEventListener('scroll', e => {
   dots(box, i);
   const count = $('.count', box);
   if (count) count.textContent = `${i + 1} / ${shotCount(el)}`;
-}, { capture: true, passive: true });
+}
+document.addEventListener('scroll', e => { if (e.target.classList?.contains('shots')) sync(e.target); }, { capture: true, passive: true });
 
 for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(type, e => {
   const shots = $('.shots', e.target.closest?.('.ph') || document.createElement('i'));
-  if (shots) { fill(shots); shots.classList.add('on'); }
+  load(shots);
 }, { passive: true });
 
 // Masaüstünde kart fotoğrafları fareyle sürüklenir
@@ -299,7 +310,7 @@ for (const type of ['touchstart', 'pointerdown', 'pointerover', 'focusin']) docu
 const slow = () => navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType);
 // Ekranda duran kartın ikinci fotoğrafı, sayfanın kendi fotoğrafları bittikten sonra hazırlanır; parmak kaydırınca boş kutu görülmez
 const second = card => {
-  const show = () => $('.shots', card)?.classList.add('near');
+  const show = () => load($('.shots', card), 2);
   if (document.readyState === 'complete') show(); else addEventListener('load', show, { once: true });
 };
 const resting = new Map(), seen = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
@@ -309,6 +320,8 @@ const resting = new Map(), seen = new IntersectionObserver(list => list.forEach(
 }), { threshold: .8 });
 onPage(() => {
   seen.disconnect();
+  nearing.disconnect();
+  ready($$('.card'));
   $$('.card').forEach(c => seen.observe(c));
   const back = $('.round.tb');
   if (back && !slow()) setTimeout(() => warm(back.href), 900);
@@ -331,10 +344,9 @@ const hero = el => {
 function cover(box) {
   if (!photo || !box) return;
   const el = $('.shots', box);
-  if (photo.i) fill(el);
+  if (photo.i) load(el);
   const i = desktop() && box.matches('.gal') ? 0 : photo.i, img = shotsIn(box)[i];
   if (!img) return;
-  el.classList.add('on');
   if (i) goToShot(el, i);
   img.loading = 'eager';
   if (!photo.src || photo.i !== i) return;
