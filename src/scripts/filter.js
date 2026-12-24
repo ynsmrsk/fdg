@@ -12,7 +12,7 @@ export function filtered(all, s) {
   const [min, max] = s.min && s.max && s.min > s.max ? [s.max, s.min] : [s.min, s.max];
   return all.filter(l => (!s.durum || l.durum === s.durum) && (!s.tur.length || s.tur.includes(l.tur)) && (!s.bolge.length || s.bolge.includes(l.bolge))
     && (!s.oda.length || s.oda.some(o => o === 4 ? l.oda >= 4 : l.oda === o)) && (!min || l.fiyat >= min) && (!max || l.fiyat <= max))
-    .sort((a, b) => s.sira === 'artan' ? a.fiyat - b.fiyat : s.sira === 'azalan' ? b.fiyat - a.fiyat : b.tarih.localeCompare(a.tarih));
+    .sort((a, b) => s.sira === 'artan' ? a.fiyat - b.fiyat : s.sira === 'azalan' ? b.fiyat - a.fiyat : b.sira - a.sira);
 }
 // Sayfadaki kartlar seçimlere göre gizlenir ve sıralanır
 // Sayıya uyan sözcük: 1 listing, 2 listings

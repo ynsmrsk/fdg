@@ -1,844 +1,5597 @@
 [
- {
-  "id": "1001",
-  "kaynak": {
-   "site": "sahibinden",
-   "no": "1337640369"
+  {
+    "id": "1001",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "1337640369"
+    },
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 6800000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "tarih": "2026-12-14",
+    "oda": "3+1",
+    "brut": 140,
+    "net": 130,
+    "kat": "2",
+    "katSayisi": 4,
+    "binaYasi": "11-15",
+    "isitma": "Kombi (doğalgaz)",
+    "banyo": 1,
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "esya": "Eşyasız",
+    "kullanim": "Mülk sahibi",
+    "site": "Hayır",
+    "aidat": 250,
+    "kredi": "Evet",
+    "tapu": "Kat mülkiyetli",
+    "takas": "Hayır",
+    "baslik": {
+      "tr": "Karamürsel 4 Temmuz’da manzaralı 3+1 satılık daire",
+      "en": "Sea-view 3+1 apartment for sale in 4 Temmuz, Karamürsel",
+      "ar": "شقة 3+1 للبيع بإطلالة في 4 تموز، كارامورسيل"
+    },
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Batı, Doğu, Güney, Kuzey",
+        "İç özellikler": "Çelik kapı, Duşakabin, Fiber internet, Isıcam, Laminat ve parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Kablo TV, Uydu",
+        "Muhit": "Belediye, Cami, Eczane, Hastane, Okullar, Market, Park, Semt pazarı, Şehir merkezi",
+        "Ulaşım": "Anayol, Cadde, E-5, Otobüs durağı",
+        "Manzara": "Deniz, Park ve yeşil alan, Şehir"
+      },
+      "en": {
+        "Facing": "West, east, south, north",
+        "Interior": "Steel door, shower cabin, fibre internet, double glazing, laminate and parquet floors",
+        "Exterior": "Heat insulation, sound insulation, cable TV, satellite",
+        "Nearby": "Municipality, mosque, pharmacy, hospital, schools, market, park, local bazaar, town centre",
+        "Transport": "Main road, avenue, E-5, bus stop",
+        "View": "Sea, park and greenery, city"
+      },
+      "ar": {
+        "الواجهة": "غرب، شرق، جنوب، شمال",
+        "الداخل": "باب فولاذي، كابينة دش، إنترنت ألياف، زجاج مزدوج، أرضيات لامينيت وباركيه",
+        "الخارج": "عزل حراري، عزل صوتي، تلفاز كابل، قمر صناعي",
+        "المحيط": "البلدية، مسجد، صيدلية، مستشفى، مدارس، سوق، حديقة، سوق شعبي، مركز المدينة",
+        "المواصلات": "طريق رئيسي، شارع، E-5، موقف حافلات",
+        "الإطلالة": "البحر، حديقة ومساحات خضراء، المدينة"
+      }
+    },
+    "foto": [
+      "1327e41ff0",
+      "f89443535f",
+      "5078ce293f",
+      "f8797776fc",
+      "0a098ae99b",
+      "cb22542f09",
+      "462d959636",
+      "17427153ac",
+      "0da4566104",
+      "9d78571b9f",
+      "03279ebd75",
+      "0e8905855c",
+      "5de82df9ee",
+      "2881136bd0",
+      "ad7e7f835c",
+      "460deecdd6",
+      "6ca5a14be2",
+      "8069dca658",
+      "9d8133c083",
+      "cad6deb80c",
+      "ebdaa49f99",
+      "686a1a6c71",
+      "9b007e505e",
+      "47903dec10",
+      "4f33cd7901",
+      "edfad842f5",
+      "fdefe9507c"
+    ],
+    "disa": "890bd1864ac7a6db1a93e9b68f3dcc23",
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkandemir-den-karamursel-4-temmuz-manzarali-3-plus1-satilik-daire-1337640369/detay",
+    "sira": 25
   },
-  "durum": "satilik",
-  "tur": "Daire",
-  "fiyat": 6800000,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "4 Temmuz",
-  "tarih": "2026-12-14",
-  "oda": "3+1",
-  "brut": 140,
-  "net": 130,
-  "kat": "2",
-  "katSayisi": 4,
-  "binaYasi": "11-15",
-  "isitma": "Kombi (doğalgaz)",
-  "banyo": 1,
-  "mutfak": "Kapalı",
-  "balkon": "Var",
-  "asansor": "Yok",
-  "otopark": "Açık otopark",
-  "esya": "Eşyasız",
-  "kullanim": "Mülk sahibi",
-  "site": "Hayır",
-  "aidat": 250,
-  "kredi": "Evet",
-  "tapu": "Kat mülkiyetli",
-  "takas": "Hayır",
-  "baslik": {
-   "tr": "Karamürsel 4 Temmuz’da manzaralı 3+1 satılık daire",
-   "en": "Sea-view 3+1 apartment for sale in 4 Temmuz, Karamürsel",
-   "ar": "شقة 3+1 للبيع بإطلالة في 4 تموز، كارامورسيل"
+  {
+    "id": "1002",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20217014"
+    },
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 4150000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "tarih": "2026-12-18",
+    "oda": "3+1",
+    "brut": 110,
+    "net": 100,
+    "kat": "2",
+    "katSayisi": 4,
+    "binaYasi": "11-15",
+    "isitma": "Kombi (doğalgaz)",
+    "banyo": 1,
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "esya": "Eşyasız",
+    "kullanim": "Kiracılı",
+    "site": "Hayır",
+    "aidat": 500,
+    "tapu": "Kat mülkiyetli",
+    "takas": "Yok",
+    "baslik": {
+      "tr": "Kalıcı Konutlar’da hastaneye yakın 3+1 satılık daire",
+      "en": "3+1 apartment for sale near the hospital in Kalıcı Konutlar",
+      "ar": "شقة 3+1 للبيع قرب المستشفى في كاليجي كونوتلار"
+    },
+    "ozellikler": {
+      "tr": {
+        "Muhit": "Devlet hastanesi ve market yürüme mesafesinde"
+      },
+      "en": {
+        "Nearby": "State hospital and market within walking distance"
+      },
+      "ar": {
+        "المحيط": "المستشفى الحكومي والسوق على مسافة مشي"
+      }
+    },
+    "foto": [
+      "8cc6404e83",
+      "668e89236c",
+      "905dbd53dd",
+      "15d37bb62b",
+      "004a57e92e",
+      "70b8525215",
+      "f52ede3b9b",
+      "e85dcc8d9b",
+      "689f8af3af",
+      "2d7834c025",
+      "cde33e2b9f",
+      "a724e74d11",
+      "a28903363c",
+      "9548368185",
+      "b3cbd1bbe2",
+      "f6af6c23ec",
+      "8561db4f59",
+      "e10b5cba85"
+    ],
+    "disa": "5171509299d3df637f57b8836c5830bf",
+    "eskiFiyat": 4250000,
+    "sira": 56,
+    "kredi": "Evet"
   },
-  "ozellikler": {
-   "tr": {
-    "Cephe": "Batı, Doğu, Güney, Kuzey",
-    "İç özellikler": "Çelik kapı, Duşakabin, Fiber internet, Isıcam, Laminat ve parke zemin",
-    "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Kablo TV, Uydu",
-    "Muhit": "Belediye, Cami, Eczane, Hastane, Okullar, Market, Park, Semt pazarı, Şehir merkezi",
-    "Ulaşım": "Anayol, Cadde, E-5, Otobüs durağı",
-    "Manzara": "Deniz, Park ve yeşil alan, Şehir"
-   },
-   "en": {
-    "Facing": "West, east, south, north",
-    "Interior": "Steel door, shower cabin, fibre internet, double glazing, laminate and parquet floors",
-    "Exterior": "Heat insulation, sound insulation, cable TV, satellite",
-    "Nearby": "Municipality, mosque, pharmacy, hospital, schools, market, park, local bazaar, town centre",
-    "Transport": "Main road, avenue, E-5, bus stop",
-    "View": "Sea, park and greenery, city"
-   },
-   "ar": {
-    "الواجهة": "غرب، شرق، جنوب، شمال",
-    "الداخل": "باب فولاذي، كابينة دش، إنترنت ألياف، زجاج مزدوج، أرضيات لامينيت وباركيه",
-    "الخارج": "عزل حراري، عزل صوتي، تلفاز كابل، قمر صناعي",
-    "المحيط": "البلدية، مسجد، صيدلية، مستشفى، مدارس، سوق، حديقة، سوق شعبي، مركز المدينة",
-    "المواصلات": "طريق رئيسي، شارع، E-5، موقف حافلات",
-    "الإطلالة": "البحر، حديقة ومساحات خضراء، المدينة"
-   }
+  {
+    "id": "1003",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20217086"
+    },
+    "durum": "kiralik",
+    "tur": "İşyeri",
+    "fiyat": 30000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "tarih": "2026-12-18",
+    "brut": 70,
+    "net": 60,
+    "kat": "Zemin",
+    "katSayisi": 1,
+    "binaYasi": "26-30",
+    "isitma": "Yok",
+    "esya": "Eşyasız",
+    "kullanim": "Boş",
+    "aidat": 250,
+    "depozito": 30000,
+    "tapu": "Kat mülkiyetli",
+    "baslik": {
+      "tr": "Kayacık’ta D-100 üzerinde, işlek konumda kiralık dükkân",
+      "en": "Shop for rent on the D-100 in Kayacık, busy location",
+      "ar": "محل للإيجار على طريق D-100 في كاياجيك، موقع حيوي"
+    },
+    "ozellikler": {
+      "tr": {
+        "İç özellikler": "Mutfak, Lavabo, Kablo TV, Uydu",
+        "Cephe": "Doğu, Güney",
+        "Konum": "Sahile yürüme mesafesi, Hastaneye yakın",
+        "Uygun": "İş yeri, showroom, büfe, fast food"
+      },
+      "en": {
+        "Interior": "Kitchen, sink, cable TV, satellite",
+        "Facing": "East, south",
+        "Location": "Walking distance to the shore, close to the hospital",
+        "Suitable for": "Business, showroom, kiosk, fast food"
+      },
+      "ar": {
+        "الداخل": "مطبخ، مغسلة، تلفاز كابل، قمر صناعي",
+        "الواجهة": "شرق، جنوب",
+        "الموقع": "على مسافة مشي من الشاطئ، قريب من المستشفى",
+        "مناسب لـ": "محل تجاري، صالة عرض، كشك، وجبات سريعة"
+      }
+    },
+    "foto": [
+      "eec06288ef",
+      "ce072a5eee",
+      "bdb1f4c9fe",
+      "1901d23709",
+      "6271d142ea",
+      "d47165d8aa",
+      "be82a8324b",
+      "164036bb08"
+    ],
+    "disa": "a9cbc8816ec89271a0f8a0585aec6845",
+    "sira": 64
   },
-  "foto": [
-   "./img/1337640369-1.jpg",
-   "./img/ornek-salon-1.jpg",
-   "./img/ornek-mutfak-1.jpg",
-   "./img/ornek-yatak-1.jpg",
-   "./img/ornek-banyo-1.jpg",
-   "./img/ornek-yatak-2.jpg",
-   "./img/ornek-manzara-1.jpg",
-   "./img/ornek-salon-2.jpg",
-   "./img/ornek-mutfak-2.jpg",
-   "./img/ornek-yatak-3.jpg"
-  ]
- },
- {
-  "id": "1002",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20217014"
+  {
+    "id": "1004",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20214052"
+    },
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 27500,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "tarih": "2026-12-17",
+    "oda": "3+1",
+    "brut": 125,
+    "net": 120,
+    "kat": "2",
+    "katSayisi": 4,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "banyo": 1,
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "esya": "Eşyasız",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "aidat": 250,
+    "depozito": 27500,
+    "tapu": "Kat mülkiyetli",
+    "baslik": {
+      "tr": "Kayacık’ta deniz ve köprü manzaralı kiralık 3+1",
+      "en": "3+1 for rent in Kayacık with sea and bridge views",
+      "ar": "شقة 3+1 للإيجار في كاياجيك بإطلالة على البحر والجسر"
+    },
+    "ozellikler": {
+      "tr": {
+        "İç özellikler": "Fiber internet, Duşakabin, Çelik kapı, Kartonpiyer, Ocak doğalgazı",
+        "Dış özellikler": "Şömine",
+        "Cephe": "Kuzey, Doğu, Batı, Güney",
+        "Manzara": "Deniz, Boğaz, Yeşil alan",
+        "Muhit": "Semt pazarı, Okul, Cami",
+        "Ulaşım": "Anayol, Dolmuş, Minibüs"
+      },
+      "en": {
+        "Interior": "Fibre internet, shower cabin, steel door, cornices, gas hob",
+        "Exterior": "Fireplace",
+        "Facing": "North, east, west, south",
+        "View": "Sea, Bosphorus, greenery",
+        "Nearby": "Local bazaar, school, mosque",
+        "Transport": "Main road, shared taxi, minibus"
+      },
+      "ar": {
+        "الداخل": "إنترنت ألياف، كابينة دش، باب فولاذي، كرانيش، موقد غاز",
+        "الخارج": "مدفأة",
+        "الواجهة": "شمال، شرق، غرب، جنوب",
+        "الإطلالة": "البحر، المضيق، مساحات خضراء",
+        "المحيط": "سوق شعبي، مدرسة، مسجد",
+        "المواصلات": "طريق رئيسي، دولموش، ميني باص"
+      }
+    },
+    "foto": [
+      "f2fa47c2c7",
+      "ac2eb12ed1",
+      "836ae1a0bb",
+      "701274fbe6",
+      "5134d13aaf",
+      "2a553b00f4",
+      "940290891d",
+      "b1c3163776",
+      "880db72d52",
+      "817469155e",
+      "d37fc339b6",
+      "da7bdfc5a5",
+      "931cd9aefa",
+      "3136a1bd27",
+      "50e5fd1fe5",
+      "566461f9bc",
+      "6d70017c03",
+      "9e8ab58c42",
+      "18d13b6cc4",
+      "4f3937217e",
+      "445eba5e88",
+      "e807db0c5b",
+      "a4baf6c647",
+      "a57ee26721",
+      "16245d35c2"
+    ],
+    "disa": "cdde0dae32a3748471f49dfa85d772aa",
+    "sira": 55
   },
-  "durum": "satilik",
-  "tur": "Daire",
-  "fiyat": 4250000,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "Kayacık",
-  "tarih": "2026-12-18",
-  "oda": "3+1",
-  "brut": 110,
-  "net": 100,
-  "kat": "2",
-  "katSayisi": 4,
-  "binaYasi": "11-15",
-  "isitma": "Kombi (doğalgaz)",
-  "banyo": 1,
-  "mutfak": "Kapalı",
-  "balkon": "Var",
-  "asansor": "Yok",
-  "otopark": "Açık otopark",
-  "esya": "Eşyasız",
-  "kullanim": "Kiracılı",
-  "site": "Hayır",
-  "aidat": 500,
-  "tapu": "Kat mülkiyetli",
-  "takas": "Yok",
-  "baslik": {
-   "tr": "Kalıcı Konutlar’da hastaneye yakın 3+1 satılık daire",
-   "en": "3+1 apartment for sale near the hospital in Kalıcı Konutlar",
-   "ar": "شقة 3+1 للبيع قرب المستشفى في كاليجي كونوتلار"
+  {
+    "id": "1005",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20203112"
+    },
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 17500000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Avcıköy",
+    "tarih": "2026-12-14",
+    "brut": 24426,
+    "imar": "Tarla",
+    "tapu": "Müstakil tapulu",
+    "kredi": "Hayır",
+    "takas": "Yok",
+    "baslik": {
+      "tr": "Avcıköy’de iki tapudan 24.426 m² satılık tarla",
+      "en": "24,426 m² farmland for sale in Avcıköy, two title deeds",
+      "ar": "أرض زراعية 24,426 م² للبيع في أفجي كوي بسندين"
+    },
+    "ozellikler": {
+      "tr": {
+        "Uygun": "Tarım ve hayvancılık",
+        "Not": "Projeli faaliyette %5 konut imarı izni"
+      },
+      "en": {
+        "Suitable for": "Farming and livestock",
+        "Note": "5% residential zoning allowed for a project-based activity"
+      },
+      "ar": {
+        "مناسب لـ": "الزراعة وتربية المواشي",
+        "ملاحظة": "يسمح ببناء سكني بنسبة 5% لنشاط بمشروع"
+      }
+    },
+    "foto": [
+      "9a6430e46a",
+      "6dcc378883",
+      "be3afdc7a8",
+      "c491949257",
+      "412d88669d",
+      "0b000beb01",
+      "0df071ebbf",
+      "93fe87c1f0",
+      "b3c329a60b",
+      "39529d9b84"
+    ],
+    "disa": "623f6b61234759e27bb0df7fc8f32f9f",
+    "sira": 43
   },
-  "ozellikler": {
-   "tr": {
-    "Muhit": "Devlet hastanesi ve market yürüme mesafesinde"
-   },
-   "en": {
-    "Nearby": "State hospital and market within walking distance"
-   },
-   "ar": {
-    "المحيط": "المستشفى الحكومي والسوق على مسافة مشي"
-   }
+  {
+    "id": "1006",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20201567"
+    },
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 2600000,
+    "il": "Yalova",
+    "ilce": "Çiftlikköy",
+    "mahalle": "Sahil",
+    "tarih": "2026-12-14",
+    "oda": "2+1",
+    "brut": 95,
+    "net": 85,
+    "kat": "4",
+    "katSayisi": 4,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "banyo": 1,
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "esya": "Eşyasız",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "aidat": 200,
+    "tapu": "Kat mülkiyetli",
+    "takas": "Yok",
+    "baslik": {
+      "tr": "Çiftlikköy Sahil’de çarşıya yürüme mesafesinde 2+1",
+      "en": "2+1 in Çiftlikköy Sahil, walking distance to the town centre",
+      "ar": "شقة 2+1 في جيفتليك كوي ساحل، على مسافة مشي من السوق"
+    },
+    "ozellikler": {
+      "tr": {
+        "Muhit": "Çarşı merkezi ve ana yol yürüme mesafesinde",
+        "Not": "İki balkonlu"
+      },
+      "en": {
+        "Nearby": "Town centre and main road within walking distance",
+        "Note": "Two balconies"
+      },
+      "ar": {
+        "المحيط": "مركز السوق والطريق الرئيسي على مسافة مشي",
+        "ملاحظة": "شرفتان"
+      }
+    },
+    "foto": [
+      "b8b6bf1b10",
+      "59d9c63b29",
+      "c237ce7f42",
+      "d2089b45aa",
+      "6accfd2e0a",
+      "059a4358b2",
+      "d0c672792a",
+      "68aff26d8e",
+      "fa516f7483",
+      "dcb4bdedb3",
+      "abfccb225f",
+      "cf6ed032e1",
+      "b7b06c0796",
+      "dab3597dfb",
+      "009be930dd",
+      "c8253f2ad9",
+      "e1f3fdb3ca",
+      "df701bc287"
+    ],
+    "disa": "ba735085c741290f43606abbbc2d0808",
+    "sira": 49,
+    "kredi": "Evet"
   },
-  "foto": [
-   "./img/20217014-1.jpg",
-   "./img/20217014-2.jpg",
-   "./img/ornek-mutfak-1.jpg",
-   "./img/ornek-yatak-1.jpg",
-   "./img/ornek-banyo-1.jpg",
-   "./img/ornek-yatak-2.jpg",
-   "./img/ornek-manzara-1.jpg"
-  ]
- },
- {
-  "id": "1003",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20217086"
+  {
+    "id": "1007",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20201429"
+    },
+    "durum": "kiralik",
+    "tur": "Villa",
+    "fiyat": 90000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "tarih": "2026-12-14",
+    "oda": "5+1",
+    "brut": 353,
+    "net": 300,
+    "kat": "Müstakil",
+    "katSayisi": 3,
+    "binaYasi": "6-10",
+    "isitma": "Yerden ısıtma",
+    "banyo": 4,
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Yok",
+    "esya": "Eşyalı",
+    "kullanim": "Mülk sahibi",
+    "site": "Hayır",
+    "aidat": 100,
+    "depozito": 90000,
+    "tapu": "Kat mülkiyetli",
+    "baslik": {
+      "tr": "Kayacık’ta özel tasarım, eşyalı kiralık 5+1 villa",
+      "en": "Custom-designed furnished 5+1 villa for rent in Kayacık",
+      "ar": "فيلا 5+1 مفروشة بتصميم خاص للإيجار في كاياجيك"
+    },
+    "ozellikler": {
+      "tr": {
+        "İç özellikler": "Her katta banyo ve WC, Ebeveyn banyosu",
+        "Dış özellikler": "Bahçe, Otomatik sulama, Uzaktan kumandalı garaj kapısı",
+        "Not": "282 m² arsa üzerinde 3 katlı"
+      },
+      "en": {
+        "Interior": "Bathroom and WC on every floor, en-suite bathroom",
+        "Exterior": "Garden, automatic irrigation, remote-controlled garage door",
+        "Note": "3 floors on a 282 m² plot"
+      },
+      "ar": {
+        "الداخل": "حمام ودورة مياه في كل طابق، حمام ماستر",
+        "الخارج": "حديقة، ري تلقائي، باب كراج بجهاز تحكم",
+        "ملاحظة": "3 طوابق على أرض 282 م²"
+      }
+    },
+    "foto": [
+      "991e1c97b3",
+      "ff0577bbfd",
+      "40cfa54413",
+      "9e866a65b5",
+      "bf6cdf5247",
+      "9d33274ed2",
+      "a0cc8cd73c",
+      "9adb50ac42",
+      "7b82b8213f",
+      "64ecf1dab9",
+      "b5703afaaf",
+      "fcc905d2b8",
+      "4d32c64b37",
+      "82083c3f88",
+      "bc6c8d94f8",
+      "bd8725b2d7",
+      "75eae7a1f6",
+      "6e1d8272f6",
+      "f81682a5a0",
+      "c2fcefff6c",
+      "5a4c854c87",
+      "a1d7921368",
+      "46e874207d",
+      "32e3e7f659",
+      "3f5d41303e",
+      "537243fa8a",
+      "2412aa01e6",
+      "11d990fee7",
+      "a0684aa092",
+      "fdf351e4a0",
+      "e95cd93f6b",
+      "21f504e624",
+      "b4be6dd4b2"
+    ],
+    "disa": "ebe595071727bee188aeb32664f69127",
+    "sira": 48,
+    "otopark": "Açık otopark"
   },
-  "durum": "kiralik",
-  "tur": "İşyeri",
-  "fiyat": 30000,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "Kayacık",
-  "tarih": "2026-12-18",
-  "brut": 70,
-  "net": 60,
-  "kat": "Zemin",
-  "katSayisi": 1,
-  "binaYasi": "26-30",
-  "isitma": "Yok",
-  "esya": "Eşyasız",
-  "kullanim": "Boş",
-  "aidat": 250,
-  "depozito": 30000,
-  "tapu": "Kat mülkiyetli",
-  "baslik": {
-   "tr": "Kayacık’ta D-100 üzerinde, işlek konumda kiralık dükkân",
-   "en": "Shop for rent on the D-100 in Kayacık, busy location",
-   "ar": "محل للإيجار على طريق D-100 في كاياجيك، موقع حيوي"
+  {
+    "id": "1008",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20197001"
+    },
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 4850000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "tarih": "2026-12-12",
+    "oda": "2+1",
+    "brut": 95,
+    "net": 90,
+    "kat": "2",
+    "katSayisi": 3,
+    "binaYasi": "0 (oturuma hazır)",
+    "isitma": "Yerden ısıtma",
+    "banyo": 1,
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "esya": "Eşyasız",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "aidat": 250,
+    "tapu": "Kat mülkiyetli",
+    "takas": "Yok",
+    "baslik": {
+      "tr": "Kayacık’ta sıfır binada, yerden ısıtmalı 2+1",
+      "en": "2+1 with underfloor heating in a new building in Kayacık",
+      "ar": "شقة 2+1 بتدفئة أرضية في مبنى جديد في كاياجيك"
+    },
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Deniz, Köprü",
+        "Muhit": "Yüzme havuzu, Devlet hastanesi, Market"
+      },
+      "en": {
+        "View": "Sea, bridge",
+        "Nearby": "Swimming pool, state hospital, market"
+      },
+      "ar": {
+        "الإطلالة": "البحر، الجسر",
+        "المحيط": "مسبح، المستشفى الحكومي، سوق"
+      }
+    },
+    "foto": [
+      "60d62e50a2",
+      "cc4e8d01eb",
+      "633a9c9c1c",
+      "00b498431a",
+      "2af4cd8c26",
+      "3e4fa2b136",
+      "90722665d5",
+      "73f72ad081",
+      "7b06ee51a7",
+      "29f53d3789",
+      "aa0893d0b7",
+      "788b7e0548",
+      "9942e83f25",
+      "c5a0e179c0",
+      "90bcd4218a",
+      "8b812970db",
+      "ba6ab41834",
+      "ad9e082a69"
+    ],
+    "disa": "e9bc5ca6bf7d9fea702aaa4db592af16",
+    "sira": 23,
+    "kredi": "Evet"
   },
-  "ozellikler": {
-   "tr": {
-    "İç özellikler": "Mutfak, Lavabo, Kablo TV, Uydu",
-    "Cephe": "Doğu, Güney",
-    "Konum": "Sahile yürüme mesafesi, Hastaneye yakın",
-    "Uygun": "İş yeri, showroom, büfe, fast food"
-   },
-   "en": {
-    "Interior": "Kitchen, sink, cable TV, satellite",
-    "Facing": "East, south",
-    "Location": "Walking distance to the shore, close to the hospital",
-    "Suitable for": "Business, showroom, kiosk, fast food"
-   },
-   "ar": {
-    "الداخل": "مطبخ، مغسلة، تلفاز كابل، قمر صناعي",
-    "الواجهة": "شرق، جنوب",
-    "الموقع": "على مسافة مشي من الشاطئ، قريب من المستشفى",
-    "مناسب لـ": "محل تجاري، صالة عرض، كشك، وجبات سريعة"
-   }
+  {
+    "id": "1009",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20193832"
+    },
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 22000000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "tarih": "2026-12-11",
+    "brut": 1912,
+    "imar": "Konut",
+    "tapu": "Müstakil tapulu",
+    "kredi": "Hayır",
+    "takas": "Yok",
+    "baslik": {
+      "tr": "4 Temmuz’da deniz manzaralı, konut imarlı 1.912 m² arsa",
+      "en": "1,912 m² sea-view residential plot in 4 Temmuz",
+      "ar": "أرض سكنية 1,912 م² بإطلالة بحرية في 4 تموز"
+    },
+    "ozellikler": {
+      "tr": {
+        "Altyapı": "Elektrik, Su, Doğalgaz, Dört tarafı yol",
+        "Manzara": "Deniz, Şehir",
+        "Muhit": "Sağlık ocağı, İtfaiye, Okullar, D-100’e yakın"
+      },
+      "en": {
+        "Utilities": "Electricity, water, natural gas, road on all four sides",
+        "View": "Sea, city",
+        "Nearby": "Health centre, fire station, schools, close to the D-100"
+      },
+      "ar": {
+        "البنية التحتية": "كهرباء، ماء، غاز طبيعي، طرق من الجهات الأربع",
+        "الإطلالة": "البحر، المدينة",
+        "المحيط": "مركز صحي، إطفائية، مدارس، قريب من D-100"
+      }
+    },
+    "foto": [
+      "62bc541403",
+      "565c5ba24d",
+      "eae137cfc7",
+      "c9e1488508",
+      "f5b46cb389",
+      "a774543e11",
+      "acde8f70a3",
+      "1056a15f87",
+      "46f718609c",
+      "8efd56b7a7"
+    ],
+    "disa": "b9c845ed7086bd0f900e1f04d5499724",
+    "sira": 41
   },
-  "foto": [
-   "./img/20217086-1.jpg",
-   "./img/20217086-2.jpg",
-   "./img/ornek-bina-1.jpg",
-   "./img/ornek-banyo-1.jpg",
-   "./img/ornek-isyeri-1.jpg",
-   "./img/ornek-bina-2.jpg"
-  ]
- },
- {
-  "id": "1004",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20214052"
+  {
+    "id": "1010",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20190498"
+    },
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 22000,
+    "il": "Kocaeli",
+    "ilce": "Gölcük",
+    "mahalle": "Donanma",
+    "tarih": "2026-12-10",
+    "oda": "2+1",
+    "brut": 95,
+    "net": 85,
+    "kat": "2",
+    "katSayisi": 5,
+    "binaYasi": "26-30",
+    "isitma": "Doğalgaz sobası",
+    "banyo": 1,
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "esya": "Eşyalı",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "depozito": 22000,
+    "tapu": "Kat irtifaklı",
+    "baslik": {
+      "tr": "Gölcük Donanma’da çarşıya yakın, eşyalı kiralık 2+1",
+      "en": "Furnished 2+1 for rent near the town centre in Donanma, Gölcük",
+      "ar": "شقة 2+1 مفروشة للإيجار قرب السوق في دونانما، غولجوك"
+    },
+    "ozellikler": {
+      "tr": {
+        "Muhit": "Çarşı ve market yürüme mesafesinde",
+        "Ulaşım": "Ana yol, Servis güzergâhı"
+      },
+      "en": {
+        "Nearby": "Town centre and market within walking distance",
+        "Transport": "Main road, shuttle route"
+      },
+      "ar": {
+        "المحيط": "السوق والمتجر على مسافة مشي",
+        "المواصلات": "طريق رئيسي، خط نقل"
+      }
+    },
+    "foto": [
+      "4f5010af5d",
+      "cd80c50025",
+      "c9f7e6ffaf",
+      "ffcd05ce40",
+      "829ddbd767",
+      "6de4e328b8",
+      "4fea4b91cb",
+      "6ae9435953",
+      "5e34f53008",
+      "a1bbe7c0b8",
+      "3471153c74",
+      "ff6fbb7c8d",
+      "bf2684d89f"
+    ],
+    "disa": "54b8ecabdd72691c476233f137d20d65",
+    "sira": 37
   },
-  "durum": "kiralik",
-  "tur": "Daire",
-  "fiyat": 27500,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "Kayacık",
-  "tarih": "2026-12-17",
-  "oda": "3+1",
-  "brut": 125,
-  "net": 120,
-  "kat": "2",
-  "katSayisi": 4,
-  "binaYasi": "26-30",
-  "isitma": "Kombi (doğalgaz)",
-  "banyo": 1,
-  "mutfak": "Kapalı",
-  "balkon": "Var",
-  "asansor": "Var",
-  "otopark": "Açık otopark",
-  "esya": "Eşyasız",
-  "kullanim": "Boş",
-  "site": "Hayır",
-  "aidat": 250,
-  "depozito": 27500,
-  "tapu": "Kat mülkiyetli",
-  "baslik": {
-   "tr": "Kayacık’ta deniz ve köprü manzaralı kiralık 3+1",
-   "en": "3+1 for rent in Kayacık with sea and bridge views",
-   "ar": "شقة 3+1 للإيجار في كاياجيك بإطلالة على البحر والجسر"
+  {
+    "id": "1011",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20169374"
+    },
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 5300000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "tarih": "2026-12-04",
+    "oda": "2+1",
+    "brut": 87,
+    "kat": "4",
+    "katSayisi": 5,
+    "binaYasi": "0 (oturuma hazır)",
+    "isitma": "Kombi (doğalgaz)",
+    "banyo": 1,
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "esya": "Eşyasız",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "aidat": 400,
+    "tapu": "Kat mülkiyetli",
+    "takas": "Var",
+    "baslik": {
+      "tr": "Kayacık’ta sıfır binada 2+1 çatı dubleks",
+      "en": "2+1 penthouse duplex in a new building in Kayacık",
+      "ar": "دوبلكس 2+1 على السطح في مبنى جديد في كاياجيك"
+    },
+    "ozellikler": {
+      "tr": {
+        "İç özellikler": "Fiber internet, Yüz tanıma ve parmak izi, Ankastre mutfak, Duşakabin, Parke",
+        "Dış özellikler": "PVC doğrama, Isı ve ses yalıtımı",
+        "Cephe": "Doğu, Batı, Güney",
+        "Muhit": "Semt pazarı, Hastane, Okul, Cami",
+        "Ulaşım": "Deniz otobüsü, Dolmuş, Minibüs"
+      },
+      "en": {
+        "Interior": "Fibre internet, face and fingerprint entry, built-in kitchen, shower cabin, parquet",
+        "Exterior": "PVC windows, heat and sound insulation",
+        "Facing": "East, west, south",
+        "Nearby": "Local bazaar, hospital, school, mosque",
+        "Transport": "Sea bus, shared taxi, minibus"
+      },
+      "ar": {
+        "الداخل": "إنترنت ألياف، دخول ببصمة الوجه والإصبع، مطبخ مدمج، كابينة دش، باركيه",
+        "الخارج": "نوافذ PVC، عزل حراري وصوتي",
+        "الواجهة": "شرق، غرب، جنوب",
+        "المحيط": "سوق شعبي، مستشفى، مدرسة، مسجد",
+        "المواصلات": "عبّارة بحرية، دولموش، ميني باص"
+      }
+    },
+    "foto": [
+      "bfd831b46a",
+      "d61da75f40",
+      "c315a187e0",
+      "9dc259d648",
+      "e300b32d85",
+      "ed0f854694",
+      "92a90ba9c8",
+      "0dd93fc309",
+      "880007220c",
+      "a52c41133f",
+      "7e50b1601f",
+      "2a11e8dd43",
+      "80eea62207",
+      "f34166bd2a",
+      "3d28433462",
+      "2d81ff2f7c",
+      "4523c0c308",
+      "332c90df46",
+      "362cebf48a",
+      "c3d7461398",
+      "e0af4746b3",
+      "e3c7d95fff"
+    ],
+    "disa": "9d539c5c2d3acb18e1c9ddb483a0f976",
+    "eskiFiyat": 5350000,
+    "sira": 11,
+    "net": 77,
+    "kredi": "Evet"
   },
-  "ozellikler": {
-   "tr": {
-    "İç özellikler": "Fiber internet, Duşakabin, Çelik kapı, Kartonpiyer, Ocak doğalgazı",
-    "Dış özellikler": "Şömine",
-    "Cephe": "Kuzey, Doğu, Batı, Güney",
-    "Manzara": "Deniz, Boğaz, Yeşil alan",
-    "Muhit": "Semt pazarı, Okul, Cami",
-    "Ulaşım": "Anayol, Dolmuş, Minibüs"
-   },
-   "en": {
-    "Interior": "Fibre internet, shower cabin, steel door, cornices, gas hob",
-    "Exterior": "Fireplace",
-    "Facing": "North, east, west, south",
-    "View": "Sea, Bosphorus, greenery",
-    "Nearby": "Local bazaar, school, mosque",
-    "Transport": "Main road, shared taxi, minibus"
-   },
-   "ar": {
-    "الداخل": "إنترنت ألياف، كابينة دش، باب فولاذي، كرانيش، موقد غاز",
-    "الخارج": "مدفأة",
-    "الواجهة": "شمال، شرق، غرب، جنوب",
-    "الإطلالة": "البحر، المضيق، مساحات خضراء",
-    "المحيط": "سوق شعبي، مدرسة، مسجد",
-    "المواصلات": "طريق رئيسي، دولموش، ميني باص"
-   }
+  {
+    "id": "1012",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20129171"
+    },
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 2350000,
+    "eskiFiyat": 2450000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Tepeköy",
+    "tarih": "2026-12-04",
+    "oda": "3+1",
+    "brut": 105,
+    "net": 95,
+    "kat": "5",
+    "katSayisi": 5,
+    "binaYasi": "31 ve üzeri",
+    "isitma": "Soba",
+    "banyo": 1,
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "esya": "Eşyasız",
+    "kullanim": "Mülk sahibi",
+    "site": "Hayır",
+    "tapu": "Kat irtifaklı",
+    "takas": "Yok",
+    "baslik": {
+      "tr": "Ereğli’de denize 100 metre, manzaralı 3+1",
+      "en": "3+1 with views, 100 metres from the sea in Ereğli",
+      "ar": "شقة 3+1 بإطلالة، على بعد 100 متر من البحر في أرغلي"
+    },
+    "ozellikler": {
+      "tr": {
+        "İç özellikler": "Fiber internet, Duşakabin, Parke",
+        "Cephe": "Kuzey, Doğu, Batı, Güney",
+        "Manzara": "Deniz, Boğaz, Yeşil alan",
+        "Muhit": "Ereğli Kumyalı plajına 100 m, Semt pazarı, Okul, Cami"
+      },
+      "en": {
+        "Interior": "Fibre internet, shower cabin, parquet",
+        "Facing": "North, east, west, south",
+        "View": "Sea, Bosphorus, greenery",
+        "Nearby": "100 m to Ereğli Kumyalı beach, local bazaar, school, mosque"
+      },
+      "ar": {
+        "الداخل": "إنترنت ألياف، كابينة دش، باركيه",
+        "الواجهة": "شمال، شرق، غرب، جنوب",
+        "الإطلالة": "البحر، المضيق، مساحات خضراء",
+        "المحيط": "100 م إلى شاطئ أرغلي كوميالي، سوق شعبي، مدرسة، مسجد"
+      }
+    },
+    "foto": [
+      "e62d0e8c88",
+      "ded9bcc281"
+    ],
+    "sira": 2
   },
-  "foto": [
-   "./img/20214052-1.jpg",
-   "./img/20214052-2.jpg",
-   "./img/ornek-salon-1.jpg",
-   "./img/ornek-mutfak-1.jpg",
-   "./img/ornek-yatak-1.jpg",
-   "./img/ornek-banyo-1.jpg",
-   "./img/ornek-yatak-2.jpg",
-   "./img/ornek-manzara-1.jpg",
-   "./img/ornek-salon-2.jpg"
-  ]
- },
- {
-  "id": "1005",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20203112"
+  {
+    "id": "1013",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "20156282"
+    },
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 32500,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Dereköy",
+    "tarih": "2026-12-01",
+    "oda": "4.5+1",
+    "brut": 206,
+    "net": 170,
+    "kat": "4",
+    "katSayisi": 5,
+    "binaYasi": "11-15",
+    "isitma": "Kombi (doğalgaz)",
+    "banyo": 3,
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "esya": "Eşyasız",
+    "kullanim": "Boş",
+    "site": "Evet",
+    "aidat": 3450,
+    "depozito": 32500,
+    "tapu": "Kat mülkiyetli",
+    "baslik": {
+      "tr": "Gazanferkent’te havuzlu sitede kiralık 4.5+1 çatı dubleks",
+      "en": "4.5+1 penthouse duplex for rent in a gated complex with pool, Gazanferkent",
+      "ar": "دوبلكس 4.5+1 على السطح للإيجار في مجمع بمسبح، غازانفركنت"
+    },
+    "ozellikler": {
+      "tr": {
+        "İç özellikler": "Ebeveyn banyosu, Küvet, Duşakabin, Parke, Kiler, Fiber internet",
+        "Site": "7/24 güvenlik, Kamera, Açık havuz, Çocuk parkı, Spor sahaları",
+        "Manzara": "Deniz, Boğaz, Şehir, Yeşil alan",
+        "Ulaşım": "Osmangazi Köprüsü’ne yaklaşık 10 dakika"
+      },
+      "en": {
+        "Interior": "En-suite bathroom, bathtub, shower cabin, parquet, pantry, fibre internet",
+        "Complex": "24/7 security, cameras, outdoor pool, playground, sports courts",
+        "View": "Sea, Bosphorus, city, greenery",
+        "Transport": "About 10 minutes to the Osmangazi Bridge"
+      },
+      "ar": {
+        "الداخل": "حمام ماستر، حوض استحمام، كابينة دش، باركيه، مخزن، إنترنت ألياف",
+        "المجمع": "أمن على مدار الساعة، كاميرات، مسبح خارجي، ملعب أطفال، ملاعب رياضية",
+        "الإطلالة": "البحر، المضيق، المدينة، مساحات خضراء",
+        "المواصلات": "نحو 10 دقائق إلى جسر عثمان غازي"
+      }
+    },
+    "foto": [
+      "d35514cda7",
+      "305a8124de",
+      "068111e998",
+      "9bc2fbd61f",
+      "2a9167ecad",
+      "5f6823d6e5",
+      "cd0a931f36",
+      "5638e7ca68",
+      "67e0159ff8",
+      "3ef499ee8a",
+      "5f2bec961d",
+      "31a8d61eb1",
+      "5118737176",
+      "d10ce0ead9",
+      "d9e9d0c7c0",
+      "9219ceb92f",
+      "198c596a8e",
+      "78e863e49b",
+      "14a3d83c6e",
+      "179cc9306b",
+      "d50d117007",
+      "8b045554c6",
+      "aa537e608c",
+      "13dcaaff4c",
+      "31202650b7",
+      "61b60925e7",
+      "b57b6a7cef",
+      "c422a1e111",
+      "e7131024cf",
+      "cdec46ca22",
+      "1de60653d0",
+      "5a8b91d7ac",
+      "f59c66edf7",
+      "dbb6522cb3",
+      "c9f563ec8f"
+    ],
+    "disa": "47b84f677bc63496f859a43fbd189c02",
+    "sira": 16
   },
-  "durum": "satilik",
-  "tur": "Arsa",
-  "fiyat": 17500000,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "Avcıköy",
-  "tarih": "2026-12-14",
-  "brut": 24426,
-  "imar": "Tarla",
-  "tapu": "Müstakil tapulu",
-  "kredi": "Hayır",
-  "takas": "Yok",
-  "baslik": {
-   "tr": "Avcıköy’de iki tapudan 24.426 m² satılık tarla",
-   "en": "24,426 m² farmland for sale in Avcıköy, two title deeds",
-   "ar": "أرض زراعية 24,426 م² للبيع في أفجي كوي بسندين"
+  {
+    "id": "1014",
+    "kaynak": {
+      "site": "emlakjet",
+      "no": "19249343"
+    },
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 2250000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Tepeköy",
+    "tarih": "2026-09-30",
+    "brut": 1078,
+    "imar": "Zeytinlik",
+    "tapu": "Müstakil tapulu",
+    "kredi": "Hayır",
+    "takas": "Yok",
+    "baslik": {
+      "tr": "Tepeköy’de 1.078 m² satılık zeytinlik",
+      "en": "1,078 m² olive grove for sale in Tepeköy",
+      "ar": "بستان زيتون 1,078 م² للبيع في تبه كوي"
+    },
+    "foto": [
+      "40121d190d"
+    ],
+    "sira": 1
   },
-  "ozellikler": {
-   "tr": {
-    "Uygun": "Tarım ve hayvancılık",
-    "Not": "Projeli faaliyette %5 konut imarı izni"
-   },
-   "en": {
-    "Suitable for": "Farming and livestock",
-    "Note": "5% residential zoning allowed for a project-based activity"
-   },
-   "ar": {
-    "مناسب لـ": "الزراعة وتربية المواشي",
-    "ملاحظة": "يسمح ببناء سكني بنسبة 5% لنشاط بمشروع"
-   }
+  {
+    "id": "1015",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "1d2297f8d935794c4dc2290ba5d36176"
+    },
+    "disa": "1d2297f8d935794c4dc2290ba5d36176",
+    "sira": 3,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 4450000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "3+1",
+    "brut": 120,
+    "net": 110,
+    "kat": "3",
+    "katSayisi": 4,
+    "binaYasi": "21-25",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Duşakabin, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Sahil, Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Nature, park and greenery, city",
+        "Interior": "Shower cabin, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Seafront, beach, hospital, schools, town centre, market, local bazaar, pharmacy",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "كابينة دش، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "الساحل، شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta deniz manzaralı, ara kat 3+1 satılık daire",
+      "en": "Sea-view mid-floor 3+1 for sale in Kayacık",
+      "ar": "شقة 3+1 بإطلالة بحرية في طابق متوسط للبيع في كاياجيك"
+    },
+    "foto": [
+      "777bb540bf",
+      "6238b06878",
+      "ba30aaf1f8",
+      "c341e82245",
+      "fa7b1b14aa",
+      "fc6b22ed08",
+      "2d958e4391",
+      "c35c1d54b0",
+      "c7da92c90f",
+      "6680bde453",
+      "27054f0da2",
+      "51ac8da0af",
+      "ade211acac",
+      "d1aade324d",
+      "35c1946818",
+      "5262e21a64",
+      "7117bf160a",
+      "e4ed4ecbf3",
+      "f2ac39bc47",
+      "b0161978a4",
+      "044b1fb762",
+      "75dfefa24b",
+      "7b0fa56f62",
+      "838b4ca315"
+    ]
   },
-  "foto": [
-   "./img/20203112-1.jpg",
-   "./img/20203112-2.jpg",
-   "./img/ornek-zeytin-2.jpg",
-   "./img/ornek-zeytin-3.jpg",
-   "./img/ornek-manzara-1.jpg",
-   "./img/ornek-villa-3.jpg"
-  ]
- },
- {
-  "id": "1006",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20201567"
+  {
+    "id": "1016",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "e299fb518bcc9d0c9ae216a658b60d24"
+    },
+    "disa": "e299fb518bcc9d0c9ae216a658b60d24",
+    "sira": 4,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 4700000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "2+1",
+    "brut": 109,
+    "net": 90,
+    "kat": "2",
+    "katSayisi": 2,
+    "binaYasi": "0 (yapım aşamasında)",
+    "isitma": "Yerden ısıtma",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 250,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Çatı dubleksi, Ankastre mutfak, Fiber internet, Çelik kapı, Duşakabin, Ocak doğalgazı, Parke zemin, Spot aydınlatma",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Görüntülü diyafon",
+        "Muhit": "Sahil, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami, Park",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, park and greenery, city",
+        "Interior": "Penthouse duplex, built-in kitchen, fibre internet, steel door, shower cabin, gas hob, parquet floors, spotlights",
+        "Exterior": "Heat insulation, sound insulation, video intercom",
+        "Nearby": "Seafront, schools, town centre, market, local bazaar, pharmacy, mosque, park",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "دوبلكس على السطح، مطبخ مدمج، إنترنت ألياف، باب فولاذي، كابينة دش، موقد غاز، أرضيات باركيه، إضاءة سبوت",
+        "الخارج": "عزل حراري، عزل صوتي، إنتركم مرئي",
+        "المحيط": "الساحل، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد، حديقة",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta deniz ve köprü manzaralı 2+1 satılık çatı dubleks",
+      "en": "2+1 penthouse duplex with sea and bridge views for sale in Kayacık",
+      "ar": "دوبلكس 2+1 على السطح بإطلالة على البحر والجسر للبيع في كاياجيك"
+    },
+    "foto": [
+      "96feff0462",
+      "f87f5176bf",
+      "652c4386c2",
+      "1d763a2516",
+      "1075a63e9a",
+      "99d9e2967b",
+      "ec5ce30f0f",
+      "e8a83826fc",
+      "4716e801a6",
+      "add107419f",
+      "70e0b322e0",
+      "8be1cfb3cd",
+      "54aa7f6ea5",
+      "b706f53d54",
+      "3d71439f0f",
+      "63fed8acc5",
+      "b7c140d980",
+      "3739f8511a",
+      "7126e68119",
+      "4136fab5b6",
+      "46859ceb3f",
+      "82e1a4c1bb",
+      "d847d8e98e",
+      "72a05fd00f"
+    ]
   },
-  "durum": "satilik",
-  "tur": "Daire",
-  "fiyat": 2600000,
-  "il": "Yalova",
-  "ilce": "Çiftlikköy",
-  "mahalle": "Sahil",
-  "tarih": "2026-12-14",
-  "oda": "2+1",
-  "brut": 95,
-  "net": 85,
-  "kat": "4",
-  "katSayisi": 4,
-  "binaYasi": "26-30",
-  "isitma": "Kombi (doğalgaz)",
-  "banyo": 1,
-  "mutfak": "Kapalı",
-  "balkon": "Var",
-  "asansor": "Yok",
-  "otopark": "Açık otopark",
-  "esya": "Eşyasız",
-  "kullanim": "Boş",
-  "site": "Hayır",
-  "aidat": 200,
-  "tapu": "Kat mülkiyetli",
-  "takas": "Yok",
-  "baslik": {
-   "tr": "Çiftlikköy Sahil’de çarşıya yürüme mesafesinde 2+1",
-   "en": "2+1 in Çiftlikköy Sahil, walking distance to the town centre",
-   "ar": "شقة 2+1 في جيفتليك كوي ساحل، على مسافة مشي من السوق"
+  {
+    "id": "1017",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "b00b5ddf35bbf2cc3872f1788fec99de"
+    },
+    "disa": "b00b5ddf35bbf2cc3872f1788fec99de",
+    "sira": 5,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 4800000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "3+1",
+    "brut": 125,
+    "net": 120,
+    "kat": "4",
+    "katSayisi": 4,
+    "binaYasi": "6-10",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Mülk sahibi",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 2,
+    "esya": "Eşyasız",
+    "aidat": 250,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Park ve yeşil alan, Şehir",
+        "İç özellikler": "Çatı dubleksi, Fiber internet, Çelik kapı, Duşakabin, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı",
+        "Muhit": "Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Park and greenery, city",
+        "Interior": "Penthouse duplex, fibre internet, steel door, shower cabin, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation",
+        "Nearby": "Beach, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "حديقة ومساحات خضراء، المدينة",
+        "الداخل": "دوبلكس على السطح، إنترنت ألياف، باب فولاذي، كابينة دش، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي",
+        "المحيط": "شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Karamürsel Salı Pazarı’nda 3+1 satılık çatı dubleks",
+      "en": "3+1 penthouse duplex for sale by Salı Pazarı, Karamürsel",
+      "ar": "دوبلكس 3+1 على السطح للبيع قرب سالي بازاري، كارامورسيل"
+    },
+    "foto": [
+      "6966dbdff6",
+      "3c7d56ed33",
+      "a2dd42a2e1",
+      "2cda41d62b",
+      "1b11aa5bb2",
+      "18cd50798d",
+      "8e0f32a1c5",
+      "4dcbe07bc2",
+      "f2f6e271b5",
+      "b3a97a6f3c",
+      "616649fe6a",
+      "b3a87ea7cf",
+      "46b7d2b9d5",
+      "11248bb0f9",
+      "bc755f708b",
+      "a06d3d725b",
+      "11e69f6c29"
+    ]
   },
-  "ozellikler": {
-   "tr": {
-    "Muhit": "Çarşı merkezi ve ana yol yürüme mesafesinde",
-    "Not": "İki balkonlu"
-   },
-   "en": {
-    "Nearby": "Town centre and main road within walking distance",
-    "Note": "Two balconies"
-   },
-   "ar": {
-    "المحيط": "مركز السوق والطريق الرئيسي على مسافة مشي",
-    "ملاحظة": "شرفتان"
-   }
+  {
+    "id": "1018",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "11afda9b65acd1f6a1bdf83d4e36a2cb"
+    },
+    "disa": "11afda9b65acd1f6a1bdf83d4e36a2cb",
+    "sira": 6,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 2800000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "2+1",
+    "brut": 95,
+    "net": 90,
+    "kat": "Zemin",
+    "katSayisi": 5,
+    "binaYasi": "11-15",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 250,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Batı",
+        "Manzara": "Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Çelik kapı, Duşakabin, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "East, west",
+        "View": "Nature, park and greenery, city",
+        "Interior": "Steel door, shower cabin, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شرق، غرب",
+        "الإطلالة": "الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "باب فولاذي، كابينة دش، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da bahçeli 2+1 satılık daire",
+      "en": "2+1 with garden for sale in 4 Temmuz",
+      "ar": "شقة 2+1 مع حديقة للبيع في 4 تموز"
+    },
+    "foto": [
+      "113f66bf25",
+      "a9b33ca885",
+      "59dd398326",
+      "1b850ac7a0",
+      "4177245fd0",
+      "12a533afdb",
+      "0abd1f2c72",
+      "c6152fd759",
+      "545f9b6460",
+      "19ed3008ee",
+      "336c626d24",
+      "19b2ca6a68"
+    ]
   },
-  "foto": [
-   "./img/20201567-1.jpg",
-   "./img/20201567-2.jpg",
-   "./img/ornek-yatak-1.jpg",
-   "./img/ornek-banyo-1.jpg",
-   "./img/ornek-yatak-2.jpg",
-   "./img/ornek-manzara-1.jpg",
-   "./img/ornek-salon-2.jpg",
-   "./img/ornek-mutfak-2.jpg"
-  ]
- },
- {
-  "id": "1007",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20201429"
+  {
+    "id": "1019",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "e1a35b6ed70cc72d12288bae2803ae3a"
+    },
+    "disa": "e1a35b6ed70cc72d12288bae2803ae3a",
+    "sira": 7,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 26000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "3+1",
+    "brut": 135,
+    "net": 125,
+    "kat": "1",
+    "katSayisi": 4,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Evet",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "depozito": 26000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Deniz, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Sahil, Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Sea, park and greenery, city",
+        "Interior": "Gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Seafront, beach, hospital, schools, town centre, market, local bazaar, pharmacy",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "البحر، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "الساحل، شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Karamürsel merkezde geniş 3+1 kiralık daire",
+      "en": "Spacious 3+1 for rent in central Karamürsel",
+      "ar": "شقة 3+1 واسعة للإيجار في مركز كارامورسيل"
+    },
+    "foto": [
+      "c0d097c8f9",
+      "faad5e4a3d",
+      "57ca653974",
+      "1604ea03de",
+      "abfd0eaacd",
+      "d1da1f40ab",
+      "5bf0045d48",
+      "027df95ce1",
+      "3793364d58",
+      "928ba4aea2",
+      "7c99aff4a4",
+      "49fbff0bfe",
+      "82c1118db9",
+      "bbd6f31b61",
+      "b67e5c449e",
+      "2b33ae4bf7",
+      "f815057572",
+      "19ca232e61",
+      "a502553e60",
+      "e383fe0502",
+      "e20771637e",
+      "b172fe4aca",
+      "b0711b3b4b"
+    ]
   },
-  "durum": "kiralik",
-  "tur": "Villa",
-  "fiyat": 90000,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "Kayacık",
-  "tarih": "2026-12-14",
-  "oda": "5+1",
-  "brut": 353,
-  "net": 300,
-  "kat": "Müstakil",
-  "katSayisi": 3,
-  "binaYasi": "6-10",
-  "isitma": "Yerden ısıtma",
-  "banyo": 4,
-  "mutfak": "Açık (Amerikan)",
-  "balkon": "Yok",
-  "esya": "Eşyalı",
-  "kullanim": "Mülk sahibi",
-  "site": "Hayır",
-  "aidat": 100,
-  "depozito": 90000,
-  "tapu": "Kat mülkiyetli",
-  "baslik": {
-   "tr": "Kayacık’ta özel tasarım, eşyalı kiralık 5+1 villa",
-   "en": "Custom-designed furnished 5+1 villa for rent in Kayacık",
-   "ar": "فيلا 5+1 مفروشة بتصميم خاص للإيجار في كاياجيك"
+  {
+    "id": "1020",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "877047855677da5eb06b72535eb98d65"
+    },
+    "disa": "877047855677da5eb06b72535eb98d65",
+    "sira": 8,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 4650000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "3+1",
+    "brut": 125,
+    "net": 120,
+    "kat": "Yüksek giriş",
+    "katSayisi": 4,
+    "binaYasi": "6-10",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Yok",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Mülk sahibi",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney",
+        "Manzara": "Şehir",
+        "İç özellikler": "Ankastre mutfak, Fiber internet, Çelik kapı, Duşakabin, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami, Park",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south",
+        "View": "City",
+        "Interior": "Built-in kitchen, fibre internet, steel door, shower cabin, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Hospital, schools, town centre, market, local bazaar, pharmacy, mosque, park",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب",
+        "الإطلالة": "المدينة",
+        "الداخل": "مطبخ مدمج، إنترنت ألياف، باب فولاذي، كابينة دش، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد، حديقة",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da asansörlü binada 3+1 satılık daire",
+      "en": "3+1 for sale in a building with a lift in 4 Temmuz",
+      "ar": "شقة 3+1 في مبنى بمصعد للبيع في 4 تموز"
+    },
+    "foto": [
+      "82d9b795dc",
+      "ce53e72646",
+      "729e7c36c6",
+      "c0729608f4",
+      "319ca854cd",
+      "a14971c558",
+      "b70626ef5a",
+      "ec563a69ee",
+      "88ee0fbc4c",
+      "156e2715b1",
+      "93f8e0d80c",
+      "0c5726cdfc",
+      "a2b7eac4e6",
+      "dc2ba983ac",
+      "34f080599b"
+    ]
   },
-  "ozellikler": {
-   "tr": {
-    "İç özellikler": "Her katta banyo ve WC, Ebeveyn banyosu",
-    "Dış özellikler": "Bahçe, Otomatik sulama, Uzaktan kumandalı garaj kapısı",
-    "Not": "282 m² arsa üzerinde 3 katlı"
-   },
-   "en": {
-    "Interior": "Bathroom and WC on every floor, en-suite bathroom",
-    "Exterior": "Garden, automatic irrigation, remote-controlled garage door",
-    "Note": "3 floors on a 282 m² plot"
-   },
-   "ar": {
-    "الداخل": "حمام ودورة مياه في كل طابق، حمام ماستر",
-    "الخارج": "حديقة، ري تلقائي، باب كراج بجهاز تحكم",
-    "ملاحظة": "3 طوابق على أرض 282 م²"
-   }
+  {
+    "id": "1021",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "d22eaaa36d437aaa4a384e9642737bee"
+    },
+    "disa": "d22eaaa36d437aaa4a384e9642737bee",
+    "sira": 9,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 5750000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "3+1",
+    "brut": 125,
+    "net": 120,
+    "kat": "2",
+    "katSayisi": 5,
+    "binaYasi": "6-10",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık ve kapalı otopark",
+    "kullanim": "Boş",
+    "site": "Evet",
+    "tapu": "Kat irtifaklı",
+    "banyo": 2,
+    "esya": "Eşyasız",
+    "aidat": 500,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan",
+        "İç özellikler": "Ankastre mutfak, Fiber internet, Çelik kapı, Duşakabin, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Plaj, Hastane, Okullar, Şehir merkezi, Market, Eczane, Cami, Park",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, park and greenery",
+        "Interior": "Built-in kitchen, fibre internet, steel door, shower cabin, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Beach, hospital, schools, town centre, market, pharmacy, mosque, park",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء",
+        "الداخل": "مطبخ مدمج، إنترنت ألياف، باب فولاذي، كابينة دش، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "شاطئ، مستشفى، مدارس، مركز المدينة، سوق، صيدلية، مسجد، حديقة",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta kısmi deniz manzaralı 3+1 satılık daire",
+      "en": "3+1 with partial sea view for sale in Kayacık",
+      "ar": "شقة 3+1 بإطلالة بحرية جزئية للبيع في كاياجيك"
+    },
+    "foto": [
+      "cfb7edb9bc",
+      "c9ff9ca06f",
+      "616c76ee22",
+      "052c15c20e",
+      "625d3ce271",
+      "5c96bacade",
+      "06e5010676",
+      "fae69a90c1",
+      "53b6a02e3b",
+      "7613180353",
+      "4b576d183f",
+      "e256def394",
+      "f35824b643",
+      "4f5f087b22",
+      "e34671b7bc",
+      "dbc5a85615",
+      "06d47a0bd7",
+      "254de9636b",
+      "293efa5e5b",
+      "30d54f4ee8",
+      "beb234b700",
+      "1aa679f9c7",
+      "8217a2faa1"
+    ]
   },
-  "foto": [
-   "./img/20201429-1.jpg",
-   "./img/20201429-2.jpg",
-   "./img/ornek-villa-1.jpg",
-   "./img/ornek-villa-2.jpg",
-   "./img/ornek-salon-5.jpg",
-   "./img/ornek-mutfak-1.jpg",
-   "./img/ornek-yatak-1.jpg",
-   "./img/ornek-banyo-2.jpg",
-   "./img/ornek-villa-3.jpg",
-   "./img/ornek-yatak-3.jpg"
-  ]
- },
- {
-  "id": "1008",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20197001"
+  {
+    "id": "1022",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "7bb2d805b3395a913cd1b2cec1e4bd7a"
+    },
+    "disa": "7bb2d805b3395a913cd1b2cec1e4bd7a",
+    "sira": 10,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 20000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "2+1",
+    "brut": 100,
+    "net": 95,
+    "kat": "3",
+    "katSayisi": 4,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyalı",
+    "aidat": 250,
+    "depozito": 20000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Şehir",
+        "İç özellikler": "Beyaz eşya, Ankastre mutfak, Çelik kapı, Duşakabin, Gömme dolap, Ocak doğalgazı",
+        "Dış özellikler": "Uydu",
+        "Muhit": "Denize sıfır, Sahil, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, city",
+        "Interior": "White goods, built-in kitchen, steel door, shower cabin, built-in wardrobe, gas hob",
+        "Exterior": "Satellite",
+        "Nearby": "On the seafront, seafront, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، المدينة",
+        "الداخل": "أجهزة منزلية، مطبخ مدمج، باب فولاذي، كابينة دش، خزانة مدمجة، موقد غاز",
+        "الخارج": "قمر صناعي",
+        "المحيط": "على البحر مباشرة، الساحل، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta eşyalı 2+1 kiralık daire, 3. kat",
+      "en": "Furnished 2+1 for rent in Kayacık, 3rd floor",
+      "ar": "شقة 2+1 مفروشة للإيجار في كاياجيك، الطابق 3"
+    },
+    "foto": [
+      "21f9067568",
+      "34aa5e7cba",
+      "5b67d49615",
+      "a45537f8a7",
+      "70faab1f40",
+      "ca77dfabbd",
+      "9b5e53f319",
+      "4d46b39444",
+      "4ae342d88f",
+      "f39b84d71a",
+      "ccad514e1c",
+      "96b32cf7a6",
+      "2b95775716",
+      "67f8583f3e",
+      "f6e6c77eb0",
+      "e38179406b",
+      "3056f60886",
+      "60fdfedbde",
+      "4e1d4538cd"
+    ]
   },
-  "durum": "satilik",
-  "tur": "Daire",
-  "fiyat": 4850000,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "Kayacık",
-  "tarih": "2026-12-12",
-  "oda": "2+1",
-  "brut": 95,
-  "net": 90,
-  "kat": "2",
-  "katSayisi": 3,
-  "binaYasi": "0 (oturuma hazır)",
-  "isitma": "Yerden ısıtma",
-  "banyo": 1,
-  "mutfak": "Kapalı",
-  "balkon": "Var",
-  "asansor": "Var",
-  "otopark": "Açık otopark",
-  "esya": "Eşyasız",
-  "kullanim": "Boş",
-  "site": "Hayır",
-  "aidat": 250,
-  "tapu": "Kat mülkiyetli",
-  "takas": "Yok",
-  "baslik": {
-   "tr": "Kayacık’ta sıfır binada, yerden ısıtmalı 2+1",
-   "en": "2+1 with underfloor heating in a new building in Kayacık",
-   "ar": "شقة 2+1 بتدفئة أرضية في مبنى جديد في كاياجيك"
+  {
+    "id": "1023",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "847c6d38b8c312171b7fd7985763f7f2"
+    },
+    "disa": "847c6d38b8c312171b7fd7985763f7f2",
+    "sira": 12,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 17000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "1+1",
+    "brut": 70,
+    "net": 60,
+    "kat": "2",
+    "katSayisi": 4,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 250,
+    "depozito": 17000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Batı",
+        "Manzara": "Park ve yeşil alan, Şehir",
+        "İç özellikler": "Fiber internet, Çelik kapı, Duşakabin, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Sahil, Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "East, west",
+        "View": "Park and greenery, city",
+        "Interior": "Fibre internet, steel door, shower cabin, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Seafront, beach, hospital, schools, town centre, market, local bazaar, pharmacy",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شرق، غرب",
+        "الإطلالة": "حديقة ومساحات خضراء، المدينة",
+        "الداخل": "إنترنت ألياف، باب فولاذي، كابينة دش، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "الساحل، شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Karamürsel merkezde ara kat 1+1 kiralık daire",
+      "en": "Mid-floor 1+1 for rent in central Karamürsel",
+      "ar": "شقة 1+1 في طابق متوسط للإيجار في مركز كارامورسيل"
+    },
+    "foto": [
+      "a8bb2856ca",
+      "7fc47c8bd9",
+      "bac12071ea",
+      "c7327ca776",
+      "16b9b1ba26",
+      "88ea9107b1",
+      "596afdb70f",
+      "d9df852d6c",
+      "61d7db66e0",
+      "2035714000",
+      "7d6f4653c2",
+      "81d4301480",
+      "5b0a3cb87b",
+      "1f0e47be22",
+      "ee6e1bcc84",
+      "ddc7250b98",
+      "be6c25cb0f"
+    ]
   },
-  "ozellikler": {
-   "tr": {
-    "Manzara": "Deniz, Köprü",
-    "Muhit": "Yüzme havuzu, Devlet hastanesi, Market"
-   },
-   "en": {
-    "View": "Sea, bridge",
-    "Nearby": "Swimming pool, state hospital, market"
-   },
-   "ar": {
-    "الإطلالة": "البحر، الجسر",
-    "المحيط": "مسبح، المستشفى الحكومي، سوق"
-   }
+  {
+    "id": "1024",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "886a2553c8dd42ae16e896781b015f25"
+    },
+    "disa": "886a2553c8dd42ae16e896781b015f25",
+    "sira": 13,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 29750000,
+    "il": "İstanbul",
+    "ilce": "Beylikdüzü",
+    "mahalle": "Marmara",
+    "oda": "3+1",
+    "brut": 180,
+    "net": 132,
+    "kat": "2",
+    "katSayisi": 4,
+    "binaYasi": "6-10",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık ve kapalı otopark",
+    "kullanim": "Boş",
+    "site": "Evet",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 2,
+    "esya": "Eşyasız",
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Ebeveyn banyosu, Fiber internet, Çelik kapı, Duşakabin, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Görüntülü diyafon, Jeneratör, Araç şarj istasyonu, Uydu",
+        "Site": "7/24 güvenlik, Kamera, Açık havuz, Kapalı havuz, Çocuk parkı, Spor alanı",
+        "Muhit": "Sahil, Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane",
+        "Ulaşım": "Metrobüs, Metro, Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, park and greenery, city",
+        "Interior": "En-suite bathroom, fibre internet, steel door, shower cabin, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, video intercom, generator, EV charging, satellite",
+        "Complex": "24/7 security, cameras, outdoor pool, indoor pool, playground, sports area",
+        "Nearby": "Seafront, beach, hospital, schools, town centre, market, local bazaar, pharmacy",
+        "Transport": "Metrobus, metro, main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "حمام ماستر، إنترنت ألياف، باب فولاذي، كابينة دش، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، إنتركم مرئي، مولد كهرباء، شحن سيارات كهربائية، قمر صناعي",
+        "المجمع": "أمن على مدار الساعة، كاميرات، مسبح خارجي، مسبح داخلي، ملعب أطفال، ملاعب رياضية",
+        "المحيط": "الساحل، شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية",
+        "المواصلات": "متروبوس، مترو، طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Deniz İstanbul’da deniz manzaralı 3+1 satılık daire",
+      "en": "Sea-view 3+1 for sale in Deniz İstanbul",
+      "ar": "شقة 3+1 بإطلالة بحرية للبيع في دنيز إسطنبول"
+    },
+    "foto": [
+      "061e04e14f",
+      "2b75645aef",
+      "2bcf0d9548",
+      "23576e0052",
+      "3183598747",
+      "7170975b00",
+      "dfaf570d2b",
+      "010cc7e623",
+      "c64a29e87f",
+      "57e97c301f",
+      "bc57781651",
+      "53cf69d237",
+      "b84ac85805",
+      "67e215b0cc",
+      "93bdce87d3"
+    ]
   },
-  "foto": [
-   "./img/20197001-1.jpg",
-   "./img/20197001-2.jpg",
-   "./img/ornek-mutfak-1.jpg",
-   "./img/ornek-yatak-1.jpg",
-   "./img/ornek-banyo-1.jpg",
-   "./img/ornek-yatak-2.jpg",
-   "./img/ornek-manzara-1.jpg"
-  ]
- },
- {
-  "id": "1009",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20193832"
+  {
+    "id": "1025",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "9af5df2a54b86420f6ec20c8e761d266"
+    },
+    "disa": "9af5df2a54b86420f6ec20c8e761d266",
+    "sira": 14,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 4700000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "2+1",
+    "brut": 95,
+    "net": 90,
+    "kat": "2",
+    "katSayisi": 3,
+    "binaYasi": "0 (oturuma hazır)",
+    "isitma": "Yerden ısıtma",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Beyaz eşya, Fiber internet, Çelik kapı, Duşakabin, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Uydu",
+        "Muhit": "Sahil, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Sea, nature, park and greenery, city",
+        "Interior": "White goods, fibre internet, steel door, shower cabin, parquet floors",
+        "Exterior": "Heat insulation, satellite",
+        "Nearby": "Seafront, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "أجهزة منزلية، إنترنت ألياف، باب فولاذي، كابينة دش، أرضيات باركيه",
+        "الخارج": "عزل حراري، قمر صناعي",
+        "المحيط": "الساحل، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta yerden ısıtmalı, deniz manzaralı 2+1 satılık daire",
+      "en": "Sea-view 2+1 with underfloor heating for sale in Kayacık",
+      "ar": "شقة 2+1 بتدفئة أرضية وإطلالة بحرية للبيع في كاياجيك"
+    },
+    "foto": [
+      "7b06ee51a7",
+      "f6c58805bf",
+      "ad5aabd967",
+      "9e22860fd0",
+      "788b7e0548",
+      "a5308c9412",
+      "5b5233003e",
+      "8f63fa40f8",
+      "7b04208e2a",
+      "b79038ed0c",
+      "9e81252097",
+      "ba2ce01a15",
+      "6ffcb41920",
+      "f030ec9631",
+      "26fe19469e",
+      "ac5e051bc4"
+    ]
   },
-  "durum": "satilik",
-  "tur": "Arsa",
-  "fiyat": 22000000,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "4 Temmuz",
-  "tarih": "2026-12-11",
-  "brut": 1912,
-  "imar": "Konut",
-  "tapu": "Müstakil tapulu",
-  "kredi": "Hayır",
-  "takas": "Yok",
-  "baslik": {
-   "tr": "4 Temmuz’da deniz manzaralı, konut imarlı 1.912 m² arsa",
-   "en": "1,912 m² sea-view residential plot in 4 Temmuz",
-   "ar": "أرض سكنية 1,912 م² بإطلالة بحرية في 4 تموز"
+  {
+    "id": "1026",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "b13837a7f9bcec393321928eee416a31"
+    },
+    "disa": "b13837a7f9bcec393321928eee416a31",
+    "sira": 15,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 16000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "2+1",
+    "brut": 95,
+    "net": 90,
+    "kat": "2",
+    "katSayisi": 3,
+    "binaYasi": "31 ve üzeri",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 250,
+    "depozito": 16000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Deniz, Park ve yeşil alan, Şehir",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Park",
+        "Ulaşım": "Ana yol, Otobüs durağı"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Sea, park and greenery, city",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Beach, hospital, schools, town centre, market, local bazaar, pharmacy, park",
+        "Transport": "Main road, bus stop"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "البحر، حديقة ومساحات خضراء، المدينة",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، حديقة",
+        "المواصلات": "طريق رئيسي، موقف حافلات"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da çarşıya yakın 2+1 kiralık daire",
+      "en": "2+1 for rent near the town centre in 4 Temmuz",
+      "ar": "شقة 2+1 للإيجار قرب السوق في 4 تموز"
+    },
+    "foto": [
+      "4a36556fb2",
+      "e0cd01d950",
+      "10e4da8d58",
+      "894cc0ce6a",
+      "33c9692488",
+      "9650481b77",
+      "8d027ac839",
+      "a400be076f",
+      "63020008fc",
+      "a6a21e9bcb",
+      "7fb159f5c2",
+      "7b70b0e2ae",
+      "cf426aea03",
+      "130e4ddf12",
+      "54da72df02"
+    ]
   },
-  "ozellikler": {
-   "tr": {
-    "Altyapı": "Elektrik, Su, Doğalgaz, Dört tarafı yol",
-    "Manzara": "Deniz, Şehir",
-    "Muhit": "Sağlık ocağı, İtfaiye, Okullar, D-100’e yakın"
-   },
-   "en": {
-    "Utilities": "Electricity, water, natural gas, road on all four sides",
-    "View": "Sea, city",
-    "Nearby": "Health centre, fire station, schools, close to the D-100"
-   },
-   "ar": {
-    "البنية التحتية": "كهرباء، ماء، غاز طبيعي، طرق من الجهات الأربع",
-    "الإطلالة": "البحر، المدينة",
-    "المحيط": "مركز صحي، إطفائية، مدارس، قريب من D-100"
-   }
+  {
+    "id": "1027",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "0b1b9e81e3217493d737d27cf2818259"
+    },
+    "disa": "0b1b9e81e3217493d737d27cf2818259",
+    "sira": 17,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 1050000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kızderbent",
+    "brut": 4892,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Evet",
+    "imar": "Tarla",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Doğa",
+        "Ulaşım": "Ana yol"
+      },
+      "en": {
+        "View": "Nature",
+        "Transport": "Main road"
+      },
+      "ar": {
+        "الإطلالة": "الطبيعة",
+        "المواصلات": "طريق رئيسي"
+      }
+    },
+    "baslik": {
+      "tr": "Kızderbent’te 4.892 m² satılık tarla",
+      "en": "4,892 m² farmland for sale in Kızderbent",
+      "ar": "أرض زراعية 4,892 م² للبيع في كيزدربنت"
+    },
+    "foto": [
+      "51bf0b7b29",
+      "6dda86811e",
+      "839fc0d5d3",
+      "3740c712a6",
+      "a17d20e53c",
+      "39380e2e08",
+      "ffc1dba08a"
+    ]
   },
-  "foto": [
-   "./img/20193832-1.jpg",
-   "./img/20193832-2.jpg",
-   "./img/ornek-zeytin-3.jpg",
-   "./img/ornek-manzara-1.jpg",
-   "./img/ornek-villa-3.jpg",
-   "./img/ornek-zeytin-1.jpg"
-  ]
- },
- {
-  "id": "1010",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20190498"
+  {
+    "id": "1028",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "c380c65e2929c04d97374c1069d3dae1"
+    },
+    "disa": "c380c65e2929c04d97374c1069d3dae1",
+    "sira": 18,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 24000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "3+1",
+    "brut": 120,
+    "net": 110,
+    "kat": "2",
+    "katSayisi": 4,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 250,
+    "depozito": 24000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Park ve yeşil alan, Şehir",
+        "İç özellikler": "Fiber internet, Çelik kapı, Duşakabin, Parke zemin",
+        "Muhit": "Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Park and greenery, city",
+        "Interior": "Fibre internet, steel door, shower cabin, parquet floors",
+        "Nearby": "Beach, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "حديقة ومساحات خضراء، المدينة",
+        "الداخل": "إنترنت ألياف، باب فولاذي، كابينة دش، أرضيات باركيه",
+        "المحيط": "شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da çarşıya yakın 3+1 kiralık daire",
+      "en": "3+1 for rent near the town centre in 4 Temmuz",
+      "ar": "شقة 3+1 للإيجار قرب السوق في 4 تموز"
+    },
+    "foto": [
+      "89c7b0108c",
+      "055ef8458a",
+      "1270cfc979",
+      "1755fba62b",
+      "bb8bfdb6e0",
+      "29ba00395d",
+      "b851cff41f",
+      "097296b863",
+      "535268be11",
+      "12ab683074",
+      "7ebd03ce7c",
+      "eae1967b7a",
+      "bed22b8ce2",
+      "6ae55b2d10",
+      "d31323b608",
+      "039a1e54d3",
+      "e7b749f7aa",
+      "34981232c3",
+      "bce48e6105"
+    ]
   },
-  "durum": "kiralik",
-  "tur": "Daire",
-  "fiyat": 22000,
-  "il": "Kocaeli",
-  "ilce": "Gölcük",
-  "mahalle": "Donanma",
-  "tarih": "2026-12-10",
-  "oda": "2+1",
-  "brut": 95,
-  "net": 85,
-  "kat": "2",
-  "katSayisi": 5,
-  "binaYasi": "26-30",
-  "isitma": "Doğalgaz sobası",
-  "banyo": 1,
-  "mutfak": "Kapalı",
-  "balkon": "Var",
-  "asansor": "Yok",
-  "otopark": "Açık otopark",
-  "esya": "Eşyalı",
-  "kullanim": "Boş",
-  "site": "Hayır",
-  "depozito": 22000,
-  "tapu": "Kat irtifaklı",
-  "baslik": {
-   "tr": "Gölcük Donanma’da çarşıya yakın, eşyalı kiralık 2+1",
-   "en": "Furnished 2+1 for rent near the town centre in Donanma, Gölcük",
-   "ar": "شقة 2+1 مفروشة للإيجار قرب السوق في دونانما، غولجوك"
+  {
+    "id": "1029",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "934050ab7b5103f84694da13bcf61c35"
+    },
+    "disa": "934050ab7b5103f84694da13bcf61c35",
+    "sira": 19,
+    "durum": "satilik",
+    "tur": "Villa",
+    "fiyat": 12450000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Oluklu",
+    "oda": "4+1",
+    "brut": 260,
+    "net": 250,
+    "binaYasi": "6-10",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "kullanim": "Mülk sahibi",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 2,
+    "esya": "Eşyasız",
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Tripleks, Teras, Giyinme odası, Çelik kapı, Duşakabin, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Sahil, Market, Cami, Park",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, park and greenery, city",
+        "Interior": "Triplex, terrace, dressing room, steel door, shower cabin, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Seafront, market, mosque, park",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "تريبلكس، تراس، غرفة ملابس، باب فولاذي، كابينة دش، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "الساحل، سوق، مسجد، حديقة",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Oluklu’da deniz manzaralı satılık müstakil ev ve arsası",
+      "en": "Sea-view detached house with land for sale in Oluklu",
+      "ar": "منزل مستقل بإطلالة بحرية مع أرض للبيع في أولوكلو"
+    },
+    "foto": [
+      "427070ed20",
+      "01c7fe2ffc",
+      "bffacee9fd",
+      "66ba71e542",
+      "68755056bf",
+      "c3864f54a2",
+      "96e9b2a9e8",
+      "8f9a4ea3ab",
+      "1c088f18f8",
+      "6be9ed6dfb",
+      "030e708510",
+      "15206dbf0e",
+      "3ceed31500",
+      "f0be5d2bf0",
+      "0e9f6f505e",
+      "4450100527",
+      "8e2732db93",
+      "605b3c6003",
+      "eead01a2fc",
+      "f08cc891a9",
+      "e5ab462e1a",
+      "ab79c75159",
+      "1b71092a3c",
+      "cfc02cccfa",
+      "d4916c766e"
+    ]
   },
-  "ozellikler": {
-   "tr": {
-    "Muhit": "Çarşı ve market yürüme mesafesinde",
-    "Ulaşım": "Ana yol, Servis güzergâhı"
-   },
-   "en": {
-    "Nearby": "Town centre and market within walking distance",
-    "Transport": "Main road, shuttle route"
-   },
-   "ar": {
-    "المحيط": "السوق والمتجر على مسافة مشي",
-    "المواصلات": "طريق رئيسي، خط نقل"
-   }
+  {
+    "id": "1030",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "18e9fcc35f2db25e6e714bd97b3f28dd"
+    },
+    "disa": "18e9fcc35f2db25e6e714bd97b3f28dd",
+    "sira": 20,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 100000,
+    "il": "İstanbul",
+    "ilce": "Beylikdüzü",
+    "mahalle": "Marmara",
+    "oda": "3+1",
+    "brut": 180,
+    "net": 132,
+    "kat": "5",
+    "katSayisi": 5,
+    "binaYasi": "4",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık ve kapalı otopark",
+    "kullanim": "Boş",
+    "site": "Evet",
+    "tapu": "İntifa hakkı tesisli",
+    "banyo": 2,
+    "esya": "Eşyasız",
+    "depozito": 100000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan",
+        "İç özellikler": "Ebeveyn banyosu, Akıllı ev, Ankastre mutfak, Fiber internet, Çelik kapı, Duşakabin, Gömme dolap, Kiler",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Görüntülü diyafon, Araç şarj istasyonu, Uydu",
+        "Site": "7/24 güvenlik, Kamera, Açık havuz, Sauna, Çocuk parkı, Spor alanı, Köpek parkı",
+        "Muhit": "Denize sıfır, Sahil, Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı",
+        "Ulaşım": "Metrobüs, Metro, Ana yol, Otobüs durağı, Minibüs",
+        "Erişilebilirlik": "Engelliye uygun asansör, Engelliye uygun banyo"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, park and greenery",
+        "Interior": "En-suite bathroom, smart home, built-in kitchen, fibre internet, steel door, shower cabin, built-in wardrobe, pantry",
+        "Exterior": "Heat insulation, sound insulation, video intercom, EV charging, satellite",
+        "Complex": "24/7 security, cameras, outdoor pool, sauna, playground, sports area, dog park",
+        "Nearby": "On the seafront, seafront, beach, hospital, schools, town centre, market, local bazaar",
+        "Transport": "Metrobus, metro, main road, bus stop, minibus",
+        "Accessibility": "Accessible lift, accessible bathroom"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء",
+        "الداخل": "حمام ماستر، منزل ذكي، مطبخ مدمج، إنترنت ألياف، باب فولاذي، كابينة دش، خزانة مدمجة، مخزن",
+        "الخارج": "عزل حراري، عزل صوتي، إنتركم مرئي، شحن سيارات كهربائية، قمر صناعي",
+        "المجمع": "أمن على مدار الساعة، كاميرات، مسبح خارجي، ساونا، ملعب أطفال، ملاعب رياضية، حديقة كلاب",
+        "المحيط": "على البحر مباشرة، الساحل، شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي",
+        "المواصلات": "متروبوس، مترو، طريق رئيسي، موقف حافلات، ميني باص",
+        "سهولة الوصول": "مصعد ملائم، حمام ملائم"
+      }
+    },
+    "baslik": {
+      "tr": "Beylikdüzü Mercan Konakları’nda deniz manzaralı 3+1 kiralık daire",
+      "en": "Sea-view 3+1 for rent in Mercan Konakları, Beylikdüzü",
+      "ar": "شقة 3+1 بإطلالة بحرية للإيجار في مرجان كوناكلاري، بيليك دوزو"
+    },
+    "foto": [
+      "cc512bddab",
+      "65d8a652a6",
+      "7e0ff4ca01",
+      "55283193d5",
+      "d2ed83660a",
+      "a42aeeda12",
+      "d461012120",
+      "f03d505b08",
+      "4482460732",
+      "5179e877bb",
+      "0ec98f1dc1",
+      "9b8847afb1",
+      "b5ece4c335",
+      "20c5555cc2",
+      "9d8ca1eaff",
+      "a5517ac9ed",
+      "33c07d15ac",
+      "d6f252f271",
+      "342d62feff",
+      "4e7e70fa6f",
+      "393d5cc2f3",
+      "ab6c79b073",
+      "78f37de2f7",
+      "950d0d7331",
+      "f35576a32c",
+      "dafdcf41b5",
+      "ab1aafbea2",
+      "f677422748",
+      "fbfb226423",
+      "7371b0b4e0",
+      "375d04396c",
+      "da251c38a2",
+      "a6ff677617",
+      "ba6902d7be",
+      "15b11c169d"
+    ]
   },
-  "foto": [
-   "./img/20190498-1.jpg",
-   "./img/20190498-2.jpg",
-   "./img/ornek-salon-1.jpg",
-   "./img/ornek-mutfak-1.jpg",
-   "./img/ornek-yatak-1.jpg",
-   "./img/ornek-banyo-1.jpg",
-   "./img/ornek-yatak-2.jpg",
-   "./img/ornek-manzara-1.jpg",
-   "./img/ornek-salon-2.jpg"
-  ]
- },
- {
-  "id": "1011",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20169374"
+  {
+    "id": "1031",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "f0e4ceee42f3545d8bee3298faa82617"
+    },
+    "disa": "f0e4ceee42f3545d8bee3298faa82617",
+    "sira": 21,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 2400000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "2+1",
+    "brut": 95,
+    "net": 90,
+    "kat": "3",
+    "katSayisi": 4,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Yok",
+    "kullanim": "Kiracılı",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyalı",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Batı",
+        "Manzara": "Şehir",
+        "İç özellikler": "Beyaz eşya, Fiber internet, Çelik kapı, Gömme dolap, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, west",
+        "View": "City",
+        "Interior": "White goods, fibre internet, steel door, built-in wardrobe, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Beach, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، غرب",
+        "الإطلالة": "المدينة",
+        "الداخل": "أجهزة منزلية، إنترنت ألياف، باب فولاذي، خزانة مدمجة، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da çarşıya yakın 2+1 satılık daire",
+      "en": "2+1 for sale near the town centre in 4 Temmuz",
+      "ar": "شقة 2+1 للبيع قرب السوق في 4 تموز"
+    },
+    "foto": [
+      "5f4393a3eb",
+      "b8736e2cb9",
+      "eb91d30b4f",
+      "022b5917d7",
+      "03acb0d3be",
+      "5d351cfa44",
+      "aa85828fcf",
+      "beb1fcbccc",
+      "bd83e8e945",
+      "4a7d4087cc",
+      "32f70bcb05",
+      "8d62237aa0",
+      "701d12ace4",
+      "84d921a0d5",
+      "0a3c72864f",
+      "23afc30486",
+      "48f719b3ef",
+      "a56142b6ca"
+    ]
   },
-  "durum": "satilik",
-  "tur": "Daire",
-  "fiyat": 5350000,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "Kayacık",
-  "tarih": "2026-12-04",
-  "oda": "2+1",
-  "brut": 87,
-  "kat": "4",
-  "katSayisi": 5,
-  "binaYasi": "0 (oturuma hazır)",
-  "isitma": "Kombi (doğalgaz)",
-  "banyo": 1,
-  "mutfak": "Açık (Amerikan)",
-  "balkon": "Var",
-  "asansor": "Var",
-  "otopark": "Açık otopark",
-  "esya": "Eşyasız",
-  "kullanim": "Boş",
-  "site": "Hayır",
-  "aidat": 400,
-  "tapu": "Kat mülkiyetli",
-  "takas": "Var",
-  "baslik": {
-   "tr": "Kayacık’ta sıfır binada 2+1 çatı dubleks",
-   "en": "2+1 penthouse duplex in a new building in Kayacık",
-   "ar": "دوبلكس 2+1 على السطح في مبنى جديد في كاياجيك"
+  {
+    "id": "1032",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "70b8318a234c14877a7b671d6046fce6"
+    },
+    "disa": "70b8318a234c14877a7b671d6046fce6",
+    "sira": 22,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 2450000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "3+1",
+    "brut": 110,
+    "net": 100,
+    "kat": "5",
+    "katSayisi": 5,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 250,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Fiber internet, Çelik kapı, Duşakabin, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami, Park",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, park and greenery, city",
+        "Interior": "Fibre internet, steel door, shower cabin, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Hospital, schools, town centre, market, local bazaar, pharmacy, mosque, park",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "إنترنت ألياف، باب فولاذي، كابينة دش، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد، حديقة",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da yenilenmiş, deniz manzaralı 3+1 satılık daire",
+      "en": "Renovated sea-view 3+1 for sale in 4 Temmuz",
+      "ar": "شقة 3+1 مجددة بإطلالة بحرية للبيع في 4 تموز"
+    },
+    "foto": [
+      "a6918aef5e",
+      "e21270b20e",
+      "4831a18a86",
+      "dff31fc558",
+      "f7d5b2da3a",
+      "7321585e5c",
+      "30b8248540",
+      "a5b861a64e",
+      "f87454c4cb",
+      "a21c2fd2ab",
+      "79bea2357e",
+      "2993435f65",
+      "55163fed7c",
+      "50877b7bba",
+      "7ff009a13f",
+      "40cb0569e8",
+      "cb2d2a1e83",
+      "ca3bf32f70",
+      "5a2dabf89b",
+      "9b74169b4d"
+    ]
   },
-  "ozellikler": {
-   "tr": {
-    "İç özellikler": "Fiber internet, Yüz tanıma ve parmak izi, Ankastre mutfak, Duşakabin, Parke",
-    "Dış özellikler": "PVC doğrama, Isı ve ses yalıtımı",
-    "Cephe": "Doğu, Batı, Güney",
-    "Muhit": "Semt pazarı, Hastane, Okul, Cami",
-    "Ulaşım": "Deniz otobüsü, Dolmuş, Minibüs"
-   },
-   "en": {
-    "Interior": "Fibre internet, face and fingerprint entry, built-in kitchen, shower cabin, parquet",
-    "Exterior": "PVC windows, heat and sound insulation",
-    "Facing": "East, west, south",
-    "Nearby": "Local bazaar, hospital, school, mosque",
-    "Transport": "Sea bus, shared taxi, minibus"
-   },
-   "ar": {
-    "الداخل": "إنترنت ألياف، دخول ببصمة الوجه والإصبع، مطبخ مدمج، كابينة دش، باركيه",
-    "الخارج": "نوافذ PVC، عزل حراري وصوتي",
-    "الواجهة": "شرق، غرب، جنوب",
-    "المحيط": "سوق شعبي، مستشفى، مدرسة، مسجد",
-    "المواصلات": "عبّارة بحرية، دولموش، ميني باص"
-   }
+  {
+    "id": "1033",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "30fc4f0bf7e0c19059d9f78ee9bb63a5"
+    },
+    "disa": "30fc4f0bf7e0c19059d9f78ee9bb63a5",
+    "sira": 24,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 6700000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "5+1",
+    "brut": 220,
+    "net": 200,
+    "kat": "5",
+    "katSayisi": 5,
+    "binaYasi": "6-10",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık ve kapalı otopark",
+    "kullanim": "Mülk sahibi",
+    "site": "Evet",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 2,
+    "esya": "Eşyasız",
+    "aidat": 400,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Deniz, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Çatı dubleksi, Giyinme odası, Kapalı balkon, Fiber internet, Çelik kapı, Duşakabin, Çamaşır odası, Ocak doğalgazı",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Görüntülü diyafon",
+        "Muhit": "Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Sea, park and greenery, city",
+        "Interior": "Penthouse duplex, dressing room, enclosed balcony, fibre internet, steel door, shower cabin, laundry room, gas hob",
+        "Exterior": "Heat insulation, sound insulation, video intercom",
+        "Nearby": "Beach, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "البحر، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "دوبلكس على السطح، غرفة ملابس، شرفة مغلقة، إنترنت ألياف، باب فولاذي، كابينة دش، غرفة غسيل، موقد غاز",
+        "الخارج": "عزل حراري، عزل صوتي، إنتركم مرئي",
+        "المحيط": "شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Karamürsel merkezde 5+1 satılık çatı dubleks",
+      "en": "5+1 penthouse duplex for sale in central Karamürsel",
+      "ar": "دوبلكس 5+1 على السطح للبيع في مركز كارامورسيل"
+    },
+    "foto": [
+      "e71370b079",
+      "9e31c6ccec",
+      "2fb0aa538d",
+      "78512ed745",
+      "1ec6aa36e8",
+      "2bbb9f642c",
+      "700bcfd4cf",
+      "d6bc7f0f4b",
+      "e90717656a",
+      "20cf60d692",
+      "29716c900b",
+      "52c0c2f5ee",
+      "6c92906d86",
+      "66500045ba",
+      "ff2e77dc09",
+      "65da79d331",
+      "f1cd140a96",
+      "0d0adadd9d",
+      "bfe874c302",
+      "70ecb5d2f6",
+      "91b1a97839",
+      "2dfc51b09c",
+      "b628617c10",
+      "d88bd39fe8",
+      "0a0b18bf5c",
+      "a139c2953d",
+      "71fae54561",
+      "b69fe1465a",
+      "9dc70b72c4",
+      "dc550d318a"
+    ]
   },
-  "foto": [
-   "./img/20169374-1.jpg",
-   "./img/ornek-mutfak-1.jpg",
-   "./img/ornek-yatak-1.jpg",
-   "./img/ornek-banyo-1.jpg",
-   "./img/ornek-yatak-2.jpg",
-   "./img/ornek-manzara-1.jpg",
-   "./img/ornek-salon-2.jpg",
-   "./img/ornek-mutfak-2.jpg"
-  ]
- },
- {
-  "id": "1012",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20129171"
+  {
+    "id": "1034",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "1fbecde1681ce4f0bd2352078c6387e8"
+    },
+    "disa": "1fbecde1681ce4f0bd2352078c6387e8",
+    "sira": 26,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 15000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "2+1",
+    "brut": 75,
+    "net": 65,
+    "kat": "1",
+    "katSayisi": 4,
+    "binaYasi": "31 ve üzeri",
+    "isitma": "Soba",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Evet",
+    "tapu": "Kat irtifaklı",
+    "banyo": 1,
+    "esya": "Eşyalı",
+    "aidat": 1250,
+    "depozito": 15000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney",
+        "Manzara": "Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Beyaz eşya, Çelik kapı, Çamaşır odası",
+        "Dış özellikler": "Isı yalıtımı, Uydu",
+        "Muhit": "Sahil, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü",
+        "Erişilebilirlik": "Rampa"
+      },
+      "en": {
+        "Facing": "East, south",
+        "View": "Nature, park and greenery, city",
+        "Interior": "White goods, steel door, laundry room",
+        "Exterior": "Heat insulation, satellite",
+        "Nearby": "Seafront, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus, sea bus",
+        "Accessibility": "Ramp"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب",
+        "الإطلالة": "الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "أجهزة منزلية، باب فولاذي، غرفة غسيل",
+        "الخارج": "عزل حراري، قمر صناعي",
+        "المحيط": "الساحل، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية",
+        "سهولة الوصول": "منحدر"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta eşyalı 2+1 kiralık daire, 1. kat",
+      "en": "Furnished 2+1 for rent in Kayacık, 1st floor",
+      "ar": "شقة 2+1 مفروشة للإيجار في كاياجيك، الطابق 1"
+    },
+    "foto": [
+      "00023dd33b",
+      "cf1f4d2071",
+      "7df691d363",
+      "d38527d9f8",
+      "3fdb51338c",
+      "4b12c9ad28",
+      "56f2d32099",
+      "d2ca512bfa",
+      "9bc8c91f82"
+    ]
   },
-  "durum": "satilik",
-  "tur": "Daire",
-  "fiyat": 2350000,
-  "eskiFiyat": 2450000,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "Tepeköy",
-  "tarih": "2026-12-04",
-  "oda": "3+1",
-  "brut": 105,
-  "net": 95,
-  "kat": "5",
-  "katSayisi": 5,
-  "binaYasi": "31 ve üzeri",
-  "isitma": "Soba",
-  "banyo": 1,
-  "mutfak": "Kapalı",
-  "balkon": "Var",
-  "asansor": "Yok",
-  "otopark": "Açık otopark",
-  "esya": "Eşyasız",
-  "kullanim": "Mülk sahibi",
-  "site": "Hayır",
-  "tapu": "Kat irtifaklı",
-  "takas": "Yok",
-  "baslik": {
-   "tr": "Ereğli’de denize 100 metre, manzaralı 3+1",
-   "en": "3+1 with views, 100 metres from the sea in Ereğli",
-   "ar": "شقة 3+1 بإطلالة، على بعد 100 متر من البحر في أرغلي"
+  {
+    "id": "1035",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "ef7f4dc484ecf204aac130c3066b8360"
+    },
+    "disa": "ef7f4dc484ecf204aac130c3066b8360",
+    "sira": 27,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 25000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "3+1",
+    "brut": 125,
+    "net": 120,
+    "kat": "Zemin",
+    "katSayisi": 6,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyalı",
+    "aidat": 100,
+    "depozito": 25000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Dış özellikler": "Ses yalıtımı",
+        "Muhit": "Şehir merkezi, Market, Semt pazarı, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "Exterior": "Sound insulation",
+        "Nearby": "Town centre, market, local bazaar, mosque",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الخارج": "عزل صوتي",
+        "المحيط": "مركز المدينة، سوق، سوق شعبي، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da eşyalı 3+1 kiralık daire",
+      "en": "Furnished 3+1 for rent in 4 Temmuz",
+      "ar": "شقة 3+1 مفروشة للإيجار في 4 تموز"
+    },
+    "foto": [
+      "35ff205e80",
+      "bf82f79d3f",
+      "f5022eda7e",
+      "923a6ec92b",
+      "c4d60bd912",
+      "b628c5df99",
+      "d331473ef3"
+    ]
   },
-  "ozellikler": {
-   "tr": {
-    "İç özellikler": "Fiber internet, Duşakabin, Parke",
-    "Cephe": "Kuzey, Doğu, Batı, Güney",
-    "Manzara": "Deniz, Boğaz, Yeşil alan",
-    "Muhit": "Ereğli Kumyalı plajına 100 m, Semt pazarı, Okul, Cami"
-   },
-   "en": {
-    "Interior": "Fibre internet, shower cabin, parquet",
-    "Facing": "North, east, west, south",
-    "View": "Sea, Bosphorus, greenery",
-    "Nearby": "100 m to Ereğli Kumyalı beach, local bazaar, school, mosque"
-   },
-   "ar": {
-    "الداخل": "إنترنت ألياف، كابينة دش، باركيه",
-    "الواجهة": "شمال، شرق، غرب، جنوب",
-    "الإطلالة": "البحر، المضيق، مساحات خضراء",
-    "المحيط": "100 م إلى شاطئ أرغلي كوميالي، سوق شعبي، مدرسة، مسجد"
-   }
+  {
+    "id": "1036",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "e04fb0a34385bd62044d66c328c2268f"
+    },
+    "disa": "e04fb0a34385bd62044d66c328c2268f",
+    "sira": 28,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 18000,
+    "il": "Yalova",
+    "ilce": "Çiftlikköy",
+    "mahalle": "Sahil",
+    "oda": "2+1",
+    "brut": 95,
+    "net": 85,
+    "kat": "4",
+    "katSayisi": 4,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "depozito": 18000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Park ve yeşil alan, Şehir",
+        "İç özellikler": "Kapalı balkon, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Park and greenery, city",
+        "Interior": "Enclosed balcony, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Beach, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "حديقة ومساحات خضراء، المدينة",
+        "الداخل": "شرفة مغلقة، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Çiftlikköy Sahil’de iki balkonlu 2+1 kiralık daire",
+      "en": "2+1 with two balconies for rent in Çiftlikköy Sahil",
+      "ar": "شقة 2+1 بشرفتين للإيجار في جيفتليك كوي ساحل"
+    },
+    "foto": [
+      "b8b6bf1b10",
+      "059a4358b2",
+      "ba5a19892b",
+      "abfccb225f",
+      "6accfd2e0a",
+      "466a81c5bd",
+      "cf6ed032e1",
+      "7c859ddbb0",
+      "dab3597dfb",
+      "6357278714",
+      "68aff26d8e",
+      "16a8681252",
+      "542d739a9d",
+      "df701bc287",
+      "ca02322c39",
+      "c8253f2ad9",
+      "6538ea8090",
+      "59d9c63b29"
+    ]
   },
-  "foto": [
-   "./img/20129171-1.jpg",
-   "./img/20129171-2.jpg",
-   "./img/ornek-yatak-1.jpg",
-   "./img/ornek-banyo-1.jpg",
-   "./img/ornek-yatak-2.jpg",
-   "./img/ornek-manzara-1.jpg",
-   "./img/ornek-salon-2.jpg",
-   "./img/ornek-mutfak-2.jpg",
-   "./img/ornek-yatak-3.jpg",
-   "./img/ornek-banyo-2.jpg"
-  ]
- },
- {
-  "id": "1013",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "20156282"
+  {
+    "id": "1037",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "6e07ee019c8ac1054fdf4ae71941c1f4"
+    },
+    "disa": "6e07ee019c8ac1054fdf4ae71941c1f4",
+    "sira": 29,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 2925000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kızderbent",
+    "brut": 702,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Hayır",
+    "imar": "Konut",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Doğa",
+        "Altyapı": "Elektrik, Su, Kanalizasyon, Yolu açılmış",
+        "Arazi": "Parselli, İfrazlı",
+        "Ulaşım": "Ana yol, Toplu taşımaya yakın"
+      },
+      "en": {
+        "View": "Nature",
+        "Utilities": "Electricity, water, sewerage, road access",
+        "Plot": "Parcelled, subdivided",
+        "Transport": "Main road, close to public transport"
+      },
+      "ar": {
+        "الإطلالة": "الطبيعة",
+        "البنية التحتية": "كهرباء، ماء، صرف صحي، طريق مفتوح",
+        "قطعة الأرض": "مقسمة، مفرزة",
+        "المواصلات": "طريق رئيسي، قريب من المواصلات العامة"
+      }
+    },
+    "baslik": {
+      "tr": "Kızderbent’te konut imarlı 702 m² satılık arsa",
+      "en": "702 m² residential plot for sale in Kızderbent",
+      "ar": "أرض سكنية 702 م² للبيع في كيزدربنت"
+    },
+    "foto": [
+      "7ffb1d5811",
+      "407d0f1627",
+      "89a91e8fed",
+      "43cb92fd51",
+      "796cdfeba3",
+      "b595779459",
+      "1d207f9dac",
+      "1ca3461e82",
+      "b398313129",
+      "5a6fefaadf",
+      "6d80af5f56",
+      "ad364dfa9b",
+      "2e3a41cc5a",
+      "cbc59b12fe",
+      "65b1c4e7d8",
+      "a7ae560d12"
+    ]
   },
-  "durum": "kiralik",
-  "tur": "Daire",
-  "fiyat": 32500,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "Dereköy",
-  "tarih": "2026-12-01",
-  "oda": "4+1",
-  "brut": 206,
-  "net": 170,
-  "kat": "4",
-  "katSayisi": 5,
-  "binaYasi": "11-15",
-  "isitma": "Kombi (doğalgaz)",
-  "banyo": 3,
-  "mutfak": "Kapalı",
-  "balkon": "Var",
-  "asansor": "Var",
-  "otopark": "Açık otopark",
-  "esya": "Eşyasız",
-  "kullanim": "Boş",
-  "site": "Evet",
-  "aidat": 3450,
-  "depozito": 32500,
-  "tapu": "Kat mülkiyetli",
-  "baslik": {
-   "tr": "Gazanferkent’te havuzlu sitede kiralık 4+1 çatı dubleks",
-   "en": "4+1 penthouse duplex for rent in a gated complex with pool, Gazanferkent",
-   "ar": "دوبلكس 4+1 على السطح للإيجار في مجمع بمسبح، غازانفركنت"
+  {
+    "id": "1038",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "2383e69515fea73fc4561e3893efabcb"
+    },
+    "disa": "2383e69515fea73fc4561e3893efabcb",
+    "sira": 30,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 4200000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Avcıköy",
+    "brut": 3056,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Hayır",
+    "imar": "Tarla",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Doğa",
+        "Altyapı": "Elektrik, Su, Yolu açılmış",
+        "Ulaşım": "Ana yol, Toplu taşımaya yakın"
+      },
+      "en": {
+        "View": "Nature",
+        "Utilities": "Electricity, water, road access",
+        "Transport": "Main road, close to public transport"
+      },
+      "ar": {
+        "الإطلالة": "الطبيعة",
+        "البنية التحتية": "كهرباء، ماء، طريق مفتوح",
+        "المواصلات": "طريق رئيسي، قريب من المواصلات العامة"
+      }
+    },
+    "baslik": {
+      "tr": "Avcıköy’de %5 yapı izinli 3.056 m² satılık tarla",
+      "en": "3,056 m² farmland with 5% building right for sale in Avcıköy",
+      "ar": "أرض زراعية 3,056 م² بنسبة بناء 5% للبيع في أفجي كوي"
+    },
+    "foto": [
+      "53b7c9a3d3",
+      "e936302409",
+      "d23de1d9b8",
+      "c6aa34a3bd",
+      "7a1dacf277",
+      "d84d14b237",
+      "0825d84dce",
+      "797d47c222",
+      "2586e355ae",
+      "949573583d",
+      "3b7aea28d4",
+      "9534c6ecaa",
+      "dc4998df02"
+    ]
   },
-  "ozellikler": {
-   "tr": {
-    "İç özellikler": "Ebeveyn banyosu, Küvet, Duşakabin, Parke, Kiler, Fiber internet",
-    "Site": "7/24 güvenlik, Kamera, Açık havuz, Çocuk parkı, Spor sahaları",
-    "Manzara": "Deniz, Boğaz, Şehir, Yeşil alan",
-    "Ulaşım": "Osmangazi Köprüsü’ne yaklaşık 10 dakika"
-   },
-   "en": {
-    "Interior": "En-suite bathroom, bathtub, shower cabin, parquet, pantry, fibre internet",
-    "Complex": "24/7 security, cameras, outdoor pool, playground, sports courts",
-    "View": "Sea, Bosphorus, city, greenery",
-    "Transport": "About 10 minutes to the Osmangazi Bridge"
-   },
-   "ar": {
-    "الداخل": "حمام ماستر، حوض استحمام، كابينة دش، باركيه، مخزن، إنترنت ألياف",
-    "المجمع": "أمن على مدار الساعة، كاميرات، مسبح خارجي، ملعب أطفال، ملاعب رياضية",
-    "الإطلالة": "البحر، المضيق، المدينة، مساحات خضراء",
-    "المواصلات": "نحو 10 دقائق إلى جسر عثمان غازي"
-   }
+  {
+    "id": "1039",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "6c8652202cb1ca942e6a48ffa0792c86"
+    },
+    "disa": "6c8652202cb1ca942e6a48ffa0792c86",
+    "sira": 31,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 11500000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "3+1",
+    "brut": 200,
+    "net": 160,
+    "kat": "2",
+    "katSayisi": 4,
+    "binaYasi": "6-10",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Mülk sahibi",
+    "site": "Evet",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 3,
+    "esya": "Eşyasız",
+    "aidat": 500,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Bahçe dubleksi, Şömine, Teras, Giyinme odası, Fiber internet, Çelik kapı, Duşakabin, Gömme dolap",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Görüntülü diyafon, Uydu",
+        "Site": "Kamera",
+        "Muhit": "Sahil, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Sea, nature, park and greenery, city",
+        "Interior": "Garden duplex, fireplace, terrace, dressing room, fibre internet, steel door, shower cabin, built-in wardrobe",
+        "Exterior": "Heat insulation, sound insulation, video intercom, satellite",
+        "Complex": "Cameras",
+        "Nearby": "Seafront, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "دوبلكس مع حديقة، مدفأة، تراس، غرفة ملابس، إنترنت ألياف، باب فولاذي، كابينة دش، خزانة مدمجة",
+        "الخارج": "عزل حراري، عزل صوتي، إنتركم مرئي، قمر صناعي",
+        "المجمع": "كاميرات",
+        "المحيط": "الساحل، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta deniz manzaralı 3+1 satılık bahçe dubleksi",
+      "en": "Sea-view 3+1 garden duplex for sale in Kayacık",
+      "ar": "دوبلكس 3+1 مع حديقة وإطلالة بحرية للبيع في كاياجيك"
+    },
+    "foto": [
+      "2b3ca3096e",
+      "cdc7b07a58",
+      "b71b7ce2ca",
+      "fbca4b5c6a",
+      "0d2983fce2",
+      "f9b6e8b11d",
+      "73eb4107c6",
+      "3e84a6aa5c",
+      "e346692bcd",
+      "c61e45fe24",
+      "08e9993099",
+      "2e93adbaa5",
+      "b94db1f635",
+      "91dc263d55",
+      "5646fe1f68",
+      "fe50595acf",
+      "4cf8c42dc4",
+      "554fe485c7",
+      "c5dec08671",
+      "68ab57886f",
+      "a5800e52da",
+      "e5923a7365",
+      "fd98e34238",
+      "c32c1c773f",
+      "f997a5cbac",
+      "6eaf978ba2",
+      "cc315cca50",
+      "625e27cea0",
+      "d1f12010b9",
+      "046571b2af",
+      "dd89e12625",
+      "a97b6a5f4c",
+      "6f22b696b8",
+      "ccc0550f65",
+      "5284a27995"
+    ]
   },
-  "foto": [
-   "./img/20156282-1.jpg",
-   "./img/20156282-2.jpg",
-   "./img/ornek-salon-1.jpg",
-   "./img/ornek-mutfak-1.jpg",
-   "./img/ornek-yatak-1.jpg",
-   "./img/ornek-banyo-1.jpg",
-   "./img/ornek-yatak-2.jpg"
-  ]
- },
- {
-  "id": "1014",
-  "kaynak": {
-   "site": "emlakjet",
-   "no": "19249343"
+  {
+    "id": "1040",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "aa5db61eee6f71ae150230626e3a478a"
+    },
+    "disa": "aa5db61eee6f71ae150230626e3a478a",
+    "sira": 32,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 1890000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "2+1",
+    "brut": 95,
+    "net": 90,
+    "kat": "8",
+    "katSayisi": 8,
+    "binaYasi": "31 ve üzeri",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Kiracılı",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyalı",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Güney",
+        "Manzara": "Deniz, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Beyaz eşya, Ankastre mutfak, Fiber internet, Çelik kapı, Küvet, Gömme dolap, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Uydu",
+        "Muhit": "Sahil, Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "North, south",
+        "View": "Sea, park and greenery, city",
+        "Interior": "White goods, built-in kitchen, fibre internet, steel door, bathtub, built-in wardrobe, gas hob, parquet floors",
+        "Exterior": "Satellite",
+        "Nearby": "Seafront, beach, hospital, schools, town centre, market, local bazaar, pharmacy",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شمال، جنوب",
+        "الإطلالة": "البحر، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "أجهزة منزلية، مطبخ مدمج، إنترنت ألياف، باب فولاذي، حوض استحمام، خزانة مدمجة، موقد غاز، أرضيات باركيه",
+        "الخارج": "قمر صناعي",
+        "المحيط": "الساحل، شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da D-100 üzerinde eşyalı 2+1 satılık daire",
+      "en": "Furnished 2+1 for sale on the D-100 in 4 Temmuz",
+      "ar": "شقة 2+1 مفروشة للبيع على طريق D-100 في 4 تموز"
+    },
+    "foto": [
+      "13a5c502fb",
+      "2405bef870",
+      "413ef245f2",
+      "234ad1f1ed",
+      "a0179fdd75",
+      "82a6aaef88",
+      "38c4b110d5",
+      "20ddd9ab52",
+      "ba69c547c9",
+      "330671b442",
+      "5c827b53eb",
+      "177096cb55",
+      "6e1e2f51a3",
+      "f71bdf4ec9",
+      "4222178242",
+      "d7444ca4f8",
+      "b01b4ce5b6",
+      "e7be751414",
+      "f0c605706f"
+    ]
   },
-  "durum": "satilik",
-  "tur": "Arsa",
-  "fiyat": 2250000,
-  "il": "Kocaeli",
-  "ilce": "Karamürsel",
-  "mahalle": "Tepeköy",
-  "tarih": "2026-09-30",
-  "brut": 1078,
-  "imar": "Zeytinlik",
-  "tapu": "Müstakil tapulu",
-  "kredi": "Hayır",
-  "takas": "Yok",
-  "baslik": {
-   "tr": "Tepeköy’de 1.078 m² satılık zeytinlik",
-   "en": "1,078 m² olive grove for sale in Tepeköy",
-   "ar": "بستان زيتون 1,078 م² للبيع في تبه كوي"
+  {
+    "id": "1041",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "be2e1aebd9f832cace970f3935a4933d"
+    },
+    "disa": "be2e1aebd9f832cace970f3935a4933d",
+    "sira": 33,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 2890000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kızderbent",
+    "brut": 886,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Hayır",
+    "imar": "Konut",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Doğa",
+        "Altyapı": "Elektrik, Su, Kanalizasyon, Yolu açılmış",
+        "Arazi": "Parselli, İfrazlı",
+        "Ulaşım": "Ana yol, Toplu taşımaya yakın"
+      },
+      "en": {
+        "View": "Nature",
+        "Utilities": "Electricity, water, sewerage, road access",
+        "Plot": "Parcelled, subdivided",
+        "Transport": "Main road, close to public transport"
+      },
+      "ar": {
+        "الإطلالة": "الطبيعة",
+        "البنية التحتية": "كهرباء، ماء، صرف صحي، طريق مفتوح",
+        "قطعة الأرض": "مقسمة، مفرزة",
+        "المواصلات": "طريق رئيسي، قريب من المواصلات العامة"
+      }
+    },
+    "baslik": {
+      "tr": "Kızderbent’te konut imarlı 886 m² satılık arsa",
+      "en": "886 m² residential plot for sale in Kızderbent",
+      "ar": "أرض سكنية 886 م² للبيع في كيزدربنت"
+    },
+    "foto": [
+      "272566879e",
+      "c03b043b15",
+      "8d725776f9",
+      "9a6ce1aa41",
+      "fe62eee41d",
+      "d72248a7dd",
+      "cf11bba621",
+      "6b81079e06",
+      "fe83f07354",
+      "e2024f0569",
+      "d9b9d86fa4"
+    ]
   },
-  "foto": [
-   "./img/19249343-1.jpg",
-   "./img/ornek-zeytin-2.jpg",
-   "./img/ornek-zeytin-3.jpg",
-   "./img/ornek-manzara-1.jpg",
-   "./img/ornek-villa-3.jpg",
-   "./img/ornek-zeytin-1.jpg"
-  ]
- }
+  {
+    "id": "1042",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "ebc4fa8e71cf8c968524e8eb037dc8cf"
+    },
+    "disa": "ebc4fa8e71cf8c968524e8eb037dc8cf",
+    "sira": 34,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 7500000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "3+1",
+    "brut": 130,
+    "net": 120,
+    "kat": "2",
+    "katSayisi": 5,
+    "binaYasi": "6-10",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık ve kapalı otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 2,
+    "esya": "Eşyasız",
+    "aidat": 500,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Ebeveyn banyosu, Akıllı ev, Ankastre mutfak, Fiber internet, Çelik kapı, Duşakabin, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Görüntülü diyafon, Uydu",
+        "Site": "Kamera",
+        "Muhit": "Sahil, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, park and greenery, city",
+        "Interior": "En-suite bathroom, smart home, built-in kitchen, fibre internet, steel door, shower cabin, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, video intercom, satellite",
+        "Complex": "Cameras",
+        "Nearby": "Seafront, hospital, schools, town centre, market, local bazaar, mosque",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "حمام ماستر، منزل ذكي، مطبخ مدمج، إنترنت ألياف، باب فولاذي، كابينة دش، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، إنتركم مرئي، قمر صناعي",
+        "المجمع": "كاميرات",
+        "المحيط": "الساحل، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta deniz manzaralı, ebeveyn banyolu 3+1 satılık daire",
+      "en": "Sea-view 3+1 with en-suite for sale in Kayacık",
+      "ar": "شقة 3+1 بإطلالة بحرية وحمام ماستر للبيع في كاياجيك"
+    },
+    "foto": [
+      "42773538fa",
+      "34ce141e13",
+      "66edc3cacf",
+      "d206feaca5",
+      "f755d1bd04",
+      "19b8ed1d47",
+      "d2531de9ae",
+      "c744cf543b",
+      "ff393cfc43",
+      "d20b7b9248",
+      "44bbd0ac37",
+      "0ad0ad0bad",
+      "1c7b4c774b",
+      "afb4fcdd8c",
+      "39604e7d69",
+      "0839a008f6",
+      "480f3e10dc",
+      "594b5cb48f",
+      "821c6eb8d3",
+      "edc53e5f62"
+    ]
+  },
+  {
+    "id": "1043",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "62cf879b63620d4105035a4310ce80b5"
+    },
+    "disa": "62cf879b63620d4105035a4310ce80b5",
+    "sira": 35,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 12300000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Dereköy",
+    "brut": 585,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Evet",
+    "imar": "Konut ve ticari",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Deniz, Doğa, Şehir",
+        "Altyapı": "Elektrik, Su, Doğalgaz, Kanalizasyon, Sanayi elektriği, Yolu açılmış",
+        "Arazi": "Köşe parsel, Parselli, İfrazlı",
+        "Muhit": "Sahil",
+        "Ulaşım": "Ana yol, Toplu taşımaya yakın"
+      },
+      "en": {
+        "View": "Sea, nature, city",
+        "Utilities": "Electricity, water, natural gas, sewerage, three-phase power, road access",
+        "Plot": "Corner plot, parcelled, subdivided",
+        "Nearby": "Seafront",
+        "Transport": "Main road, close to public transport"
+      },
+      "ar": {
+        "الإطلالة": "البحر، الطبيعة، المدينة",
+        "البنية التحتية": "كهرباء، ماء، غاز طبيعي، صرف صحي، كهرباء صناعية، طريق مفتوح",
+        "قطعة الأرض": "قطعة زاوية، مقسمة، مفرزة",
+        "المحيط": "الساحل",
+        "المواصلات": "طريق رئيسي، قريب من المواصلات العامة"
+      }
+    },
+    "baslik": {
+      "tr": "Dereköy’de ticari ve konut imarlı 585 m² köşe parsel",
+      "en": "585 m² mixed-use corner plot in Dereköy",
+      "ar": "قطعة زاوية سكنية تجارية 585 م² في دره كوي"
+    },
+    "foto": [
+      "16f5184310",
+      "4d540d62f0",
+      "be3ff25f2c",
+      "751e7ea6b0",
+      "5b5496ceb6",
+      "44687c7708",
+      "c700f770fe",
+      "fdfdca3864"
+    ]
+  },
+  {
+    "id": "1044",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "0c0e9fa3002a164edf06b5ff8c977f86"
+    },
+    "disa": "0c0e9fa3002a164edf06b5ff8c977f86",
+    "sira": 36,
+    "durum": "satilik",
+    "tur": "Villa",
+    "fiyat": 8400000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Çamçukur",
+    "oda": "5+2",
+    "brut": 300,
+    "net": 250,
+    "katSayisi": 4,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Evet",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 4,
+    "esya": "Eşyasız",
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Tripleks, Fiber internet, Çelik kapı, Duşakabin, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Hastane, Okullar, Şehir merkezi, Market, Eczane, Cami",
+        "Ulaşım": "Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, park and greenery, city",
+        "Interior": "Triplex, fibre internet, steel door, shower cabin, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Hospital, schools, town centre, market, pharmacy, mosque",
+        "Transport": "Bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "تريبلكس، إنترنت ألياف، باب فولاذي، كابينة دش، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "مستشفى، مدارس، مركز المدينة، سوق، صيدلية، مسجد",
+        "المواصلات": "موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Çamçukur Doğakent’te deniz ve köprü manzaralı 5+2 satılık villa",
+      "en": "5+2 villa with sea and bridge views for sale in Doğakent, Çamçukur",
+      "ar": "فيلا 5+2 بإطلالة على البحر والجسر للبيع في دوغاكنت، جام جوقور"
+    },
+    "foto": [
+      "871e8a0096",
+      "551e5650f9",
+      "8c1322bfeb",
+      "da33bfa247",
+      "49babbceb8",
+      "41f8aa9269",
+      "9c81a9d746",
+      "0065cb5b83",
+      "8e12ff5210",
+      "2242e7a260",
+      "4cf3ae5f4a",
+      "29947c05b2",
+      "465b6b43c4",
+      "670a71184c",
+      "180a4a17d1",
+      "bebf627957",
+      "3dabb3f228",
+      "bda9cdc3ae",
+      "e7ea5002f0",
+      "b49c8b5f90",
+      "da2f782625",
+      "54eaffa7ad",
+      "242c098feb",
+      "5b946c5134",
+      "325eed4b11",
+      "e853529909",
+      "2fa8608a9b",
+      "3be694faa3",
+      "3adb65d8be",
+      "229e750551"
+    ]
+  },
+  {
+    "id": "1045",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "684238924c759e11937bdd6640c74765"
+    },
+    "disa": "684238924c759e11937bdd6640c74765",
+    "sira": 38,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 17500,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "2+1",
+    "brut": 75,
+    "net": 65,
+    "kat": "2",
+    "katSayisi": 5,
+    "binaYasi": "3",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "depozito": 20000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney",
+        "Manzara": "Park ve yeşil alan, Şehir",
+        "İç özellikler": "Fiber internet, Duşakabin, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Uydu",
+        "Muhit": "Sahil, Plaj, Okullar, Şehir merkezi, Market, Semt pazarı, Cami",
+        "Ulaşım": "Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south",
+        "View": "Park and greenery, city",
+        "Interior": "Fibre internet, shower cabin, gas hob, parquet floors",
+        "Exterior": "Heat insulation, satellite",
+        "Nearby": "Seafront, beach, schools, town centre, market, local bazaar, mosque",
+        "Transport": "Bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب",
+        "الإطلالة": "حديقة ومساحات خضراء، المدينة",
+        "الداخل": "إنترنت ألياف، كابينة دش، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، قمر صناعي",
+        "المحيط": "الساحل، شاطئ، مدارس، مركز المدينة، سوق، سوق شعبي، مسجد",
+        "المواصلات": "موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Karamürsel merkezde teras balkonlu 2+1 kiralık daire",
+      "en": "2+1 with terrace balcony for rent in central Karamürsel",
+      "ar": "شقة 2+1 مع شرفة تراس للإيجار في مركز كارامورسيل"
+    },
+    "foto": [
+      "1fc22185e2",
+      "d062caa4d7",
+      "c661bb6f79",
+      "f14866578e",
+      "4a2ef420c0",
+      "0533e0a951",
+      "c57a7c675b",
+      "1b212dfc8a",
+      "8ca267e4e4",
+      "8a7205fe0e",
+      "a533b4d301",
+      "6f979c00fa",
+      "13ebfcf89c",
+      "6ad72c1f55",
+      "ee434ec3b9",
+      "f69aad7791",
+      "46bf6f1112"
+    ]
+  },
+  {
+    "id": "1046",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "52a4b21cd4b70e4feea2b188f52e3146"
+    },
+    "disa": "52a4b21cd4b70e4feea2b188f52e3146",
+    "sira": 39,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 22000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "1+1",
+    "brut": 60,
+    "net": 50,
+    "kat": "4",
+    "katSayisi": 5,
+    "binaYasi": "0 (oturuma hazır)",
+    "isitma": "Yerden ısıtma",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Yok",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat irtifaklı",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "depozito": 20000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Batı",
+        "Manzara": "Deniz, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Çatı dubleksi, Fiber internet, Çelik kapı, Duşakabin, Kiler, Parke zemin",
+        "Dış özellikler": "Ses yalıtımı",
+        "Muhit": "Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "North, east, west",
+        "View": "Sea, park and greenery, city",
+        "Interior": "Penthouse duplex, fibre internet, steel door, shower cabin, pantry, parquet floors",
+        "Exterior": "Sound insulation",
+        "Nearby": "Hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، غرب",
+        "الإطلالة": "البحر، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "دوبلكس على السطح، إنترنت ألياف، باب فولاذي، كابينة دش، مخزن، أرضيات باركيه",
+        "الخارج": "عزل صوتي",
+        "المحيط": "مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta deniz manzaralı 1+1 kiralık çatı dubleks",
+      "en": "Sea-view 1+1 penthouse duplex for rent in Kayacık",
+      "ar": "دوبلكس 1+1 على السطح بإطلالة بحرية للإيجار في كاياجيك"
+    },
+    "foto": [
+      "9843e1071e",
+      "22aaa8c40b",
+      "48c880d2ce",
+      "4ce7ea8fda",
+      "c75141ab0c",
+      "63ab8e53dd",
+      "6ca7d3e65f",
+      "d9af8b8f30",
+      "d8fe651a9a",
+      "3b1929b866",
+      "87ce6094c9",
+      "236d10239b",
+      "b5a7eb89a2"
+    ]
+  },
+  {
+    "id": "1047",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "3f0e1a44603831137487d5a198815af9"
+    },
+    "disa": "3f0e1a44603831137487d5a198815af9",
+    "sira": 40,
+    "durum": "kiralik",
+    "tur": "İşyeri",
+    "fiyat": 25000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "brut": 65,
+    "binaYasi": "26-30",
+    "isitma": "Yok",
+    "tapu": "Kat mülkiyetli",
+    "aidat": 200,
+    "depozito": 25000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney",
+        "Manzara": "Şehir",
+        "İç özellikler": "Mutfak, Tuvalet",
+        "Dış özellikler": "Uydu",
+        "Muhit": "Market, Cami",
+        "Ulaşım": "Toplu taşımaya yakın"
+      },
+      "en": {
+        "Facing": "East, south",
+        "View": "City",
+        "Interior": "Kitchen, WC",
+        "Exterior": "Satellite",
+        "Nearby": "Market, mosque",
+        "Transport": "Close to public transport"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب",
+        "الإطلالة": "المدينة",
+        "الداخل": "مطبخ، دورة مياه",
+        "الخارج": "قمر صناعي",
+        "المحيط": "سوق، مسجد",
+        "المواصلات": "قريب من المواصلات العامة"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta okullar bölgesinde kiralık dükkân",
+      "en": "Shop for rent in the school district of Kayacık",
+      "ar": "محل للإيجار في منطقة المدارس في كاياجيك"
+    },
+    "foto": [
+      "45568f51f0",
+      "87f4463b18",
+      "a96b87978b",
+      "dcbdb057d7",
+      "848c334766",
+      "2651889199",
+      "79c7afab3f",
+      "429b0779d5",
+      "f0e8461f4d",
+      "0b9a3c7615",
+      "452d4810aa",
+      "3ad36c7222"
+    ]
+  },
+  {
+    "id": "1048",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "85cb0d4d99c8d8cae52c254afcbc5f8d"
+    },
+    "disa": "85cb0d4d99c8d8cae52c254afcbc5f8d",
+    "sira": 42,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 24000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "3+1",
+    "brut": 110,
+    "net": 100,
+    "kat": "1",
+    "katSayisi": 4,
+    "binaYasi": "6-10",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 2,
+    "esya": "Eşyasız",
+    "aidat": 250,
+    "depozito": 24000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Batı",
+        "Manzara": "Şehir",
+        "İç özellikler": "Ebeveyn banyosu, Duşakabin, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Uydu",
+        "Muhit": "Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "North, east, west",
+        "View": "City",
+        "Interior": "En-suite bathroom, shower cabin, parquet floors",
+        "Exterior": "Heat insulation, satellite",
+        "Nearby": "Beach, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، غرب",
+        "الإطلالة": "المدينة",
+        "الداخل": "حمام ماستر، كابينة دش، أرضيات باركيه",
+        "الخارج": "عزل حراري، قمر صناعي",
+        "المحيط": "شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da ara kat 3+1 kiralık daire",
+      "en": "Mid-floor 3+1 for rent in 4 Temmuz",
+      "ar": "شقة 3+1 في طابق متوسط للإيجار في 4 تموز"
+    },
+    "foto": [
+      "fbbb393627",
+      "2b87d64714",
+      "39b0816555",
+      "ccd4d0d97c",
+      "8706c2fc88",
+      "9032a87828",
+      "e27880116e",
+      "192ab713c2",
+      "9a16ef9c88",
+      "a89aa66037",
+      "ca14437fba",
+      "c07accd51b",
+      "71d8477ee2",
+      "e43ccd368e",
+      "c5004aef82",
+      "2b07cfe286",
+      "c278b0ef70"
+    ]
+  },
+  {
+    "id": "1049",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "214adbf7e6b9c074b9aec6ec0dd24521"
+    },
+    "disa": "214adbf7e6b9c074b9aec6ec0dd24521",
+    "sira": 44,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 4950000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "2+1",
+    "brut": 120,
+    "net": 110,
+    "kat": "5",
+    "katSayisi": 5,
+    "binaYasi": "4",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Mülk sahibi",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Park ve yeşil alan, Şehir",
+        "İç özellikler": "Çatı dubleksi, Fiber internet, Çelik kapı, Duşakabin, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Görüntülü diyafon",
+        "Muhit": "Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Park and greenery, city",
+        "Interior": "Penthouse duplex, fibre internet, steel door, shower cabin, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, video intercom",
+        "Nearby": "Beach, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "حديقة ومساحات خضراء، المدينة",
+        "الداخل": "دوبلكس على السطح، إنترنت ألياف، باب فولاذي، كابينة دش، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، إنتركم مرئي",
+        "المحيط": "شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Karamürsel merkezde 2+1 satılık çatı dubleks",
+      "en": "2+1 penthouse duplex for sale in central Karamürsel",
+      "ar": "دوبلكس 2+1 على السطح للبيع في مركز كارامورسيل"
+    },
+    "foto": [
+      "0b8a03b83c",
+      "b565e9bbbb",
+      "f588b41dd1",
+      "4bd03cd4be",
+      "864bd06504",
+      "f1ea44739a",
+      "708c3a3f82",
+      "17cbe90e0f",
+      "6e98af53d5",
+      "7a631a6832",
+      "532dbb5faf",
+      "7670ef2dca",
+      "2fddd35734",
+      "7c79823bbb",
+      "aca2bf2a6e",
+      "fb1fec17c2",
+      "7278f38d2a",
+      "ac70829920",
+      "02649891f9",
+      "4c6b69eaae"
+    ]
+  },
+  {
+    "id": "1050",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "6515c782f073979d793aca4354d39eb2"
+    },
+    "disa": "6515c782f073979d793aca4354d39eb2",
+    "sira": 45,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 16800000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "İhsaniye",
+    "brut": 16822,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Evet",
+    "imar": "Tarla",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Doğa",
+        "Altyapı": "Elektrik, Su, Yolu açılmış",
+        "Ulaşım": "Ana yol, Toplu taşımaya yakın"
+      },
+      "en": {
+        "View": "Nature",
+        "Utilities": "Electricity, water, road access",
+        "Transport": "Main road, close to public transport"
+      },
+      "ar": {
+        "الإطلالة": "الطبيعة",
+        "البنية التحتية": "كهرباء، ماء، طريق مفتوح",
+        "المواصلات": "طريق رئيسي، قريب من المواصلات العامة"
+      }
+    },
+    "baslik": {
+      "tr": "İhsaniye’de asfalt yola cepheli 16.822 m² satılık tarla",
+      "en": "16,822 m² farmland on an asphalt road for sale in İhsaniye",
+      "ar": "أرض زراعية 16,822 م² على طريق معبد للبيع في إحسانية"
+    },
+    "foto": [
+      "117b93a4d0",
+      "7eb26b1acb",
+      "27f5adbd51",
+      "bf76754e65",
+      "8a290a60ea",
+      "8398671c0e",
+      "846cde1eb8",
+      "bcd135384f"
+    ]
+  },
+  {
+    "id": "1051",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "3d4f45778442464b9c8d7fe8d386e5a8"
+    },
+    "disa": "3d4f45778442464b9c8d7fe8d386e5a8",
+    "sira": 46,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 770000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kızderbent",
+    "brut": 203,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Hayır",
+    "imar": "Tarla",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Doğa",
+        "Altyapı": "Yolu açılmış",
+        "Ulaşım": "Ana yol, Toplu taşımaya yakın"
+      },
+      "en": {
+        "View": "Nature",
+        "Utilities": "Road access",
+        "Transport": "Main road, close to public transport"
+      },
+      "ar": {
+        "الإطلالة": "الطبيعة",
+        "البنية التحتية": "طريق مفتوح",
+        "المواصلات": "طريق رئيسي، قريب من المواصلات العامة"
+      }
+    },
+    "baslik": {
+      "tr": "Kızderbent’te 203 m² satılık hobi bahçesi",
+      "en": "203 m² hobby garden for sale in Kızderbent",
+      "ar": "حديقة هواية 203 م² للبيع في كيزدربنت"
+    },
+    "foto": [
+      "b18e3948fc",
+      "abd4efce62",
+      "b8927c4cdb",
+      "4f30a10e2d",
+      "1764358422",
+      "f3998d2555",
+      "c2ce5d7302",
+      "939a6f2c66",
+      "9367d1a10f",
+      "d317170cb5",
+      "ae6e64e7da",
+      "19eb49b6af"
+    ]
+  },
+  {
+    "id": "1052",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "9d5ea195d7a15c12f0a2de6a8d4016f2"
+    },
+    "disa": "9d5ea195d7a15c12f0a2de6a8d4016f2",
+    "sira": 47,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 15000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Ereğli",
+    "oda": "2+1",
+    "brut": 95,
+    "net": 90,
+    "kat": "3",
+    "katSayisi": 5,
+    "binaYasi": "26-30",
+    "isitma": "Soba",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "depozito": 15000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Fiber internet, Parke zemin",
+        "Dış özellikler": "Uydu",
+        "Muhit": "Sahil, Plaj, Okullar, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Nature, park and greenery, city",
+        "Interior": "Fibre internet, parquet floors",
+        "Exterior": "Satellite",
+        "Nearby": "Seafront, beach, schools, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "إنترنت ألياف، أرضيات باركيه",
+        "الخارج": "قمر صناعي",
+        "المحيط": "الساحل، شاطئ، مدارس، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Ereğli’de sahile yakın, sobalı 2+1 kiralık daire",
+      "en": "2+1 with stove heating for rent near the shore in Ereğli",
+      "ar": "شقة 2+1 بتدفئة مدفأة للإيجار قرب الساحل في أرغلي"
+    },
+    "foto": [
+      "bbf4155e6f",
+      "4c093001a2",
+      "b1e0accb4f",
+      "09d1d69605",
+      "30409a3392",
+      "831f54fd23",
+      "b251579608",
+      "790c97f8a7",
+      "23309b9d91"
+    ]
+  },
+  {
+    "id": "1053",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "fc982533f649c1e79238e0cde334f23a"
+    },
+    "disa": "fc982533f649c1e79238e0cde334f23a",
+    "sira": 50,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 3300000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "2+1",
+    "brut": 70,
+    "net": 60,
+    "kat": "1",
+    "katSayisi": 4,
+    "binaYasi": "0 (oturuma hazır)",
+    "isitma": "Yerden ısıtma",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 250,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Deniz, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Duşakabin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Sahil, Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Sea, park and greenery, city",
+        "Interior": "Shower cabin",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Seafront, beach, hospital, schools, town centre, market, local bazaar, pharmacy",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "البحر، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "كابينة دش",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "الساحل، شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta deniz manzaralı, sıfır 2+1 satılık daire",
+      "en": "New sea-view 2+1 for sale in Kayacık",
+      "ar": "شقة 2+1 جديدة بإطلالة بحرية للبيع في كاياجيك"
+    },
+    "foto": [
+      "ad0c2d177c",
+      "d4c1099e37",
+      "84343c8231",
+      "8ad1ada0b0",
+      "7238bc1b90",
+      "722a3d4f28",
+      "0f4918a5aa",
+      "20111afa34",
+      "78b2cf7a9b",
+      "94fcfc7366",
+      "5d880ebc01",
+      "ff7ca15581",
+      "418a60cabb",
+      "535a370966",
+      "b8987d1c1d"
+    ]
+  },
+  {
+    "id": "1054",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "aed19c7f100207e3e262c9c0f64599c1"
+    },
+    "disa": "aed19c7f100207e3e262c9c0f64599c1",
+    "sira": 51,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 22000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "3+1",
+    "brut": 110,
+    "net": 100,
+    "kat": "2",
+    "katSayisi": 4,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 250,
+    "depozito": 23000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney",
+        "Manzara": "Park ve yeşil alan, Şehir",
+        "İç özellikler": "Fiber internet, Çelik kapı, Duşakabin",
+        "Dış özellikler": "Uydu",
+        "Muhit": "Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami, Park",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "East, south",
+        "View": "Park and greenery, city",
+        "Interior": "Fibre internet, steel door, shower cabin",
+        "Exterior": "Satellite",
+        "Nearby": "Hospital, schools, town centre, market, local bazaar, pharmacy, mosque, park",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب",
+        "الإطلالة": "حديقة ومساحات خضراء، المدينة",
+        "الداخل": "إنترنت ألياف، باب فولاذي، كابينة دش",
+        "الخارج": "قمر صناعي",
+        "المحيط": "مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد، حديقة",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Karamürsel merkezde ara kat 3+1 kiralık daire",
+      "en": "Mid-floor 3+1 for rent in central Karamürsel",
+      "ar": "شقة 3+1 في طابق متوسط للإيجار في مركز كارامورسيل"
+    },
+    "foto": [
+      "8f94d93821",
+      "9e7b45209e",
+      "e5276376ca",
+      "bd96588464",
+      "5e86cf2f7e",
+      "c8f15a1b6c",
+      "9529a4816f",
+      "f39b145365",
+      "1e8b448082",
+      "b14839c1da"
+    ]
+  },
+  {
+    "id": "1055",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "f4e08f38a5dbd038b9cccf74806c321c"
+    },
+    "disa": "f4e08f38a5dbd038b9cccf74806c321c",
+    "sira": 52,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 20000,
+    "il": "Yalova",
+    "ilce": "Altınova",
+    "mahalle": "Subaşı",
+    "oda": "3+1",
+    "brut": 110,
+    "net": 100,
+    "kat": "3",
+    "katSayisi": 3,
+    "binaYasi": "16-20",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Evet",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 400,
+    "depozito": 20000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan",
+        "İç özellikler": "Fiber internet, Çelik kapı, Küvet, Kiler, Çamaşır odası, Ocak doğalgazı, Parke zemin, Spot aydınlatma",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Site": "Çocuk parkı, Spor alanı, Köpek parkı",
+        "Muhit": "Hastane, Okullar, Şehir merkezi, Market, Eczane, Cami, Park",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, park and greenery",
+        "Interior": "Fibre internet, steel door, bathtub, pantry, laundry room, gas hob, parquet floors, spotlights",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Complex": "Playground, sports area, dog park",
+        "Nearby": "Hospital, schools, town centre, market, pharmacy, mosque, park",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء",
+        "الداخل": "إنترنت ألياف، باب فولاذي، حوض استحمام، مخزن، غرفة غسيل، موقد غاز، أرضيات باركيه، إضاءة سبوت",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المجمع": "ملعب أطفال، ملاعب رياضية، حديقة كلاب",
+        "المحيط": "مستشفى، مدارس، مركز المدينة، سوق، صيدلية، مسجد، حديقة",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Altınova Subaşı’nda deniz ve köprü manzaralı 3+1 kiralık daire",
+      "en": "3+1 with sea and bridge views for rent in Subaşı, Altınova",
+      "ar": "شقة 3+1 بإطلالة على البحر والجسر للإيجار في سوباشي، ألتين أوفا"
+    },
+    "foto": [
+      "9e8c847f5a",
+      "c29424d9da",
+      "0d55f9ee96",
+      "f37dc56000",
+      "73169112a5",
+      "830b20dc8e",
+      "26bc09e6a1",
+      "b759a29d57",
+      "d5f216ce7c",
+      "ba41883b5e",
+      "0953fd2d2d",
+      "8cfa5527e6",
+      "b913c51e45",
+      "b644449f90",
+      "09e753ed71",
+      "495b36478e",
+      "b377aade13",
+      "ed086317e2",
+      "6809d8c531",
+      "fc4db9ba73"
+    ]
+  },
+  {
+    "id": "1056",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "58d2139ca18c7413bd397f6e073536af"
+    },
+    "disa": "58d2139ca18c7413bd397f6e073536af",
+    "sira": 53,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 3150000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Tepeköy",
+    "brut": 2879,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Hayır",
+    "imar": "Tarla",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Deniz, Doğa",
+        "Altyapı": "Elektrik, Su",
+        "Ulaşım": "Ana yol, Toplu taşımaya yakın"
+      },
+      "en": {
+        "View": "Sea, nature",
+        "Utilities": "Electricity, water",
+        "Transport": "Main road, close to public transport"
+      },
+      "ar": {
+        "الإطلالة": "البحر، الطبيعة",
+        "البنية التحتية": "كهرباء، ماء",
+        "المواصلات": "طريق رئيسي، قريب من المواصلات العامة"
+      }
+    },
+    "baslik": {
+      "tr": "Tepeköy’de 2.879 m² satılık tarla",
+      "en": "2,879 m² farmland for sale in Tepeköy",
+      "ar": "أرض زراعية 2,879 م² للبيع في تبه كوي"
+    },
+    "foto": [
+      "3eee278dc7",
+      "d72bbeb5c4",
+      "f3f8fa9003",
+      "4eda3308f7",
+      "d0d98ff9a5",
+      "1e98f28cc5",
+      "cec05dfb2c",
+      "e5cc8aa048",
+      "3a0eafd47e",
+      "ae4124749a",
+      "2f2e241d47"
+    ]
+  },
+  {
+    "id": "1057",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "654d646cee3d6b1ff6b733b5762f8383"
+    },
+    "disa": "654d646cee3d6b1ff6b733b5762f8383",
+    "sira": 54,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 2650000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "3+1",
+    "brut": 125,
+    "net": 120,
+    "kat": "Zemin",
+    "katSayisi": 4,
+    "binaYasi": "31 ve üzeri",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Mülk sahibi",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 2,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Batı",
+        "Manzara": "Park ve yeşil alan, Şehir",
+        "İç özellikler": "Teras, Fiber internet, Çelik kapı, Duşakabin, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı",
+        "Muhit": "Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, west",
+        "View": "Park and greenery, city",
+        "Interior": "Terrace, fibre internet, steel door, shower cabin, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation",
+        "Nearby": "Schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، غرب",
+        "الإطلالة": "حديقة ومساحات خضراء، المدينة",
+        "الداخل": "تراس، إنترنت ألياف، باب فولاذي، كابينة دش، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي",
+        "المحيط": "مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da teraslı 3+1 satılık daire",
+      "en": "3+1 with terrace for sale in 4 Temmuz",
+      "ar": "شقة 3+1 مع تراس للبيع في 4 تموز"
+    },
+    "foto": [
+      "8096528f3b",
+      "b065384260",
+      "033c90075c",
+      "b7d971af77",
+      "59a96f4001",
+      "f6f1bf72a4",
+      "06e349054e",
+      "aa1c3c6c13",
+      "98fde073ce",
+      "4751523120",
+      "ed064fdef9",
+      "9fd1a25c74",
+      "cb5a536fbb",
+      "5dd5cf2bd5",
+      "cd563e6811"
+    ]
+  },
+  {
+    "id": "1058",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "dc5aa0b0315803ed4604e4f69313f1ec"
+    },
+    "disa": "dc5aa0b0315803ed4604e4f69313f1ec",
+    "sira": 57,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 2850000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "2+1",
+    "brut": 90,
+    "net": 85,
+    "kat": "Yüksek giriş",
+    "katSayisi": 4,
+    "binaYasi": "31 ve üzeri",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Güney, Batı",
+        "Manzara": "Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Teras, Fiber internet, Çelik kapı, Duşakabin, Kiler, Çamaşır odası, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Sahil, Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "North, south, west",
+        "View": "Nature, park and greenery, city",
+        "Interior": "Terrace, fibre internet, steel door, shower cabin, pantry, laundry room, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Seafront, beach, hospital, schools, town centre, market, local bazaar, pharmacy",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شمال، جنوب، غرب",
+        "الإطلالة": "الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "تراس، إنترنت ألياف، باب فولاذي، كابينة دش، مخزن، غرفة غسيل، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "الساحل، شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Karamürsel merkezde yenilenmiş, bahçeli 2+1 satılık daire",
+      "en": "Renovated 2+1 with garden for sale in central Karamürsel",
+      "ar": "شقة 2+1 مجددة مع حديقة للبيع في مركز كارامورسيل"
+    },
+    "foto": [
+      "a7179e9913",
+      "d75700bf67",
+      "c78bb6ca8e",
+      "b6952aef7d",
+      "acae731b25",
+      "c553b33596",
+      "7c4fc60859",
+      "349b81dd66",
+      "902186fbbc",
+      "e091fc28ae",
+      "150fb17300",
+      "96c86abcfa",
+      "7bc5fc5675",
+      "8012c1e3e3",
+      "07067228c7",
+      "e30f4547f7",
+      "d1d4f848d1",
+      "93a088e845",
+      "614c00b683",
+      "17611e5559",
+      "0351117d6f"
+    ]
+  },
+  {
+    "id": "1059",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "29b8cf1d400ba41ef50757a61d40b3bd"
+    },
+    "disa": "29b8cf1d400ba41ef50757a61d40b3bd",
+    "sira": 58,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 23000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "3+1",
+    "brut": 125,
+    "net": 120,
+    "kat": "Yüksek giriş",
+    "katSayisi": 5,
+    "binaYasi": "26-30",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 250,
+    "depozito": 23000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Batı",
+        "Manzara": "Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Ankastre mutfak, Çelik kapı, Duşakabin, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Uydu",
+        "Muhit": "Sahil, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "East, west",
+        "View": "Nature, park and greenery, city",
+        "Interior": "Built-in kitchen, steel door, shower cabin, parquet floors",
+        "Exterior": "Heat insulation, satellite",
+        "Nearby": "Seafront, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شرق، غرب",
+        "الإطلالة": "الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "مطبخ مدمج، باب فولاذي، كابينة دش، أرضيات باركيه",
+        "الخارج": "عزل حراري، قمر صناعي",
+        "المحيط": "الساحل، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da geniş 3+1 kiralık daire",
+      "en": "Spacious 3+1 for rent in 4 Temmuz",
+      "ar": "شقة 3+1 واسعة للإيجار في 4 تموز"
+    },
+    "foto": [
+      "5fdd9ab955",
+      "c49f33c8b4",
+      "59387807b6",
+      "2df290e49c",
+      "ab7d081206",
+      "a1fdcb7de0",
+      "1bac26dd41",
+      "23a0a7ebc4",
+      "98cd0c8fb1",
+      "f99277e37e",
+      "f17976015f",
+      "c9f341f835",
+      "15296ff4ad",
+      "8ac92f3947",
+      "d35758563b",
+      "d17b115d9d"
+    ]
+  },
+  {
+    "id": "1060",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "e3217e98c007122377d3056043e29b41"
+    },
+    "disa": "e3217e98c007122377d3056043e29b41",
+    "sira": 59,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 24000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "3+1",
+    "brut": 110,
+    "net": 100,
+    "kat": "2",
+    "katSayisi": 4,
+    "binaYasi": "16-20",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 400,
+    "depozito": 24000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Fiber internet, Duşakabin, Kiler, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, park and greenery, city",
+        "Interior": "Fibre internet, shower cabin, pantry, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Beach, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "إنترنت ألياف، كابينة دش، مخزن، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Kalıcı Konutlar’da hastaneye yakın 3+1 kiralık daire",
+      "en": "3+1 for rent near the hospital in Kalıcı Konutlar",
+      "ar": "شقة 3+1 للإيجار قرب المستشفى في كاليجي كونوتلار"
+    },
+    "foto": [
+      "e5893abcf7",
+      "67885e6f60",
+      "f2a9e781d8",
+      "15d3a06ae2",
+      "6fa7dd7ac7",
+      "af74c7980e",
+      "879a1f4216",
+      "86e744cf14",
+      "4c6db0eab9",
+      "795d686a6f",
+      "7a302f629b",
+      "f9df6b5142",
+      "69b101bdaa",
+      "193c39148e",
+      "3556d0dda9",
+      "9f8132da19",
+      "4028f8327b",
+      "f860697652",
+      "eb8f8ee830"
+    ]
+  },
+  {
+    "id": "1061",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "c18f292d562e3003392b39157d4616bc"
+    },
+    "disa": "c18f292d562e3003392b39157d4616bc",
+    "sira": 60,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 28000000,
+    "il": "İstanbul",
+    "ilce": "Beylikdüzü",
+    "mahalle": "Marmara",
+    "oda": "3+1",
+    "brut": 180,
+    "net": 132,
+    "kat": "3",
+    "katSayisi": 4,
+    "binaYasi": "6-10",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık ve kapalı otopark",
+    "kullanim": "Boş",
+    "site": "Evet",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 2,
+    "esya": "Eşyasız",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Ebeveyn banyosu, Fiber internet, Çelik kapı, Duşakabin, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Görüntülü diyafon, Jeneratör, Araç şarj istasyonu, Uydu",
+        "Site": "7/24 güvenlik, Kamera, Açık havuz, Kapalı havuz, Çocuk parkı, Spor alanı",
+        "Muhit": "Sahil, Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane",
+        "Ulaşım": "Metrobüs, Metro, Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, park and greenery, city",
+        "Interior": "En-suite bathroom, fibre internet, steel door, shower cabin, gas hob, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, video intercom, generator, EV charging, satellite",
+        "Complex": "24/7 security, cameras, outdoor pool, indoor pool, playground, sports area",
+        "Nearby": "Seafront, beach, hospital, schools, town centre, market, local bazaar, pharmacy",
+        "Transport": "Metrobus, metro, main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "حمام ماستر، إنترنت ألياف، باب فولاذي، كابينة دش، موقد غاز، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، إنتركم مرئي، مولد كهرباء، شحن سيارات كهربائية، قمر صناعي",
+        "المجمع": "أمن على مدار الساعة، كاميرات، مسبح خارجي، مسبح داخلي، ملعب أطفال، ملاعب رياضية",
+        "المحيط": "الساحل، شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية",
+        "المواصلات": "متروبوس، مترو، طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Deniz İstanbul’da deniz manzaralı 3+1, 3. kat",
+      "en": "Sea-view 3+1 in Deniz İstanbul, 3rd floor",
+      "ar": "شقة 3+1 بإطلالة بحرية في دنيز إسطنبول، الطابق 3"
+    },
+    "foto": [
+      "d9c4840eb2",
+      "e47ef1ceed",
+      "870e18ded2",
+      "c844b61c65",
+      "ef3906c2ce",
+      "a1792765f5",
+      "6d49718fc7",
+      "7d98c83c29",
+      "4787590607",
+      "0a5c98862f",
+      "f35eae8676",
+      "fc8815955c",
+      "8fbf00862c",
+      "425f246cb6",
+      "5c05dc4f5b",
+      "e426a0060b",
+      "73c82660e5",
+      "fe804bdefa",
+      "b8d2fd4605",
+      "d3e7be8925"
+    ]
+  },
+  {
+    "id": "1062",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "e5942a3998df75db891411e8062beec3"
+    },
+    "disa": "e5942a3998df75db891411e8062beec3",
+    "sira": 61,
+    "durum": "satilik",
+    "tur": "İşyeri",
+    "fiyat": 8450000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "brut": 200,
+    "binaYasi": "16-20",
+    "isitma": "Yok",
+    "tapu": "Kat irtifaklı",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "İç özellikler": "Mutfak, Tuvalet",
+        "Altyapı": "Sanayi elektriği"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "Interior": "Kitchen, WC",
+        "Utilities": "Three-phase power"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الداخل": "مطبخ، دورة مياه",
+        "البنية التحتية": "كهرباء صناعية"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta kiracılı iki satılık dükkân",
+      "en": "Two tenanted shops for sale in Kayacık",
+      "ar": "محلان مؤجران للبيع في كاياجيك"
+    },
+    "foto": [
+      "9765229c3a",
+      "3eff0c7036",
+      "e0976de61c",
+      "92f83ccd44",
+      "12b1217052"
+    ]
+  },
+  {
+    "id": "1063",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "560f1c07d50d3736e5bd59fb8f4f62e2"
+    },
+    "disa": "560f1c07d50d3736e5bd59fb8f4f62e2",
+    "sira": 62,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 2650000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "2+1",
+    "brut": 85,
+    "net": 80,
+    "kat": "5",
+    "katSayisi": 5,
+    "binaYasi": "31 ve üzeri",
+    "isitma": "Soba",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat irtifaklı",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Park ve yeşil alan, Şehir",
+        "İç özellikler": "Duşakabin",
+        "Dış özellikler": "Uydu",
+        "Muhit": "Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami, Park",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Park and greenery, city",
+        "Interior": "Shower cabin",
+        "Exterior": "Satellite",
+        "Nearby": "Hospital, schools, town centre, market, local bazaar, pharmacy, mosque, park",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "حديقة ومساحات خضراء، المدينة",
+        "الداخل": "كابينة دش",
+        "الخارج": "قمر صناعي",
+        "المحيط": "مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد، حديقة",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da İznik yolu üzerinde 2+1 satılık daire",
+      "en": "2+1 for sale on the İznik road in 4 Temmuz",
+      "ar": "شقة 2+1 للبيع على طريق إزنيق في 4 تموز"
+    },
+    "foto": [
+      "fd72230879",
+      "2a9765c8df",
+      "26da81f874",
+      "f6eb9d1c60",
+      "dc081189b6",
+      "c275b47f1d",
+      "f25302bd6e",
+      "baac13830c",
+      "8812dce649",
+      "696f962020",
+      "a113ca42d8",
+      "d386cdf7bf",
+      "57cf1539c1",
+      "3b550294d2",
+      "ea52e0a1ca"
+    ]
+  },
+  {
+    "id": "1064",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "192aafe1dab2bdd394d83d0686f4c6f5"
+    },
+    "disa": "192aafe1dab2bdd394d83d0686f4c6f5",
+    "sira": 63,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 5750000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "4+1",
+    "brut": 165,
+    "net": 150,
+    "kat": "4",
+    "katSayisi": 5,
+    "binaYasi": "6-10",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat irtifaklı",
+    "banyo": 2,
+    "esya": "Eşyasız",
+    "aidat": 300,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa",
+        "İç özellikler": "Çatı dubleksi, Giyinme odası, Fiber internet, Çelik kapı, Duşakabin, Parke zemin, Spot aydınlatma",
+        "Dış özellikler": "Isı yalıtımı, Uydu",
+        "Site": "7/24 güvenlik",
+        "Muhit": "Denize sıfır, Sahil, Plaj, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature",
+        "Interior": "Penthouse duplex, dressing room, fibre internet, steel door, shower cabin, parquet floors, spotlights",
+        "Exterior": "Heat insulation, satellite",
+        "Complex": "24/7 security",
+        "Nearby": "On the seafront, seafront, beach, schools, town centre, market, local bazaar, pharmacy",
+        "Transport": "Main road, bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة",
+        "الداخل": "دوبلكس على السطح، غرفة ملابس، إنترنت ألياف، باب فولاذي، كابينة دش، أرضيات باركيه، إضاءة سبوت",
+        "الخارج": "عزل حراري، قمر صناعي",
+        "المجمع": "أمن على مدار الساعة",
+        "المحيط": "على البحر مباشرة، الساحل، شاطئ، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta deniz manzaralı 4+1 satılık dubleks",
+      "en": "Sea-view 4+1 duplex for sale in Kayacık",
+      "ar": "دوبلكس 4+1 بإطلالة بحرية للبيع في كاياجيك"
+    },
+    "foto": [
+      "cf8183ec17",
+      "6fe0919a04",
+      "2e29752351",
+      "786c6ee42c",
+      "41165a56a6",
+      "032631ac1d",
+      "c6d1ace1a3",
+      "1126b5466a",
+      "f04f8dc45e",
+      "362dc92955",
+      "548367fc72",
+      "bdc70ba337",
+      "b4929971d9",
+      "744db0dc67",
+      "be4846bf3a",
+      "79e2c4dfef",
+      "19a2a39445",
+      "2dfe89864a",
+      "fec036d4a1",
+      "b9a6e4bc11",
+      "df9f5e95ba",
+      "ff41432d1a",
+      "39230f9106",
+      "eab3e2df61",
+      "bbe89417a1",
+      "035597f4a1",
+      "edf2be4fe1",
+      "3075a106ef",
+      "890fb9fab7",
+      "09902f6277",
+      "ea21f09799",
+      "5f54deab01",
+      "5d6bbaed33",
+      "bc77410201",
+      "f0f8be21c9"
+    ]
+  },
+  {
+    "id": "1065",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "7f093d1837640d2cb3f6758985f7a6b5"
+    },
+    "disa": "7f093d1837640d2cb3f6758985f7a6b5",
+    "sira": 65,
+    "durum": "satilik",
+    "tur": "İşyeri",
+    "fiyat": 650000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "brut": 18,
+    "binaYasi": "35",
+    "isitma": "Yok",
+    "kullanim": "Boş",
+    "tapu": "Kat irtifaklı",
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey"
+      },
+      "en": {
+        "Facing": "North"
+      },
+      "ar": {
+        "الواجهة": "شمال"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da düz giriş 18 m² satılık depo",
+      "en": "18 m² ground-level storage unit for sale in 4 Temmuz",
+      "ar": "مستودع أرضي 18 م² للبيع في 4 تموز"
+    },
+    "foto": [
+      "0812ca7fa0",
+      "7a4916ee3a",
+      "36821d3ac7",
+      "e2b9edc92f",
+      "564d8701f6",
+      "5d6d0aaad6",
+      "5f03026e4d",
+      "56a06f6cd5",
+      "d0e49ed444"
+    ]
+  },
+  {
+    "id": "1066",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "c35845aec85fecf22eda168204634077"
+    },
+    "disa": "c35845aec85fecf22eda168204634077",
+    "sira": 66,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 1425000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Çamdibi",
+    "brut": 335,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Hayır",
+    "imar": "Konut",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Doğa",
+        "Altyapı": "Elektrik, Su, Kanalizasyon",
+        "Arazi": "İfrazlı",
+        "Ulaşım": "Toplu taşımaya yakın"
+      },
+      "en": {
+        "View": "Nature",
+        "Utilities": "Electricity, water, sewerage",
+        "Plot": "Subdivided",
+        "Transport": "Close to public transport"
+      },
+      "ar": {
+        "الإطلالة": "الطبيعة",
+        "البنية التحتية": "كهرباء، ماء، صرف صحي",
+        "قطعة الأرض": "مفرزة",
+        "المواصلات": "قريب من المواصلات العامة"
+      }
+    },
+    "baslik": {
+      "tr": "Çamdibi’nde konut imarlı 335 m² satılık arsa",
+      "en": "335 m² residential plot for sale in Çamdibi",
+      "ar": "أرض سكنية 335 م² للبيع في جامديبي"
+    },
+    "foto": [
+      "8af4855a1d",
+      "d82815c724",
+      "d2e479e9ea",
+      "1360916000",
+      "3fef935dcf",
+      "637de399eb",
+      "3ea08c7245",
+      "fa3732c69e",
+      "2e7c75e215",
+      "a01ecb2173",
+      "b3207b5b58"
+    ]
+  },
+  {
+    "id": "1067",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "854f07cfa51a59fab9b100b7b7577aee"
+    },
+    "disa": "854f07cfa51a59fab9b100b7b7577aee",
+    "sira": 67,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 25000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "3+1",
+    "brut": 110,
+    "net": 100,
+    "kat": "3",
+    "katSayisi": 4,
+    "binaYasi": "16-20",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 400,
+    "depozito": 26000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Güney, Batı",
+        "Manzara": "Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Fiber internet, Duşakabin, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Otobüs durağı, Minibüs, Deniz otobüsü"
+      },
+      "en": {
+        "Facing": "South, west",
+        "View": "Nature, park and greenery, city",
+        "Interior": "Fibre internet, shower cabin, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Beach, hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Bus stop, minibus, sea bus"
+      },
+      "ar": {
+        "الواجهة": "جنوب، غرب",
+        "الإطلالة": "الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "إنترنت ألياف، كابينة دش، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "موقف حافلات، ميني باص، عبّارة بحرية"
+      }
+    },
+    "baslik": {
+      "tr": "Kalıcı Konutlar’da deniz manzaralı 3+1 kiralık daire",
+      "en": "Sea-view 3+1 for rent in Kalıcı Konutlar",
+      "ar": "شقة 3+1 بإطلالة بحرية للإيجار في كاليجي كونوتلار"
+    },
+    "foto": [
+      "2800a7140c",
+      "e6bc099218",
+      "cf7a7a1dae",
+      "9e76cf8658",
+      "1d78b7e0de",
+      "9105e84e46",
+      "f8a6f003ab",
+      "d6e71faa65",
+      "9aefdd6943",
+      "d350e5c3e6",
+      "e303c93ebd",
+      "8d7951d1cd",
+      "0b418dc58b",
+      "93031634e8",
+      "2c60af8134",
+      "20bab3b212",
+      "76ae97be36",
+      "9ec9195966",
+      "f9e5b021b3",
+      "1458a7e824",
+      "32acbc8d11",
+      "2245cb610e",
+      "2962a1241e",
+      "555e857aff"
+    ]
+  },
+  {
+    "id": "1068",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "edb31d5a1e61e7a5045e3ddc7648213a"
+    },
+    "disa": "edb31d5a1e61e7a5045e3ddc7648213a",
+    "sira": 68,
+    "durum": "kiralik",
+    "tur": "Daire",
+    "fiyat": 25000,
+    "il": "Yalova",
+    "ilce": "Altınova",
+    "mahalle": "Hürriyet",
+    "oda": "2+1",
+    "brut": 95,
+    "net": 90,
+    "kat": "2",
+    "katSayisi": 4,
+    "binaYasi": "3",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Var",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 300,
+    "depozito": 25000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Park ve yeşil alan, Şehir",
+        "İç özellikler": "Ankastre mutfak, Fiber internet, Çelik kapı, Duşakabin, Ocak doğalgazı, Parke zemin",
+        "Dış özellikler": "Uydu",
+        "Muhit": "Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Park and greenery, city",
+        "Interior": "Built-in kitchen, fibre internet, steel door, shower cabin, gas hob, parquet floors",
+        "Exterior": "Satellite",
+        "Nearby": "Hospital, schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "حديقة ومساحات خضراء، المدينة",
+        "الداخل": "مطبخ مدمج، إنترنت ألياف، باب فولاذي، كابينة دش، موقد غاز، أرضيات باركيه",
+        "الخارج": "قمر صناعي",
+        "المحيط": "مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Altınova merkezde ara kat 2+1 kiralık daire",
+      "en": "Mid-floor 2+1 for rent in central Altınova",
+      "ar": "شقة 2+1 في طابق متوسط للإيجار في مركز ألتين أوفا"
+    },
+    "foto": [
+      "fcb6d50748",
+      "6a65c5af88",
+      "4ab1935e5b",
+      "aabf0fcc43",
+      "71e9dde601",
+      "5f5420a1b6",
+      "3832527552",
+      "b0299cd7b6",
+      "9d2dfbf1b0",
+      "6efc2b2546",
+      "ec921ff7b5",
+      "c34dba6cbc"
+    ]
+  },
+  {
+    "id": "1069",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "9d1f99a02ead3611a98b4b6cd652c0d9"
+    },
+    "disa": "9d1f99a02ead3611a98b4b6cd652c0d9",
+    "sira": 69,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 2750000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "4 Temmuz",
+    "oda": "3+1",
+    "brut": 100,
+    "net": 95,
+    "kat": "Yüksek giriş",
+    "katSayisi": 4,
+    "binaYasi": "31 ve üzeri",
+    "isitma": "Kombi (doğalgaz)",
+    "mutfak": "Açık (Amerikan)",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney",
+        "Manzara": "Şehir",
+        "İç özellikler": "Çelik kapı, Küvet, Parke zemin",
+        "Dış özellikler": "Isı yalıtımı, Ses yalıtımı, Uydu",
+        "Muhit": "Sahil, Plaj, Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "North, east, south",
+        "View": "City",
+        "Interior": "Steel door, bathtub, parquet floors",
+        "Exterior": "Heat insulation, sound insulation, satellite",
+        "Nearby": "Seafront, beach, hospital, schools, town centre, market, local bazaar, pharmacy",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب",
+        "الإطلالة": "المدينة",
+        "الداخل": "باب فولاذي، حوض استحمام، أرضيات باركيه",
+        "الخارج": "عزل حراري، عزل صوتي، قمر صناعي",
+        "المحيط": "الساحل، شاطئ، مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "4 Temmuz’da yüksek giriş 3+1 satılık daire",
+      "en": "Raised-ground-floor 3+1 for sale in 4 Temmuz",
+      "ar": "شقة 3+1 في طابق أرضي مرتفع للبيع في 4 تموز"
+    },
+    "foto": [
+      "694de37cfc",
+      "aedd3d7cff",
+      "53452e5106",
+      "d6ccb85594",
+      "69e855a035",
+      "ee9743bbb4",
+      "e562edfe33",
+      "0a6008cd03",
+      "e8539f5f20",
+      "778fe9e68f",
+      "e4559cff2f",
+      "bdb0028188",
+      "ff5cf7e6e1",
+      "6c9188318c",
+      "750efb1524",
+      "ef9f2f733f",
+      "3d662d0e64"
+    ]
+  },
+  {
+    "id": "1070",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "2609f2bbc31365874ff921eaa42a3d53"
+    },
+    "disa": "2609f2bbc31365874ff921eaa42a3d53",
+    "sira": 70,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 18000000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Akçat",
+    "brut": 8311,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Evet",
+    "imar": "Bağ ve bahçe",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Doğa",
+        "Altyapı": "Elektrik, Su, Kanalizasyon, Kuyu, Yolu açılmış",
+        "Ulaşım": "Ana yol, Toplu taşımaya yakın"
+      },
+      "en": {
+        "View": "Nature",
+        "Utilities": "Electricity, water, sewerage, well, road access",
+        "Transport": "Main road, close to public transport"
+      },
+      "ar": {
+        "الإطلالة": "الطبيعة",
+        "البنية التحتية": "كهرباء، ماء، صرف صحي، بئر، طريق مفتوح",
+        "المواصلات": "طريق رئيسي، قريب من المواصلات العامة"
+      }
+    },
+    "baslik": {
+      "tr": "Akçat’ta 8.311 m² bahçe içinde satılık müstakil ev",
+      "en": "Detached house with 8,311 m² of gardens for sale in Akçat",
+      "ar": "منزل مستقل مع بستان 8,311 م² للبيع في أكجات"
+    },
+    "foto": [
+      "57bcc4b22d",
+      "287f694d36",
+      "1914348690",
+      "716b783bfa",
+      "2ef4f298f1",
+      "2d62ba9bc8",
+      "59b649607d",
+      "93bee96028",
+      "d8f0098631",
+      "3a057008f2",
+      "cd92f1bc92",
+      "6206c168a2",
+      "5f6a2934e4",
+      "b225871e6d",
+      "145caa603d",
+      "7b8481447c",
+      "c49a5e5089",
+      "c721ae8294",
+      "ac5c0d34f9",
+      "662ac452d2",
+      "4ded5e023c",
+      "aa51d887bc",
+      "b4bf631021",
+      "1625b950bf",
+      "c28bc7662b",
+      "98dd53b606",
+      "f2c383ea46",
+      "0fd79c9676",
+      "1cb3ca3602",
+      "f9d210cadb",
+      "4b9bbffe77",
+      "96457d64b4",
+      "13c2c11794",
+      "7005e4eb61",
+      "1e997ab303"
+    ]
+  },
+  {
+    "id": "1071",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "d11918f9b309ef9fd3d1420a721c9948"
+    },
+    "disa": "d11918f9b309ef9fd3d1420a721c9948",
+    "sira": 71,
+    "durum": "satilik",
+    "tur": "Daire",
+    "fiyat": 3950000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Kayacık",
+    "oda": "3+1",
+    "brut": 140,
+    "net": 130,
+    "kat": "2",
+    "katSayisi": 4,
+    "binaYasi": "26-30",
+    "isitma": "Yok",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Mülk sahibi",
+    "site": "Evet",
+    "tapu": "Kat mülkiyetli",
+    "banyo": 1,
+    "esya": "Eşyasız",
+    "aidat": 200,
+    "kredi": "Evet",
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Doğu, Güney, Batı",
+        "Manzara": "Doğa, Park ve yeşil alan, Şehir",
+        "İç özellikler": "Şömine, Fiber internet",
+        "Dış özellikler": "Isı yalıtımı, Uydu",
+        "Muhit": "Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "East, south, west",
+        "View": "Nature, park and greenery, city",
+        "Interior": "Fireplace, fibre internet",
+        "Exterior": "Heat insulation, satellite",
+        "Nearby": "Schools, town centre, market, local bazaar, pharmacy, mosque",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شرق، جنوب، غرب",
+        "الإطلالة": "الطبيعة، حديقة ومساحات خضراء، المدينة",
+        "الداخل": "مدفأة، إنترنت ألياف",
+        "الخارج": "عزل حراري، قمر صناعي",
+        "المحيط": "مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "baslik": {
+      "tr": "Kayacık’ta ara kat, geniş 3+1 satılık daire",
+      "en": "Spacious mid-floor 3+1 for sale in Kayacık",
+      "ar": "شقة 3+1 واسعة في طابق متوسط للبيع في كاياجيك"
+    },
+    "foto": [
+      "71cd662989",
+      "2728ece28e",
+      "de89ca4087",
+      "c415fd11f0",
+      "29f009648e",
+      "d586a0de21",
+      "aa571698cc",
+      "16df635374",
+      "6330639f7f",
+      "0320be39df",
+      "28da4eaf84",
+      "d3f6e53505",
+      "ae570c3b5d",
+      "6acc103fbe",
+      "9d992224da",
+      "ae106c697d",
+      "7cf48a816d",
+      "589d66d295",
+      "a55f65d897",
+      "72c11a2ff0",
+      "f9259d992f",
+      "5cb0941a76",
+      "a6477f0c52"
+    ]
+  },
+  {
+    "id": "1072",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "4b559a637b80f4dfe2e4b2346954e731"
+    },
+    "disa": "4b559a637b80f4dfe2e4b2346954e731",
+    "sira": 72,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 1600000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Avcıköy",
+    "brut": 834,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Hayır",
+    "imar": "Tarla",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Doğa",
+        "Altyapı": "Elektrik, Kanalizasyon, Yolu açılmış",
+        "Ulaşım": "Ana yol"
+      },
+      "en": {
+        "View": "Nature",
+        "Utilities": "Electricity, sewerage, road access",
+        "Transport": "Main road"
+      },
+      "ar": {
+        "الإطلالة": "الطبيعة",
+        "البنية التحتية": "كهرباء، صرف صحي، طريق مفتوح",
+        "المواصلات": "طريق رئيسي"
+      }
+    },
+    "baslik": {
+      "tr": "Avcıköy’de 834 m² satılık hobi bahçesi",
+      "en": "834 m² hobby garden for sale in Avcıköy",
+      "ar": "حديقة هواية 834 م² للبيع في أفجي كوي"
+    },
+    "foto": [
+      "8ba31809a5",
+      "5efe3fbb49",
+      "0f1c64f1d9",
+      "be1fcbd51f",
+      "ed4c494616",
+      "89fa60d2da",
+      "32717a0217",
+      "d879bb13d4",
+      "82f800762c"
+    ]
+  },
+  {
+    "id": "1073",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "67c7fe83f6ecc0a568e4550585598eed"
+    },
+    "disa": "67c7fe83f6ecc0a568e4550585598eed",
+    "sira": 73,
+    "durum": "satilik",
+    "tur": "Arsa",
+    "fiyat": 1000000,
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Çamdibi",
+    "brut": 3271,
+    "tapu": "Müstakil tapulu",
+    "kredi": "Hayır",
+    "imar": "Tarla",
+    "ozellikler": {
+      "tr": {
+        "Manzara": "Doğa",
+        "Ulaşım": "Ana yol"
+      },
+      "en": {
+        "View": "Nature",
+        "Transport": "Main road"
+      },
+      "ar": {
+        "الإطلالة": "الطبيعة",
+        "المواصلات": "طريق رئيسي"
+      }
+    },
+    "baslik": {
+      "tr": "Çamdibi’nde 3.271 m² satılık tarla",
+      "en": "3,271 m² farmland for sale in Çamdibi",
+      "ar": "أرض زراعية 3,271 م² للبيع في جامديبي"
+    },
+    "foto": [
+      "3265a6aadd",
+      "e4a2d1c224",
+      "519184bee4",
+      "e17b3bfd1f",
+      "400ca03b05",
+      "2659445ef0",
+      "b0f1235238",
+      "acda27b344",
+      "6787c22726",
+      "f6263e6808"
+    ]
+  }
 ]

@@ -15,7 +15,7 @@ const title = page.durum || page.tur ? t.listTitle(page.durum && t[page.durum], 
 const paths = {};
 for (const d of ['', 'satilik', 'kiralik']) for (const k of ['', ...Object.keys(TURLER)])
   if (!k && !d || all.some(l => (!d || l.durum === d) && (!k || turKey(l.tur) === k))) paths[d + '/' + k] = href(lang, { durum: d, tur: k });
-const data = all.map(l => ({ id: l.id, durum: l.durum, tur: turKey(l.tur), fiyat: l.fiyat, oda: parseInt(l.oda) || 0, bolge: bolgeOf(l), mahalle: l.mahalle, tarih: l.tarih, title: l.baslik[lang], ll: MAHALLE[l.mahalle] }));
+const data = all.map(l => ({ id: l.id, durum: l.durum, tur: turKey(l.tur), fiyat: l.fiyat, oda: parseInt(l.oda) || 0, bolge: bolgeOf(l), mahalle: l.mahalle, sira: l.sira, title: l.baslik[lang], ll: MAHALLE[l.mahalle] }));
 // Filtreli adreste kartlar ilk çizimden önce ayıklanır
 const ask = `${WA[0]}?text=${encodeURIComponent(t.wantAny)}`;
 const early = `(() => { ${[readFilters, filtered, noun, arrange].join('\n')}

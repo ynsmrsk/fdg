@@ -118,7 +118,7 @@ export const FIELDS = [
 // Veri Türkçe; diğer dillerde değerler buradan çevrilir
 export const VAL = {
   Daire: ['Apartment', 'شقة'], Villa: ['Villa', 'فيلا'], Arsa: ['Land', 'أرض'], 'İşyeri': ['Commercial', 'محل تجاري'],
-  Zemin: ['Ground', 'أرضي'], 'Yüksek giriş': ['Raised ground', 'أرضي مرتفع'], 'Bahçe katı': ['Garden floor', 'طابق الحديقة'], 'Çatı katı': ['Top floor', 'الأخير'], 'Müstakil': ['Detached', 'مستقل'], '0 (oturuma hazır)': ['New (ready to move in)', 'جديد (جاهز للسكن)'], '31 ve üzeri': ['31+', '31 فأكثر'],
+  Zemin: ['Ground', 'أرضي'], 'Yüksek giriş': ['Raised ground', 'أرضي مرتفع'], 'Bahçe katı': ['Garden floor', 'طابق الحديقة'], 'Çatı katı': ['Top floor', 'الأخير'], 'Müstakil': ['Detached', 'مستقل'], '0 (oturuma hazır)': ['New (ready to move in)', 'جديد (جاهز للسكن)'], '31 ve üzeri': ['31+', '31 فأكثر'], '0 (yapım aşamasında)': ['Under construction', 'قيد الإنشاء'],
   'Kombi (doğalgaz)': ['Gas combi boiler', 'غلاية غاز'], Yok: ['None', 'لا يوجد'], Var: ['Yes', 'يوجد'], 'Yerden ısıtma': ['Underfloor heating', 'تدفئة أرضية'],
   'Doğalgaz sobası': ['Gas stove', 'مدفأة غاز'], Soba: ['Stove', 'مدفأة'], 'Kapalı': ['Closed', 'مغلق'], 'Açık (Amerikan)': ['Open plan', 'مفتوح'],
   'Açık otopark': ['Open parking', 'موقف مكشوف'], 'Eşyasız': ['Unfurnished', 'غير مفروش'], 'Eşyalı': ['Furnished', 'مفروش'],

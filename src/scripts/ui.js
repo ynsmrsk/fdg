@@ -56,6 +56,28 @@ function dots(box, i) {
     d.classList.toggle('small', (k === from && from > 0) || (k === from + 4 && from + 5 < n));
   });
 }
+// Kartta ilk iki fotoğraf hazır gelir; ötekiler karta dokununca ya da üstüne gelince eklenir (Shots.astro)
+function fill(shots) {
+  const more = shots?.dataset.more?.split(' ');
+  if (!more) return;
+  delete shots.dataset.more;
+  const imgs = $$('img', shots), first = imgs[0], old = first.getAttribute('src').match(/[0-9a-f]{10}/)[0], alt = first.alt.replace(/\d+$/, '');
+  let last = imgs.at(-1), n = imgs.length;
+  for (const ad of more) {
+    const img = first.cloneNode();
+    img.loading = 'lazy';
+    img.removeAttribute('fetchpriority');
+    img.removeAttribute('style');
+    img.srcset = first.getAttribute('srcset').replaceAll(old, ad);
+    img.src = first.getAttribute('src').replace(old, ad);
+    img.alt = alt + ++n;
+    last.after(img);
+    last = img;
+  }
+  const row = $('.dots > div', shots.parentElement);
+  while (row && row.children.length < n) row.append(document.createElement('i'));
+  dots(shots.parentElement, shotIndex(shots));
+}
 // Fotoğraf kaydıkça noktalar, sayaç ve oklar güncellenir
 document.addEventListener('scroll', e => {
   const el = e.target;
@@ -75,7 +97,10 @@ document.addEventListener('scroll', e => {
   if (count) count.textContent = `${i + 1} / ${shotCount(el)}`;
 }, { capture: true, passive: true });
 
-for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(type, e => e.target.closest?.('.ph')?.querySelector('.shots').classList.add('on'), { passive: true });
+for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(type, e => {
+  const shots = $('.shots', e.target.closest?.('.ph') || document.createElement('i'));
+  if (shots) { fill(shots); shots.classList.add('on'); }
+}, { passive: true });
 
 // Masaüstünde kart fotoğrafları fareyle sürüklenir
 {
@@ -305,7 +330,9 @@ const hero = el => {
 // Aynı fotoğraf açılır; büyüğü çözülene kadar ekrandaki küçüğü arkasında durur, boş kutu görünmez
 function cover(box) {
   if (!photo || !box) return;
-  const el = $('.shots', box), i = desktop() && box.matches('.gal') ? 0 : photo.i, img = shotsIn(box)[i];
+  const el = $('.shots', box);
+  if (photo.i) fill(el);
+  const i = desktop() && box.matches('.gal') ? 0 : photo.i, img = shotsIn(box)[i];
   if (!img) return;
   el.classList.add('on');
   if (i) goToShot(el, i);

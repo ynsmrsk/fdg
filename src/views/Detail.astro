@@ -1,6 +1,5 @@
 ---
-import { getImage } from 'astro:assets';
-import { ambient } from '../lib/ambient.js';
+import { foto } from '../lib/foto.js';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
@@ -25,17 +24,14 @@ const rows = FIELDS.map(f => [f[col], value(f[0])]).filter(r => r[1] != null);
 const near = (a, b = MAHALLE[l.mahalle]) => a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 1;
 const score = y => (y.tur === l.tur ? 0 : 10) + near(MAHALLE[y.mahalle]) * 20 + Math.abs(Math.log(y.fiyat / l.fiyat)) + (y.kapandi ? 5 : 0);
 const similar = all.filter(y => y.id !== l.id && y.durum === l.durum).sort((a, b) => score(a) - score(b)).slice(0, 4);
-const ambs = await Promise.all(similar.map(y => ambient(y.foto[0])));
 const at = MAHALLE[l.mahalle];
 const url = new URL(href(lang, l), Astro.site).href;
-const photos = await Promise.all(l.foto.map(async (f, i) => {
-  const [img, thumb] = await Promise.all([getImage({ src: f, format: 'avif', widths: [640, 960, 1280], quality: 55 }), getImage({ src: f, format: 'avif', width: 120 })]);
+const photos = l.foto.map(foto).map((f, i) => {
   // Masaüstünde ilk fotoğraf (ve çift sayılıysa sonuncu) iki satır boyudur, ötekiler yarım
   const tall = !i || (N % 2 === 0 && i === N - 1);
-  return { src: img.src, srcset: img.srcSet.attribute, sizes: `(min-width: 900px) ${tall ? '50vw' : N > 4 ? '450px' : '34vw'}, (min-resolution: 2.5dppx) 70vw, 100vw`, w: f.width, h: f.height, big: img.src, thumb: thumb.src, alt: `${x.title} ${t.photo} ${i + 1}` };
-}));
+  return { src: f.src(1280), srcset: f.genis, sizes: `(min-width: 900px) ${tall ? '50vw' : N > 4 ? '450px' : '34vw'}, (min-resolution: 2.5dppx) 70vw, 100vw`, w: f.w, h: f.h, big: f.src(1280), thumb: f.src(120), alt: `${x.title} ${t.photo} ${i + 1}` };
+});
 const gt = { open: t.photo, all: t.photos(N), photos: t.photosLabel, close: t.close, prev: t.prev, next: t.next, carousel: t.carousel, slide: t.photo };
-const ogImg = await getImage({ src: l.foto[0], width: 1200, format: 'jpg' });
 // Yayından kalkan ilanın Sahibinden sayfası da kapanır, düğme boşa çıkmasın
 const sah = !l.kapandi && l.sahibinden;
 const badges = [l.kapandi ? t.closed[l.durum] : t[l.durum], !l.kapandi && l.eskiFiyat && t.down].filter(Boolean);
@@ -46,7 +42,7 @@ const jsonld = {
   seller: { '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', telephone: PHONE[0] }
 };
 ---
-<Base {lang} page={l} title={x.title} description={`${x.price}${x.month ? ' ' + x.month : ''} · ${x.facts} · ${x.loc}. ${t.desc}`} image={ogImg.src} {jsonld}>
+<Base {lang} page={l} title={x.title} description={`${x.price}${x.month ? ' ' + x.month : ''} · ${x.facts} · ${x.loc}. ${t.desc}`} image={foto(l.foto[0]).kapak} {jsonld}>
   <div class="d-bar wrap">
     <a class="btn ghost" href={href(lang, { durum: l.durum })} data-back><Icon name="back" class="flip" />{t.listings}</a>
     <div>
@@ -57,7 +53,7 @@ const jsonld = {
     </div>
   </div>
   <div class="gal" data-id={l.id} data-n={Math.min(N, 5)}>
-    <p class="d-badges">{badges.map(b => <b class:list={{ down: b === t.down }}>{b}</b>)}<b data-new={l.tarih} hidden>{t.isNew}</b></p>
+    <p class="d-badges">{badges.map(b => <b class:list={{ down: b === t.down }}>{b}</b>)}{l.tarih && <b data-new={l.tarih} hidden>{t.isNew}</b>}</p>
     <Gallery client:idle={{ timeout: 700 }} {photos} dir={lang === 'ar' ? 'rtl' : 'ltr'} t={gt} />
     {N > 1 && <>
       <span class="count" dir="ltr">1 / {N}</span>
@@ -101,7 +97,7 @@ const jsonld = {
   </div>
   {similar.length > 0 && <section class="similar">
     <h2 class="wrap">{t.similar}</h2>
-    <blossom-carousel class="rail deck">{similar.map((y, i) => <Card {lang} l={y} amb={ambs[i]} sizes="(min-width: 900px) 360px, (min-resolution: 2.5dppx) 90vw, 140vw" />)}</blossom-carousel>
+    <blossom-carousel class="rail deck">{similar.map(y => <Card {lang} l={y} amb={foto(y.foto[0]).amb} sizes="(min-width: 900px) 360px, (min-resolution: 2.5dppx) 90vw, 140vw" />)}</blossom-carousel>
   </section>}
   <div class="actions sticky bottom-actions"><a class="btn dark" href={'tel:' + PHONE[0]}><Icon name="phone" />{t.call}</a><a class="btn wa" href={wa}><Icon name="wa" />WhatsApp</a></div>
 

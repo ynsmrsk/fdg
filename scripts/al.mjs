@@ -1,17 +1,17 @@
 // Eklentinin gönderdiklerini siteye yazar: npm run al
 // Yalnız bu bilgisayardan ve yalnız bir Chrome eklentisinden istek kabul eder. Yayınlamaz.
 import http from 'node:http';
-import { readFile, writeFile, rename, mkdir, copyFile } from 'node:fs/promises';
+import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { cevir, cevirisiz } from './cevir.mjs';
+import { fotoEkle, kapakYaz } from './foto.mjs';
 
 const KOK = process.env.FDG_VERI ? new URL(`file://${process.env.FDG_VERI}/`) : new URL('../src/data/', import.meta.url);
 const PORT = 4480, dosya = ad => new URL(ad, KOK);
 const oku = async ad => JSON.parse(await readFile(dosya(ad), 'utf8'));
-async function yaz(ad, veri) { // yarım kalan yazma eski dosyayı bozmasın
-  await writeFile(dosya(ad + '.yeni'), JSON.stringify(veri, null, 2) + '\n');
+async function yaz(ad, veri, bosluk = 2) { // yarım kalan yazma eski dosyayı bozmasın
+  await writeFile(dosya(ad + '.yeni'), JSON.stringify(veri, null, bosluk) + '\n');
   await rename(dosya(ad + '.yeni'), dosya(ad));
 }
-const ornekli = l => l.foto.some(f => f.includes('/ornek-'));
 
 async function govde(req, sinir) {
   const p = []; let n = 0;
@@ -22,13 +22,19 @@ async function govde(req, sinir) {
 const uzak = ([a, b], [c, d]) => Math.hypot((a - c) * 111, (b - d) * 84); // km, bu enlemde
 
 async function uygula({ fiyat = [], yeni = [], foto = [], kalkan = [] }) {
-  const ilanlar = await oku('ilanlar.json'), yerler = await oku('mahalle.json'), notlar = [];
+  const ilanlar = await oku('ilanlar.json'), yerler = await oku('mahalle.json'), bilgi = await oku('foto.json'), notlar = [];
   const bul = no => ilanlar.find(l => l.kaynak.site === 'emlakjet' && l.kaynak.no === no);
   const say = { fiyat: 0, yeni: 0, foto: 0, kalkan: 0 };
-  const fotolar = (no, n) => {
+  const fotolar = async (no, n) => {
     if (!Number.isInteger(n) || n < 1 || n > 60) throw new Error(`${no}: fotoğraf yok`);
     for (let i = 1; i <= n; i++) if (!geldi.has(`${no}-${i}`)) throw new Error(`${no}: ${i}. fotoğraf eksik`);
-    return Array.from({ length: n }, (_, i) => `./img/${no}-${i + 1}.jpg`);
+    const adlar = [];
+    for (let i = 1; i <= n; i++) {
+      const [ad, b] = await fotoEkle(await readFile(dosya(`.gelen/${no}-${i}.jpg`)), bilgi);
+      bilgi[ad] = b;
+      if (!adlar.includes(ad)) adlar.push(ad);
+    }
+    return adlar;
   };
 
   for (const { no, fiyat: f } of fiyat) {
@@ -40,14 +46,15 @@ async function uygula({ fiyat = [], yeni = [], foto = [], kalkan = [] }) {
   for (const { no, n } of foto) {
     const l = bul(no);
     if (!l) throw new Error(`${no}: ilan bulunamadı`);
-    l.foto = fotolar(no, n); say.foto++;
+    l.foto = await fotolar(no, n); delete l.ornek; say.foto++;
   }
   // Numaralar kalıcıdır; kaldırılan ilanın numarası yeniden verilmez
   let son = Math.max((await oku('sayac.json')).son, ...ilanlar.map(l => +l.id));
   for (const x of yeni) {
     if (bul(x.no)) continue;
     const l = cevir(x, String(++son));
-    l.foto = fotolar(x.no, x.n);
+    l.foto = await fotolar(x.no, x.n);
+    l.sira = Math.max(0, ...ilanlar.map(y => y.sira || 0)) + 1;
     // İğne mahallenin yaklaşık yerinde durur, ilanın tam yeri siteye yazılmaz
     const yer = x.yer?.every(Number.isFinite) && x.yer[0] > 35 && x.yer[0] < 43 && x.yer[1] > 25 && x.yer[1] < 45 && x.yer.map(s => Math.round(s * 100) / 100);
     if (yer) {
@@ -64,8 +71,8 @@ async function uygula({ fiyat = [], yeni = [], foto = [], kalkan = [] }) {
   }
   if (!ilanlar.length) throw new Error('Site boş kalacaktı, hiçbir şey değiştirilmedi.');
 
-  // Fotoğraflar geçici klasörde bekler, her şey denetlendikten sonra siteye geçer
-  for (const { no, n } of [...foto, ...yeni]) for (let i = 1; i <= n; i++) await copyFile(dosya(`.gelen/${no}-${i}.jpg`), dosya(`img/${no}-${i}.jpg`));
+  for (const l of ilanlar) await kapakYaz(l.foto[0]);
+  await yaz('foto.json', bilgi, 0);
   await yaz('mahalle.json', yerler);
   await yaz('sayac.json', { son });
   await yaz('ilanlar.json', ilanlar);
@@ -85,7 +92,7 @@ http.createServer(async (req, res) => {
   try {
     const f = req.url.match(/^\/foto\/(\d{6,12})\/([1-9]|[1-5]\d|60)$/);
     if (req.method === 'GET' && req.url === '/ilanlar') {
-      return bitir(200, (await oku('ilanlar.json')).map(l => ({ id: l.id, ...l.kaynak, fiyat: l.fiyat, baslik: l.baslik.tr, ornek: ornekli(l) })));
+      return bitir(200, (await oku('ilanlar.json')).map(l => ({ id: l.id, ...l.kaynak, fiyat: l.fiyat, baslik: l.baslik.tr, ornek: !!l.ornek })));
     }
     if (req.method === 'POST' && f) {
       const b = await govde(req, 6e6);

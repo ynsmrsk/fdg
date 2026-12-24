@@ -149,12 +149,14 @@ const GROUP_UNTIL = 15;
 export const loadLeaflet = () => leaflet ||= new Promise((ok, fail) => {
   document.head.append(Object.assign(document.createElement('script'), { src: '/vendor/leaflet/leaflet.js', onload: () => ok(window.L), onerror: fail }));
 });
-// Aynı mahalledeki ilanlar iğnede biraz açılır
+// Aynı mahalledeki ilanlar iğnede biraz açılır. Mahallelerin kuzeyi denizdir: oraya düşen yer atlanır, iğneler güneye yayılır
 function spots(list) {
   const seen = {};
   return list.map(l => {
-    const k = seen[l.mahalle] = (seen[l.mahalle] ?? -1) + 1, r = 0.003 * Math.sqrt(k), a = k * 2.4;
-    return l.ll && [l.ll[0] + r * Math.sin(a), l.ll[1] + r * 1.3 * Math.cos(a)];
+    let k = seen[l.mahalle] ?? -1, y, x;
+    do { k++; y = 0.0022 * Math.sqrt(k) * Math.sin(k * 2.4); x = 0.0029 * Math.sqrt(k) * Math.cos(k * 2.4); } while (y > 0.003);
+    seen[l.mahalle] = k;
+    return l.ll && [l.ll[0] + y, l.ll[1] + x];
   });
 }
 const topH = () => $('#map').style.setProperty('--top-h', $('.top').offsetHeight + (desktop() ? 0 : 8) + 'px');

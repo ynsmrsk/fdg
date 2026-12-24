@@ -1,15 +1,14 @@
 ---
 // "Son baktığınız 3 ilanı karşılaştırın" kartı; en az iki ilana bakılmışsa görünür
-import { getImage } from 'astro:assets';
 import Icon from './Icon.astro';
 import { UI } from '../i18n.js';
+import { foto } from '../lib/foto.js';
 
 const { lang, all } = Astro.props;
 const t = UI[lang];
-const imgs = await Promise.all(all.map(l => getImage({ src: l.foto[0], format: 'avif', width: 120 })));
 ---
 <button class="recent" type="button" data-cmp="seen" hidden>
-  <span class="stack">{all.map((l, i) => <img src={imgs[i].src} alt="" data-rid={l.id} loading="lazy" hidden />)}</span>
+  <span class="stack">{all.map(l => <img src={foto(l.foto[0]).src(120)} alt="" data-rid={l.id} loading="lazy" hidden />)}</span>
   <span><b data-text={t.cmpSeen}></b><small>{t.cmpSub}</small></span>
   <Icon name="chevron" class="flip" />
 </button>

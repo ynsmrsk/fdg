@@ -6,9 +6,9 @@ const BILINEN = Object.fromEntries(Object.keys(VAL).map(k => [kucuk(k), k]));
 const ESLE = {
   'kombi doğalgaz': 'Kombi (doğalgaz)', 'ısıtma yok': 'Yok', 'kat mülkiyeti': 'Kat mülkiyetli', 'kat irtifakı': 'Kat irtifaklı',
   'kiracı oturuyor': 'Kiracılı', 'mülk sahibi oturuyor': 'Mülk sahibi', 'krediye uygun': 'Evet', 'krediye uygun değil': 'Hayır',
-  'düz giriş (zemin)': 'Zemin', 'giriş katı': 'Zemin', 'konut imarlı': 'Konut', 'açık & kapalı otopark': 'Açık ve kapalı otopark'
+  'düz giriş (zemin)': 'Zemin', 'giriş katı': 'Zemin', 'konut imarlı': 'Konut', 'açık & kapalı otopark': 'Açık ve kapalı otopark', 'zemin kat': 'Zemin', 'isıtma sistemi yok': 'Yok', 'ısıtma sistemi yok': 'Yok'
 };
-const duz = s => {
+export const duz = s => {
   const v = String(s).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
   return ESLE[kucuk(v)] || BILINEN[kucuk(v)] || v;
 };
@@ -57,7 +57,7 @@ export function cevir(x, id) {
 }
 
 // Türkçe başlık Furkan'ın yazdığı; diğer dillerde ilanın bilgilerinden kurulur
-function basliklar(x, l) {
+export function basliklar(x, l) {
   const tr = duz2(x.baslik).replace(/^Furkan Demir['’]?den\s+/i, '').replace(/\bM2\b/gi, 'm²').replace(/'/g, '’');
   const satilik = l.durum === 'satilik', yer = `${l.mahalle}, ${l.ilce}`;
   const ne = l.tur === 'Arsa' ? [`${l.brut.toLocaleString('en')} m² ${IMAR_AD[l.imar][0]}`, `${IMAR_AD[l.imar][1]} ${l.brut.toLocaleString('en')} م²`]

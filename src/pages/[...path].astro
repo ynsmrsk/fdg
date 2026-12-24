@@ -9,7 +9,7 @@ import Favs from '../views/Favs.astro';
 // Bütün sayfalar burada üretilir: ana sayfa, ilan listeleri, ilanlar ve favoriler, her dilde
 export async function getStaticPaths() {
   const all = (await getCollection('ilanlar')).map(e => ({ ...e.data, id: e.id }))
-    .sort((a, b) => b.tarih.localeCompare(a.tarih));
+    .sort((a, b) => b.sira - a.sira);
   const lists = [];
   for (const durum of [undefined, 'satilik', 'kiralik']) for (const tur of [undefined, ...Object.keys(TURLER)]) {
     const list = all.filter(l => (!durum || l.durum === durum) && (!tur || turKey(l.tur) === tur));

@@ -1,17 +1,18 @@
 ---
-import { Image } from 'astro:assets';
 import { UI } from '../i18n.js';
+import { foto } from '../lib/foto.js';
 import Icon from './Icon.astro';
 
-// Yana kayan fotoğraflar, Airbnb'deki gibi noktalar ve masaüstünde oklar
+// Yana kayan fotoğraflar, Airbnb'deki gibi noktalar ve masaüstünde oklar.
+// Sayfada ilk iki fotoğraf durur; ötekilerin yalnız adı yazılır, karta dokununca ui.js ekler (fill). Yoksa liste binlerce fotoğraf satırı taşır
 const { lang, l, alt, sizes, eager = false } = Astro.props;
-const t = UI[lang], n = l.foto.length;
+const t = UI[lang], n = l.foto.length, rest = l.foto.slice(2);
 ---
-<div class="shots">
-  {l.foto.map((f, i) => <Image src={f} alt={`${alt} ${t.photo} ${i + 1}`} format="avif" widths={[400, 720, 960]} quality={50} sizes={sizes}
-    loading={eager && !i ? 'eager' : 'lazy'} fetchpriority={eager && !i ? 'high' : undefined} data-i={i} />)}
+<div class="shots" data-more={rest.length ? rest.join(' ') : undefined}>
+  {l.foto.slice(0, 2).map(foto).map((f, i) => <img src={f.src(720)} srcset={f.kart} sizes={sizes} width={f.w} height={f.h} alt={`${alt} ${t.photo} ${i + 1}`} decoding="async"
+    loading={eager && !i ? 'eager' : 'lazy'} fetchpriority={eager && !i ? 'high' : undefined} />)}
 </div>
-{n > 1 && <div class="dots" aria-hidden="true" style={`--n: ${Math.min(n, 5)}`}><div>{l.foto.map((_, i) => <i class:list={{ on: !i, small: i === 4 && n > 5 }}></i>)}</div></div>}
+{n > 1 && <div class="dots" aria-hidden="true" style={`--n: ${Math.min(n, 5)}`}><div>{l.foto.slice(0, 5).map((_, i) => <i class:list={{ on: !i, small: i === 4 && n > 5 }}></i>)}</div></div>}
 {n > 1 && <>
   <button class="step prev" type="button" data-step="-1" aria-label={t.prev} hidden><Icon name="back" /></button>
   <button class="step next" type="button" data-step="1" aria-label={t.next}><Icon name="chevron" /></button>

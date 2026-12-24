@@ -11,7 +11,7 @@ Beklemeden yayınlamak için: önce `git push`, sonra `npm run deploy` (yerelde 
 ## Dosyalar
 
 - `src/data/ilanlar.json`: ilanlar; başlık ve özellikler üç dilde. `kaynak` ilanın alındığı site, `id` bizim kalıcı numaramız
-- `src/data/img/`: fotoğraflar; Astro derlerken küçültür ve webp yapar
+- `public/foto/`: fotoğrafların hazır boyları (AVIF), `src/data/foto.json`: ölçüleri ve renkleri. `scripts/foto.mjs` üretir; derlemede fotoğraf işlenmez
 - `src/i18n.js`: arayüz yazıları, adresler ve değer çevirileri
 - `src/pages/[...path].astro`: bütün sayfalar; görünümler `src/views/` içinde
 - `src/scripts/`: tarayıcıdaki davranışlar (harita ve filtreler, favoriler)
@@ -32,6 +32,10 @@ Beklemeden yayınlamak için: önce `git push`, sonra `npm run deploy` (yerelde 
 1. `npm run al` (eklentinin gönderdiklerini `src/data/` içine yazar, yayınlamaz)
 2. Chrome'da `chrome://extensions` → Geliştirici modu → Paketlenmemiş öğe yükle → `eklenti/`
 
+### Sahibinden dosyası
+
+Sahibinden'deki "Tüm ilanlar" dosyası açılır, sonra: `node scripts/sahibinden.mjs <klasör>`. Yeni ilanlar eklenir; var olanların fiyatı ve fotoğrafları yenilenir, seçilmiş fotoğraf sırası korunur; dosyada artık olmayan ilanlar yalnız bildirilir. İlanın tam yeri, ada ve parseli yazılmaz.
+
 ## Yerelde
 
 ```sh
@@ -39,6 +43,6 @@ npm install
 npm run dev
 ```
 
-## Fotoğraflar
+## Yazı tipi
 
-`src/data/img/ornek-*.jpg` galeriyi denemek için Unsplash lisanslı örnek fotoğraflardır, ilanların kendi fotoğrafları değildir. Yazı tipi Schibsted Grotesk (OFL), Fontsource'tan.
+Schibsted Grotesk (OFL), Fontsource'tan.

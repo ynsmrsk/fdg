@@ -1,30 +1,30 @@
 ---
-import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Card from '../components/Card.astro';
 import Recent from '../components/Recent.astro';
 import Sell from '../components/Sell.astro';
+import { foto } from '../lib/foto.js';
 import { UI, count, href, turKey, BOLGELER, bolgeName, PHONE, WA, ADDRESS } from '../i18n.js';
 
 const { lang, all } = Astro.props;
 const t = UI[lang];
-// Her ilan ana sayfada bir kez görünür
+// Her sırada en yeni 12 ilan; hepsi "Tümü" bağlantısında
 const rows = [
   [t.satilik, { durum: 'satilik' }, all.filter(l => l.durum === 'satilik' && l.tur !== 'Arsa')],
   [t.kiralik, { durum: 'kiralik' }, all.filter(l => l.durum === 'kiralik')],
   [t.arsaRow, { tur: 'arsa' }, all.filter(l => turKey(l.tur) === 'arsa')]
-].filter(r => r[2].length);
-// Bölgeyi en iyi anlatan fotoğraf: [ilan, kaçıncı fotoğraf]; ilan kalkarsa bölgenin ilk fotoğrafı kullanılır
-const COVER = { kayacik: ['1007', 0], '4temmuz': ['1001', 0], koyler: ['1013', 1], yalova: ['1006', 0] };
+].filter(r => r[2].length).map(([a, b, list]) => [a, b, list.slice(0, 12)]);
+// Bölgeyi en iyi anlatan fotoğraf: fotoğrafın adı; ilanı kalkarsa bölgenin ilk fotoğrafı kullanılır
+const COVER = { kayacik: '991e1c97b3', '4temmuz': '62bc541403', koyler: '2a9167ecad', yalova: 'ba41883b5e' };
 // Kutuların genişliği farklıdır; her biri kendine yeten boyu indirir. Yoğun ekranda iki kat keskinlik yeter
 const SIZES = { koyler: '(min-width: 700px) 32vw, (min-resolution: 2.5dppx) 62vw, 100vw', kayacik: '(min-width: 700px) 320px, (min-resolution: 2.5dppx) 210px, 80vw' };
-const areas = await Promise.all(BOLGELER.map(async b => {
+const areas = BOLGELER.map(b => {
   const list = all.filter(b[2]);
   if (!list.length) return;
-  const [id, i] = COVER[b[0]] || [], src = list.find(l => l.id === id)?.foto[i] || list[0].foto[0];
-  return { key: b[0], name: bolgeName(lang, b), n: list.length, img: await getImage({ src, format: 'avif', quality: 50, widths: [400, 640, 800], width: 800 }) };
-})).then(a => a.filter(Boolean));
+  const src = list.some(l => l.foto.includes(COVER[b[0]])) ? COVER[b[0]] : list[0].foto[0];
+  return { key: b[0], name: bolgeName(lang, b), n: list.length, img: foto(src) };
+}).filter(Boolean);
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href,
   telephone: PHONE[0], address: { '@type': 'PostalAddress', streetAddress: 'Selahattin Bey Cad. No:17/1, 4 Temmuz Mah.', addressLocality: 'Karamürsel', addressRegion: 'Kocaeli', addressCountry: 'TR' },
@@ -36,7 +36,7 @@ const jsonld = {
   <section class="rail-sec" aria-labelledby="b-h">
     <div class="wrap rail-head"><h2 id="b-h">{t.areas}</h2></div>
     <div class:list={['wrap spots', { mosaic: areas.length === 4 }]}>{areas.map(a => (
-      <a class={'spot s-' + a.key} href={href(lang, {}) + '?bolge=' + a.key}><img src={a.img.src} srcset={a.img.srcSet.attribute} sizes={SIZES[a.key] || '(min-width: 700px) 320px, (min-resolution: 2.5dppx) 130px, 45vw'} alt="" fetchpriority="high" decoding="async"><span><b><bdi>{a.name}</bdi></b>{count(lang, a.n)}</span></a>
+      <a class={'spot s-' + a.key} href={href(lang, {}) + '?bolge=' + a.key}><img src={a.img.src(720)} srcset={a.img.genis} sizes={SIZES[a.key] || '(min-width: 700px) 320px, (min-resolution: 2.5dppx) 130px, 45vw'} alt="" fetchpriority="high" decoding="async"><span><b><bdi>{a.name}</bdi></b>{count(lang, a.n)}</span></a>
     ))}</div>
     <div class="wrap"><Recent {lang} {all} /></div>
   </section>
@@ -59,7 +59,7 @@ const jsonld = {
       <figcaption>{ADDRESS} · <a href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784">{t.openMap}</a></figcaption>
     </figure>
   </section>
-  <script type="application/json" id="ids" set:html={JSON.stringify(Object.fromEntries(all.map(l => [l.kaynak.no, l.id])))} />
+  <script type="application/json" id="ids" set:html={JSON.stringify(Object.fromEntries(all.filter(l => l.kaynak.site === 'emlakjet').map(l => [l.kaynak.no, l.id])))} />
   <script is:inline>
     // Eski tek sayfalık adresler (#ilan-…, #ilanlar-…, #favoriler) yeni adreslere gider
     (() => {

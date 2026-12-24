@@ -1,9 +1,6 @@
-import sharp from 'sharp';
-
-// Fotoğrafın alt yarısının koyulaştırılmış rengi: yazı bu zeminin üstünde okunur. Derlerken bir kez hesaplanır
-export async function ambient(img) {
-  const { width: w, height: h } = await sharp(img.fsPath).metadata();
-  const { data } = await sharp(img.fsPath).extract({ left: 0, top: h >> 1, width: w, height: h - (h >> 1) }).resize(16, 8, { fit: 'fill' }).removeAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
+// Fotoğrafın alt yarısının koyulaştırılmış rengi: yazı bu zeminin üstünde okunur. Fotoğraf eklenirken bir kez hesaplanır (scripts/foto.mjs)
+export async function ambient(img, w, h) {
+  const { data } = await img.extract({ left: 0, top: h >> 1, width: w, height: h - (h >> 1) }).resize(16, 8, { fit: 'fill' }).removeAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
   const sum = [0, 0, 0];
   let all = 0;
   // Canlı renkler daha çok sayılır, yoksa her fotoğraf griye döner
