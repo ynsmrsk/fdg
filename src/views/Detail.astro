@@ -85,7 +85,7 @@ const jsonld = {
         </div>
       </div>
       {(m2 || l.eskiFiyat) && <p class="sub">{l.eskiFiyat && <s>{n.format(l.eskiFiyat)} TL</s>}{l.eskiFiyat && m2 && ' · '}{m2 && `${t.perM2} ${n.format(m2)} TL`}</p>}
-      <div class="actions side-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn wa" href={wa}>WhatsApp</a></div>
+      <div class="actions side-actions"><a class="btn dark" href={'tel:' + PHONE[0]}><Icon name="phone" />{t.call}</a><a class="btn wa" href={wa}><Icon name="wa" />WhatsApp</a></div>
     </aside>
     <div class="d-main">
       <h1>{x.title}</h1>
@@ -104,6 +104,6 @@ const jsonld = {
     <h2 class="wrap">{t.similar}</h2>
     <blossom-carousel class="rail deck">{similar.map((y, i) => <Card {lang} l={y} amb={ambs[i]} sizes="(min-width: 900px) 360px, (min-resolution: 2.5dppx) 90vw, 140vw" />)}</blossom-carousel>
   </section>}
-  <div class="actions sticky bottom-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn wa" href={wa}>WhatsApp</a></div>
+  <div class="actions sticky bottom-actions"><a class="btn dark" href={'tel:' + PHONE[0]}><Icon name="phone" />{t.call}</a><a class="btn wa" href={wa}><Icon name="wa" />WhatsApp</a></div>
 
 </Base>

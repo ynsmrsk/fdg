@@ -90,8 +90,8 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
         <p class="logo">{t.brand} {t.brand2}</p>
         <a class="adr" href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784">{ADDRESS}</a>
         <div class="foot-act">
-          <a class="btn dark" href={'tel:' + PHONE[0]} aria-label={`${t.call}: ${PHONE[1]}`}><bdi dir="ltr">{PHONE[1]}</bdi></a>
-          <a class="btn" href={WA[0]}>WhatsApp</a>
+          <a class="btn dark" href={'tel:' + PHONE[0]} aria-label={`${t.call}: ${PHONE[1]}`}><Icon name="phone" /><bdi dir="ltr">{PHONE[1]}</bdi></a>
+          <a class="btn" href={WA[0]}><Icon name="wa" />WhatsApp</a>
         </div>
         <nav class="langs" aria-label={t.lang}>
           {Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'page' : undefined} data-astro-reload>{name}</a>)}
