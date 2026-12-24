@@ -299,16 +299,6 @@ html.at-foot .page { will-change: transform; }
 .rail-sec:first-of-type { margin-top: 24px; }
 .rail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: var(--gap-head); }
 .rail-head h2 { font-size: 20px; font-weight: 600; }
-/* Oklar yalnız fareyle kullanılan geniş ekranda; telefonda satır parmakla kayar */
-.rnav { display: none; }
-@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
-  .rnav { display: flex; gap: 6px; margin-inline: auto 10px; margin-block: -3px; }
-  .rnav button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); transition: scale .5s var(--spring), opacity .2s, background .2s; }
-  .rnav .i { width: 17px; height: 17px; }
-  .rnav button:hover { background: var(--surface-soft); }
-  .rnav button:active { scale: .9; }
-  .rnav button:disabled { opacity: .4; background: none; cursor: default; }
-}
 .more { color: var(--link); display: inline-flex; align-items: center; gap: 3px; min-height: 44px; margin-block: -6px; font-size: 15px; font-weight: 600; }
 .more span { display: grid; }
 .more .i { width: 17px; height: 17px; stroke-width: 2.25; stroke-linejoin: round; margin-inline-end: -4px; transition: translate .5s var(--spring); }
@@ -368,7 +358,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 /* Kartta önce yalnız ilk fotoğraf yüklenir; ikincisi kart ekranda durunca (.near), kalanı kaydırılmaya başlanınca (.on: ui.js).
    Boş ikinci yer şeridi baştan kaydırılabilir tutar; yoksa iPhone ilk kaydırışı yok sayar */
 .ph .shots:not(.on) img:nth-of-type(n+3), .ph .shots:not(.on, .near) img:nth-of-type(n+2) { display: none; }
-.ph .shots:not(.on, .near):has(img + img)::after { content: ''; flex: 0 0 100%; scroll-snap-align: center; }
+.ph .shots:not(.on, .near):has(img + img)::after { content: ''; flex: 0 0 100%; } /* durak değildir: olsaydı satır fareyle tutulunca Chrome kenardaki kartları ikinci fotoğrafa atlatıyordu */
 /* Basınca küçülen kart denenmişti: dokunuş sırasında değişen ölçek iPhone'da fotoğrafların parmakla kaymasını keser */
 .shots img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; display: block; }
 /* Oklar masaüstünde kartın üzerine gelince görünür */

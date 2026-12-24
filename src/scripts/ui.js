@@ -119,19 +119,6 @@ document.addEventListener('pointerover', e => {
   el.style.setProperty('--tint', `rgb(${sum.map(v => Math.round(v / 256)).join(' ')})`);
 });
 
-// Masaüstünde ana sayfa satırlarının okları; sığan satırda görünmez, uçta söner
-function rails() {
-  for (const n of $$('.rnav')) {
-    const r = $('.rail', n.closest('section')), left = Math.abs(r.scrollLeft), max = r.scrollWidth - r.clientWidth;
-    n.hidden = max < 8;
-    n.firstElementChild.disabled = left < 8;
-    n.lastElementChild.disabled = left > max - 8;
-  }
-}
-document.addEventListener('scroll', e => { if (e.target.matches?.('.rail')) rails(); }, { capture: true, passive: true });
-addEventListener('resize', rails);
-onPage(rails);
-
 /* ---------- Alttan açılan paneller ---------- */
 let opener, at = 0;
 export function openSheet(d) {
@@ -399,10 +386,6 @@ document.addEventListener('click', e => {
   if ((el = on('[data-step]'))) {
     const s = $('.shots', el.parentElement);
     return s.scrollBy({ left: rtl() * +el.dataset.step * s.clientWidth * (s.closest('.gal') && desktop() ? .5 : 1), behavior: smooth() });
-  }
-  if ((el = on('[data-rail]'))) {
-    const r = $('.rail', el.closest('section'));
-    return r.scrollBy({ left: rtl() * +el.dataset.rail * r.clientWidth * .75, behavior: smooth() });
   }
   if ((el = on('[data-go]'))) return navigate(el.dataset.go, { sourceElement: el });
   if ((el = on('[data-close]'))) return closeSheet(el.closest('dialog'));
