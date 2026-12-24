@@ -38,7 +38,7 @@ const photos = await Promise.all(l.foto.map(async (f, i) => {
 const gt = { open: t.photo, all: t.photos(N), photos: t.photosLabel, close: t.close, prev: t.prev, next: t.next, carousel: t.carousel, slide: t.photo };
 const ogImg = await getImage({ src: l.foto[0], width: 1200, format: 'jpg' });
 // Yayından kalkan ilanın Sahibinden sayfası da kapanır, düğme boşa çıkmasın
-const sah = !l.kapandi && (l.sahibinden || (l.kaynak.site === 'sahibinden' && l.kaynak.no));
+const sah = !l.kapandi && l.sahibinden;
 const badges = [l.kapandi ? t.closed[l.durum] : t[l.durum], !l.kapandi && l.eskiFiyat && t.down].filter(Boolean);
 const wa = `${WA[0]}?text=${encodeURIComponent(t.wa(x.title, l.id, url))}`;
 const jsonld = {
@@ -52,7 +52,7 @@ const jsonld = {
     <a class="btn ghost" href={href(lang, { durum: l.durum })} data-back><Icon name="back" class="flip" />{t.listings}</a>
     <div>
       <button class="btn ghost" type="button" data-fav={l.id} aria-pressed="false"><Icon name="heart" /><span class="swap"><span>{t.save}</span><span>{t.saved}</span></span></button>
-      {sah && <Sah no={sah} label={t.onSah} class="btn ghost" />}
+      {sah && <Sah to={sah} label={t.onSah} class="btn ghost" />}
       <button class="btn ghost" type="button" data-cmp="this"><Icon name="compare" />{t.compare}</button>
       <button class="btn ghost" type="button" data-share><Icon name="share" />{t.share}</button>
     </div>
@@ -80,7 +80,7 @@ const jsonld = {
         <p class="price">{x.price} {x.month && <small>{x.month}</small>}</p>
         <div>
           <button class="fav" type="button" data-fav={l.id} aria-pressed="false" aria-label={t.addFav}><Icon name="heart" /></button>
-          {sah && <Sah no={sah} label={t.onSah} class="fav" />}
+          {sah && <Sah to={sah} label={t.onSah} class="fav" />}
           <button class="fav" type="button" data-share aria-label={t.share}><Icon name="share" /></button>
         </div>
       </div>

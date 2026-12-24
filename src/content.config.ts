@@ -8,7 +8,7 @@ export const collections = {
     loader: file('src/data/ilanlar.json'),
     schema: ({ image }) => z.object({
       kaynak: z.object({ site: z.string(), no: z.string() }),
-      sahibinden: z.string().regex(/^\d+$/).optional(), // Sahibinden ilan numarası; yazılınca ilanda "Sahibinden’de gör" düğmesi çıkar
+      sahibinden: z.string().regex(/^https:\/\/([a-z]+\.)?(sahibinden\.com|shbd\.io)\/\S+$/).optional(), // İlanın Sahibinden'de Paylaş'tan kopyalanan tam adresi; yazılınca "Sahibinden’de gör" düğmesi çıkar. Numaradan adres kurulmaz: sayfa bulunamıyor
       durum: z.enum(['satilik', 'kiralik']),
       kapandi: z.boolean().optional(), // satıldı ya da kiralandı: ilan yayında kalır, rozetle gösterilir
       tur: z.enum(['Daire', 'Villa', 'Arsa', 'İşyeri']),
