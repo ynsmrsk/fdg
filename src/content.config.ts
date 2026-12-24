@@ -8,6 +8,7 @@ export const collections = {
     loader: file('src/data/ilanlar.json'),
     schema: ({ image }) => z.object({
       kaynak: z.object({ site: z.string(), no: z.string() }),
+      sahibinden: z.string().regex(/^\d+$/).optional(), // Sahibinden ilan numarası; yazılınca ilanda "Sahibinden’de gör" düğmesi çıkar
       durum: z.enum(['satilik', 'kiralik']),
       kapandi: z.boolean().optional(), // satıldı ya da kiralandı: ilan yayında kalır, rozetle gösterilir
       tur: z.enum(['Daire', 'Villa', 'Arsa', 'İşyeri']),

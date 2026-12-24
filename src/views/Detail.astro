@@ -36,6 +36,8 @@ const photos = await Promise.all(l.foto.map(async (f, i) => {
 }));
 const gt = { open: t.photo, all: t.photos(N), photos: t.photosLabel, close: t.close, prev: t.prev, next: t.next, carousel: t.carousel, slide: t.photo };
 const ogImg = await getImage({ src: l.foto[0], width: 1200, format: 'jpg' });
+// Yayından kalkan ilanın Sahibinden sayfası da kapanır, düğme boşa çıkmasın
+const sah = !l.kapandi && (l.sahibinden || (l.kaynak.site === 'sahibinden' && l.kaynak.no));
 const badges = [l.kapandi ? t.closed[l.durum] : t[l.durum], !l.kapandi && l.eskiFiyat && t.down].filter(Boolean);
 const wa = `${WA[0]}?text=${encodeURIComponent(t.wa(x.title, l.id, url))}`;
 const jsonld = {
@@ -87,6 +89,7 @@ const jsonld = {
       <p class="loc"><bdi>{l.mahalle} {t.mah} {l.ilce} / {l.il}</bdi></p>
       <dl class="kv">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <button class="btn cmp-this" type="button" data-cmp="this"><Icon name="compare" />{t.cmpThis}</button>
+      {sah && <a class="btn on-sah" href={`https://www.sahibinden.com/ilan/${sah}`} target="_blank" rel="noopener">{t.onSah}<Icon name="out" class="flip" /></a>}
       {l.ozellikler && <>
         <h2>{t.features}</h2>
         <dl class="oz">{Object.entries(l.ozellikler[lang]).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
