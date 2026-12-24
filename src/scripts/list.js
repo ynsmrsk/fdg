@@ -392,7 +392,16 @@ function fold(on) {
 addEventListener('scroll', slid, { passive: true });
 // Hızla aşağı atılan liste durduğu yeri biraz geçer, sonra yaylanır gibi geri gelir. Parmak ekrandayken karışılmaz; üst tarafta kayma bütünüyle telefonundur
 let touching = false, before = 0, idle, rising = false;
+// Doğrudan açılan ve daha dokunulmamış sayfa yarım açık durur (List.astro, place)
+let touched = false;
+for (const t of ['touchstart', 'pointerdown', 'wheel', 'keydown']) addEventListener(t, () => { touched = true; }, { once: true, passive: true, capture: true });
+const halfway = () => {
+  if (touched || desktop() || !('half' in ($('#map')?.dataset ?? {}))) return false;
+  if (scrollY < stops().half - 8) setDrawer('half', 'instant');
+  return true;
+};
 const rest = () => {
+  if (halfway()) return;
   if (touching || rising || !$('#map') || desktop() || scrollY >= REST - 1 || $('dialog[open], .mnu[open]')) return;
   rising = true;
   scrollTo({ top: REST, behavior: smooth() });
@@ -419,13 +428,11 @@ document.addEventListener('astro:after-swap', () => {
 
 // Sayfa doğrudan açılınca Safari baştaki kaydırmayı bazen unutuyor, bazen de haritayı kaydırılmamış gibi eski yerinde çiziyor
 // (iğneler ekranın üstünde kalıyor). Yükleme bitince ikisi de düzeltilir; o arada dokunulduysa liste oynatılmaz
-let touched = false;
-addEventListener('touchstart', () => { touched = true; }, { once: true, passive: true });
-const opened = () => setTimeout(() => {
+const opened = () => [400, 1500].forEach(ms => setTimeout(() => {
   if (!$('#map') || desktop()) return;
-  if (!touched && scrollY <= REST && 'half' in $('#map').dataset) setDrawer('half', 'instant');
-  repin();
-}, 400);
+  halfway();
+  if (!touching) repin();
+}, ms));
 document.readyState === 'complete' ? opened() : addEventListener('load', opened, { once: true });
 
 // Menü kendi düğmesinin altında açılır, sayfa kayınca da onunla gider
