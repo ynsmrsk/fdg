@@ -4,6 +4,7 @@ import { ambient } from '../lib/ambient.js';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
+import Sah from '../components/Sah.astro';
 import Gallery from '../components/Gallery.jsx';
 import { UI, FIELDS, LOCALE, href, val, texts, fmt, MAHALLE, PHONE, WA } from '../i18n.js';
 
@@ -51,6 +52,7 @@ const jsonld = {
     <a class="btn ghost" href={href(lang, { durum: l.durum })} data-back><Icon name="back" class="flip" />{t.listings}</a>
     <div>
       <button class="btn ghost" type="button" data-fav={l.id} aria-pressed="false"><Icon name="heart" /><span class="swap"><span>{t.save}</span><span>{t.saved}</span></span></button>
+      {sah && <Sah no={sah} label={t.onSah} class="btn ghost" />}
       <button class="btn ghost" type="button" data-cmp="this"><Icon name="compare" />{t.compare}</button>
       <button class="btn ghost" type="button" data-share><Icon name="share" />{t.share}</button>
     </div>
@@ -78,6 +80,7 @@ const jsonld = {
         <p class="price">{x.price} {x.month && <small>{x.month}</small>}</p>
         <div>
           <button class="fav" type="button" data-fav={l.id} aria-pressed="false" aria-label={t.addFav}><Icon name="heart" /></button>
+          {sah && <Sah no={sah} label={t.onSah} class="fav" />}
           <button class="fav" type="button" data-share aria-label={t.share}><Icon name="share" /></button>
         </div>
       </div>
@@ -89,7 +92,6 @@ const jsonld = {
       <p class="loc"><bdi>{l.mahalle} {t.mah} {l.ilce} / {l.il}</bdi></p>
       <dl class="kv">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <button class="btn cmp-this" type="button" data-cmp="this"><Icon name="compare" />{t.cmpThis}</button>
-      {sah && <a class="btn on-sah" href={`https://www.sahibinden.com/ilan/${sah}`} target="_blank" rel="noopener">{t.onSah}<Icon name="out" class="flip" /></a>}
       {l.ozellikler && <>
         <h2>{t.features}</h2>
         <dl class="oz">{Object.entries(l.ozellikler[lang]).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

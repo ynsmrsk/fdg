@@ -3,8 +3,7 @@ const root = document.documentElement;
 const byList = () => innerWidth < 900 && document.querySelector('.mbar');
 
 // Sayfanın başından ayrılınca logo FDG'ye toplanır
-// Çok dar ekranda geri düğmesinin yanına tam ad sığmaz, hep kısa durur
-const away = () => root.classList.toggle('away', byList() ? byList().classList.contains('mini') : (innerWidth < 375 && !!document.querySelector('.round.tb')) || scrollY > (root.classList.contains('away') ? 8 : 32));
+const away = () => root.classList.toggle('away', byList() ? byList().classList.contains('mini') : scrollY > (root.classList.contains('away') ? 8 : 32));
 // Kısa adda her harfin duracağı yeri bir kez ölçer; em olduğu için yazı boyu değişse de geçerli kalır
 function measure() {
   const lg = document.querySelector('.top .lg');
@@ -21,7 +20,9 @@ function measure() {
   const all = [...lg.children].reduce((n, el) => n + (el.localName === 'b' ? wide(el) : 0), short);
   for (const [el, x] of spot) el.style.setProperty('--x', x * dir + 'em');
   lg.style.setProperty('--x', (short - full) * dir + 'em');
-  lg.closest('.logo').style.setProperty('--w', all + 'em');
+  const logo = lg.closest('.logo');
+  logo.style.setProperty('--w', all + 'em');
+  logo.style.setProperty('--c', (full - short) / 2 * dir + 'em');
 }
 document.fonts.addEventListener('loadingdone', measure);
 for (const type of ['astro:after-swap', 'astro:page-load']) document.addEventListener(type, measure);

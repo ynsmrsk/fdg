@@ -106,9 +106,13 @@ button, a, summary, label { touch-action: manipulation; }
 /* Logo açık temada marka yeşili ve sarı bir noktadır (sarı yazı açık zeminde okunmuyordu), koyu temada marka sarısıdır */
 @media (prefers-color-scheme: light) { .top .logo .lg::after { content: ''; flex: none; align-self: end; width: .3em; height: .3em; margin: 0 0 .22em; margin-inline-start: .12em; border-radius: 50%; background: var(--yellow); } }
 .top .logo { color: light-dark(var(--green-800), var(--yellow)); transition: scale .6s var(--spring), opacity .25s; }
+/* Ad ekranın tam ortasında durur; kısalınca da ortada kalır (--c: kısalan yarının eni, head.js) */
+.top .row > .logo { position: absolute; inset-inline: 0; z-index: 1; width: max-content; margin-inline: auto; overflow-x: clip; } /* clip: kısalan adın görünmeyen ucu sayfayı genişletmesin */
 .top .logo { display: grid; align-content: center; min-width: 0; height: 42px; border-radius: 6px; font-size: 24px; letter-spacing: -.025em; white-space: nowrap; }
-.top nav { margin-inline-start: auto; padding: 2px; transform-origin: 100% 0; }
-[dir=rtl] .top nav { transform-origin: 0 0; }
+/* Masaüstünde bağlantılar başta, dil sonda; ad ikisinin arasındadır */
+.top nav { flex: 1; padding: 2px 0; }
+.top .row > nav { margin-inline-start: -12px; }
+.top .lang { margin-inline-start: auto; }
 .top :is(nav > a, summary) { transition: scale .5s var(--spring), background .2s; }
 .top :is(nav > a, summary):active, .top .logo:active, .mbar button:active, .bottom-actions .btn:active { scale: .93; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
@@ -119,14 +123,15 @@ button, a, summary, label { touch-action: manipulation; }
    --x: parçanın kısa addaki yeri, --w: kısa adın eni (head.js ölçer, em cinsinden) */
 .lg { display: flex; align-items: baseline; white-space: pre; --move: .5s cubic-bezier(.4, 0, .1, 1); }
 .lg > * { flex: none; font-weight: inherit; }
-.lg > *, .lg i, .top .logo .lg::after { transition: translate var(--move), opacity .22s ease-out; will-change: translate; }
+.lg, .lg > *, .lg i, .top .logo .lg::after { transition: translate var(--move), opacity .22s ease-out; will-change: translate; }
 .lg .r { overflow-x: clip; }
 .lg i { display: block; font-style: normal; }
 .lg .r i { transition: translate var(--move), opacity .3s .12s ease-out; }
 .lg .s { width: 0; opacity: 0; transition: translate var(--move), opacity .1s ease-out; }
 .lg .s i { width: max-content; letter-spacing: .03em; }
 .away .logo:not(:focus-visible, .open) { pointer-events: none; }
-.away .logo:not(:focus-visible, .open)::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--w, 3em) + 8px); pointer-events: auto; }
+.away .logo:not(:focus-visible, .open)::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: -4px; width: calc(var(--w, 3em) + 8px); translate: var(--c) 0; pointer-events: auto; }
+.away .logo:not(:focus-visible, .open) .lg { translate: var(--c) 0; }
 .away .logo:not(:focus-visible, .open) .lg > *, .away .logo:not(:focus-visible, .open) .lg::after { translate: var(--x) 0; }
 .away .logo:not(:focus-visible, .open) .r i { translate: 100% 0; opacity: 0; transition: translate var(--move), opacity .24s ease-out; }
 [dir=rtl].away .logo:not(:focus-visible, .open) .r i { translate: -100% 0; }
@@ -167,19 +172,18 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; p
   .top { top: 8px; --rb: 38px; }
   .top .row { min-height: 50px; align-items: start; }
   .top nav { display: none; }
-  .top .row > .round { display: grid; place-items: center; width: var(--rb); height: var(--rb); margin-inline-end: -4px; }
+  /* Geri ve menü yalın simgedir: çizgileri sayfanın kenarıyla hizalı, basma alanları görünmeden 50px */
+  .top .row > .round { display: grid; place-items: center; width: var(--rb); height: var(--rb); margin-inline-start: -15px; }
   .top .row > .round::after { content: ''; position: absolute; inset: -6px; pointer-events: auto; z-index: -1; }
-  /* Ekranla büyür; geri düğmesi olan sayfada tam ad ancak bu kadar sığar */
-  .top .logo { height: var(--rb); font-size: clamp(18px, 5.7vw, 23px); }
-  .top .row > .round ~ .logo { margin-inline-start: -2px; font-size: clamp(18px, 5.2vw, 23px); }
+  /* Ekranla büyür: iki yandaki düğmelerin arasına tam ad (13 harf boyu) her ekranda sığar */
+  .top .logo { height: var(--rb); font-size: clamp(14px, (100vw - 128px) / 13, 23px); }
   .top .round.tb svg { width: 23px; height: 23px; }
   /* Menü: apple.com'un telefondaki menüsü gibi bütün sayfayı kaplar, bütün satırlar aynı boydadır */
-  .mnu { display: block; margin-inline: auto 0; }
+  .mnu { display: block; margin-inline: auto -10px; }
   /* .mnu küçültülmez: ölçeklenen öğe, içindeki tam ekran menüyü kendi boyuna sıkıştırır; yalnız düğmesi küçülür */
-  .top .row > .mnu::before { display: none; }
+  .top .row > :is(.mnu, .round)::before { display: none; }
   .mnu summary { position: relative; display: grid; place-items: center; width: var(--rb); height: var(--rb); border-radius: 50%; list-style: none; cursor: pointer; }
   .mnu summary::-webkit-details-marker { display: none; }
-  .mnu summary::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-line); transition: opacity .3s; }
   .mnu summary::after { content: ''; position: absolute; inset: -6px; }
   /* apple.com'daki gibi: iki çizgi önce ortada birleşir, sonra çarpıya döner; kapanırken tersi */
   .mnu span, .mnu span::after { width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: rotate .13s cubic-bezier(.42, 0, 1, 1), translate .13s cubic-bezier(0, 0, .58, 1) .13s; }
@@ -190,7 +194,6 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; p
   .mnu.show span, .mnu.show span::after { transition: translate .13s cubic-bezier(.42, 0, 1, 1), rotate .13s cubic-bezier(0, 0, .58, 1) .13s; }
   .mnu.show span { rotate: 45deg; translate: 0 0; }
   .mnu.show span::after { rotate: -90deg; translate: 0 0; clip-path: inset(0 round 2px); transition: translate .13s cubic-bezier(.42, 0, 1, 1), clip-path .13s cubic-bezier(.42, 0, 1, 1), rotate .13s cubic-bezier(0, 0, .58, 1) .13s; }
-  .mnu.show summary::before { opacity: 0; }
   /* Safari, ekranın dibine değen sabit öğenin rengini alt çubuğuna boyar ve öğe gidince de geri almaz. Menü bu yüzden dibe 16px kala biter;
      altındaki sayfa menüyle birlikte zemin rengine solduğu için arada iz görünmez */
   .mnu > div { position: fixed; inset: 12px 0 auto; z-index: -2; display: flex; flex-direction: column; height: calc(100svh - 28px); overflow-y: auto; overscroll-behavior: contain; padding: calc(62px + env(safe-area-inset-top)) var(--gutter) 16px; background: var(--bg); pointer-events: auto; }
@@ -581,6 +584,11 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .d-top .price { font-size: min(30px, 8vw); line-height: 1.1; }
 .d-top div { display: flex; gap: 6px; }
 .d-top .fav { position: relative; inset: auto; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
+.d-top .sah { width: auto; padding: 0 8px; border-radius: 999px; display: flex; align-items: center; gap: 3px; }
+.d-top:has(.sah) .price { font-size: min(30px, 7.1vw); } /* üç düğmenin yanına uzun fiyat da sığsın */
+.s-logo { flex: none; width: 19px; height: 19px; }
+.sah .i { width: 16px; height: 16px; }
+.d-bar .sah { gap: 4px; }
 .sub { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
 .d h1 { font-size: 19px; font-weight: 500; line-height: 1.3; margin-top: 14px; }
 .d .loc { font-size: 15px; margin-top: 6px; }
@@ -626,7 +634,6 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 @media (min-width: 900px) {
   .bottom-actions { display: none; }
   .cmp-this { display: none; }
-  .d-main > .on-sah { width: auto; margin-top: 24px; }
   .d-bar { display: flex; justify-content: space-between; align-items: center; padding-block: 12px; }
   .d-bar > div { display: flex; gap: 4px; margin-inline-end: -12px; }
   .d-bar > .btn { margin-inline-start: -12px; }
@@ -754,7 +761,6 @@ dialog.sheet.still[open]:not(.closing) { transition: none; }
 .cmp b { display: block; font-weight: 600; line-height: 1.3; }
 .cmp .best { color: var(--link); font-weight: 600; }
 .cmp-this { width: 100%; margin-top: 20px; }
-.on-sah { width: 100%; margin-top: 10px; }
 [data-cmp] > .i:first-child { width: 19px; height: 19px; stroke-width: 1.8; }
 .recent { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 28px; padding: 12px; border: 1px solid var(--line); border-radius: calc(18px * var(--k)); corner-shape: squircle; background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 .recent[hidden] { display: none; }
