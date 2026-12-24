@@ -1,6 +1,7 @@
-# Adında içeriğinin özeti olan dosyalar değişmez: tarayıcı bir yıl saklar, bir daha sormaz
+# Adında içeriğinin özeti olan dosyalar değişmez: tarayıcı hep elindekini kullanır, arada arkada sorar.
+# immutable değil: kural 404'e de uygulanır; yayın sırasında henüz gelmemiş dosyanın 404'ü bir yıl saklanırdı
 /_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600, stale-while-revalidate=31536000
 /vendor/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /favicon.svg
