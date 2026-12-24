@@ -21,7 +21,6 @@ const value = k => {
   return typeof v === 'number' ? n.format(v) : val(lang, v);
 };
 const rows = FIELDS.map(f => [f[col], value(f[0])]).filter(r => r[1] != null);
-const m2 = l.durum === 'satilik' && l.brut ? Math.round(l.fiyat / l.brut) : null;
 // Benzer: aynı satılık/kiralık, önce aynı tür, sonra en yakın mahalle, sonra en yakın fiyat. Dört ilan; telefonda üst üste durur (deck.js).
 const near = (a, b = MAHALLE[l.mahalle]) => a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 1;
 const score = y => (y.tur === l.tur ? 0 : 10) + near(MAHALLE[y.mahalle]) * 20 + Math.abs(Math.log(y.fiyat / l.fiyat)) + (y.kapandi ? 5 : 0);
@@ -84,7 +83,7 @@ const jsonld = {
           <button class="fav" type="button" data-share aria-label={t.share}><Icon name="share" /></button>
         </div>
       </div>
-      {(m2 || l.eskiFiyat) && <p class="sub">{l.eskiFiyat && <s>{n.format(l.eskiFiyat)} TL</s>}{l.eskiFiyat && m2 && ' · '}{m2 && `${t.perM2} ${n.format(m2)} TL`}</p>}
+      {l.eskiFiyat && <p class="sub"><s>{n.format(l.eskiFiyat)} TL</s></p>}
       <div class="actions side-actions"><a class="btn dark" href={'tel:' + PHONE[0]}><Icon name="phone" />{t.call}</a><a class="btn wa" href={wa}><Icon name="wa" />WhatsApp</a></div>
     </aside>
     <div class="d-main">
