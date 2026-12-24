@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import Card from '../components/Card.astro';
 import Recent from '../components/Recent.astro';
 import Sell from '../components/Sell.astro';
-import { UI, href, turKey, BOLGELER, bolgeName, PHONE, WA, ADDRESS } from '../i18n.js';
+import { UI, count, href, turKey, BOLGELER, bolgeName, PHONE, WA, ADDRESS } from '../i18n.js';
 
 const { lang, all } = Astro.props;
 const t = UI[lang];
@@ -36,13 +36,13 @@ const jsonld = {
   <section class="rail-sec" aria-labelledby="b-h">
     <div class="wrap rail-head"><h2 id="b-h">{t.areas}</h2></div>
     <div class:list={['wrap spots', { mosaic: areas.length === 4 }]}>{areas.map(a => (
-      <a class={'spot s-' + a.key} href={href(lang, {}) + '?bolge=' + a.key}><img src={a.img.src} srcset={a.img.srcSet.attribute} sizes={SIZES[a.key] || '(min-width: 700px) 320px, (min-resolution: 2.5dppx) 130px, 45vw'} alt="" fetchpriority="high" decoding="async"><span><b><bdi>{a.name}</bdi></b>{a.n} {t.n}</span></a>
+      <a class={'spot s-' + a.key} href={href(lang, {}) + '?bolge=' + a.key}><img src={a.img.src} srcset={a.img.srcSet.attribute} sizes={SIZES[a.key] || '(min-width: 700px) 320px, (min-resolution: 2.5dppx) 130px, 45vw'} alt="" fetchpriority="high" decoding="async"><span><b><bdi>{a.name}</bdi></b>{count(lang, a.n)}</span></a>
     ))}</div>
+    <div class="wrap"><Recent {lang} {all} /></div>
   </section>
-  <div class="wrap"><Recent {lang} {all} /></div>
   {rows.map(([title, page, list], i) => (
     <section class="rail-sec">
-      <div class="wrap rail-head"><h2>{title}</h2><a class="more" href={href(lang, page)} aria-label={`${t.all}: ${title}`}>{t.all}<span><Icon name="chevron" class="flip" /></span></a></div>
+      <div class="wrap rail-head"><h2>{title}</h2><span class="rnav" hidden><button type="button" data-rail="-1" aria-label={t.back} disabled><Icon name="back" class="flip" /></button><button type="button" data-rail="1" aria-label={t.fwd}><Icon name="chevron" class="flip" /></button></span><a class="more" href={href(lang, page)} aria-label={`${t.all}: ${title}`}>{t.all}<span><Icon name="chevron" class="flip" /></span></a></div>
       <blossom-carousel class="rail">{list.map((l, k) => <Card {lang} {l} eager={!i && !k} />)}</blossom-carousel>
     </section>
   ))}

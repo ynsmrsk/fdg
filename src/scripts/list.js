@@ -1,5 +1,5 @@
 import { navigate } from 'astro:transitions/client';
-import { readFilters, filtered, arrange } from './filter.js';
+import { readFilters, filtered, arrange, noun } from './filter.js';
 import { $, $$, clamp, desktop, smooth, onPage, repin, T, openSheet, closeSheet, settled } from './ui.js';
 
 /* ---------- Filtreler adreste durur: /kiralik/daire/?oda=2,3&max=30000&sira=artan ---------- */
@@ -121,7 +121,7 @@ function fillForm() {
   // Uygun ilan yoksa "göster" düğmesinin yerini haber isteme alır
   $('#fgo').hidden = !n;
   $('#fnone').hidden = $('#fwant').hidden = n > 0;
-  $('#fgo').textContent = T.show.replace('{n}', num(n));
+  $('#fgo').textContent = T.show.replace('{n}', num(n)).replace('{w}', noun(T.n, T.lang, n));
   paintWant();
 }
 let typing;
@@ -242,7 +242,7 @@ function layout() {
   now.forEach(({ ids, p }, i) => {
     if (groups[keys[i]]) return void groups[keys[i]].setLatLng(map.unproject(p));
     const names = [...new Set(ids.map(id => byId[id].mahalle))];
-    const g = groups[keys[i]] = L.marker(map.unproject(p), { icon: icon('group', `${num(ids.length)} ${T.n}`), title: names.join(', '), riseOnHover: true }).on('click', () => {
+    const g = groups[keys[i]] = L.marker(map.unproject(p), { icon: icon('group', `${num(ids.length)} ${noun(T.n, T.lang, ids.length)}`), title: names.join(', '), riseOnHover: true }).on('click', () => {
       closeCard();
       const { over, under } = covered(), bounds = L.latLngBounds(ids.map(id => pins[id].getLatLng()));
       const fit = map.getBoundsZoom(bounds.pad(0.3), false, L.point(0, over + under));

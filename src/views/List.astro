@@ -5,8 +5,8 @@ import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Sell from '../components/Sell.astro';
-import { readFilters, filtered, arrange } from '../scripts/filter.js';
-import { WA, UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, fmt } from '../i18n.js';
+import { readFilters, filtered, arrange, noun } from '../scripts/filter.js';
+import { WA, UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, count } from '../i18n.js';
 
 const { lang, all, page, list } = Astro.props;
 const t = UI[lang];
@@ -18,7 +18,7 @@ for (const d of ['', 'satilik', 'kiralik']) for (const k of ['', ...Object.keys(
 const data = all.map(l => ({ id: l.id, durum: l.durum, tur: turKey(l.tur), fiyat: l.fiyat, oda: parseInt(l.oda) || 0, bolge: bolgeOf(l), mahalle: l.mahalle, tarih: l.tarih, title: l.baslik[lang], ll: MAHALLE[l.mahalle] }));
 // Filtreli adreste kartlar ilk çizimden önce ayıklanır
 const ask = `${WA[0]}?text=${encodeURIComponent(t.wantAny)}`;
-const early = `(() => { ${[readFilters, filtered, arrange].join('\n')}
+const early = `(() => { ${[readFilters, filtered, noun, arrange].join('\n')}
   if (!location.search) return;
   const list = filtered(JSON.parse(document.getElementById('data').textContent).list, readFilters(location.search, document.getElementById('map').dataset.list));
   arrange(list, list.length);
@@ -42,7 +42,7 @@ const chips = [
   ...[2, 3].filter(o => data.some(l => l.oda === o)).map(o => ['oda:' + o, o + '+1', false, 'phone'])
 ];
 ---
-<Base {lang} {page} {title} description={`${title}: ${list.length} ${t.n}. ${t.desc}`} footer={false}>
+<Base {lang} {page} {title} description={`${title}: ${count(lang, list.length)}. ${t.desc}`} footer={false}>
   <style slot="head" is:inline set:html={leafletCss} />
   <script type="application/json" id="data" set:html={JSON.stringify({ paths, list: data })} />
   <section id="map" aria-label={t.mapLabel} data-list={(page.durum || '') + '/' + (page.tur || '')}>
@@ -60,14 +60,14 @@ const chips = [
         <button type="button" class="desk drop" popovertarget={'p-' + k} data-menu={k}>{x}<b class="badge" hidden></b></button>
       ))}
       <button type="button" class="desk clear" id="dclear" data-reset hidden>{t.clear}</button>
-      <span class="desk total" id="dcount">{fmt(lang).format(list.length)} {t.n}</span>
+      <span class="desk total" id="dcount">{count(lang, list.length)}</span>
       <button type="button" class="desk end" data-cmp="seen"><Icon name="compare" /><span>{t.compare}</span></button>
       <button type="button" class="desk drop end" popovertarget="p-sira" data-menu="sira" aria-label={t.sort}><Icon name="sort" /><span id="dsort">{t.sorts.yeni}</span></button>
     </div>
     <div class="mapview" id="mapview" transition:persist></div>
     <div class="mfloat" id="mfloat" hidden><button class="vh" type="button" data-mclose>{t.closeCard}</button><blossom-carousel class="mrail" id="mrail"></blossom-carousel></div>
     <div class="drawer" id="drawer">
-      <button class="dhead" id="dhead" type="button" aria-expanded="false" aria-controls="mlist"><span class="bar" aria-hidden="true"></span><b id="mcount">{fmt(lang).format(list.length)} {t.n}</b></button>
+      <button class="dhead" id="dhead" type="button" aria-expanded="false" aria-controls="mlist"><span class="bar" aria-hidden="true"></span><b id="mcount" data-n={JSON.stringify(t.n)}>{count(lang, list.length)}</b></button>
       <button class="btn dcmp" type="button" data-cmp="seen"><Icon name="compare" />{t.compare}</button>
       <div class="dbody">
         <h1 class="vh">{title}</h1>
@@ -87,9 +87,9 @@ const chips = [
     <div popover id="p-oda" class="pop"><div class="opts" role="group" aria-label={t.rooms}>{rooms.map(([v, x]) => <label><input type="checkbox" name="oda" value={v}>{x}</label>)}</div></div>
     <div popover id="p-bolge" class="pop list" role="group" aria-label={t.area}>{bolgeler.map(b => <label><input type="checkbox" name="bolge" value={b[0]}><span>{bolgeName(lang, b)}</span><small></small></label>)}</div>
     <div popover id="p-fiyat" class="pop"><div class="range" role="group" aria-label={t.price}>
-      <input class="field" name="min" inputmode="numeric" autocomplete="off" placeholder={t.min} aria-label={t.min}>
+      <input class="field" name="min" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder={t.min} aria-label={t.min}>
       <span aria-hidden="true">–</span>
-      <input class="field" name="max" inputmode="numeric" autocomplete="off" placeholder={t.max} aria-label={t.max}>
+      <input class="field" name="max" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder={t.max} aria-label={t.max}>
     </div></div>
     <div popover id="p-sira" class="pop list" role="radiogroup" aria-label={t.sort}>{Object.entries(t.sorts).map(([v, x]) => <label><input type="radio" name="sira" value={v}><span>{x}</span></label>)}</div>
   </form>
@@ -106,9 +106,9 @@ const chips = [
       </div></fieldset>
       <fieldset><legend>{t.price}</legend>
         <div class="range">
-          <input class="field" name="min" inputmode="numeric" placeholder={t.min} aria-label={t.min}>
+          <input class="field" name="min" inputmode="numeric" enterkeyhint="done" placeholder={t.min} aria-label={t.min}>
           <span aria-hidden="true">–</span>
-          <input class="field" name="max" inputmode="numeric" placeholder={t.max} aria-label={t.max}>
+          <input class="field" name="max" inputmode="numeric" enterkeyhint="done" placeholder={t.max} aria-label={t.max}>
         </div>
       </fieldset>
       <fieldset id="f-oda"><legend>{t.rooms}</legend><div class="opts">

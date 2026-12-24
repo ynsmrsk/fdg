@@ -19,7 +19,7 @@ const cards = [
     <form class="sf" action={WA[0]} data-msg={f.msg('{k}', '{d}', '{w}')}>
       <div class="deal" role="radiogroup" aria-label={f.deal.join(' / ')}>{f.deal.map((d, i) => <label><input class="vh" type="radio" name="d" value={low(d)} checked={!i}>{d}</label>)}</div>
       <div class="kinds" role="radiogroup" aria-label={f.what}>{f.kinds.map((k, i) => <label><input class="vh" type="radio" name="k" value={low(k)} checked={!i}>{k}</label>)}</div>
-      <input name="w" required placeholder={f.where} aria-label={f.where} autocomplete="address-level2">
+      <input name="w" required placeholder={f.where} aria-label={f.where} autocomplete="address-level2" enterkeyhint="send">
       <button>{f.send}<Icon name="arrow" class="flip" /></button>
     </form>
   </div>

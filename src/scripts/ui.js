@@ -61,14 +61,15 @@ document.addEventListener('scroll', e => {
   const el = e.target;
   if (!el.classList?.contains('shots')) return;
   const box = el.closest('.gal, .ph') || el.parentElement, i = shotIndex(el);
+  const prev = $('.step.prev', box), next = $('.step.next', box);
+  if (!next) return; // tek fotoğraf
   if (desktop() && box.classList.contains('gal')) {
-    $('.step.prev', box).hidden = Math.abs(el.scrollLeft) < 8;
-    $('.step.next', box).hidden = Math.abs(el.scrollLeft) > el.scrollWidth - el.clientWidth - 8;
+    prev.hidden = Math.abs(el.scrollLeft) < 8;
+    next.hidden = Math.abs(el.scrollLeft) > el.scrollWidth - el.clientWidth - 8;
     return;
   }
-  const prev = $('.step.prev', box), next = $('.step.next', box);
-  if (prev) prev.hidden = i === 0;
-  if (next) next.hidden = i >= shotCount(el) - 1;
+  prev.hidden = i === 0;
+  next.hidden = i >= shotCount(el) - 1;
   dots(box, i);
   const count = $('.count', box);
   if (count) count.textContent = `${i + 1} / ${shotCount(el)}`;
@@ -118,11 +119,24 @@ document.addEventListener('pointerover', e => {
   el.style.setProperty('--tint', `rgb(${sum.map(v => Math.round(v / 256)).join(' ')})`);
 });
 
+// Masaüstünde ana sayfa satırlarının okları; sığan satırda görünmez, uçta söner
+function rails() {
+  for (const n of $$('.rnav')) {
+    const r = $('.rail', n.closest('section')), left = Math.abs(r.scrollLeft), max = r.scrollWidth - r.clientWidth;
+    n.hidden = max < 8;
+    n.firstElementChild.disabled = left < 8;
+    n.lastElementChild.disabled = left > max - 8;
+  }
+}
+document.addEventListener('scroll', e => { if (e.target.matches?.('.rail')) rails(); }, { capture: true, passive: true });
+addEventListener('resize', rails);
+onPage(rails);
+
 /* ---------- Alttan açılan paneller ---------- */
 let opener, at = 0;
 export function openSheet(d) {
   $$('dialog[open]').forEach(o => o !== d && o.close());
-  d.classList.remove('closing');
+  keep(d);
   if (d.open) return;
   // Liste sayfasında iPhone Safari'de panel sayfanın içinde, o anki kayma yerinde (--y) açılır ki alttaki çubuk saydam kalsın.
   // Tarayıcının üst katmanında (showModal) açılsaydı Safari çubuğunu düz renge boyardı
@@ -168,30 +182,49 @@ export function repin() {
   if (all.length) all[0].offsetWidth;
   for (const x of all) x.style.animationName = '';
 }
-export function closeSheet(d) {
+/* Panel CSS geçişiyle kayar: yarıda kapatılır ya da yeniden açılırsa olduğu yerden döner, parmakla yolda yakalanır.
+   speed: parmağın bırakırkenki hızı (px/ms); fırlatılan panel aynı hızla gider */
+const yOf = d => new DOMMatrixReadOnly(getComputedStyle(d).transform).m42;
+export function closeSheet(d, speed = 0) {
   if (!d.open || d.classList.contains('closing')) return;
   const done = () => {
+    const under = d.classList.contains('under');
     d.classList.remove('closing');
-    d.style.transform = '';
-    if (d.classList.contains('under')) {
+    if (under) {
       behind(false);
       if (d.nextElementSibling?.matches('.scrim')) d.nextElementSibling.remove();
     }
-    const under = d.classList.contains('under');
     d.close();
     if (under) { opener?.focus?.({ preventScroll: true }); scrollTo({ top: at, behavior: 'instant' }); repin(); }
   };
-  if (reduced()) return done();
+  const flung = speed > .4, ms = flung ? clamp((d.offsetHeight - yOf(d)) / speed, 90, 220) : 220;
+  d.style.setProperty('--out', `${Math.round(ms)}ms ${flung ? 'ease-out' : 'cubic-bezier(.4, 0, .8, .4)'}`);
   d.classList.add('closing');
-  setTimeout(done, 200);
+  d.style.transform = d.style.transition = '';
+  if (reduced()) return done();
+  d.timer = setTimeout(done, ms);
+}
+// Kapanmakta olan panel vazgeçip geri gelir; eski kapanıştan iz kalmaz
+function keep(d) {
+  clearTimeout(d.timer);
+  d.classList.remove('closing');
 }
 // Aşağı çekince kapanır; yana kaydırma ve içerik kaydırma bozulmaz
 function dragToClose(d) {
-  let x0, y0, dy, lastY, lastT, speed, state = 'off';
+  let x0, y0, base, dy, past, leaving, state = 'off';
+  const hold = () => { d.style.transition = 'none'; d.style.transform = `translateY(${dy}px)`; };
   d.addEventListener('touchstart', e => {
-    const scroller = e.target.closest('.scroll-y');
-    state = !d.open || scroller?.scrollTop > 0 || e.touches.length > 1 ? 'off' : 'wait';
-    x0 = e.touches[0].clientX; y0 = lastY = e.touches[0].clientY; lastT = performance.now(); dy = speed = 0;
+    if (state === 'drag') return; // çekerken değen ikinci parmak sayılmaz
+    const y = e.touches[0].clientY;
+    state = !d.open || e.touches.length > 1 || e.target.closest('.scroll-y')?.scrollTop > 0 ? 'off' : 'wait';
+    x0 = e.touches[0].clientX; y0 = y; base = dy = 0; past = [[performance.now(), y]];
+    // Yolda olan panel parmağın altında durur
+    if (state === 'off' || desktop() || yOf(d) < 2) return;
+    base = dy = yOf(d);
+    leaving = d.classList.contains('closing');
+    keep(d);
+    hold();
+    state = 'drag';
   }, { passive: true });
   d.addEventListener('touchmove', e => {
     if (state === 'off') return;
@@ -202,21 +235,23 @@ function dragToClose(d) {
       if (state === 'off') return;
     }
     e.preventDefault();
-    const now = performance.now();
-    speed = (y - lastY) / Math.max(1, now - lastT);
-    lastY = y; lastT = now;
-    dy = Math.max(0, my);
-    d.style.transition = 'none';
-    d.style.transform = `translateY(${dy}px)`;
+    past.push([performance.now(), y]);
+    dy = base + my;
+    if (dy < 0) dy = -12 * (1 - 1 / (1 - dy / 40)); // yukarı çekince direnir, duvara çarpmaz
+    hold();
   }, { passive: false });
-  d.addEventListener('touchend', () => {
+  const end = e => {
     if (state !== 'drag') return void (state = 'off');
     state = 'off';
-    d.style.transition = '';
-    // Yeterince çekildiyse ya da hızla aşağı fırlatıldıysa olduğu yerden kapanır
-    if (dy > 140 || (speed > 0.8 && dy > 40)) closeSheet(d);
-    else d.style.transform = '';
-  });
+    // Hız son 100 ms'den ölçülür; parmak bir an durup kalktıysa fırlatma sayılmaz
+    const now = performance.now(), near = past.filter(p => now - p[0] < 100), speed = near.length > 1 ? (near.at(-1)[1] - near[0][1]) / Math.max(1, near.at(-1)[0] - near[0][0]) : 0;
+    // Yeterince çekildiyse ya da hızla aşağı fırlatıldıysa olduğu yerden kapanır; yolda yakalanıp kıpırdatılmadıysa yoluna gider
+    const my = past.at(-1)[1] - y0, far = Math.abs(my) < 10 ? leaving : my > 0 && dy > 140;
+    if (e.type === 'touchend' && (far || (speed > .5 && dy > 40))) return closeSheet(d, speed);
+    d.style.transform = d.style.transition = '';
+  };
+  d.addEventListener('touchend', end);
+  d.addEventListener('touchcancel', end);
 }
 // Fareyle tutamaktan çekmek için
 function grabToClose(d) {
@@ -224,8 +259,8 @@ function grabToClose(d) {
   if (!grab) return;
   let startY = null, dy = 0;
   grab.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; startY = e.clientY; dy = 0; grab.setPointerCapture(e.pointerId); });
-  grab.addEventListener('pointermove', e => { if (startY == null) return; dy = Math.max(0, e.clientY - startY); d.style.transform = `translateY(${dy}px)`; });
-  const end = () => { if (startY == null) return; startY = null; dy > 100 ? closeSheet(d) : d.style.transform = ''; };
+  grab.addEventListener('pointermove', e => { if (startY == null) return; dy = Math.max(0, e.clientY - startY); d.style.transition = 'none'; d.style.transform = `translateY(${dy}px)`; });
+  const end = () => { if (startY == null) return; startY = null; dy > 100 ? closeSheet(d) : d.style.transform = d.style.transition = ''; };
   grab.addEventListener('pointerup', end);
   grab.addEventListener('pointercancel', end);
 }
@@ -363,6 +398,10 @@ document.addEventListener('click', e => {
   if ((el = on('[data-step]'))) {
     const s = $('.shots', el.parentElement);
     return s.scrollBy({ left: rtl() * +el.dataset.step * s.clientWidth * (s.closest('.gal') && desktop() ? .5 : 1), behavior: smooth() });
+  }
+  if ((el = on('[data-rail]'))) {
+    const r = $('.rail', el.closest('section'));
+    return r.scrollBy({ left: rtl() * +el.dataset.rail * r.clientWidth * .75, behavior: smooth() });
   }
   if ((el = on('[data-go]'))) return navigate(el.dataset.go, { sourceElement: el });
   if ((el = on('[data-close]'))) return closeSheet(el.closest('dialog'));

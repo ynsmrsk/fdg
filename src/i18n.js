@@ -1,3 +1,4 @@
+import { noun } from './scripts/filter.js';
 import MAHALLE from './data/mahalle.json' with { type: 'json' };
 
 export const LANGS = { tr: 'Türkçe', en: 'English', ar: 'العربية' };
@@ -24,17 +25,17 @@ export const UI = {
     desc: 'Karamürsel’de satılık ve kiralık daire, villa, arsa ve işyeri ilanları. Haritada bakın, filtreleyin, arayın ya da WhatsApp’tan yazın.',
     listings: 'İlanlar', favs: 'Favoriler', contact: 'İletişim', all: 'Tümü', areas: 'Bölgeler', menu: 'Ana menü',
     satilik: 'Satılık', kiralik: 'Kiralık', closed: { satilik: 'Satıldı', kiralik: 'Kiralandı' },
-    sf: { what: 'Mülk', where: 'Nerede? Örn. Kayacık', write: 'Yazın', stars: ['Google’da 103 yorum', '5 yıldız'], send: 'WhatsApp’tan gönder', kinds: ['Daire', 'Villa', 'Arsa', 'İşyeri'], deal: ['Satmak', 'Kiraya vermek'], msg: (k, d, w) => `Merhaba, ${w} bölgesindeki ${k} mülkümü ${d} istiyorum.` }, arsaRow: 'Arsa ve tarla', n: 'ilan', perMonth: '/ ay',
+    sf: { what: 'Mülk', where: 'Nerede? Örn. Kayacık', write: 'Yazın', stars: ['Google’da 103 yorum', '5 yıldız'], send: 'WhatsApp’tan gönder', kinds: ['Daire', 'Villa', 'Arsa', 'İşyeri'], deal: ['Satmak', 'Kiraya vermek'], msg: (k, d, w) => `Merhaba, ${w} bölgesindeki ${k} mülkümü ${d} istiyorum.` }, arsaRow: 'Arsa ve tarla', n: { other: 'ilan' }, perMonth: '/ ay',
     tur: { daire: 'Daire', villa: 'Villa', arsa: 'Arsa', isyeri: 'İşyeri' },
     listTitle: (d, t) => [d, t].filter(Boolean).join(' ') + ' ilanları', allTitle: 'Tüm ilanlar',
     about: 'Karamürsel’de satılık ve kiralık daire, villa, arsa ve işyeri. Beğendiğiniz ilan için arayın ya da WhatsApp’tan yazın.',
     phone: 'Telefon', address: 'Adres', call: 'Ara', officeMap: 'Ofisin haritadaki yeri', openMap: 'Haritada aç',
     filter: 'Filtrele', sort: 'Sırala', category: 'Kategori', area: 'Bölge', price: 'Fiyat (TL)', rooms: 'Oda Sayısı',
-    min: 'En az', max: 'En çok', clear: 'Temizle', close: 'Kapat', show: n => `${n} ilanı görüntüle`, none: 'Uygun ilan yok',
+    min: 'En az', max: 'En çok', clear: 'Temizle', close: 'Kapat', show: '{n} ilanı görüntüle', none: 'Uygun ilan yok',
     noMatch: 'Bu seçimlere uygun ilan yok.', resetFilters: 'Filtreleri temizle', map: 'Harita', mapLabel: 'Haritada ilanlar', closeCard: 'Kartı kapat',
     sorts: { yeni: 'Önce en yeni', artan: 'Önce en düşük fiyat', azalan: 'Önce en yüksek fiyat' },
     rooms4: '4+1 ve üzeri', isNew: 'Yeni', down: 'Fiyatı düştü', photo: 'fotoğraf', photos: n => `${n} fotoğraf`,
-    prev: 'Önceki fotoğraf', next: 'Sonraki fotoğraf', addFav: 'Favorilere ekle', save: 'Kaydet', saved: 'Kaydedildi', share: 'Paylaş',
+    back: 'Önceki ilanlar', fwd: 'Sonraki ilanlar', prev: 'Önceki fotoğraf', next: 'Sonraki fotoğraf', addFav: 'Favorilere ekle', save: 'Kaydet', saved: 'Kaydedildi', share: 'Paylaş',
     copied: 'Bağlantı kopyalandı', noShare: 'Paylaşım kapalı', street: 'Sokak görünümü', streetTip: 'çevresi, tam adres değil',
     perM2: 'm² başına', features: 'Özellikler', location: 'Konum', similar: 'Benzer ilanlar', photosLabel: 'Fotoğraflar', carousel: 'fotoğraf dizisi',
     locText: (m, i, il) => `${m} Mahallesi, ${i} / ${il}. Tam adres görüşmede paylaşılır.`, mah: 'Mah.',
@@ -51,17 +52,17 @@ export const UI = {
     desc: 'Apartments, villas, land and commercial property for sale and rent in Karamürsel, Kocaeli. Browse on the map, filter, call or message on WhatsApp.',
     listings: 'Listings', favs: 'Favourites', contact: 'Contact', all: 'All', areas: 'Areas', menu: 'Main menu',
     satilik: 'For sale', kiralik: 'For rent', closed: { satilik: 'Sold', kiralik: 'Rented' },
-    sf: { what: 'Property', where: 'Where? E.g. Kayacık', write: 'Message', stars: ['103 reviews on Google', '5 stars'], send: 'Send on WhatsApp', kinds: ['Apartment', 'Villa', 'Land', 'Shop'], deal: ['Sell', 'Rent out'], msg: (k, d, w) => `Hello, I’d like to ${d} my ${k} in ${w}.` }, arsaRow: 'Land and fields', n: 'listings', perMonth: '/ month',
+    sf: { what: 'Property', where: 'Where? E.g. Kayacık', write: 'Message', stars: ['103 reviews on Google', '5 stars'], send: 'Send on WhatsApp', kinds: ['Apartment', 'Villa', 'Land', 'Shop'], deal: ['Sell', 'Rent out'], msg: (k, d, w) => `Hello, I’d like to ${d} my ${k} in ${w}.` }, arsaRow: 'Land and fields', n: { one: 'listing', other: 'listings' }, perMonth: '/ month',
     tur: { daire: 'Apartments', villa: 'Villas', arsa: 'Land', isyeri: 'Commercial' },
     listTitle: (d, t) => [t || 'Property', d && d.toLowerCase()].filter(Boolean).join(' '), allTitle: 'All listings',
     about: 'Apartments, villas, land and commercial property for sale and rent in Karamürsel. Call or message us on WhatsApp about any listing.',
     phone: 'Phone', address: 'Address', call: 'Call', officeMap: 'Office location on the map', openMap: 'Open in Maps',
     filter: 'Filters', sort: 'Sort', category: 'Category', area: 'Area', price: 'Price (TL)', rooms: 'Rooms',
-    min: 'Min', max: 'Max', clear: 'Clear', close: 'Close', show: n => `Show ${n} listings`, none: 'No matching listings',
+    min: 'Min', max: 'Max', clear: 'Clear', close: 'Close', show: 'Show {n} {w}', none: 'No matching listings',
     noMatch: 'No listings match these filters.', resetFilters: 'Clear filters', map: 'Map', mapLabel: 'Listings on the map', closeCard: 'Close card',
     sorts: { yeni: 'Newest first', artan: 'Lowest price first', azalan: 'Highest price first' },
     rooms4: '4+1 and more', isNew: 'New', down: 'Price drop', photo: 'photo', photos: n => `${n} photos`,
-    prev: 'Previous photo', next: 'Next photo', addFav: 'Add to favourites', save: 'Save', saved: 'Saved', share: 'Share',
+    back: 'Previous listings', fwd: 'Next listings', prev: 'Previous photo', next: 'Next photo', addFav: 'Add to favourites', save: 'Save', saved: 'Saved', share: 'Share',
     copied: 'Link copied', noShare: 'Sharing is unavailable', street: 'Street View', streetTip: 'area, not the exact address',
     perM2: 'per m²', features: 'Features', location: 'Location', similar: 'Similar listings', photosLabel: 'Photos', carousel: 'carousel',
     locText: (m, i, il) => `${m}, ${i} / ${il}. The exact address is shared when you get in touch.`, mah: '',
@@ -78,17 +79,17 @@ export const UI = {
     desc: 'شقق وفلل وأراضٍ ومحلات للبيع والإيجار في كارامورسيل، كوجالي. تصفح على الخريطة، استخدم الفلاتر، اتصل أو راسلنا على واتساب.',
     listings: 'الإعلانات', favs: 'المفضلة', contact: 'اتصل بنا', all: 'الكل', areas: 'المناطق', menu: 'القائمة الرئيسية',
     satilik: 'للبيع', kiralik: 'للإيجار', closed: { satilik: 'تم البيع', kiralik: 'تم التأجير' },
-    sf: { what: 'العقار', where: 'المكان، مثلاً Kayacık', write: 'راسلنا', stars: ['103 تقييمات على Google', '5 نجوم'], send: 'إرسال عبر واتساب', kinds: ['شقة', 'فيلا', 'أرض', 'محل'], deal: ['بيع', 'تأجير'], msg: (k, d, w) => `مرحباً، أريد ${d} ${k} في ${w}.` }, arsaRow: 'أراضٍ وحقول', n: 'إعلان', perMonth: '/ شهرياً',
+    sf: { what: 'العقار', where: 'المكان، مثلاً Kayacık', write: 'راسلنا', stars: ['103 تقييمات على Google', '5 نجوم'], send: 'إرسال عبر واتساب', kinds: ['شقة', 'فيلا', 'أرض', 'محل'], deal: ['بيع', 'تأجير'], msg: (k, d, w) => `مرحباً، أريد ${d} ${k} في ${w}.` }, arsaRow: 'أراضٍ وحقول', n: { few: 'إعلانات', many: 'إعلانًا', other: 'إعلان' }, perMonth: '/ شهرياً',
     tur: { daire: 'شقق', villa: 'فلل', arsa: 'أراضٍ', isyeri: 'محلات تجارية' },
     listTitle: (d, t) => [t || 'عقارات', d].filter(Boolean).join(' '), allTitle: 'كل الإعلانات',
     about: 'شقق وفلل وأراضٍ ومحلات للبيع والإيجار في كارامورسيل. اتصل بنا أو راسلنا على واتساب بخصوص أي إعلان.',
     phone: 'الهاتف', address: 'العنوان', call: 'اتصال', officeMap: 'موقع المكتب على الخريطة', openMap: 'افتح في الخرائط',
     filter: 'تصفية', sort: 'ترتيب', category: 'الفئة', area: 'المنطقة', price: 'السعر (ليرة)', rooms: 'عدد الغرف',
-    min: 'الأدنى', max: 'الأعلى', clear: 'مسح', close: 'إغلاق', show: n => `عرض ${n} إعلان`, none: 'لا توجد إعلانات مطابقة',
+    min: 'الأدنى', max: 'الأعلى', clear: 'مسح', close: 'إغلاق', show: 'عرض {n} {w}', none: 'لا توجد إعلانات مطابقة',
     noMatch: 'لا توجد إعلانات تطابق هذه الفلاتر.', resetFilters: 'مسح الفلاتر', map: 'الخريطة', mapLabel: 'الإعلانات على الخريطة', closeCard: 'إغلاق البطاقة',
     sorts: { yeni: 'الأحدث أولاً', artan: 'الأقل سعراً أولاً', azalan: 'الأعلى سعراً أولاً' },
     rooms4: '4+1 وأكثر', isNew: 'جديد', down: 'انخفض السعر', photo: 'صورة', photos: n => `${n} صور`,
-    prev: 'الصورة السابقة', next: 'الصورة التالية', addFav: 'أضف إلى المفضلة', save: 'حفظ', saved: 'محفوظ', share: 'مشاركة',
+    back: 'الإعلانات السابقة', fwd: 'الإعلانات التالية', prev: 'الصورة السابقة', next: 'الصورة التالية', addFav: 'أضف إلى المفضلة', save: 'حفظ', saved: 'محفوظ', share: 'مشاركة',
     copied: 'تم نسخ الرابط', noShare: 'المشاركة غير متاحة', street: 'التجوّل الافتراضي', streetTip: 'المنطقة وليس العنوان الدقيق',
     perM2: 'للمتر²', features: 'المزايا', location: 'الموقع', similar: 'إعلانات مشابهة', photosLabel: 'الصور', carousel: 'عرض الصور',
     locText: (m, i, il) => `${m}، ${i} / ${il}. نشارك العنوان الدقيق عند التواصل.`, mah: '',
@@ -130,15 +131,16 @@ export const VAL = {
 export const val = (lang, v) => lang === 'tr' || !VAL[v] ? v : VAL[v][lang === 'en' ? 0 : 1];
 
 export const fmt = lang => new Intl.NumberFormat(LOCALE[lang]);
+export const count = (lang, n) => `${fmt(lang).format(n)} ${noun(UI[lang].n, lang, n)}`;
 
 // Telefonda kartlar, masaüstünde aynı kart; tarih, fiyat ve kısa bilgi
 export function texts(lang, l) {
   const t = UI[lang], n = fmt(lang);
   return {
     title: l.baslik[lang],
-    price: `${n.format(l.fiyat)} TL`,
+    price: `${n.format(l.fiyat)}\u00a0TL`,
     month: l.durum === 'kiralik' ? t.perMonth : '',
-    facts: [l.oda || val(lang, l.tur), `${n.format(l.brut)} m²`, l.tur === 'Arsa' ? val(lang, l.imar) : l.kat && t.floor(l.kat)].filter(Boolean).join(' · '),
+    facts: [l.oda || val(lang, l.tur), l.brut && `${n.format(l.brut)}\u00a0m²`, l.tur === 'Arsa' ? val(lang, l.imar) : l.kat && t.floor(l.kat)].filter(Boolean).join(' · '),
     loc: `${l.mahalle}, ${l.ilce}`
   };
 }

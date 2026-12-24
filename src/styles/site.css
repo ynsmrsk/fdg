@@ -31,6 +31,7 @@
   --spring: linear(0, 0.057, 0.188, 0.344, 0.498, 0.635, 0.749, 0.837, 0.903, 0.949, 0.98, 0.999, 1.009, 1.014, 1.015, 1.014, 1.012, 1.01, 1.008, 1.005, 1.004, 1.002, 1.001, 1.001, 1); /* sitenin ortak hareketi: yumuşak başlar, %1,5 taşıp yerine oturur */
 
   /* Sönümlü yay (kütle 1, sertlik 400): taşmadan oturur */
+  --ease: cubic-bezier(.2, .8, .2, 1);
   --sheet-spring: linear(0, .09 6.25%, .264 12.5%, .594 25%, .801 37.5%, .908 50%, .96 62.5%, .983 75%, .993 87.5%, 1);
 
   --radius: calc(20px * var(--k));
@@ -49,11 +50,14 @@
 :is(.page, .card, .spot, .ph, .gal, .d-side, .sheet, .drawer, .mslide, .bento > *, .field, .thumbs button, .cmp img, .map iframe, .mapview), .card::before { corner-shape: squircle; }
 :root { --k: 1; }
 @supports (corner-shape: squircle) { :root { --k: 2.25; } }
-body { margin: 0; color: var(--text); font-size: 16px; line-height: 1.5; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; color: var(--text); font-size: 16px; line-height: 1.5; overflow-x: clip; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 h1, h2, h3, p, dl, dd, figure { margin: 0; }
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
+/* Uzun basınca düğme yazısı seçilmez, çift dokunma beklenmez */
+button, .btn, summary, nav a, .top a, label:not(:has(.field)) { -webkit-user-select: none; user-select: none; }
+button, a, summary, label { touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 [tabindex="-1"]:focus { outline: none; }
 [hidden] { display: none !important; }
@@ -107,7 +111,7 @@ button { cursor: pointer; }
 .top :is(nav > a, summary) { transition: scale .5s var(--spring), background .2s; }
 .top :is(nav > a, summary):active, .top .logo:active, .mbar button:active, .bottom-actions .btn:active { scale: .93; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
-@media (pointer: coarse) { :is(.btn, .close, .fav):not(.drop) { touch-action: manipulation; } .top nav > a { position: relative; } .top nav > a::after { content: ''; position: absolute; inset: -6px 0; } }
+@media (pointer: coarse) { .top nav > a { position: relative; } .top nav > a::after { content: ''; position: absolute; inset: -6px 0; } }
 .logo { color: var(--link); font-weight: 700; font-size: 16px; letter-spacing: -.01em; line-height: 1.1; }
 /* Kaydırınca ad harflerine toplanır, farede üstüne gelince yeniden açılır (head.js: .away, .open).
    Yalnız konum ve saydamlık değişir, yazı her karede yeniden dizilmez: D ile G kayar, aradaki harfler yerinde durur ve gelen harfin altında silinir.
@@ -128,12 +132,12 @@ button { cursor: pointer; }
 .away .logo:not(:focus-visible, .open) .s { opacity: 1; transition: translate var(--move), opacity .3s .14s ease-out; }
 nav { display: flex; gap: 4px; }
 nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 9px; border-radius: 999px; font-size: 14px; }
-nav a:hover { background: var(--surface-soft); }
+@media (hover: hover) { nav a:hover { background: var(--surface-soft); } }
 /* Masaüstünde menü düz bağlantılardır; arkalarını üst tül (.veil) okunur kılar. Dil ayrı bir düğmedir */
 .top nav { align-items: center; }
 .top .row > nav > a { padding: 0 12px; }
-.top .row > nav > a:hover { background: none; }
-.top .row > nav > a::before { content: ''; position: absolute; inset: auto 12px 7px; height: 1.5px; border-radius: 1px; background: currentColor; scale: 0 1; transition: scale .25s var(--ease); }
+@media (hover: hover) { .top .row > nav > a:hover { background: none; } }
+.top .row > nav > a::before { content: ''; position: absolute; inset: auto 12px 7px; height: 1.5px; border-radius: 1px; background: currentColor; scale: 0 1; transition: scale .2s var(--ease); }
 .top .row > nav > a { position: relative; }
 .top .row > nav > a:is(:hover, [aria-current])::before { scale: 1; }
 .top .row > nav > a[aria-current] { font-weight: 600; }
@@ -146,11 +150,11 @@ nav a:hover { background: var(--surface-soft); }
 .lang summary { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 9px; border-radius: 999px; font-size: 14px; list-style: none; cursor: pointer; }
 .lang summary::-webkit-details-marker { display: none; }
 .lang summary::after { content: ''; width: 6px; height: 6px; margin-top: -3px; margin-inline-start: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
-.lang summary:hover { background: var(--surface-soft); }
+@media (hover: hover) { .lang summary:hover { background: var(--surface-soft); } }
 .lang > div { position: absolute; inset-inline-end: 0; top: calc(100% + 10px); display: grid; min-width: 160px; padding: 6px; border-radius: 24px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: var(--glass-blur); box-shadow: 0 12px 36px rgb(0 0 0 / .22), inset 0 0 0 1px var(--glass-line); transform-origin: 85% 0; }
 [dir=rtl] .lang > div { transform-origin: 15% 0; }
-.lang[open] > div { animation: bloom .5s var(--spring); }
-@keyframes bloom { from { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } }
+.lang[open] > div { animation: bloom .22s var(--ease); }
+@keyframes bloom { from { opacity: 0; transform: scale(.94); } }
 .lang > div a { padding: 0 14px; border-radius: 18px; }
 /* Telefonda üstte yalnız logo ve menü düğmesi kalır */
 .mnu, .round.tb { display: none; }
@@ -165,7 +169,7 @@ nav a:hover { background: var(--surface-soft); }
   .top .row > .round { display: grid; place-items: center; width: var(--rb); height: var(--rb); margin-inline-end: -4px; }
   .top .row > .round::after { content: ''; position: absolute; inset: -6px; pointer-events: auto; z-index: -1; }
   /* Ekranla büyür; geri düğmesi olan sayfada tam ad ancak bu kadar sığar */
-  .top .logo { height: var(--rb); font-size: clamp(20px, 5.7vw, 23px); }
+  .top .logo { height: var(--rb); font-size: clamp(18px, 5.7vw, 23px); }
   .top .row > .round ~ .logo { margin-inline-start: -2px; font-size: clamp(18px, 5.2vw, 23px); }
   .top .round.tb svg { width: 23px; height: 23px; }
   /* Menü: apple.com'un telefondaki menüsü gibi bütün sayfayı kaplar, bütün satırlar aynı boydadır */
@@ -263,7 +267,7 @@ html.at-foot .page { will-change: transform; }
 .foot .wrap { display: grid; justify-items: center; }
 .foot .logo { max-width: 13ch; color: inherit; font-size: 30px; letter-spacing: -.02em; text-wrap: balance; }
 .foot .adr { margin-top: 14px; max-width: 34ch; font-size: 15px; text-wrap: balance; }
-.foot .adr:hover { text-decoration: underline; }
+@media (hover: hover) { .foot .adr:hover { text-decoration: underline; } }
 .foot-act { display: flex; gap: 10px; margin-top: 28px; }
 .foot-act .btn:not(.dark) { background: color-mix(in srgb, var(--on-under) 10%, transparent); border-color: transparent; }
 .foot-act .btn.dark { background: var(--on-under); border-color: var(--on-under); color: light-dark(var(--cream), var(--green-950)); }
@@ -275,6 +279,17 @@ html.at-foot .page { will-change: transform; }
 .foot .langs a:not([aria-current]) { opacity: .75; }
 @media (hover: hover) { .langs a:not([aria-current]):hover { background: color-mix(in srgb, currentColor 8%, transparent); opacity: 1; } }
 .foot .note { margin-top: 12px; max-width: 52ch; color: inherit; text-wrap: balance; }
+/* Geniş ekranda telefondaki gibi alt alta dizilmez: ad ile adres bir uçta, düğmeler öbür uçta. Dil üst menüdedir */
+@media (min-width: 900px) {
+  .foot { padding-block: 64px 48px; text-align: start; }
+  .foot .wrap { grid-template-columns: 1fr auto; column-gap: 40px; align-items: center; justify-items: start; }
+  .foot .logo { max-width: none; }
+  .foot .adr { max-width: none; margin-top: 8px; }
+  .foot-act { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
+  .foot-act .btn { min-height: 46px; padding: 0 22px; }
+  .foot .langs { display: none; }
+  .foot .note { grid-column: 1 / -1; margin-top: 40px; }
+}
 .contact { display: grid; grid-template-columns: auto 1fr; gap: 12px 20px; }
 .contact dt { color: var(--text-muted); }
 
@@ -283,6 +298,16 @@ html.at-foot .page { will-change: transform; }
 .rail-sec:first-of-type { margin-top: 24px; }
 .rail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: var(--gap-head); }
 .rail-head h2 { font-size: 20px; font-weight: 600; }
+/* Oklar yalnız fareyle kullanılan geniş ekranda; telefonda satır parmakla kayar */
+.rnav { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .rnav { display: flex; gap: 6px; margin-inline: auto 10px; margin-block: -3px; }
+  .rnav button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); transition: scale .5s var(--spring), opacity .2s, background .2s; }
+  .rnav .i { width: 17px; height: 17px; }
+  .rnav button:hover { background: var(--surface-soft); }
+  .rnav button:active { scale: .9; }
+  .rnav button:disabled { opacity: .4; background: none; cursor: default; }
+}
 .more { color: var(--link); display: inline-flex; align-items: center; gap: 3px; min-height: 44px; margin-block: -6px; font-size: 15px; font-weight: 600; }
 .more span { display: grid; }
 .more .i { width: 17px; height: 17px; stroke-width: 2.25; stroke-linejoin: round; margin-inline-end: -4px; transition: translate .5s var(--spring); }
@@ -303,7 +328,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .spots { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); grid-auto-rows: 112px; gap: 8px; }
 .spot { position: relative; isolation: isolate; display: grid; align-items: end; padding: 12px 14px; border-radius: var(--radius); overflow: hidden; background: var(--surface-soft); color: #fff; transition: scale .5s var(--spring); }
 .spot:active { scale: .97; }
-.spot img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale .9s cubic-bezier(.2, .8, .2, 1); }
+.spot img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale .4s var(--ease); }
 .spot::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 30%, rgb(0 0 0 / .2) 55%, rgb(0 0 0 / .68)); }
 .spot span { font-size: 13px; line-height: 1.35; text-shadow: 0 1px 8px rgb(0 0 0 / .35); }
 .spot b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
@@ -320,10 +345,10 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
   .spot span { font-size: 14px; }
 }
 @media (min-width: 1200px) { .spots { gap: 16px; grid-auto-rows: 240px; } }
-@media (hover: hover) { .spot:hover img { scale: 1.06; } }
+@media (hover: hover) { .spot:hover img { scale: 1.03; } }
 @media (prefers-reduced-motion: reduce) { .spot, .spot img { transition: none; } }
-.card::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--tint, var(--surface-soft)) 40%, var(--bg)); opacity: 0; scale: .94; transition: opacity .2s ease, scale .3s cubic-bezier(.2, .8, .2, 1); }
-@media (hover: hover) { .card:hover::before { opacity: 1; scale: 1; } }
+.card::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--tint, var(--surface-soft)) 26%, var(--bg)); opacity: 0; transition: opacity .15s ease; }
+@media (hover: hover) { .card:hover::before { opacity: 1; } }
 
 /* Kart */
 .card { position: relative; isolation: isolate; border-radius: calc(var(--radius) + 8px); }
@@ -343,7 +368,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .step::before { content: ''; position: absolute; inset: -8px; }
 .step.prev { inset-inline-start: 8px; }
 .step.next { inset-inline-end: 8px; }
-.step:hover { scale: 1.06; }
+@media (hover: hover) { .step:hover { scale: 1.06; } }
 @media (hover: hover) and (pointer: fine) { .step { display: grid; } :is(.card, .mslide, .gal):hover .step, .step:focus-visible { opacity: 1; } }
 /* Airbnb gibi: öndeki nokta geniş bir hap olur */
 .dots { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; width: calc(var(--n) * 11px + 5px); overflow: hidden; pointer-events: none; }
@@ -359,7 +384,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .fav[aria-pressed=true] .i { fill: #e0484f; stroke: #e0484f; }
 .meta { display: grid; gap: 2px; padding: 12px 0 0; }
 .price { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
-.price small { font-size: 14px; font-weight: 500; color: var(--text-muted); }
+.price small { white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--text-muted); }
 .facts { font-size: 15px; }
 .loc { font-size: 14px; color: var(--text-muted); }
 
@@ -370,11 +395,13 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 @media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 40px clamp(16px, 1.6vw, 28px); } }
 .empty { padding: 40px 0 0; text-align: center; color: var(--text-muted); display: grid; gap: 18px; justify-items: center; }
 .empty .btn { color: var(--text); }
+@media (min-width: 900px) { .nf { min-height: calc(100svh - 58px); padding: 0 0 12svh; align-content: center; } .nf h1 { color: var(--text); font-size: 40px; letter-spacing: -.03em; } }
 .sum .btn[hidden] { display: none; }
 /* Uygun ilan yok: ne olduğu, ne yapılabileceği ve iki düğme (list.js, paintWant iletiyi yazar) */
 .none { gap: 6px; padding-top: 28px; }
 .none h2 { color: var(--text); font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
-.none p { max-width: 32ch; text-wrap: balance; }
+/* Genişlik em ile: ch yazı tipi gelince değişir, satır atlatır */
+.none p { max-width: 19.57em; text-wrap: balance; }
 .none div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
 .none .btn.wa { color: #fff; }
 .want { margin-top: 32px; }
@@ -385,7 +412,8 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 
 /* Mülk sahiplerine */
 .sell { container: sell / inline-size; margin-block: var(--gap-topic) 0; }
-.sell h2 { max-width: 20ch; margin: 0 auto 28px; font-size: 30px; font-weight: 700; line-height: 1.08; letter-spacing: -.03em; text-align: center; text-wrap: balance; }
+.sell h2 { max-width: 12.64em; margin: 0 auto 28px; font-size: 30px; font-weight: 700; line-height: 1.08; letter-spacing: -.03em; text-align: center; text-wrap: balance; }
+.sell h2:lang(ar) { max-width: 13.12em; }
 /* Kartların dış köşesi büyük, birbirine bakan köşeleri küçüktür */
 .bento { --out: 32px; --in: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 1080px; margin-inline: auto; }
 .bento > * { border-radius: var(--in); }
@@ -417,7 +445,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 @media (hover: hover) { .kinds > label:hover { color: var(--green-950); } }
 .sf > input { min-height: 48px; padding: 0; border: 0; border-bottom: 2px solid rgb(23 42 27 / .5); border-radius: 0; background: none; color: inherit; font: 500 18px/1.2 var(--font), system-ui, sans-serif; }
 .sf > input::placeholder { color: rgb(23 42 27 / .75); opacity: 1; }
-.sf button { display: flex; align-items: center; justify-content: space-between; min-height: 58px; margin-top: auto; padding: 0 22px; border: 0; border-radius: 999px; background: var(--green-950); color: var(--yellow); font-size: 18px; font-weight: 600; transition: scale .5s var(--spring); }
+.sf button { text-align: start; display: flex; align-items: center; justify-content: space-between; min-height: 58px; margin-top: auto; padding: 0 22px; border: 0; border-radius: 999px; background: var(--green-950); color: var(--yellow); font-size: 18px; font-weight: 600; transition: scale .5s var(--spring); }
 .sf button:active { scale: .97; }
 @container sell (min-width: 700px) {
   .sell h2 { margin-bottom: 44px; font-size: clamp(40px, 5.4cqi, 60px); }
@@ -448,6 +476,8 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 /* Masaüstünde yazı solda, ofisin haritası sağda */
 @media (min-width: 900px) {
   .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto) 1fr; column-gap: clamp(32px, 5vw, 80px); justify-items: start; }
+  .about { position: relative; border: 0; }
+  .about::before { content: ''; position: absolute; top: 0; inset-inline: var(--gutter); height: 1px; background: var(--line); }
   .about > * { grid-column: 1; }
   .about .map { grid-column: 2; grid-row: 1 / -1; width: 100%; margin-top: 0; }
 }
@@ -460,11 +490,11 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .fav, .close { transition: scale .5s var(--spring); }
 @media (prefers-reduced-motion: reduce) { .btn, .fav, .close { transition: none; } }
 .btn.dark { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.btn.dark:hover { background: #f8d06b; }
+@media (hover: hover) { .btn.dark:hover { background: #f8d06b; } }
 .btn.wa { --wa: light-dark(var(--green-800), #3f7350); background: var(--wa); border-color: var(--wa); color: #fff; }
-.btn.wa:hover { background: color-mix(in srgb, var(--wa) 88%, #fff); }
+@media (hover: hover) { .btn.wa:hover { background: color-mix(in srgb, var(--wa) 88%, #fff); } }
 .btn.ghost { min-height: 36px; padding: 0 10px; background: transparent; border-color: transparent; font-weight: 500; }
-.btn.ghost:hover { background: var(--surface-soft); }
+@media (hover: hover) { .btn.ghost:hover { background: var(--surface-soft); } }
 .btn.ghost[aria-pressed=true] .i { fill: #e0484f; stroke: #e0484f; }
 .grow { flex: 1; }
 
@@ -472,25 +502,24 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 /* Telefonda ekranın iki yanına ve dibine yapışıktır, renkleri sayfanınkidir. --floor panelin oturduğu alt kenar: normalde ekranın görünen altı.
    .under (iPhone Safari 26+, ui.js) panel sayfanın içindedir ve Safari'nin çubuğunun altına, ekranın dibine iner.
    Yöntem: github.com/Skywt2003/rounded-drawer (MIT). Aşağı uzanan gölge, panel yaylanırken altında boşluk göstermez */
-dialog.sheet { --floor: 100dvh; --r: calc(24px * var(--k)); position: fixed; inset: auto 0 0; margin: 0 auto; width: auto; max-width: 560px; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: var(--r) var(--r) 0 0; box-shadow: 0 0 0 1px light-dark(transparent, rgb(255 255 255 / .1)), 0 60px 0 var(--bg); background: var(--bg); color: var(--text); flex-direction: column; overflow: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
-dialog.sheet[open] { display: flex; animation: up .42s var(--sheet-spring); }
-dialog.sheet.closing { animation: down .24s cubic-bezier(.4, 0, .8, .4) forwards; }
-dialog::backdrop, .scrim { background: rgb(0 0 0 / .35); animation: dim .3s ease-out; }
-dialog.closing::backdrop, .closing + .scrim { opacity: 0; transition: opacity .22s; }
-@keyframes dim { from { opacity: 0; } }
+dialog.sheet { --floor: 100dvh; --r: calc(24px * var(--k)); position: fixed; inset: auto 0 0; margin: 0 auto; width: auto; max-width: 560px; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: var(--r) var(--r) 0 0; box-shadow: 0 0 0 1px light-dark(transparent, rgb(255 255 255 / .1)), 0 60px 0 var(--bg); background: var(--bg); color: var(--text); flex-direction: column; overflow: hidden; --off: translateY(calc(100% + 24px)); transition: transform .42s var(--sheet-spring), opacity .2s; }
+dialog.sheet[open] { display: flex; }
+dialog.sheet.closing { transform: var(--off); transition: transform var(--out, .22s), opacity .16s; }
+@starting-style { dialog.sheet[open] { transform: var(--off); } }
+dialog::backdrop, .scrim { background: rgb(0 0 0 / .35); transition: opacity .25s ease-out; }
+dialog.closing::backdrop, .closing + .scrim { opacity: 0; }
+@starting-style { dialog[open]::backdrop, .scrim { opacity: 0; } }
 dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: calc(var(--floor) + var(--y, 0px)) 0 auto; translate: 0 -100%; z-index: 2001; max-height: calc(100svh - 24px + var(--floor) - 100dvh); }
 .scrim { position: absolute; inset: var(--y, 0px) 0 auto; height: calc(100lvh + 80px); z-index: 2000; touch-action: none; }
 /* Safari saatin arkasını da panelin arkası gibi karartır */
 :root:has(.under[open]:not(.closing)) .tint { background-color: color-mix(in srgb, #000 35%, var(--bg)); }
-@keyframes up { from { transform: translateY(calc(100% + 24px)); } }
-@keyframes down { to { transform: translateY(calc(100% + 24px)); } }
 @media (min-width: 900px) {
   dialog.sheet { inset: 0; margin: auto; width: 100%; max-width: 720px; border-radius: calc(28px * var(--k)); max-height: 88dvh; box-shadow: 0 0 0 1px light-dark(transparent, rgb(255 255 255 / .1)); }
-  dialog.sheet[open] { animation: pop .2s ease-out; }
-  dialog.sheet.closing { animation: pop .15s ease-in reverse forwards; }
+  dialog.sheet { --off: scale(.97); transition: transform .2s ease-out, opacity .2s ease-out; }
+  dialog.sheet.closing { opacity: 0; transition-duration: .15s; }
+  @starting-style { dialog.sheet[open] { opacity: 0; } }
   .grab { visibility: hidden; }
 }
-@keyframes pop { from { opacity: 0; transform: scale(.97); } }
 /* Tutamak başlığın üst boşluğunda durur; kapatma düğmesi üstten ve yandan 16px içeridedir */
 .grab { position: relative; z-index: 2; flex: none; align-self: center; width: 120px; height: 26px; margin-bottom: -26px; padding-top: 6px; display: grid; place-items: start center; touch-action: none; }
 .grab::before { content: ""; width: 40px; height: 5px; border-radius: 3px; background: var(--line); }
@@ -550,7 +579,7 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .gal .all, .d-bar, .side-actions { display: none; }
 .d { display: flex; flex-direction: column; padding-block: 22px var(--gap-sec); }
 .d-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.d-top .price { font-size: 30px; line-height: 1.1; }
+.d-top .price { font-size: min(30px, 8vw); line-height: 1.1; }
 .d-top div { display: flex; gap: 6px; }
 .d-top .fav { position: relative; inset: auto; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
 .sub { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
@@ -571,7 +600,7 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .similar h2 { font-size: 20px; font-weight: 600; margin-bottom: var(--gap-head); }
 .similar .rail > .card { flex-basis: clamp(220px, 64vw, 280px); }
 /* Telefonda tek sütun */
-@media (max-width: 899px) { .kv { grid-template-columns: minmax(0, 1fr); } .kv div { gap: 16px; } }
+@media (max-width: 899px) { .similar .card:nth-child(4) { display: none; } .kv { grid-template-columns: minmax(0, 1fr); } .kv div { gap: 16px; } }
 .actions.bottom-actions { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 4; padding-block: 0; margin-bottom: 12px; pointer-events: none; } /* kenara değmez, yoksa Safari alt çubuğunu boyar */
 .bottom-actions .btn { pointer-events: auto; box-shadow: var(--glass-shadow); transition: scale .5s var(--spring); }
 .bottom-actions .btn:not(.dark, .wa) { background: var(--glass); border-color: var(--glass-line); backdrop-filter: var(--glass-blur); }
@@ -592,7 +621,7 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
   .street span { display: inline; }
   blossom-carousel.shots:where(.gal *) { display: grid; gap: 8px; grid-auto-flow: column; grid-template-rows: 1fr 1fr; grid-auto-columns: calc((100% - 40px) / 6); }
   .gal .shot { grid-row: span 1; scroll-snap-align: start; }
-  .gal .shot:hover { filter: brightness(.92); }
+  @media (hover: hover) { .gal .shot:hover { filter: brightness(.92); } }
   /* Köşe fotoğrafın kendisindedir: ilk fotoğraf sayfa geçişinde galeriden ayrı büyür */
   .gal .shot:first-child img { border-start-start-radius: calc(22px * var(--k)); border-end-start-radius: calc(22px * var(--k)); corner-shape: squircle; }
   .gal[data-n="1"] .shot img { border-radius: calc(22px * var(--k)); }
@@ -615,7 +644,9 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
   .kv { column-gap: clamp(40px, 5vw, 88px); }
   .d h1 { margin-top: 0; font-size: 26px; }
   .side-actions { display: grid; gap: 10px; margin-top: 20px; }
-  .similar .rail > .card { flex-basis: clamp(220px, 20vw, 280px); }
+  /* Dört kart satırı uçtan uca doldurur */
+  .similar .rail { --gap: clamp(12px, 1.4vw, 24px); }
+  .similar .rail > .card { flex-basis: calc((100% - 3 * var(--gap)) / 4); }
 }
 
 /* Tam ekran fotoğraflar (Ramka) */
@@ -634,11 +665,11 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .tbar .count { position: static; }
 .thumbs { display: flex; gap: 6px; max-width: 100%; padding: 2px 12px; overflow-x: auto; scrollbar-width: none; }
 .thumbs button { flex: none; width: 56px; height: 42px; padding: 0; border: 0; border-radius: calc(8px * var(--k)); overflow: hidden; background: #222; opacity: .5; transition: opacity .15s; }
-.thumbs button:hover { opacity: .8; }
+@media (hover: hover) { .thumbs button:hover { opacity: .8; } }
 .thumbs button:is([aria-selected=true], [data-active]) { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
 .thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tnav { display: none; position: absolute; top: 50%; z-index: 2; width: 48px; height: 48px; margin-top: -24px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .14); color: #fff; place-items: center; transition: opacity .2s, background .15s; }
-.tnav:hover { background: rgb(255 255 255 / .26); }
+@media (hover: hover) { .tnav:hover { background: rgb(255 255 255 / .26); } }
 .tnav[data-disabled] { opacity: 0; pointer-events: none; }
 .tnav.prev { inset-inline-start: 20px; }
 .tnav.next { inset-inline-end: 20px; }
@@ -687,7 +718,7 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .add[aria-pressed=true] > i::after { content: ''; position: absolute; inset: 4px 7.5px 6.5px; border: solid var(--on-accent); border-width: 0 2px 2px 0; rotate: 45deg; }
 .ch { position: relative; }
 .drop-it { position: absolute; top: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
-dialog.sheet.still[open]:not(.closing) { animation: none; }
+dialog.sheet.still[open]:not(.closing) { transition: none; }
 .scroll-x { overflow-x: auto; padding: 0 16px 24px; }
 .cmp { width: max(100%, var(--n) * 50% - 12px); font-size: 15px; }
 .cmp .tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 14px; padding: 9px 0 11px; border-bottom: 1px solid var(--line); }
@@ -713,7 +744,35 @@ dialog.sheet.still[open]:not(.closing) { animation: none; }
 .stack img:not([style*="order: 0"]) { margin-inline-start: -20px; }
 .dcmp { position: absolute; top: 22px; inset-inline-end: var(--gutter); min-height: 36px; padding: 0 14px; font-size: 14px; }
 .empty .recent { max-width: 420px; margin-top: 8px; }
-@media (min-width: 700px) { .cmp { width: 100%; } .cmp img { aspect-ratio: 16 / 10; } .recent { max-width: 460px; } }
+@media (min-width: 700px) {
+  .cmp { width: 100%; }
+  .cmp img { aspect-ratio: 16 / 10; }
+  /* Geniş ekranda kutu tek başına kalır; "Tümü" gibi başlığın karşısında duran bir bağlantı olur */
+  .rail-sec:has(.recent) { position: relative; }
+  .rail-sec .recent { position: absolute; top: -5px; inset-inline-end: max(var(--gutter), (100% - var(--max)) / 2); width: auto; min-height: 40px; margin: 0; padding: 0; gap: 10px; border: 0; border-radius: 8px; background: none; color: var(--link); font-size: 15px; }
+  .rail-sec .recent small { display: none; }
+  .rail-sec .recent > .i { width: 17px; height: 17px; margin-inline: -7px -4px; stroke-width: 2.25; color: inherit; transition: translate .5s var(--spring); }
+  .rail-sec .stack img { width: 34px; height: 34px; border-radius: calc(8px * var(--k)); border-color: var(--bg); }
+  .rail-sec .stack img:not([style*="order: 0"]) { margin-inline-start: -14px; }
+}
+@media (hover: hover) { .recent:not(.rail-sec *):hover { background: color-mix(in srgb, var(--text) 3%, var(--surface)); } .rail-sec .recent:hover > .i { translate: 3px 0; } [dir=rtl] .rail-sec .recent:hover > .i { translate: -3px 0; } }
+@media (min-width: 900px) {
+  /* Satır adları solda ayrı sütundadır; bütün tablo kaydırmadan ekrana sığar */
+  #compare { max-width: 920px; }
+  #compare .shead { padding: 22px 24px 6px 28px; }
+  #compare .shead:dir(rtl) { padding: 22px 28px 6px 24px; }
+  #compare .shead + .scroll-y { margin-top: -64px; padding-top: 76px; scroll-padding-top: 76px; }
+  .scroll-x { padding: 0 28px 20px; }
+  .cmp .tr { grid-template-columns: 116px repeat(var(--n), minmax(0, 1fr)); column-gap: 20px; align-items: baseline; padding-block: 11px; }
+  .cmp .tr:first-child { align-items: start; }
+  .cmp .tr:first-child .rh { display: block; }
+  .cmp .rh { grid-column: auto; font-size: 14px; }
+  /* İlan seçme listesi iki sütundur */
+  .adds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; padding: 0 18px 20px; }
+  .adds > :is(p, h3) { grid-column: 1 / -1; padding-inline: 10px; }
+  .add { padding: 10px; border: 0; border-radius: calc(16px * var(--k)); corner-shape: squircle; transition: background .15s; }
+}
+@media (hover: hover) and (min-width: 900px) { .add:hover { background: var(--surface-soft); } }
 
 /* Kısa ileti: tek satır, menü düğmesiyle aynı cam. Telefonda Harita düğmesinin yerine geçer, altına üstüne binmez */
 .toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); translate: -50% 14px; z-index: 1010; display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-line); color: var(--text); font-size: 15px; font-weight: 500; white-space: nowrap; opacity: 0; visibility: hidden; transition: translate .4s cubic-bezier(.2, .8, .2, 1), opacity .2s, visibility .4s; pointer-events: none; }
@@ -752,7 +811,7 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h, 58
   #map > .mfloat { position: sticky; inset: auto; top: 16px; height: calc(100svh - 32px); margin-bottom: calc(32px - 100svh); display: grid; align-items: end; grid-template-columns: minmax(0, 1fr); pointer-events: none; }
   #map > .mfloat > * { pointer-events: auto; }
   /* Kart açıkken liste çekilir, kartlar Safari'nin çubuğuna yaklaşır ama kenara değmez, yoksa çubuk yeşile boyanır */
-  .drawer { transition: translate .4s var(--ease), opacity .25s, visibility .4s; }
+  .drawer { transition: translate .3s var(--ease), opacity .2s, visibility .3s; }
   #map:has(> .mfloat:not([hidden])) .drawer { translate: 0 90px; opacity: 0; visibility: hidden; }
   html:has(#map):has(dialog[open]) { overflow: hidden; }
   /* Sayfanın başında 200px görünmez pay vardır (list.js, REST): Safari saatin arkasına ancak yukarıda sayfa varsa haritayı çizer.
@@ -774,7 +833,7 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h, 58
 .mbar .seg { flex: none; display: flex; padding: 3px; border-radius: 999px; pointer-events: auto; }
 .mbar .seg button { background: none; min-height: 30px; border: 0; padding: 0 12px; }
 .mbar .seg button:not([aria-pressed=true]) { color: var(--text-muted); }
-.mbar .seg button:not([aria-pressed=true]):hover { color: var(--text); }
+@media (hover: hover) { .mbar .seg button:not([aria-pressed=true]):hover { color: var(--text); } }
 .mbar .sep { flex: none; width: 1px; height: 24px; margin-inline: 4px; background: var(--line); }
 @media (hover: hover) { .mbar button:hover { background: var(--surface-soft); } }
 .mbar button.on .i { stroke: var(--link); }
@@ -886,7 +945,7 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 @keyframes drop { from { opacity: 0; translate: 0 -6px; } }
 .pop.list { min-width: 250px; padding: 6px; }
 .pop.list label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 0 12px; border-radius: 14px; cursor: pointer; }
-.pop.list label:hover { background: var(--surface-soft); }
+@media (hover: hover) { .pop.list label:hover { background: var(--surface-soft); } }
 .pop.list input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: inherit; }
 .pop.list small { margin-inline-start: auto; font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .pop .range { width: 320px; }

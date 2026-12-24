@@ -75,7 +75,7 @@ async function open(from, back) {
   adding = false;
   draw(d);
   d.classList.toggle('still', !!back);
-  if (!d.open) openSheet(d);
+  openSheet(d);
   $('.scroll-x', d).scrollLeft = back?.x || 0;
   $('.scroll-y', d).scrollTop = back?.y || 0;
 }

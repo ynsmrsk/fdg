@@ -23,13 +23,13 @@ const menu = [
   [WA[0], 'WhatsApp']
 ];
 // İstemcideki küçük yazılar
-const client = { lang, n: t.n, show: t.show('{n}'), none: t.none, copied: t.copied, noShare: t.noShare, prev: t.prev, next: t.next, closeCard: t.closeCard, compare: t.compare, favAdded: t.favAdded, wantMsg: t.wantMsg, wantAny: t.wantAny, min: t.min, max: t.max };
+const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noShare: t.noShare, prev: t.prev, next: t.next, closeCard: t.closeCard, compare: t.compare, favAdded: t.favAdded, wantMsg: t.wantMsg, wantAny: t.wantAny, min: t.min, max: t.max };
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>{fullTitle}</title>
   <meta name="description" content={desc}>
   {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={alt(lang)}>}
