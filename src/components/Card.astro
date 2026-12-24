@@ -3,13 +3,14 @@ import { UI, href, texts, val } from '../i18n.js';
 import Icon from './Icon.astro';
 import Shots from './Shots.astro';
 
-const { lang, l, eager = false } = Astro.props;
+// amb: fotoğrafın kendi rengi, sizes: fotoğrafın ekrandaki eni (benzer ilanlar destesi kendi değerlerini verir)
+const { lang, l, eager = false, amb, sizes = '(min-width: 680px) 360px, (min-resolution: 2.5dppx) 55vw, 90vw' } = Astro.props;
 // Üç kat yoğun telefon ekranında iki kat keskinlik yeter; gözle ayırt edilmez, dosya yarıya iner
 const t = UI[lang], x = texts(lang, l);
 ---
-<article class="card" data-id={l.id}>
+<article class="card" data-id={l.id} style={amb && `--amb: ${amb}`}>
   <div class="ph" data-go={href(lang, l)}>
-    <Shots {lang} {l} {eager} sizes="(min-width: 680px) 360px, (min-resolution: 2.5dppx) 55vw, 90vw" alt={val(lang, l.tur)} />
+    <Shots {lang} {l} {eager} {sizes} alt={val(lang, l.tur)} />
     {l.kapandi ? <span class="tag closed">{t.closed[l.durum]}</span> : l.eskiFiyat ? <span class="tag down">{t.down}</span> : <span class="tag" data-new={l.tarih} hidden>{t.isNew}</span>}
     <button class="fav" type="button" data-fav={l.id} aria-pressed="false" aria-label={t.addFav}><Icon name="heart" /></button>
   </div>

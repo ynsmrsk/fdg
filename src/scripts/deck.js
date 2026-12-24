@@ -12,7 +12,7 @@ const top = () => base + flights.reduce((s, f) => s + f.to, 0);
 
 function draw() {
   const dir = rtl();
-  let at = base, order = base; // derinlik kesintisiz, sıra ise kart en açıktayken değişir
+  let at = base, order = base; // derinlik kesintisiz, üstteki kart ise en açıktayken değişir
   for (const f of flights) { at += f.d; if (Math.abs(f.d) >= .5) order += Math.sign(f.d); }
   deck.classList.add('live');
   cards.forEach((c, k) => {
@@ -20,7 +20,8 @@ function draw() {
     let x = 0;
     for (const f of flights) if (f.k === k) x -= Math.sign(f.d) * SIDE * 2 * Math.min(Math.abs(f.d), 1 - Math.abs(f.d));
     c.style.transform = `perspective(300px) translate3d(${dir * x}px, 0, ${-45 * Math.abs(deg)}px) rotate(${dir * 2 * deg}deg) translateX(${dir * 33 * deg}px) rotate(${dir * 8 * x / SIDE}deg) rotateY(${dir * 10 * x / SIDE}deg)`;
-    c.style.zIndex = 2 * (cards.length - Math.abs(k - order)) + (k >= order);
+    // En üstte parmağın kartı, altında sırası en yakın olan: geri çekerken dönen kart ötekilerin önündedir
+    c.style.zIndex = k === order ? 999 : 900 - Math.round(100 * Math.abs(deg));
     c.classList.toggle('front', k === order);
   });
 }

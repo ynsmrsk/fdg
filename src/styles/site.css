@@ -602,11 +602,12 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 @media (max-width: 899px) {
   .similar .deck { display: grid; justify-items: center; isolation: isolate; overflow: visible; overflow-x: clip; padding: 24px 0 32px; margin-block: -24px -8px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   .similar .deck > .card { --i: 0; --s: 1; grid-area: 1 / 1; width: min(100% - 60px, 360px); z-index: calc(9 - 2 * var(--i)); transform: perspective(300px) translateZ(calc(var(--i) * -45px)) rotate(calc(var(--s) * var(--i) * 2deg)) translateX(calc(var(--s) * var(--i) * 33px)); -webkit-touch-callout: none; }
-  /* Haritadaki kartla (.mslide) aynı görünüm; yalnız fotoğraf kırpılmasın diye 4:3 kalır */
-  .similar .deck > .card { --pad: 6px; --r: calc(24px * var(--k)); padding: var(--pad); border-radius: var(--r); background: var(--green-800); color: var(--cream); --text-muted: #b9c8b6; box-shadow: 0 2px 7px rgb(0 0 0 / .28); }
-  .similar .deck .ph { border-radius: calc(var(--r) - var(--pad)); background: none; }
-  .similar .deck .meta { padding: 10px 13px; font-size: 14px; -webkit-user-drag: none; }
-  .similar .deck .price { font-size: 17px; }
+  /* Fotoğraf kartı doldurur, alta doğru kendi rengine (--amb) döner; yazı o rengin üstündedir. Böylece her kart ötekinden ayrılır */
+  .similar .deck > .card { overflow: hidden; border-radius: calc(24px * var(--k)); background: rgb(var(--amb)); color: #fff; --text-muted: rgb(255 255 255 / .82); box-shadow: 0 2px 7px rgb(0 0 0 / .28); }
+  .similar .deck .ph { aspect-ratio: 4 / 5; border-radius: 0; background: none; }
+  .similar .deck .ph::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(var(--amb) / 0) 50%, rgb(var(--amb) / .5) 67%, rgb(var(--amb) / .9) 84%, rgb(var(--amb))); }
+  .similar .deck .meta { position: absolute; inset: auto 0 0; padding: 20px 24px 22px; -webkit-user-drag: none; }
+  .similar .deck .price { font-size: 20px; }
   [dir=rtl] .similar .deck > .card { --s: -1; }
   .similar .deck > .card:nth-child(2) { --i: 1; }
   .similar .deck > .card:nth-child(3) { --i: 2; }
@@ -699,6 +700,8 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 ::view-transition-group(*) { animation-duration: .28s; }
 ::view-transition-group(hero) { animation-duration: .36s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); transform-origin: 0 0; }
 ::view-transition-old(hero), ::view-transition-new(hero) { height: 100%; object-fit: cover; }
+/* Boyları ayrı iki kutu arasında uçarken (benzer ilanlar kartı 4:5, galeri 4:3) fotoğraf kutusundan taşmaz, köşeleri yuvarlak kalır */
+@media (max-width: 899px) { ::view-transition-image-pair(hero) { overflow: clip; border-radius: var(--radius); corner-shape: squircle; } }
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: fade .2s ease-out; }
 /* Safari sayfanın resmini alt çubuğun altına çizmez, çubuk geçiş boyunca düz renk kalır. Dokunmatikte sayfanın resmi çekilmez, yeni sayfanın kendisi görünür */

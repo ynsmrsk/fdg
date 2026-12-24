@@ -1,5 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
+import { ambient } from '../lib/ambient.js';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
@@ -24,6 +25,7 @@ const m2 = l.durum === 'satilik' && l.brut ? Math.round(l.fiyat / l.brut) : null
 const near = (a, b = MAHALLE[l.mahalle]) => a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 1;
 const score = y => (y.tur === l.tur ? 0 : 10) + near(MAHALLE[y.mahalle]) * 20 + Math.abs(Math.log(y.fiyat / l.fiyat)) + (y.kapandi ? 5 : 0);
 const similar = all.filter(y => y.id !== l.id && y.durum === l.durum).sort((a, b) => score(a) - score(b)).slice(0, 4);
+const ambs = await Promise.all(similar.map(y => ambient(y.foto[0])));
 const at = MAHALLE[l.mahalle];
 const url = new URL(href(lang, l), Astro.site).href;
 const photos = await Promise.all(l.foto.map(async (f, i) => {
@@ -95,7 +97,7 @@ const jsonld = {
   </div>
   {similar.length > 0 && <section class="similar">
     <h2 class="wrap">{t.similar}</h2>
-    <blossom-carousel class="rail deck">{similar.map(y => <Card {lang} l={y} />)}</blossom-carousel>
+    <blossom-carousel class="rail deck">{similar.map((y, i) => <Card {lang} l={y} amb={ambs[i]} sizes="(min-width: 900px) 360px, (min-resolution: 2.5dppx) 90vw, 140vw" />)}</blossom-carousel>
   </section>}
   <div class="actions sticky bottom-actions"><a class="btn dark" href={'tel:' + PHONE[0]}>{t.call}</a><a class="btn wa" href={wa}>WhatsApp</a></div>
 
