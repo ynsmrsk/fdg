@@ -601,13 +601,16 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 /* Telefonda kartlar üst üste durur, parmakla yana atılır (deck.js). İlk duruş burada da yazılıdır, betik gelmeden de aynı görünür */
 @media (max-width: 899px) {
   .similar .deck { display: grid; justify-items: center; isolation: isolate; overflow: visible; overflow-x: clip; padding: 24px 0 32px; margin-block: -24px -8px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-  .similar .deck > .card { --i: 0; --s: 1; grid-area: 1 / 1; width: min(100% - 60px, 360px); overflow: hidden; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); z-index: calc(9 - 2 * var(--i)); transform: perspective(300px) translateZ(calc(var(--i) * -45px)) rotate(calc(var(--s) * var(--i) * 2deg)) translateX(calc(var(--s) * var(--i) * 33px)); -webkit-touch-callout: none; }
+  .similar .deck > .card { --i: 0; --s: 1; grid-area: 1 / 1; width: min(100% - 60px, 360px); z-index: calc(9 - 2 * var(--i)); transform: perspective(300px) translateZ(calc(var(--i) * -45px)) rotate(calc(var(--s) * var(--i) * 2deg)) translateX(calc(var(--s) * var(--i) * 33px)); -webkit-touch-callout: none; }
+  /* Haritadaki kartla (.mslide) aynı görünüm; yalnız fotoğraf kırpılmasın diye 4:3 kalır */
+  .similar .deck > .card { --pad: 6px; --r: calc(24px * var(--k)); padding: var(--pad); border-radius: var(--r); background: var(--green-800); color: var(--cream); --text-muted: #b9c8b6; box-shadow: 0 2px 7px rgb(0 0 0 / .28); }
+  .similar .deck .ph { border-radius: calc(var(--r) - var(--pad)); background: none; }
+  .similar .deck .meta { padding: 10px 13px; font-size: 14px; -webkit-user-drag: none; }
+  .similar .deck .price { font-size: 17px; }
   [dir=rtl] .similar .deck > .card { --s: -1; }
   .similar .deck > .card:nth-child(2) { --i: 1; }
   .similar .deck > .card:nth-child(3) { --i: 2; }
   .similar .deck > .card:nth-child(4) { --i: 3; }
-  .similar .deck .ph { border-radius: 0; }
-  .similar .deck .meta { padding: 14px 18px 18px; -webkit-user-drag: none; }
   .similar .deck .shots { overflow: hidden; }
   /* Kalp yalnız üstteki kartta: arkadakilerin kenardan görünen parçası leke gibi durur */
   .similar .deck .fav { transition: scale .5s var(--spring), opacity .2s; }

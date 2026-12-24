@@ -51,7 +51,7 @@ function show(k) {
 function down(e) {
   moved = false;
   if (desktop() || press || !e.isPrimary || e.button) return;
-  press = { id: e.pointerId, x: e.clientX, y: e.clientY, path: [] };
+  press = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
 }
 function move(e) {
   if (press?.id !== e.pointerId) return;
@@ -62,7 +62,8 @@ function move(e) {
     let f = flights.at(-1);
     if (!f || f.to) flights.push(f = { k: top(), d: 0, to: 0 });
     f.held = moved = true;
-    Object.assign(press, { f, x: e.clientX, from: f.d });
+    // Yavaş telefonda çabuk bir fiske tek harekette gelebilir: yol, parmağın değdiği andan başlar
+    Object.assign(press, { f, x: press.x + 4 * Math.sign(dx), from: f.d, path: [[press.t, f.d]] });
     deck.setPointerCapture(e.pointerId);
   }
   const { f } = press;
@@ -76,8 +77,8 @@ function up(e) {
   press = null;
   if (!f) return;
   // Son hareketin yönü kartın nereye gideceğini, hızı ne kadar çabuk gideceğini belirler; bırakmadan önceki kısa duraklama yönü silmez
-  const b = path.at(-1), near = path.filter(p => b[0] - p[0] < 100), a = near[0];
-  const v = near.length > 1 && e.timeStamp - b[0] < 250 ? clamp((b[1] - a[1]) / Math.max(.008, (b[0] - a[0]) / 1000) / 6, -1, 1) : 0; // en hızlı: saniyede 6 kart
+  const b = path.at(-1), a = path.find((p, i) => b[0] - p[0] < 100 || i === path.length - 2);
+  const v = e.timeStamp - b[0] < 250 ? clamp((b[1] - a[1]) / Math.max(.008, (b[0] - a[0]) / 1000) / 6, -1, 1) : 0; // en hızlı: saniyede 6 kart
   f.held = false;
   f.to = clamp(Math.round(f.d + Math.sign(v) / 2), Math.max(-1, -f.k), Math.min(1, cards.length - 1 - f.k)) || 0;
   f.ease = reduced() ? 1 : 9 - 6 * Math.abs(v);
