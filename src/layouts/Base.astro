@@ -28,6 +28,8 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
 <head>
+  {/* Eski adres (…workers.dev) yeni alan adına gider; yerel önizleme etkilenmez */}
+  <script is:inline>if (location.hostname === 'fdg.emres.workers.dev') location.replace('https://furkandemirgayrimenkul.com' + location.pathname + location.search + location.hash);</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>{fullTitle}</title>
