@@ -149,7 +149,8 @@ export function openSheet(d) {
   d.after(s);
   at = scrollY;
   for (const x of [d, s]) x.style.setProperty('--y', at + 'px');
-  behind(true);
+  // Pahalı iş kayma bitince yapılır, panel gecikmeden yola çıkar; o ana dek arkayı perde örter
+  setTimeout(() => { if (d.open) behind(true); }, 520);
   // show() odağı kendi verir ve Safari bunun için kaymayan sayfayı da kaydırır; odak burada kaydırmadan verilir
   opener = document.activeElement;
   d.setAttribute('open', '');

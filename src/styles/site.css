@@ -32,7 +32,7 @@
 
   /* Sönümlü yay (kütle 1, sertlik 400): taşmadan oturur */
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --sheet-spring: linear(0, .09 6.25%, .264 12.5%, .594 25%, .801 37.5%, .908 50%, .96 62.5%, .983 75%, .993 87.5%, 1);
+  --sheet: cubic-bezier(.32, .72, 0, 1); /* iOS panel eğrisi. linear() olmaz: Safari onu ekran kartına vermez, sayfa meşgulken panel takılır ve 60 karede kalır */
 
   --radius: calc(20px * var(--k));
   --gutter: clamp(16px, 4vw, 80px);
@@ -502,7 +502,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 /* Telefonda ekranın iki yanına ve dibine yapışıktır, renkleri sayfanınkidir. --floor panelin oturduğu alt kenar: normalde ekranın görünen altı.
    .under (iPhone Safari 26+, ui.js) panel sayfanın içindedir ve Safari'nin çubuğunun altına, ekranın dibine iner.
    Yöntem: github.com/Skywt2003/rounded-drawer (MIT). Aşağı uzanan gölge, panel yaylanırken altında boşluk göstermez */
-dialog.sheet { --floor: 100dvh; --r: calc(24px * var(--k)); position: fixed; inset: auto 0 0; margin: 0 auto; width: auto; max-width: 560px; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: var(--r) var(--r) 0 0; box-shadow: 0 0 0 1px light-dark(transparent, rgb(255 255 255 / .1)), 0 60px 0 var(--bg); background: var(--bg); color: var(--text); flex-direction: column; overflow: hidden; --off: translateY(calc(100% + 24px)); transition: transform .42s var(--sheet-spring), opacity .2s; }
+dialog.sheet { --floor: 100dvh; --r: calc(24px * var(--k)); position: fixed; inset: auto 0 0; margin: 0 auto; width: auto; max-width: 560px; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: var(--r) var(--r) 0 0; box-shadow: 0 0 0 1px light-dark(transparent, rgb(255 255 255 / .1)), 0 60px 0 var(--bg); background: var(--bg); color: var(--text); flex-direction: column; overflow: hidden; --off: translateY(calc(100% + 24px)); transition: transform .5s var(--sheet), opacity .2s; }
 dialog.sheet[open] { display: flex; }
 dialog.sheet.closing { transform: var(--off); transition: transform var(--out, .22s), opacity .16s; }
 @starting-style { dialog.sheet[open] { transform: var(--off); } }
