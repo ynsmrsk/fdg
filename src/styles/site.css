@@ -593,7 +593,7 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .d-top .fav { position: relative; inset: auto; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
 .d-top .sah { width: auto; padding: 0 8px; border-radius: 999px; display: flex; align-items: center; gap: 3px; }
 .d-top:has(.sah) .price { font-size: min(30px, 7.1vw); } /* üç düğmenin yanına uzun fiyat da sığsın */
-.s-logo { flex: none; width: 19px; height: 19px; }
+.s-logo { flex: none; width: 20px; height: 20px; }
 .sah .i { width: 16px; height: 16px; }
 .d-bar .sah { gap: 4px; }
 .sub { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
@@ -636,7 +636,8 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 /* Telefonda tek sütun */
 @media (max-width: 899px) { .kv { grid-template-columns: minmax(0, 1fr); } .kv div { gap: 16px; } }
 .actions.bottom-actions { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 4; padding-block: 0; margin-bottom: 12px; pointer-events: none; } /* kenara değmez, yoksa Safari alt çubuğunu boyar */
-.bottom-actions .btn { pointer-events: auto; box-shadow: var(--glass-shadow); transition: scale .5s var(--spring); }
+/* iPhone Safari ekranın dibinde duran öğeyi adres çubuğunun üstünde düz bir çizgiyle keser: gölge, düğmenin altındaki 12px'te bitmeli */
+.bottom-actions .btn { pointer-events: auto; box-shadow: 0 2px 10px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .4)); transition: scale .5s var(--spring); }
 .bottom-actions .btn:not(.dark, .wa) { background: var(--glass); border-color: var(--glass-line); backdrop-filter: var(--glass-blur); }
 @media (min-width: 900px) {
   .bottom-actions { display: none; }
