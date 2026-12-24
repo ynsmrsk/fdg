@@ -168,7 +168,7 @@ async function renderMap() {
   map.wide = desktop();
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   if (desktop()) L.control.zoom({ position: 'topright' }).addTo(map);
-  map.on('zoomend', layout);
+  map.on('zoomend', () => { goal = undefined; layout(); });
   // Haritaya dokunmak açık kartı kapatır, kart yoksa listeyi aşağı indirir
   map.on('click', () => { if (!closeCard()) setDrawer('peek'); });
   fitted = undefined;
@@ -204,10 +204,13 @@ function centre(at, z = map.getZoom()) {
   const { over, under } = covered();
   return map.unproject(map.project(at, z).add([0, (under - over) / 2]), z);
 }
-function show(m) {
-  const to = centre(m.getLatLng()), far = map.project(to).distanceTo(map.project(map.getCenter()));
+let goal; // yolda olan yakınlaşmanın varacağı düzey: yarıda yeni karta geçilirse harita arada kalmaz
+function show(m, z = goal ?? map.getZoom()) {
+  const to = centre(m.getLatLng(), z), far = map.project(to).distanceTo(map.project(map.getCenter()));
   // Çok uzaktaki ilana kayarak değil doğrudan gidilir
-  map.panTo(to, { animate: smooth() === 'smooth' && far < 1500, duration: .4 });
+  const how = { animate: smooth() === 'smooth' && far < 1500, duration: .4 };
+  if (z === map.getZoom()) map.panTo(to, how);
+  else { goal = z; map.flyTo(to, z, { ...how, duration: .6 }); }
 }
 // Uzaktan bakınca aynı mahalledeki ilanlar tek iğnede toplanır, yakınlaşınca fiyatlar görünür
 function drawPins(list) {
@@ -273,8 +276,13 @@ function pick(id, fromPin) {
   // Seçili iğneye yeniden dokunmak kartı kapatır
   if (fromPin && id === picked) return closeCard();
   picked = id;
+  // Kart kaydırılınca ilanın kendi yeri görünür: mahalle iğnesinin içindeyse oraya yakınlaşılır, fiyatı hemen ortaya çıkar
+  if (!fromPin && pins[id]) {
+    const inside = !map.hasLayer(pins[id]);
+    return show((pins[id].addTo(map), mark(id)), inside ? Math.max(goal ?? map.getZoom(), GROUP_UNTIL) : undefined);
+  }
   const m = mark(id);
-  if (!fromPin) return void (m && show(m));
+  if (!fromPin) return;
   if (desktop()) return popup(id, m);
   const rail = $('#mrail');
   if (!rail.children.length) rail.replaceChildren(...$$('#mlist .card:not([hidden])').map(c => {

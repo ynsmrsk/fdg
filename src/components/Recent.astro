@@ -16,7 +16,7 @@ const imgs = await Promise.all(all.map(l => getImage({ src: l.foto[0], format: '
 <script is:inline>
   // İlk çizimden önce çalışır, sayfa sonradan kaymaz
   window.fdgRecent = () => {
-    const box = document.querySelector('.recent');
+    const box = document.querySelector('button.recent');
     if (!box) return;
     let ids = [];
     try { ids = JSON.parse(localStorage.getItem('fdg-seen')) || []; } catch {}
