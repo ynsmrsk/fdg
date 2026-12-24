@@ -388,9 +388,9 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .fav { position: absolute; inset-inline-end: 8px; top: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; display: grid; place-items: center; }
 .fav[aria-pressed=true] .i { fill: #e0484f; stroke: #e0484f; }
 /* Fotoğrafın üstündeki kalp dairesizdir: beyaz çizgisi koyu, içindeki yarı saydam koyuluk açık fotoğrafta seçilir. Basma alanı 44px */
-.card .fav { inset-inline-end: 4px; top: 4px; width: 44px; height: 44px; background: none; color: #fff; }
-.card .fav .i { width: 28px; height: 28px; stroke-width: 1.8; fill: rgb(0 0 0 / .42); filter: drop-shadow(0 1px 2px rgb(0 0 0 / .35)); }
-.card .fav[aria-pressed=true] .i { fill: #e0484f; stroke: #fff; }
+:is(.card, .mslide) .fav { inset-inline-end: 4px; top: 4px; width: 44px; height: 44px; background: none; color: #fff; }
+:is(.card, .mslide) .fav .i { width: 28px; height: 28px; stroke-width: 1.8; fill: rgb(0 0 0 / .42); filter: drop-shadow(0 1px 2px rgb(0 0 0 / .35)); }
+:is(.card, .mslide) .fav[aria-pressed=true] .i { fill: #e0484f; stroke: #fff; }
 .meta { display: grid; gap: 2px; padding: 12px 0 0; }
 .price { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
 .price small { white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--text-muted); }
