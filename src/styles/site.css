@@ -185,8 +185,8 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; p
   .mnu span, .mnu span::after { width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: rotate .13s cubic-bezier(.42, 0, 1, 1), translate .13s cubic-bezier(0, 0, .58, 1) .13s; }
   .mnu span { translate: 0 -3px; }
   /* Alt çizgi kısadır; çarpıya dönerken önce boyu eşitlenir */
-  .mnu span::after { content: ''; display: block; translate: 0 6px; clip-path: inset(0 35% 0 0 round 2px); transition: rotate .13s cubic-bezier(.42, 0, 1, 1), translate .13s cubic-bezier(0, 0, .58, 1) .13s, clip-path .13s cubic-bezier(0, 0, .58, 1) .13s; }
-  [dir=rtl] .mnu span::after { clip-path: inset(0 0 0 35% round 2px); }
+  .mnu span::after { content: ''; display: block; translate: 0 6px; clip-path: inset(0 0 0 35% round 2px); transition: rotate .13s cubic-bezier(.42, 0, 1, 1), translate .13s cubic-bezier(0, 0, .58, 1) .13s, clip-path .13s cubic-bezier(0, 0, .58, 1) .13s; }
+  [dir=rtl] .mnu span::after { clip-path: inset(0 35% 0 0 round 2px); }
   .mnu.show span, .mnu.show span::after { transition: translate .13s cubic-bezier(.42, 0, 1, 1), rotate .13s cubic-bezier(0, 0, .58, 1) .13s; }
   .mnu.show span { rotate: 45deg; translate: 0 0; }
   .mnu.show span::after { rotate: -90deg; translate: 0 0; clip-path: inset(0 round 2px); transition: translate .13s cubic-bezier(.42, 0, 1, 1), clip-path .13s cubic-bezier(.42, 0, 1, 1), rotate .13s cubic-bezier(0, 0, .58, 1) .13s; }
