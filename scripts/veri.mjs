@@ -25,7 +25,7 @@ export async function indir(url) {
   const gecici = m => Object.assign(new Error(`Fotoğraf alınamadı (${m})`), { gecici: true });
   const r = await fetch(CDN ? CDN + new URL(url).pathname : url, { signal: AbortSignal.timeout(20000) }).catch(e => { throw gecici(e.message); });
   if (r.status === 429 || r.status >= 500) throw gecici(r.status);
-  if (!r.ok) throw new Error(`Fotoğraf alınamadı (${r.status})`);
+  if (!r.ok) throw Object.assign(new Error(`Fotoğraf alınamadı (${r.status})`), { yok: r.status === 404 });
   const b = Buffer.from(await r.arrayBuffer());
   if (b.length > 15e6) throw new Error('Fotoğraf çok büyük.');
   return b;

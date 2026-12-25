@@ -96,6 +96,7 @@ function liste(v, o, notlar) {
 // Fotoğraf önce ilanın sitedeki fotoğraflarında, sonra Furkan'ın eklediği dosyalarda aranır; ikisinde de yoksa
 // Sahibinden'in damgalı kopyası kullanılır (telefondan eklenenler) ve sonraki dışa aktarmada yenilenir. Döner: [[kod, ad], …]
 const kod = url => url.match(FOTO)[2];
+const enBuyuk = (url, indir) => indir(fotoYolu(url, 'x16_')).catch(e => { if (!e.yok) throw e; return indir(fotoYolu(url, 'big_')); }); // en büyük boy her fotoğrafta yoktur
 async function fotolar(v, o, l, { dosya, indir }, notlar) {
   const bilinen = new Map(v.kaynak[l?.id]?.foto || []), sonuc = o.fotolar.map(u => [kod(u), l?.foto.includes(bilinen.get(kod(u))) ? bilinen.get(kod(u)) : undefined]);
   const eksik = o.fotolar.map((url, i) => ({ url, i })).filter(({ i }) => !sonuc[i][1]);
@@ -112,7 +113,7 @@ async function fotolar(v, o, l, { dosya, indir }, notlar) {
     const a = adaylar[kim.get(n)];
     let f = a?.f;
     if (!f) {
-      const [yeni, b] = await fotoEkle(a ? a.veri : await indir(fotoYolu(k.url, 'x16_')), v.bilgi);
+      const [yeni, b] = await fotoEkle(a ? a.veri : await enBuyuk(k.url, indir), v.bilgi);
       v.bilgi[f = yeni] = b;
       if (!a) damgali++;
     }

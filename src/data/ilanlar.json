@@ -7179,5 +7179,113 @@
       ]
     },
     "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-camdibi-3271-m2-satilik-firsat-tarla-1358347690/detay/"
+  },
+  {
+    "id": "1074",
+    "kaynak": {
+      "site": "sahibinden",
+      "no": "1358411256"
+    },
+    "sira": 74,
+    "guncel": "2026-12-25",
+    "durum": "kiralik",
+    "tur": "Daire",
+    "il": "Kocaeli",
+    "ilce": "Karamürsel",
+    "mahalle": "Ereğli",
+    "oda": "3+1",
+    "brut": 105,
+    "net": 95,
+    "kat": "5",
+    "katSayisi": 5,
+    "binaYasi": "26-30",
+    "isitma": "Soba",
+    "mutfak": "Kapalı",
+    "balkon": "Var",
+    "asansor": "Yok",
+    "otopark": "Açık otopark",
+    "kullanim": "Boş",
+    "site": "Hayır",
+    "tapu": "Kat irtifaklı",
+    "banyo": 1,
+    "esya": "Eşyalı",
+    "aidat": 200,
+    "depozito": 21000,
+    "ozellikler": {
+      "tr": {
+        "Cephe": "Kuzey, Doğu, Güney, Batı",
+        "Manzara": "Deniz, Doğa, Şehir",
+        "İç özellikler": "Beyaz eşya",
+        "Dış özellikler": "Uydu",
+        "Muhit": "Hastane, Okullar, Şehir merkezi, Market, Semt pazarı, Eczane, Cami, Park",
+        "Ulaşım": "Ana yol, Otobüs durağı, Minibüs"
+      },
+      "en": {
+        "Facing": "North, east, south, west",
+        "View": "Sea, nature, city",
+        "Interior": "White goods",
+        "Exterior": "Satellite",
+        "Nearby": "Hospital, schools, town centre, market, local bazaar, pharmacy, mosque, park",
+        "Transport": "Main road, bus stop, minibus"
+      },
+      "ar": {
+        "الواجهة": "شمال، شرق، جنوب، غرب",
+        "الإطلالة": "البحر، الطبيعة، المدينة",
+        "الداخل": "أجهزة منزلية",
+        "الخارج": "قمر صناعي",
+        "المحيط": "مستشفى، مدارس، مركز المدينة، سوق، سوق شعبي، صيدلية، مسجد، حديقة",
+        "المواصلات": "طريق رئيسي، موقف حافلات، ميني باص"
+      }
+    },
+    "fiyat": 21000,
+    "baslik": {
+      "tr": "Ereğli’de deniz ve köprü manzaralı, eşyalı 3+1 kiralık daire",
+      "en": "Furnished 3+1 for rent with sea and bridge views in Ereğli",
+      "ar": "شقة 3+1 مفروشة للإيجار بإطلالة على البحر والجسر في أرغلي"
+    },
+    "foto": [
+      "7298aaaf4a",
+      "1bfd6f3ea5",
+      "fe69a263e2",
+      "0dd38b8532",
+      "1118a44645",
+      "719a26b06d",
+      "7495374294",
+      "5fa942b56a",
+      "5a70ffe90b",
+      "7e3d4d438f",
+      "c9b8e89b6b",
+      "544b90cc04",
+      "1bb8ccd1bc",
+      "f5bc4fa34e",
+      "e9387c1215",
+      "69bd3d2024",
+      "fb4fbd2e65",
+      "bf652b08ba"
+    ],
+    "aciklama": {
+      "tr": [
+        "Deniz ve köprü manzaralı",
+        "Kumyalı Plajı’na 100 metre",
+        "Eşyalı teslim edilir",
+        "Market ve kafelere yürüme mesafesinde",
+        "Sessiz, sakin bir konumda"
+      ],
+      "en": [
+        "Sea and bridge view",
+        "100 metres from Kumyalı beach",
+        "Handed over furnished",
+        "Shops and cafés within walking distance",
+        "Quiet location"
+      ],
+      "ar": [
+        "إطلالة على البحر والجسر",
+        "على بعد 100 متر من شاطئ كوميالي",
+        "تُسلَّم مفروشة",
+        "المتاجر والمقاهي على مسافة مشي",
+        "موقع هادئ"
+      ]
+    },
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-eregli-3-plus1-manzarali-kiralik-daire-1358411256/detay/"
   }
 ]
