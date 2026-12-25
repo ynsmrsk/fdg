@@ -2,7 +2,7 @@
 const FDG = (() => {
   const yazi = e => (e?.textContent || '').replace(/\s+/g, ' ').trim();
   // Taşınmaz ve sahip bilgisi, ada, parsel ve özel notlar siteye gerekmez: hiç okunmaz
-  const GIZLI = /^(Ada No|Parsel No|Pafta No|Taşınmaz Numarası|Gayrimenkul Sahibi|Kimden|m² Fiyatı)$/;
+  const GIZLI = /^(Ada No|Parsel No|Pafta No|Taşınmaz Numarası|Gayrimenkul Sahibi|Kimden|m² Fiyatı|İlan No|İlan Tarihi|Emlak Tipi)$/;
 
   function liste(d = document) {
     const sekme = { 'Yayında': 'yayinda', 'Yayında Değil': 'degil' }[yazi(d.querySelector('.table-header .link-group a.active'))];
@@ -19,18 +19,18 @@ const FDG = (() => {
     const baslik = d.querySelector('#title'), fiyat = d.querySelector('#price'), metin = d.querySelector('#description .ql-editor');
     const kategori = [...d.querySelectorAll('.breadcrumb-list .breadcrumb-item')].map(yazi).join(', ');
     if (!baslik?.value || !fiyat?.value || !metin || !kategori.startsWith('Emlak')) return null;
-    const alanlar = {};
+    const alanlar = {}, bos = [];
     for (const e of d.querySelectorAll('.classified-field-wrapper[data-canonical-name^="a"]')) {
       const ad = yazi(e.querySelector('label.classified-field-label > span')), g = e.querySelector('select, input');
       if (!ad || !g || GIZLI.test(ad)) continue;
-      const v = g.tagName === 'SELECT' ? secili(g) : g.type === 'checkbox' ? g.checked ? 'Evet' : '' : g.value.trim();
-      if (v) alanlar[ad] = v;
+      const v = g.tagName === 'SELECT' ? secili(g) : g.type === 'checkbox' ? g.checked ? 'Evet' : 'Hayır' : g.value.trim();
+      if (v) alanlar[ad] = v; else bos.push(ad);
     }
     return {
       tur: 'kayit', baslik: baslik.value.trim(), fiyat: fiyat.value, para: secili(d.querySelector('#priceCurrency')) || 'TL',
       kategori,
       adres: ['#city', '#town', '#quarter'].map(s => secili(d.querySelector(s))).join(' / '),
-      alanlar, metin: [...metin.children].map(yazi).join('\n'),
+      alanlar, bos, metin: [...metin.children].map(yazi).join('\n'),
       fotolar: [...d.querySelectorAll('.photo-media-grid .photo-media-card img.photo-media-thumbnail')].map(i => i.src).filter(u => /\/photos\//.test(u))
     };
   }
@@ -41,6 +41,16 @@ const FDG = (() => {
     return l.length ? l.filter(x => x.classList.contains('selected')).map(yazi) : null;
   }
 
+  // Önizlemedeki bilgi tablosu: düzenleme sayfasında okunamayan bir alan olursa buradan tamamlanır
+  function bilgiler(d = document) {
+    const s = {};
+    for (const x of d.querySelectorAll('efes-preview-info-panel .classified-info-list li')) {
+      const ad = yazi(x.querySelector('strong')), v = yazi(x.querySelector(':scope > span'));
+      if (ad && v && v !== 'Belirtilmemiş' && !GIZLI.test(ad)) s[ad] = v;
+    }
+    return s;
+  }
+
   // Son adım: "Tebrikler! İlanınız yayına alınmıştır!"
   function bitti(d = document) {
     const s = d.querySelector('efes-classified-success-page'), m = yazi(s), no = yazi(s?.querySelector('.classified-id')).match(/\d{9,11}$/)?.[0];
@@ -49,6 +59,6 @@ const FDG = (() => {
 
   // "#1234567890 İlanını Yayından Kaldır" penceresi
   const kaldirma = pencere => yazi(pencere).match(/#?(\d{9,11}) (No'?lu )?İlan[ıi]n?[ıi]? Yayından Kaldır/i)?.[1];
-  return { yazi, liste, form, ozellikler, bitti, kaldirma };
+  return { yazi, liste, form, ozellikler, bilgiler, bitti, kaldirma };
 })();
 if (typeof module !== 'undefined') module.exports = FDG;

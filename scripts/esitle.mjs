@@ -3,7 +3,7 @@
 //   kayit:  yayına alınan ya da düzenlenen ilanın bütün bilgileri
 //   kalkti: "İlanı Yayından Kaldır" ile kaldırılan ilan
 // Listede görünmemek kaldırılma sayılmaz: Sahibinden her seferinde ilanların bir kısmını gösterir.
-import { alanlar, sayi } from './alan.mjs';
+import { alanlar, ETIKET, sayi } from './alan.mjs';
 import { basliklar, cevirisiz } from './cevir.mjs';
 import { maddeler, ozet } from './aciklama.mjs';
 import { benzer, fotoEkle, iz, siteFoto } from './foto.mjs';
@@ -153,8 +153,10 @@ async function kayit(v, o, arac, notlar) {
   if (!Array.isArray(o.fotolar) || o.fotolar.length > 60 || !o.fotolar.every(u => FOTO.test(u))) throw new Error(`${o.no}: fotoğraf listesi geçersiz`);
   const fiyat = sayi(o.fiyat), baslik = String(o.baslik ?? '').replace(/[<>]/g, '').slice(0, 140), metin = String(o.metin ?? '').slice(0, 20000);
   if (!baslik || !o.kategori || !/ \/ .* \/ /.test(o.adres)) throw new Error(`${o.no}: ilan bilgisi eksik`);
+  const sozluk = s => s && typeof s === 'object' && !Array.isArray(s) ? s : {}, bos = Array.isArray(o.bos) ? o.bos : [], okunan = { ...sozluk(o.onizleme), ...o.alanlar };
+  for (const b of bos) if (!(b in o.alanlar)) delete okunan[b]; // düzenleme sayfasında boş bırakılmış
   const isaretli = Array.isArray(o.ozellikler) && o.ozellikler.slice(0, 300);
-  const { fiyat: _, ...a } = alanlar({ 'Başlık': baslik, Kategoriler: o.kategori, Adres: o.adres, Fiyat: o.fiyat, 'Özellikler': { ...Object.fromEntries((isaretli || []).map(x => [String(x), 'Evet'])), ...o.alanlar } });
+  const { fiyat: _, ...a } = alanlar({ 'Başlık': baslik, Kategoriler: o.kategori, Adres: o.adres, Fiyat: o.fiyat, 'Özellikler': { ...Object.fromEntries((isaretli || []).map(x => [String(x), 'Evet'])), ...okunan } });
   const yeniKaynak = { no: o.no, baslik, metin: ozet(metin), a };
   let l = numaradan(v, o.no) || geriAl(v, o.no, notlar) || basliktan(v, baslik, fiyat) || await fotodan(v, o, arac);
 
@@ -178,6 +180,12 @@ async function kayit(v, o, arac, notlar) {
 
   const k = v.kaynak[l.id] ||= {}, degisen = [], onceki = k.onceki ?? l.fiyat;
   if (!isaretli && k.a?.ozellikler) a.ozellikler = k.a.ozellikler; // önizleme görülmediyse özellikler bilinmiyor demektir
+  // Sayfada hiç bulunamayan alan silinmez, sitedeki değeri kalır
+  if (k.a && a.tur === k.a.tur) for (const [alan, adlar] of Object.entries(ETIKET)) if (k.a[alan] !== undefined && a[alan] === undefined && !adlar.some(e => e in okunan || bos.includes(e))) {
+    if (alan === 'kredi' && a.durum !== 'satilik') continue;
+    a[alan] = k.a[alan];
+    notlar.push(`${l.id}: ${adlar[0]} sayfada bulunamadı, eski değeri kaldı`);
+  }
   degisen.push(...farklar(l, k, { fiyat, baslik, metin, a }));
   if (o.fotolar.length) {
     yeniKaynak.foto = await fotolar(v, o, l, arac, notlar);

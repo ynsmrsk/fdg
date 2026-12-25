@@ -18,8 +18,8 @@
       if (f && o !== son.form) { son.form = o; son.ozellik = ''; bitenNo = ''; bildir({ is: 'taslak', form: f }); }
       return;
     }
-    const z = FDG.ozellikler(), y = JSON.stringify(z);
-    if (z && y !== son.ozellik) { son.ozellik = y; bildir({ is: 'ozellik', ozellikler: z }); }
+    const z = FDG.ozellikler(), t = FDG.bilgiler(), y = JSON.stringify([z, t]);
+    if (z && y !== son.ozellik) { son.ozellik = y; bildir({ is: 'ozellik', ozellikler: z, onizleme: t }); }
     const b = FDG.bitti();
     if (b && b.no !== bitenNo) { bitenNo = b.no; son = {}; bildir({ is: 'bitti', ...b }); } // aynı ilan yeniden açılırsa baştan okunur
   }

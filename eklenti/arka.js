@@ -16,8 +16,8 @@ const sirayla = is => kilit = kilit.then(is, is); // aynı anda gelen iki olay d
 async function ekle(olay) {
   const { kuyruk = [], gorulen = {}, kalkan = {}, inceleme = {} } = await depo.get(['kuyruk', 'gorulen', 'kalkan', 'inceleme']);
   if (olay.incelemede) inceleme[olay.no] = Date.now();
-  // Düzenlenen ilan incelemedeyken "Yayında Değil"de görünebilir: bir gün boyunca kaldırılmış sayılmaz, sonra hâlâ oradaysa kalkar
-  if (olay.sekme === 'degil') olay = { ...olay, ilanlar: olay.ilanlar.filter(x => !(Date.now() - inceleme[x.no] < 864e5)) };
+  // Düzenlenen ilan incelemedeyken "Yayında Değil"de görünebilir: üç saat boyunca kaldırılmış sayılmaz, sonra hâlâ oradaysa kalkar
+  if (olay.sekme === 'degil') olay = { ...olay, ilanlar: olay.ilanlar.filter(x => !(Date.now() - inceleme[x.no] < 108e5)) };
   if (olay.tur === 'liste') { // yalnız yeni ya da değişmiş satırlar gider; az önce kaldırılan ilan yenilenmemiş listede görünebilir
     olay = { ...olay, ilanlar: olay.ilanlar.filter(x => !(Date.now() - kalkan[x.no] < 12e4) && gorulen[x.no] !== `${olay.sekme} ${x.fiyat} ${x.baslik}`) };
     for (const x of olay.ilanlar) gorulen[x.no] = `${olay.sekme} ${x.fiyat} ${x.baslik}`;
@@ -32,15 +32,15 @@ async function mesaj(m, sekme) {
   const { taslak = {}, bekleyen = {}, gorulen = {} } = await depo.get(['taslak', 'bekleyen', 'gorulen']);
   const t = taslak[sekme] ||= { dosyalar: [] };
   t.gun = Date.now();
-  if (m.is === 'taslak') { t.form = m.form; delete t.ozellikler; }
-  if (m.is === 'ozellik') t.ozellikler = m.ozellikler;
+  if (m.is === 'taslak') { t.form = m.form; delete t.ozellikler; delete t.onizleme; }
+  if (m.is === 'ozellik') { t.ozellikler = m.ozellikler; t.onizleme = m.onizleme; }
   if (m.is === 'foto') {
     const b = Uint8Array.from(atob(m.veri), c => c.charCodeAt(0)), id = [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
     await foto('readwrite', d => d.put(new Blob([b], { type: 'image/jpeg' }), id));
     if (!t.dosyalar.includes(id)) t.dosyalar.push(id);
   }
   if (m.is === 'bitti' && t.form) {
-    const olay = { ...t.form, ozellikler: t.ozellikler, no: m.no, dosyalar: t.dosyalar };
+    const olay = { ...t.form, ozellikler: t.ozellikler, onizleme: t.onizleme, no: m.no, dosyalar: t.dosyalar };
     delete taslak[sekme];
     delete bekleyen[m.no];
     // Ofis ilanlarında her değişiklik birkaç saat Sahibinden incelemesinde kalır. Yayındaki ilanın düzenlemesi beklemeden gider,

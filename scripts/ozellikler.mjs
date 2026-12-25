@@ -2,7 +2,7 @@
 const istanbul = l => l.il === 'İstanbul', konut = l => l.tur !== 'Arsa' && l.tur !== 'İşyeri', arsa = l => l.tur === 'Arsa', dukkan = l => l.tur === 'İşyeri';
 export const OZ = [
   [['Cephe', 'Facing', 'الواجهة'], [['Kuzey', 'Kuzey', 'north', 'شمال'], ['Doğu', 'Doğu', 'east', 'شرق'], ['Güney', 'Güney', 'south', 'جنوب'], ['Batı', 'Batı', 'west', 'غرب']]],
-  [['Manzara', 'View', 'الإطلالة'], [['Deniz', 'Deniz', 'sea', 'البحر'], ['Doğa', 'Doğa', 'nature', 'الطبيعة'], ['Park & Yeşil Alan', 'Park ve yeşil alan', 'park and greenery', 'حديقة ومساحات خضراء'], ['Şehir', 'Şehir', 'city', 'المدينة'], ['Göl', 'Göl', 'lake', 'البحيرة'], ['Boğaz', 'Boğaz', 'Bosphorus', 'البوسفور']]],
+  [['Manzara', 'View', 'الإطلالة'], [['Deniz', 'Deniz', 'sea', 'البحر'], ['Doğa', 'Doğa', 'nature', 'الطبيعة'], ['Park & Yeşil Alan', 'Park ve yeşil alan', 'park and greenery', 'حديقة ومساحات خضراء'], ['Şehir', 'Şehir', 'city', 'المدينة'], ['Göl', 'Göl', 'lake', 'البحيرة'], ['Boğaz', 'Boğaz', 'Bosphorus', 'البوسفور', istanbul]]],
   [['İç özellikler', 'Interior', 'الداخل'], [
     ['Çatı Dubleksi', 'Çatı dubleksi', 'penthouse duplex', 'دوبلكس على السطح'], ['Bahçe Dubleksi', 'Bahçe dubleksi', 'garden duplex', 'دوبلكس مع حديقة'], ['Tripleks', 'Tripleks', 'triplex', 'تريبلكس'],
     ['Ebeveyn Banyosu', 'Ebeveyn banyosu', 'en-suite bathroom', 'حمام ماستر'], ['Şömine', 'Şömine', 'fireplace', 'مدفأة'], ['Klima', 'Klima', 'air conditioning', 'تكييف'], ['Jakuzi', 'Jakuzi', 'jacuzzi', 'جاكوزي'],

@@ -9,6 +9,12 @@ const YAPI = {
   isitma: 'Isıtma', mutfak: 'Mutfak', balkon: 'Balkon', asansor: 'Asansör', otopark: 'Otopark', kullanim: 'Kullanım Durumu', site: 'Site İçerisinde', tapu: 'Tapu Durumu'
 };
 
+// Sitedeki alan → Sahibinden'deki adları
+export const ETIKET = {
+  oda: ['Oda Sayısı'], brut: ['m² (Brüt)', 'm²'], net: ['m² (Net)'], kat: ['Bulunduğu Kat'], katSayisi: ['Kat Sayısı'], binaYasi: ['Bina Yaşı'], banyo: ['Banyo Sayısı'], esya: ['Eşyalı'],
+  aidat: ['Aidat (TL)'], depozito: ['Depozito (TL)'], kredi: ['Krediye Uygunluk', 'Krediye Uygun'], imar: ['İmar Durumu'], ...Object.fromEntries(Object.entries(YAPI).map(([ad, alan]) => [ad, [alan]]))
+};
+
 export function alanlar(x) {
   const o = x['Özellikler'] || {}, k = x.Kategoriler.split(', '), [il, ilce, mah] = x.Adres.split(' / ');
   const tur = k[1] === 'İş Yeri' ? 'İşyeri' : TUR[k[3] || k[1]];
