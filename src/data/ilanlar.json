@@ -303,7 +303,7 @@
     },
     "durum": "kiralik",
     "tur": "Daire",
-    "fiyat": 27500,
+    "fiyat": 24000,
     "il": "Kocaeli",
     "ilce": "Karamürsel",
     "mahalle": "Kayacık",
@@ -409,7 +409,8 @@
         "للمبنى موقف سيارات خاص",
         "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي"
       ]
-    }
+    },
+    "eskiFiyat": 27500
   },
   {
     "id": "1005",
@@ -7022,7 +7023,7 @@
     "sira": 72,
     "durum": "satilik",
     "tur": "Arsa",
-    "fiyat": 1600000,
+    "fiyat": 1580000,
     "il": "Kocaeli",
     "ilce": "Karamürsel",
     "mahalle": "Avcıköy",
@@ -7086,7 +7087,8 @@
         "على مسافة مشي من القرية",
         "إطلالة مفتوحة على الطبيعة"
       ]
-    }
+    },
+    "eskiFiyat": 1600000
   },
   {
     "id": "1073",
