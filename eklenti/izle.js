@@ -43,7 +43,7 @@
   addEventListener('click', e => {
     const d = e.composedPath().find(x => x.matches?.('button, a, sui-button'));
     if (!d || !/^İlanı Yayından Kaldır$/i.test(FDG.yazi(d))) return;
-    const p = d.closest('sui-dialog, ngb-modal-window, [role=dialog], .modal, .dialog'), no = p && FDG.kaldirma(p);
+    const p = d.closest('efes-modal-container'), no = p && FDG.kaldirma(p);
     if (!no) return;
     const acik = () => p.isConnected && p.checkVisibility() && FDG.kaldirma(p) === no && d.isConnected && d.checkVisibility();
     let n = 0;

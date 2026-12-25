@@ -17,7 +17,8 @@ const FDG = (() => {
 
   function form(d = document) {
     const baslik = d.querySelector('#title'), fiyat = d.querySelector('#price'), metin = d.querySelector('#description .ql-editor');
-    if (!baslik?.value || !fiyat?.value || !metin) return null;
+    const kategori = [...d.querySelectorAll('.breadcrumb-list .breadcrumb-item')].map(yazi).join(', ');
+    if (!baslik?.value || !fiyat?.value || !metin || !kategori.startsWith('Emlak')) return null;
     const alanlar = {};
     for (const e of d.querySelectorAll('.classified-field-wrapper[data-canonical-name^="a"]')) {
       const ad = yazi(e.querySelector('label.classified-field-label > span')), g = e.querySelector('select, input');
@@ -27,7 +28,7 @@ const FDG = (() => {
     }
     return {
       tur: 'kayit', baslik: baslik.value.trim(), fiyat: fiyat.value, para: secili(d.querySelector('#priceCurrency')) || 'TL',
-      kategori: [...d.querySelectorAll('.breadcrumb-list .breadcrumb-item')].map(yazi).join(', '),
+      kategori,
       adres: ['#city', '#town', '#quarter'].map(s => secili(d.querySelector(s))).join(' / '),
       alanlar, metin: [...metin.children].map(yazi).join('\n'),
       fotolar: [...d.querySelectorAll('.photo-media-grid .photo-media-card img.photo-media-thumbnail')].map(i => i.src).filter(u => /\/photos\//.test(u))
@@ -42,9 +43,7 @@ const FDG = (() => {
 
   // Son adım: "Tebrikler! İlanınız yayına alınmıştır!"
   function bitti(d = document) {
-    const m = yazi(d.querySelector('router-outlet ~ *') || d.body).replace(/\s+/g, ' ');
-    if (!/Tebrikler\s?!/.test(m)) return null;
-    const no = m.match(/İlan No\D{0,5}(\d{9,11})/i)?.[1] || m.match(/#(\d{9,11})/)?.[1];
+    const s = d.querySelector('efes-classified-success-page'), m = yazi(s), no = yazi(s?.querySelector('.classified-id')).match(/\d{9,11}$/)?.[0];
     return no ? { no, yayinda: /yayına alın/i.test(m) } : null;
   }
 

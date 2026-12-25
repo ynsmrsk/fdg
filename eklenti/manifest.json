@@ -7,7 +7,7 @@
   "icons": { "128": "ikon.png" },
   "action": { "default_title": "Web sitesi güncel" },
   "background": { "service_worker": "arka.js" },
-  "content_scripts": [{ "matches": ["https://ofisim.sahibinden.com/*", "https://banaozel.sahibinden.com/*"], "js": ["oku.js", "izle.js"], "run_at": "document_start" }],
+  "content_scripts": [{ "matches": ["https://ofisim.sahibinden.com/*"], "js": ["oku.js", "izle.js"], "run_at": "document_start" }],
   "permissions": ["storage", "alarms"],
   "host_permissions": ["http://127.0.0.1:4480/*"]
 }
