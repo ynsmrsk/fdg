@@ -89,6 +89,10 @@ function liste(v, o, notlar) {
     const l = numaradan(v, x.no) || geriAl(v, x.no, notlar) || basliktan(v, x.baslik, x.fiyat);
     if (!l) { notlar.push(`Sitede yok, düzenleme sayfasından gelmesi bekleniyor: ${x.no} ${x.baslik}`); continue; }
     bagla(v, l, x.no, x.link);
+    // İnceleme bitene kadar listede düzenlemeden önceki fiyat durur
+    const k = v.kaynak[l.id];
+    if (k.onceki === x.fiyat && l.fiyat !== x.fiyat) continue;
+    delete k.onceki;
     if (l.fiyat !== x.fiyat) { notlar.push(`${l.id} fiyat: ${l.fiyat} → ${x.fiyat}`); fiyatYaz(l, x.fiyat); l.guncel = bugun(); }
   }
 }
@@ -172,7 +176,7 @@ async function kayit(v, o, arac, notlar) {
     return;
   }
 
-  const k = v.kaynak[l.id] ||= {}, degisen = [];
+  const k = v.kaynak[l.id] ||= {}, degisen = [], onceki = k.onceki ?? l.fiyat;
   if (!isaretli && k.a?.ozellikler) a.ozellikler = k.a.ozellikler; // önizleme görülmediyse özellikler bilinmiyor demektir
   degisen.push(...farklar(l, k, { fiyat, baslik, metin, a }));
   if (o.fotolar.length) {
@@ -182,6 +186,7 @@ async function kayit(v, o, arac, notlar) {
   }
   bagla(v, l, o.no);
   Object.assign(k, yeniKaynak);
+  if (o.incelemede === true && onceki !== fiyat) k.onceki = onceki; else delete k.onceki;
   if (degisen.length) { l.guncel = bugun(); notlar.push(`${l.id} güncellendi: ${degisen.join(', ')}`); }
 }
 

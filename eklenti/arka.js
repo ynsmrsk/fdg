@@ -26,7 +26,7 @@ async function ekle(olay) {
 }
 
 async function mesaj(m, sekme) {
-  const { taslak = {}, bekleyen = {} } = await depo.get(['taslak', 'bekleyen']);
+  const { taslak = {}, bekleyen = {}, gorulen = {} } = await depo.get(['taslak', 'bekleyen', 'gorulen']);
   const t = taslak[sekme] ||= { dosyalar: [] };
   t.gun = Date.now();
   if (m.is === 'taslak') { t.form = m.form; delete t.ozellikler; }
@@ -39,7 +39,12 @@ async function mesaj(m, sekme) {
   if (m.is === 'bitti' && t.form) {
     const olay = { ...t.form, ozellikler: t.ozellikler, no: m.no, dosyalar: t.dosyalar };
     delete taslak[sekme];
-    if (m.yayinda) await ekle(olay); else bekleyen[m.no] = olay; // onay bekliyorsa listede yayında görününce gider
+    delete bekleyen[m.no];
+    // Ofis ilanlarında her değişiklik birkaç saat Sahibinden incelemesinde kalır. Yayındaki ilanın düzenlemesi beklemeden gider,
+    // yeni ilan listede yayında görününce gider
+    if (m.yayinda) await ekle(olay);
+    else if (gorulen[m.no]?.startsWith('yayinda')) await ekle({ ...olay, incelemede: true });
+    else bekleyen[m.no] = olay;
   }
   if (m.is === 'olay') {
     if (m.olay.tur === 'liste' && m.olay.sekme === 'yayinda') for (const x of m.olay.ilanlar) if (bekleyen[x.no]) { await ekle(bekleyen[x.no]); delete bekleyen[x.no]; }

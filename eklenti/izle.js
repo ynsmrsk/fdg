@@ -21,7 +21,7 @@
     const z = FDG.ozellikler(), y = JSON.stringify(z);
     if (z && y !== son.ozellik) { son.ozellik = y; bildir({ is: 'ozellik', ozellikler: z }); }
     const b = FDG.bitti();
-    if (b && b.no !== bitenNo) { bitenNo = b.no; bildir({ is: 'bitti', ...b }); }
+    if (b && b.no !== bitenNo) { bitenNo = b.no; son = {}; bildir({ is: 'bitti', ...b }); } // aynı ilan yeniden açılırsa baştan okunur
   }
 
   // Fotoğrafın aslı eklendiği anda alınır; Sahibinden'e giden dosyaya dokunulmaz
