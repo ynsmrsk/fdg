@@ -28,11 +28,13 @@ Beklemeden yayınlamak için: önce `git push`, sonra `npm run deploy` (yerelde 
 
 ## İlanları eşitleme
 
-`eklenti/` Furkan'ın bilgisayarında çalışan bir Chrome/Edge eklentisidir. Paneli ve düğmesi yoktur: Sahibinden'de açtığı sayfaları okur, bir şeye basmaz, sayfa istemez.
+`eklenti/` Furkan'ın bilgisayarında çalışan bir Chrome/Edge eklentisidir. Paneli yoktur: Sahibinden'de açtığı sayfaları okur, bir şeye basmaz, sayfa istemez. Her değişiklikten sonra sayfanın köşesinde sitede ne olacağını kısaca yazar (`eklenti/ipucu.js`).
 
 - **İlan yayınlanınca ya da düzenlenince** ("Tebrikler" sayfası) bütün bilgiler ve fotoğraflar gönderilir. Fotoğrafın aslı, bilgisayardan eklendiği anda alınır.
 - **İlan listesi açılınca** değişen fiyatlar ve ilan bağlantıları gönderilir. Bir ilanın listede görünmemesi kaldırıldığı anlamına gelmez.
 - **İlan yayından kaldırılınca** siteden kalkar, `arsiv.json` içinde 120 gün bekler; yeniden yayınlanırsa aynı adresle döner.
+- **Yayın süresi dolunca** ilan kendiliğinden kalkar: listedeki "Yayından Kalkacağı Tarih" saklanır, üç saat geçince siteden iner. Uzatılan ilanın yeni tarihi liste açılınca gelir. On gündür yeni tarih gelmediyse hiçbir ilan bu yolla kalkmaz. Alıcı bunun için işi günde dört kez başlatır.
+- **"Tüm ilanlar" dosyası inince** eklenti dosyayı okur, ne değişeceğini gösterip sorar; onaylanırsa site dosyayla eşitlenir (`eklenti/dosya.js`). Dosyadan sonra düzenlenen ilana dokunulmaz, yalnız ekranda gösterilen ilanlar kalkar.
 
 `scripts/esitle.mjs` yalnız Sahibinden'de değişen alanı yazar (`kaynak.json` son görülen hâldir), sitede elle düzeltilen metin ve fotoğraf sırası korunur. Kısa açıklamalar `scripts/aciklama.mjs` içindeki kurallarla çıkar; tanınmayan cümle yalnız Türkçe sayfada görünür.
 
@@ -50,7 +52,7 @@ Bilgisayarda denemek için: `npm run al`, sonra `chrome://extensions` → Geliş
 
 ### Sahibinden dosyası
 
-Tam denetim ve yedek içindir. "Tüm ilanlar" dosyası açılır, sonra: `node scripts/sahibinden.mjs <klasör>`. Aynı kurallarla yeni ve değişen ilanları işler, damgalı ya da küçültülmüş fotoğrafların yerine aslını koyar; dosyada artık olmayan ilanlar yalnız bildirilir. İlanın tam yeri, ada ve parseli yazılmaz.
+Eklenti dosya inince eşitlemeyi kendisi sorar. Elle aktarmak için dosya açılır, sonra: `node scripts/sahibinden.mjs <klasör>`. Aynı kurallarla yeni ve değişen ilanları işler, damgalı ya da küçültülmüş fotoğrafların yerine aslını koyar; dosyada artık olmayan ilanlar yalnız bildirilir. İlanın tam yeri, ada ve parseli yazılmaz.
 
 ## Yerelde
 

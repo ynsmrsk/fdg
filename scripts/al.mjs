@@ -29,7 +29,7 @@ http.createServer(async (req, res) => {
       return bitir(200, {});
     }
     if (req.url !== '/olay') return bitir(404, { hata: 'Bulunamadı.' });
-    const o = JSON.parse(await govde(req, 1e6)), dosyalar = (Array.isArray(o.dosyalar) ? o.dosyalar : []).filter(id => ID.test(id)).slice(0, 60);
+    const o = JSON.parse(await govde(req, 19e5)), dosyalar = (Array.isArray(o.dosyalar) ? o.dosyalar : []).filter(id => ID.test(id)).slice(0, 5000);
     const is = sira.then(async () => {
       const v = await veriOku(), s = await uygula(v, { ...o, dosyalar }, { indir, dosya: id => readFile(gelen(id)) });
       if (s.degisti) await veriYaz(v);

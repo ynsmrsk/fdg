@@ -1,4 +1,4 @@
-// Furkan'ın zaten açtığı Sahibinden sayfalarını okur. Sayfada hiçbir şeyi değiştirmez, kendisi sayfa ya da veri istemez.
+// Furkan'ın zaten açtığı Sahibinden sayfalarını okur. İlanlara dokunmaz, bir şeye basmaz, kendisi sayfa ya da veri istemez.
 const FDG = (() => {
   const yazi = e => (e?.textContent || '').replace(/\s+/g, ' ').trim();
   // Taşınmaz ve sahip bilgisi, ada, parsel ve özel notlar siteye gerekmez: hiç okunmaz
@@ -8,7 +8,8 @@ const FDG = (() => {
     const sekme = { 'Yayında': 'yayinda', 'Yayında Değil': 'degil' }[yazi(d.querySelector('.table-header .link-group a.active'))];
     const ilanlar = [...d.querySelectorAll('efes-monaco-classified-card')].map(k => {
       const no = yazi(k.querySelector('figcaption')).match(/\d{9,11}/)?.[0], fiyat = yazi(k.querySelector('.classified-item__header strong, strong')).match(/^([\d.]+) TL$/)?.[1];
-      return no && { no, baslik: yazi(k.querySelector('a.link-listing')), fiyat: fiyat ? +fiyat.replace(/\./g, '') : 0, link: k.querySelector('a[href*="/detay"]')?.href || '' };
+      const z = yazi(k).match(/Yayından Kalkacağı Tarih:?\s*(\d\d)\.(\d\d)\.(\d{4})\s+(\d\d:\d\d)/);
+      return no && { no, bitis: z ? `${z[3]}-${z[2]}-${z[1]}T${z[4]}` : '', baslik: yazi(k.querySelector('a.link-listing')), fiyat: fiyat ? +fiyat.replace(/\./g, '') : 0, link: k.querySelector('a[href*="/detay"]')?.href || '' };
     }).filter(Boolean);
     return sekme && ilanlar.length ? { tur: 'liste', sekme, ilanlar } : null;
   }

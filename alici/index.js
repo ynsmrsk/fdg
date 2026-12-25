@@ -4,7 +4,7 @@
 //   Yayınlama işi (IS_ANAHTARI): GET /is, GET /is/foto/<özet>, POST /is/bitti
 import { DurableObject } from 'cloudflare:workers';
 
-const FOTO = /^[0-9a-f]{24}$/, KIMLIK = /^[0-9a-f-]{36}$/, TUR = ['liste', 'kayit', 'kalkti'];
+const FOTO = /^[0-9a-f]{24}$/, KIMLIK = /^[0-9a-f-]{36}$/, TUR = ['liste', 'kayit', 'kalkti', 'dosya'];
 const PARCA = 1e6, DK = 6e4, GUN = 864e5;
 const yanit = (kod, veri = {}) => Response.json(veri, { status: kod, headers: { 'Cache-Control': 'no-store' } });
 
@@ -37,7 +37,7 @@ export default {
     }
     if (!post) return yanit(404);
 
-    const b = await govde(istek, yol === '/olay' ? 1e6 : 6e6);
+    const b = await govde(istek, yol === '/olay' ? 19e5 : 6e6);
     if (!b) return yanit(400, { hata: 'Gönderilen veri çok büyük.' });
     if (yol.startsWith('/foto/') && FOTO.test(yol.slice(6))) {
       if (b.length < 100 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) return yanit(400, { hata: 'Fotoğraf dosyası geçersiz.' });
@@ -46,12 +46,15 @@ export default {
     let o; try { o = JSON.parse(new TextDecoder().decode(b)); } catch { return yanit(400, { hata: 'Veri okunamadı.' }); }
     if (yol === '/olay') {
       if (!KIMLIK.test(o?.id) || !TUR.includes(o.tur)) return yanit(400, { hata: 'Bilinmeyen istek.' });
-      o.dosyalar = (Array.isArray(o.dosyalar) ? o.dosyalar : []).filter(x => FOTO.test(x)).slice(0, 60);
+      o.dosyalar = (Array.isArray(o.dosyalar) ? o.dosyalar : []).filter(x => FOTO.test(x)).slice(0, o.tur === 'dosya' ? 5000 : 60);
       return yanit(await kutu.olayEkle(o) ? 200 : 429);
     }
     if (yol === '/is/bitti') { await kutu.bitti(o); return yanit(200); }
     return yanit(404);
-  }
+  },
+
+  // Yayın süresi dolan ilanlar için değişiklik olmasa da iş günde dört kez başlar
+  async scheduled(_, env) { await env.KUTU.get(env.KUTU.idFromName('site')).baslat(); }
 };
 
 export class Kutu extends DurableObject {
@@ -129,6 +132,10 @@ export class Kutu extends DurableObject {
     this.temizle();
     if (!this.kalan()) return this.bekci();
     await this.ctx.storage.setAlarm(Date.now() + 20 * DK); // iş başlamaz ya da yarıda kalırsa yeniden başlatılır
+    await this.baslat();
+  }
+
+  async baslat() {
     if (!this.env.GITHUB_ANAHTARI) return;
     const r = await fetch(this.env.GITHUB, {
       method: 'POST', signal: AbortSignal.timeout(15000), body: '{"ref":"main"}',

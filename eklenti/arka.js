@@ -1,5 +1,5 @@
 // Olayları sıraya koyar ve siteye gönderir. İnternet yoksa ya da site yanıt vermezse sonra yeniden dener.
-importScripts('ayar.js');
+importScripts('ayar.js', 'dosya.js');
 
 const depo = chrome.storage.local;
 let db;
@@ -10,25 +10,37 @@ const ac = () => db ||= new Promise((ok, hata) => {
 });
 const foto = async (kip, is) => { const t = (await ac()).transaction('foto', kip), r = is(t.objectStore('foto')); return new Promise((ok, hata) => { t.oncomplete = () => ok(r?.result); t.onerror = () => hata(t.error); }); };
 
+const iz = (sekme, x) => `${sekme} ${x.fiyat} ${x.bitis || ''} ${x.baslik}`;
 let kilit = Promise.resolve();
 const sirayla = is => kilit = kilit.then(is, is); // aynı anda gelen iki olay depoyu bozmasın
 
+// Döner: listede görülen farkların sayısı
 async function ekle(olay) {
+  const say = { fiyat: 0, kalkan: 0 };
   const { kuyruk = [], gorulen = {}, kalkan = {}, inceleme = {} } = await depo.get(['kuyruk', 'gorulen', 'kalkan', 'inceleme']);
   if (olay.incelemede) inceleme[olay.no] = Date.now();
   // Düzenlenen ilan incelemedeyken "Yayında Değil"de görünebilir: üç saat boyunca kaldırılmış sayılmaz, sonra hâlâ oradaysa kalkar
   if (olay.sekme === 'degil') olay = { ...olay, ilanlar: olay.ilanlar.filter(x => !(Date.now() - inceleme[x.no] < 108e5)) };
   if (olay.tur === 'liste') { // yalnız yeni ya da değişmiş satırlar gider; az önce kaldırılan ilan yenilenmemiş listede görünebilir
-    olay = { ...olay, ilanlar: olay.ilanlar.filter(x => !(Date.now() - kalkan[x.no] < 12e4) && gorulen[x.no] !== `${olay.sekme} ${x.fiyat} ${x.baslik}`) };
-    for (const x of olay.ilanlar) gorulen[x.no] = `${olay.sekme} ${x.fiyat} ${x.baslik}`;
-    if (!olay.ilanlar.length) return;
+    olay = { ...olay, ilanlar: olay.ilanlar.filter(x => !(Date.now() - kalkan[x.no] < 12e4) && gorulen[x.no] !== iz(olay.sekme, x)) };
+    for (const x of olay.ilanlar) {
+      const [sekme, fiyat] = (gorulen[x.no] || '').split(' ');
+      if (sekme === 'yayinda' && olay.sekme === 'degil') say.kalkan++;
+      if (sekme === 'yayinda' && olay.sekme === 'yayinda' && +fiyat !== x.fiyat) say.fiyat++;
+      gorulen[x.no] = iz(olay.sekme, x);
+    }
+    if (!olay.ilanlar.length) return say;
   }
   if (olay.tur === 'kalkti') { delete gorulen[olay.no]; kalkan[olay.no] = Date.now(); }
   kuyruk.push({ id: crypto.randomUUID(), ...olay });
   await depo.set({ kuyruk, gorulen, kalkan, inceleme });
+  await chrome.alarms.create('gonder', { delayInMinutes: 1 }); // gönderim yarıda kalırsa yeniden dener
+  return say;
 }
 
+// Döner: kullanıcıya gösterilecek kısa bilgi
 async function mesaj(m, sekme) {
+  let ipucu = '';
   const { taslak = {}, bekleyen = {}, gorulen = {} } = await depo.get(['taslak', 'bekleyen', 'gorulen']);
   const t = taslak[sekme] ||= { dosyalar: [] };
   t.gun = Date.now();
@@ -45,22 +57,38 @@ async function mesaj(m, sekme) {
     delete bekleyen[m.no];
     // Ofis ilanlarında her değişiklik birkaç saat Sahibinden incelemesinde kalır. Yayındaki ilanın düzenlemesi beklemeden gider,
     // yeni ilan listede yayında görününce gider
+    const bilinen = gorulen[m.no]?.startsWith('yayinda');
     if (m.yayinda) await ekle(olay);
-    else if (gorulen[m.no]?.startsWith('yayinda')) await ekle({ ...olay, incelemede: true });
+    else if (bilinen) await ekle({ ...olay, incelemede: true });
     else bekleyen[m.no] = olay;
+    ipucu = bilinen ? 'Değişiklikler birkaç dakika içinde sitede görünecek.' : m.yayinda ? 'İlan birkaç dakika içinde sitede görünecek.' : 'İlan yayına girip İlanlarım sayfasında görününce siteye eklenecek.';
   }
   if (m.is === 'olay') {
-    if (m.olay.tur === 'liste' && m.olay.sekme === 'yayinda') for (const x of m.olay.ilanlar) if (bekleyen[x.no]) { await ekle(bekleyen[x.no]); delete bekleyen[x.no]; }
-    await ekle(m.olay);
+    let yeni = 0;
+    if (m.olay.tur === 'liste' && m.olay.sekme === 'yayinda') for (const x of m.olay.ilanlar) if (bekleyen[x.no]) { await ekle(bekleyen[x.no]); delete bekleyen[x.no]; yeni++; }
+    const { fiyat, kalkan } = await ekle(m.olay);
+    ipucu = m.olay.tur === 'kalkti' ? 'İlan birkaç dakika içinde siteden kalkacak.'
+      : [yeni && `${yeni} yeni ilan siteye eklenecek.`, fiyat && `${fiyat} ilanın fiyatı sitede güncellenecek.`, kalkan && `${kalkan} ilan siteden kalkacak.`].filter(Boolean).join(' ');
   }
   await depo.set({ taslak, bekleyen });
-  if (m.is === 'olay' || m.is === 'bitti') gonder();
+  if (m.is === 'olay' || m.is === 'bitti') gonder().then(oldu => ipucu && soyle(oldu ? ipucu : ULASILMIYOR, sekme));
 }
 
-let calisiyor = false;
-async function gonder() {
-  if (calisiyor) return;
-  calisiyor = true;
+const ULASILMIYOR = 'Siteye şu an ulaşılamıyor. Değişiklik saklandı, kendiliğinden yeniden gönderilecek.';
+const soyle = async (yazi, sekme, kal) => {
+  if (!(await depo.get('anahtar')).anahtar && KURULUM) yazi = 'Eklenti siteye bağlı değil. Size gönderilen kurulum bağlantısını açın.';
+  return duyur({ is: 'ipucu', yazi, kal }, sekme);
+};
+// Sekme verilmezse açık bütün Sahibinden sayfalarına
+async function duyur(m, sekme) {
+  const s = sekme ? [{ id: sekme }] : await chrome.tabs.query({ url: 'https://ofisim.sahibinden.com/*' });
+  for (const t of s) chrome.tabs.sendMessage(t.id, m).catch(() => {});
+}
+
+// Döner: hepsi gitti mi
+let giden;
+const gonder = () => giden ||= bosalt().finally(() => { giden = null; });
+async function bosalt() {
   try {
     for (;;) {
       const { kuyruk = [], anahtar = '' } = await depo.get(['kuyruk', 'anahtar']), o = kuyruk[0];
@@ -76,12 +104,66 @@ async function gonder() {
       await sirayla(async () => { const { kuyruk: k = [] } = await depo.get('kuyruk'); await depo.set({ kuyruk: k.filter(x => x.id !== o.id) }); });
     }
     await goster();
+    return true;
   } catch (e) {
     const { kuyruk = [] } = await depo.get('kuyruk');
     await chrome.action.setTitle({ title: `${kuyruk.length} değişiklik bekliyor, yeniden denenecek` });
     await chrome.alarms.create('gonder', { delayInMinutes: 1 });
-  } finally { calisiyor = false; }
+    return false;
+  }
 }
+
+// "Tüm ilanlar" dosyası inince okunur ve siteyle karşılaştırılır; onaylanırsa site dosyayla eşitlenir.
+const surdur = is => { const t = setInterval(chrome.runtime.getPlatformInfo, 2e4); is.catch(e => { console.warn(e); soyle('İlan dosyası okunamadı. Dosyayı yeniden indirip deneyin.'); }).finally(() => clearInterval(t)); }; // uzun işte arka plan uyumasın
+const diskten = async yol => (await fetch(`file:///${encodeURI(yol.replace(/\\/g, '/').replace(/^\//, '')).replace(/#/g, '%23').replace(/\?/g, '%3F')}`)).blob();
+const siteOku = async () => (await fetch(`${KURULUM}site.json`, { cache: 'no-store' })).json();
+
+async function indi(id) {
+  const [d] = await chrome.downloads.search({ id });
+  if (!/\.zip$/i.test(d?.filename || '') || !/ilan|sahibinden/i.test(`${d.filename.split(/[\\/]/).pop()} ${d.url} ${d.finalUrl} ${d.referrer}`)) return;
+  if (!await chrome.extension.isAllowedFileSchemeAccess()) return soyle('Site inen dosyayla eşitlenebilir. Bunun için eklentinin ayrıntılarında “Dosya URL\'lerine erişime izin ver” seçeneğini açın.', 0, true);
+  const zip = await diskten(d.filename), o = await FDGD.oku(zip);
+  if (!o) return; // başka bir zip
+  if (Date.now() - Date.parse(`${o.zaman}:00+03:00`) > 48 * 36e5) return soyle('Bu ilan dosyası eski. Siteyi eşitlemek için Sahibinden\'de yeni dosya oluşturun.', 0, true);
+  soyle('İlan dosyası siteyle karşılaştırılıyor.', 0, true);
+  for (const x of o.ilanlar) {
+    x.foto = [];
+    for (const g of x.gorseller) { const k = o.dizin.get(g); if (k) x.foto.push(await FDGD.ozet(await (await FDGD.al(zip, k)).arrayBuffer())); }
+    if (x.foto.length < x.gorseller.length) throw new Error('Dosyada eksik fotoğraf var.');
+  }
+  const gun = o.zaman.slice(0, 10), f = FDGD.esle(o.ilanlar, await siteOku(), gun);
+  const soru = { is: 'sor', toplam: o.ilanlar.length, yeni: f.yeni.map(x => x.baslik), degisen: f.degisen.length, kalkan: f.kalkan.map(s => s.ad) };
+  await depo.set({ dosya: { yol: d.filename, gun, ilanlar: o.ilanlar, kalksin: f.kalkan.map(s => s.id), soru } });
+  await duyur(soru);
+}
+async function vazgec() { await depo.remove('dosya'); await duyur({ is: 'kapat' }); }
+
+async function esitle() {
+  const { dosya } = await depo.get('dosya');
+  if (!dosya) return;
+  await depo.remove('dosya'); // öteki sekmede yeniden sorulmasın
+  await soyle('Dosya siteye gönderiliyor.', 0, true);
+  const zip = await diskten(dosya.yol), { dizin } = await FDGD.oku(zip), sitede = new Set((await siteOku()).flatMap(s => s.foto)), gidecek = new Set();
+  for (const x of dosya.ilanlar) {
+    for (const [i, id] of x.foto.entries()) {
+      if (sitede.has(id.slice(0, 10)) || gidecek.has(id)) continue;
+      let b = await FDGD.al(zip, dizin.get(x.gorseller[i]));
+      const bas = new Uint8Array(await b.slice(0, 3).arrayBuffer());
+      if (b.size > 59e5 || bas[0] !== 0xff || bas[1] !== 0xd8) { // alıcının sınırına sığmayan ya da JPEG olmayan fotoğraf küçültülür
+        const r = await createImageBitmap(b), o = Math.min(1, 2560 / Math.max(r.width, r.height)), t = new OffscreenCanvas(Math.round(r.width * o), Math.round(r.height * o));
+        t.getContext('2d').drawImage(r, 0, 0, t.width, t.height); r.close();
+        b = await t.convertToBlob({ type: 'image/jpeg', quality: .92 });
+        x.foto[i] = await FDGD.ozet(await b.arrayBuffer());
+      }
+      await foto('readwrite', d => d.put(new Blob([b], { type: 'image/jpeg' }), x.foto[i]));
+      gidecek.add(x.foto[i]);
+    }
+  }
+  const ilanlar = dosya.ilanlar.map(({ gorseller, ...x }) => x);
+  await sirayla(() => ekle({ tur: 'dosya', gun: dosya.gun, ilanlar, kalksin: dosya.kalksin, dosyalar: [...gidecek] }));
+  await soyle(await gonder() ? 'Dosya gönderildi. Site birkaç dakika içinde Sahibinden\'le aynı olacak.' : ULASILMIYOR);
+}
+
 
 // Mağazasız kurulan eklenti kendiliğinden yenilenmez: yeni sürüm çıkınca simgede işaret durur, tıklanınca kurulum sayfası açılır
 async function goster() {
@@ -115,12 +197,15 @@ async function bagla(anahtar) {
 }
 
 chrome.runtime.onMessage.addListener((m, kim, yanit) => {
+  if (m.is === 'dosya') { yanit({}); surdur(m.evet ? esitle() : vazgec()); return; }
+  if (m.is === 'acildi') { yanit({}); depo.get('dosya').then(({ dosya }) => dosya?.soru && duyur(dosya.soru, kim.tab?.id)); return; }
   if (m.is === 'bagla') bagla(m.anahtar).then(hazir => yanit({ hazir }), () => yanit({ hazir: false, tekrar: true }));
   else sirayla(() => mesaj(m, kim.tab?.id ?? 0)).catch(console.error).finally(() => yanit({}));
   return true;
 });
 chrome.alarms.onAlarm.addListener(a => { if (a.name === 'gonder') return gonder(); sirayla(temizle); surumBak(); });
 chrome.runtime.onStartup.addListener(() => { gonder(); surumBak(); });
+chrome.downloads.onChanged.addListener(d => { if (KURULUM && d.state?.current === 'complete') surdur(indi(d.id)); });
 chrome.action.onClicked.addListener(() => { if (KURULUM) chrome.tabs.create({ url: KURULUM }); });
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   chrome.alarms.create('temizle', { periodInMinutes: 720 });

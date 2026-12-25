@@ -11,7 +11,7 @@ await rm(klasor, { recursive: true, force: true });
 await mkdir(cikti, { recursive: true });
 await cp(new URL('../eklenti/', import.meta.url), klasor, { recursive: true, filter: f => !f.endsWith('.DS_Store') });
 const m = JSON.parse(await readFile(new URL('manifest.json', klasor), 'utf8'));
-m.host_permissions = [`${AL}/*`, `${SITE}/*`];
+m.host_permissions = [`${AL}/*`, `${SITE}/*`, 'https://ofisim.sahibinden.com/*', 'file:///*']; // file: yalnız inen ilan dosyası okunur
 m.content_scripts.push({ matches: [`${SITE}/eklenti/*`], js: ['kur.js'] });
 await writeFile(new URL('manifest.json', klasor), JSON.stringify(m, null, 2));
 await writeFile(new URL('ayar.js', klasor), `const ADRES = '${AL}', KURULUM = '${SITE}/eklenti/';\n`);

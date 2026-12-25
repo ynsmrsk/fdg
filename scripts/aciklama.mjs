@@ -95,9 +95,6 @@ const ATLA = [
 ];
 
 export const satirlar = metin => String(metin).split('\n').map(s => s.replace(/[\s\u200b\ufeff\u00a0]+/g, ' ').replace(/[<>]/g, '').replace(/^[ \-–•*.]+|[ \-–•*.]+$/g, '')).filter(Boolean);
-// Dışa aktarma dosyasındaki HTML'i düzenleme sayfasındaki satırlara çevirir
-export const duzMetin = h => h.replace(/\r?\n/g, ' ').replace(/<(br|\/p|\/div|\/li|\/h\d)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '')
-  .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&');
 // Ofis tanıtımı ve telefonlar her ilanda aynıdır, "Detaylı bilgi" satırından sonrasına bakılmaz
 const ilanMetni = metin => { const s = satirlar(metin), i = s.findIndex(x => /DETAYLI BİLGİ/.test(x.toLocaleUpperCase('tr'))); return i < 0 ? s : s.slice(0, i); };
 export const ozet = metin => createHash('sha256').update(ilanMetni(metin).join('\n').replace(/[^\p{L}\d%.,/\n]+/gu, '').toLocaleUpperCase('tr')).digest('hex').slice(0, 12);

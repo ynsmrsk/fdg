@@ -2,7 +2,7 @@
 // Site derlenmezse hiçbir şey yayınlanmaz; sorunu çıkaran değişiklik ayrılır, ötekiler yayınlanır.
 // Bu işin kayıtları herkese açıktır: ilan bilgisi yazılmaz, yalnız sayılar yazılır.
 import { execFileSync } from 'node:child_process';
-import { uygula } from './esitle.mjs';
+import { dolanlar, uygula } from './esitle.mjs';
 import { indir, veriOku, veriYaz } from './veri.mjs';
 import { yerBul } from './yer.mjs';
 
@@ -42,10 +42,11 @@ async function dene(olaylar) {
       const r = await uygula(y, { ...olay, dosyalar: varOlan }, { indir, dosya });
       const simdi = new Set(y.ilanlar.map(l => l.id));
       // Bir seferde bu kadar ilanın kalkması olağan değildir
-      if ([...ilk.keys()].filter(id => !simdi.has(id)).length > EN_COK_KALKAN) throw new Error('Bir seferde çok fazla ilan kalkacaktı.');
+      if ([...ilk.keys()].filter(id => !simdi.has(id)).length > (olay.tur === 'dosya' ? Math.max(EN_COK_KALKAN, ilk.size / 2) : EN_COK_KALKAN)) throw new Error('Bir seferde çok fazla ilan kalkacaktı.');
       if (r.degisti) { Object.assign(v, y); degisti = true; }
       s.tamam.push(sira);
     } catch (e) {
+      if (olay.tur === 'sure') continue; // sonraki işte yeniden bakılır
       if (e.gecici && deneme < DENEME) { s.sonra.push(sira); break; } // sıra bozulmasın: arkasındakiler de bekler
       s.hatali.push([sira, e.message]);
     }
@@ -96,11 +97,13 @@ async function yayinla(olaylar) {
   git('add', '-A', '--', ...VERI);
   if (git('diff', '--cached', '--name-only')) gonder(s.idler.size ? `İlanlar güncellendi: ${[...s.idler].join(', ')}` : 'İlan kaynakları güncellendi');
   await al('/is/bitti', { tamam: s.tamam, sonra: s.sonra, hatali: s.hatali }); // ancak yayınlandıktan sonra silinir
-  console.log(`${s.tamam.length} değişiklik işlendi, ${s.idler.size} ilan yenilendi, ${s.sonra.length} sonra denenecek, ${s.hatali.length} hatalı.`);
+  console.log(`${s.tamam.filter(Boolean).length} değişiklik işlendi, ${s.idler.size} ilan yenilendi, ${s.sonra.length} sonra denenecek, ${s.hatali.length} hatalı.`);
   return s.hatali.length;
 }
 
 if (git('status', '--porcelain')) throw new Error('Kaydedilmemiş değişiklik var; bu iş onları silerdi.');
 const { olaylar } = await (await al('/is')).json();
+// Süresi dolan ilanlar her işte ayrıca bakılır; alıcı günde birkaç kez değişiklik olmasa da işi başlatır
+if (dolanlar(await veriOku()).length) olaylar.push({ sira: 0, deneme: 0, olay: { tur: 'sure' } });
 if (!olaylar.length) console.log('Bekleyen değişiklik yok.');
 else if (await yayinla(olaylar)) process.exitCode = 1; // GitHub hatalı işi e-postayla bildirir
