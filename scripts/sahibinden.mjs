@@ -73,7 +73,9 @@ for (const x of liste) { // dosyada en yeni ilan en üsttedir
   }
   gorulen.add(no);
   const sira = yeniSira--;
+  const gun = new Date().toISOString().slice(0, 10);
   if (eski) {
+    if (l.fiyat !== eski.fiyat || foto.length !== eski.foto.length || foto.some(k => !eski.foto.includes(k))) eski.guncel = gun;
     // Dosyadaki fotoğraf sırası karışıktır; sitede elle seçilen sıra korunur, yeni fotoğraf sona eklenir
     foto.sort((a, b) => (eski.foto.indexOf(a) + 1 || 1e3) - (eski.foto.indexOf(b) + 1 || 1e3));
     if (l.fiyat < eski.fiyat) eski.eskiFiyat = eski.fiyat; else if (l.fiyat > eski.fiyat) delete eski.eskiFiyat;
@@ -85,7 +87,7 @@ for (const x of liste) { // dosyada en yeni ilan en üsttedir
     // İğne mahallenin yaklaşık yerinde durur (yaklaşık 1 km), ilanın tam yeri siteye yazılmaz
     const yer = x.Konum?.split(',').map(Number);
     if (yer?.every(Number.isFinite)) yerler[l.mahalle] ??= yer.map(s => Math.round(s * 100) / 100);
-    ekle.push({ id: '', kaynak: { site: 'sahibinden', no }, disa: no, sira, ...l, baslik: baslik[no] || basliklar({ baslik: x['Başlık'] }, l), foto });
+    ekle.push({ id: '', kaynak: { site: 'sahibinden', no }, disa: no, sira, guncel: gun, ...l, baslik: baslik[no] || basliklar({ baslik: x['Başlık'] }, l), foto });
     say.yeni++;
   }
 }
@@ -95,6 +97,7 @@ for (const l of ekle.reverse()) l.id = String(++son);
 ilanlar.push(...ekle);
 for (const l of ilanlar) if (l.disa && !gorulen.has(l.disa)) notlar.push(`${l.id} artık Sahibinden dosyasında yok: ${l.baslik.tr}`);
 for (const l of ilanlar) await kapakYaz(l.foto[0]);
+for (const l of ekle) notlar.push(`${l.id}: kısa açıklaması yok (ilanlar.json, aciklama)`);
 for (const l of ekle) if (cevirisiz(l).length) notlar.push(`${l.id}: çevirisi yok: ${cevirisiz(l).join(', ')}`);
 const kullanilan = new Set(ilanlar.flatMap(l => l.foto));
 for (const k of Object.keys(bilgi)) if (!kullanilan.has(k)) delete bilgi[k];

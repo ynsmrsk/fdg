@@ -1,13 +1,15 @@
 ---
 import { foto } from '../lib/foto.js';
+import { lists, same, crumbs } from '../lib/liste.js';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Sah from '../components/Sah.astro';
 import Gallery from '../components/Gallery.jsx';
-import { UI, FIELDS, LOCALE, href, val, texts, fmt, MAHALLE, PHONE, WA } from '../i18n.js';
+import { UI, FIELDS, LOCALE, href, val, texts, fmt, MAHALLE, PHONE, WA, turKey, bolgeOf, listName } from '../i18n.js';
 
 const { lang, all, page: l } = Astro.props;
+const kind = { durum: l.durum, tur: turKey(l.tur) }, inArea = { ...kind, bolge: bolgeOf(l) };
 const t = UI[lang], x = texts(lang, l), n = fmt(lang), N = l.foto.length;
 const col = { tr: 1, en: 2, ar: 3 }[lang];
 const value = k => {
@@ -25,6 +27,14 @@ const near = (a, b = MAHALLE[l.mahalle]) => a && b ? Math.hypot(a[0] - b[0], a[1
 const score = y => (y.tur === l.tur ? 0 : 10) + near(MAHALLE[y.mahalle]) * 20 + Math.abs(Math.log(y.fiyat / l.fiyat)) + (y.kapandi ? 5 : 0);
 const similar = all.filter(y => y.id !== l.id && y.durum === l.durum).sort((a, b) => score(a) - score(b)).slice(0, 4);
 const at = MAHALLE[l.mahalle];
+const points = l.aciklama?.[lang] || [];
+// Bu ilana en yakın liste: varsa bölgesinin sayfası
+const home = lists(all).some(x => same(x.page, inArea)) ? inArea : kind;
+// Google'da gösterilen açıklama: sığdığı kadar madde
+let description = `${x.price}${x.month ? ' ' + x.month : ''} · ${x.facts} · ${x.loc}.`;
+for (const p of points) if (description.length + p.length < 154) description += ` ${p}.`;
+// Adında ilçe geçmeyen ilana Google başlığında ilçe eklenir
+const title = lang === 'ar' || x.title.includes(l.ilce) ? x.title : `${x.title}, ${l.ilce}`;
 const url = new URL(href(lang, l), Astro.site).href;
 const photos = l.foto.map(foto).map((f, i) => {
   // Masaüstünde ilk fotoğraf (ve çift sayılıysa sonuncu) iki satır boyudur, ötekiler yarım
@@ -36,13 +46,13 @@ const gt = { open: t.photo, all: t.photos(N), photos: t.photosLabel, close: t.cl
 const sah = !l.kapandi && l.sahibinden;
 const badges = [l.kapandi ? t.closed[l.durum] : t[l.durum], !l.kapandi && l.eskiFiyat && t.down].filter(Boolean);
 const wa = `${WA[0]}?text=${encodeURIComponent(t.wa(x.title, l.id, url))}`;
-const jsonld = {
+const jsonld = [crumbs(lang, Astro.site, all, { ...l, ...home }, x.title), {
   '@context': 'https://schema.org', '@type': 'Offer', url, price: l.fiyat, priceCurrency: 'TRY', availability: 'https://schema.org/' + (l.kapandi ? 'SoldOut' : 'InStock'),
-  itemOffered: { '@type': 'Accommodation', name: x.title, floorSize: { '@type': 'QuantitativeValue', value: l.brut, unitCode: 'MTK' }, address: { '@type': 'PostalAddress', addressLocality: l.ilce, addressRegion: l.il, addressCountry: 'TR' } },
+  itemOffered: { '@type': 'Accommodation', name: x.title, description: points.length ? points.join('. ') + '.' : undefined, image: new URL(foto(l.foto[0]).kapak, Astro.site).href, floorSize: { '@type': 'QuantitativeValue', value: l.brut, unitCode: 'MTK' }, address: { '@type': 'PostalAddress', addressLocality: l.ilce, addressRegion: l.il, addressCountry: 'TR' } },
   seller: { '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', telephone: PHONE[0] }
-};
+}];
 ---
-<Base {lang} page={l} title={x.title} description={`${x.price}${x.month ? ' ' + x.month : ''} · ${x.facts} · ${x.loc}. ${t.desc}`} image={foto(l.foto[0]).kapak} {jsonld}>
+<Base {lang} page={l} {title} {description} image={foto(l.foto[0]).kapak} {jsonld}>
   <div class="d-bar wrap">
     <a class="btn ghost" href={href(lang, { durum: l.durum })} data-back><Icon name="back" class="flip" />{t.listings}</a>
     <div>
@@ -85,6 +95,7 @@ const jsonld = {
     <div class="d-main">
       <h1>{x.title}</h1>
       <p class="loc"><bdi>{l.mahalle} {t.mah} {l.ilce} / {l.il}</bdi></p>
+      {points.length > 0 && <ul class="points" aria-label={t.points}>{points.map(p => <li>{p}</li>)}</ul>}
       <dl class="kv">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <button class="btn cmp-this" type="button" data-cmp="this"><Icon name="compare" />{t.cmpThis}</button>
       {l.ozellikler && <>
@@ -96,7 +107,7 @@ const jsonld = {
     </div>
   </div>
   {similar.length > 0 && <section class="similar">
-    <h2 class="wrap">{t.similar}</h2>
+    <div class="wrap rail-head"><h2>{t.similar}</h2><a class="more" href={href(lang, home)} aria-label={`${t.all}: ${listName(lang, home)}`}>{t.all}<span><Icon name="chevron" class="flip" /></span></a></div>
     <blossom-carousel class="rail deck">{similar.map(y => <Card {lang} l={y} amb={foto(y.foto[0]).amb} sizes="(min-width: 900px) 360px, (min-resolution: 2.5dppx) 90vw, 140vw" />)}</blossom-carousel>
   </section>}
   <div class="actions sticky bottom-actions"><a class="btn dark" href={'tel:' + PHONE[0]}><Icon name="phone" />{t.call}</a><a class="btn wa" href={wa}><Icon name="wa" />WhatsApp</a></div>

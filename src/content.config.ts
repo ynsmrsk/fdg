@@ -18,7 +18,9 @@ export const collections = {
       tarih: z.string().optional(), // Sahibinden dosyasında tarih yoktur; olmayan ilanda gösterilmez
       sira: z.number(), // büyük olan daha yenidir
       ornek: z.boolean().optional(), // fotoğrafları örnektir, gerçeği bekleniyor
+      guncel: z.string().optional(), // ilanın sitede son değiştiği gün; site haritasında Google'a söylenir
       baslik: text,
+      aciklama: z.object({ tr: z.array(z.string()), en: z.array(z.string()), ar: z.array(z.string()) }).optional(), // en çok beş kısa madde; tabloda olanı tekrarlamaz
       ozellikler: z.object({ tr: z.record(z.string(), z.string()), en: z.record(z.string(), z.string()), ar: z.record(z.string(), z.string()) }).optional(),
       foto: z.array(z.string().regex(/^[0-9a-f]{10}$/)).min(1) // public/foto'daki adlar (scripts/foto.mjs)
     }).passthrough()

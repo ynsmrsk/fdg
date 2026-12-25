@@ -21,6 +21,7 @@ Beklemeden yayınlamak için: önce `git push`, sonra `npm run deploy` (yerelde 
 ## Adresler
 
 - `/satilik/daire/`, `/kiralik/`, `/ilanlar/arsa/`: kategori sayfaları
+- `/ilanlar/kayacik/`, `/satilik/daire/kayacik/`: bölge sayfaları; yalnız yeterince ilan varsa açılır (`src/lib/liste.js`)
 - `?oda=2,3&min=…&max=…&bolge=kayacik&sira=artan`: filtre ve sıralama
 - `/ilan/1001/`: ilan sayfası
 - Eski `#ilan-…` ve `#ilanlar-…` bağlantıları ana sayfada yeni adreslere yönlenir
@@ -34,7 +35,7 @@ Beklemeden yayınlamak için: önce `git push`, sonra `npm run deploy` (yerelde 
 
 ### Sahibinden dosyası
 
-Sahibinden'deki "Tüm ilanlar" dosyası açılır, sonra: `node scripts/sahibinden.mjs <klasör>`. Yeni ilanlar eklenir; var olanların fiyatı ve fotoğrafları yenilenir, seçilmiş fotoğraf sırası korunur; dosyada artık olmayan ilanlar yalnız bildirilir. İlanın tam yeri, ada ve parseli yazılmaz.
+Sahibinden'deki "Tüm ilanlar" dosyası açılır, sonra: `node scripts/sahibinden.mjs <klasör>`. Yeni ilanlar eklenir; var olanların fiyatı ve fotoğrafları yenilenir, seçilmiş fotoğraf sırası korunur; dosyada artık olmayan ilanlar yalnız bildirilir. İlanın tam yeri, ada ve parseli yazılmaz. Yeni ilanın kısa açıklaması (`aciklama`, üç dilde en çok beş madde) elle yazılır.
 
 ## Yerelde
 

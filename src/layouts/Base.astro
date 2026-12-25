@@ -10,7 +10,7 @@ import '../styles/site.css';
 
 const { lang, page, title, description, image, noindex, footer = true, jsonld } = Astro.props;
 const t = UI[lang];
-const fullTitle = page === 'home' ? `${t.brand} ${t.brand2}` : `${title} · ${t.brand} ${t.brand2}`;
+const fullTitle = `${page === 'home' ? t.homeTitle : title} · ${t.brand} ${t.brand2}`;
 const desc = description || t.desc;
 const alt = l => new URL(href(l, page), Astro.site).href;
 // Telefondaki menü. Harita sayfasında form listenin içinde olduğu için ana sayfadakine gider

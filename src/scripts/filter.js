@@ -1,9 +1,9 @@
 // Bu işlevler hem list.js'te kullanılır hem de List.astro'da sayfanın içine yazılır; böylece filtreli adres
 // ilk çizimde doğru listeyle açılır. Bu yüzden kendi dışlarındaki hiçbir şeyi kullanmazlar.
 export function readFilters(search, key) {
-  const q = new URLSearchParams(search), list = s => s ? s.split(',') : [], [durum, tur] = key.split('/'), sira = q.get('sira');
+  const q = new URLSearchParams(search), list = s => s ? s.split(',') : [], [durum, tur, bolge] = key.split('/'), sira = q.get('sira');
   return {
-    durum, tur: tur ? [tur] : list(q.get('tur')), bolge: list(q.get('bolge')), oda: list(q.get('oda')).map(Number),
+    durum, tur: tur ? [tur] : list(q.get('tur')), bolge: bolge ? [bolge] : list(q.get('bolge')), oda: list(q.get('oda')).map(Number),
     min: +q.get('min') || 0, max: +q.get('max') || 0, sira: sira === 'artan' || sira === 'azalan' ? sira : 'yeni'
   };
 }

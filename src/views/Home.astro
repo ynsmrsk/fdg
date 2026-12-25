@@ -5,6 +5,7 @@ import Card from '../components/Card.astro';
 import Recent from '../components/Recent.astro';
 import Sell from '../components/Sell.astro';
 import { foto } from '../lib/foto.js';
+import { lists, same } from '../lib/liste.js';
 import { UI, count, href, turKey, BOLGELER, bolgeName, PHONE, WA, ADDRESS } from '../i18n.js';
 
 const { lang, all } = Astro.props;
@@ -19,24 +20,26 @@ const rows = [
 const COVER = { kayacik: '991e1c97b3', '4temmuz': '62bc541403', koyler: '2a9167ecad', yalova: 'ba41883b5e' };
 // Kutuların genişliği farklıdır; her biri kendine yeten boyu indirir. Yoğun ekranda iki kat keskinlik yeter
 const SIZES = { koyler: '(min-width: 700px) 32vw, (min-resolution: 2.5dppx) 62vw, 100vw', kayacik: '(min-width: 700px) 320px, (min-resolution: 2.5dppx) 210px, 80vw' };
+const pages = lists(all).map(x => x.page);
 const areas = BOLGELER.map(b => {
   const list = all.filter(b[2]);
   if (!list.length) return;
   const src = list.some(l => l.foto.includes(COVER[b[0]])) ? COVER[b[0]] : list[0].foto[0];
-  return { key: b[0], name: bolgeName(lang, b), n: list.length, img: foto(src) };
+  const own = pages.find(p => same(p, { bolge: b[0] }));
+  return { key: b[0], to: own ? href(lang, own) : href(lang, {}) + '?bolge=' + b[0], name: bolgeName(lang, b), n: list.length, img: foto(src) };
 }).filter(Boolean);
-const jsonld = {
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href }, {
   '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href,
   telephone: PHONE[0], address: { '@type': 'PostalAddress', streetAddress: 'Selahattin Bey Cad. No:17/1, 4 Temmuz Mah.', addressLocality: 'Karamürsel', addressRegion: 'Kocaeli', addressCountry: 'TR' },
   geo: { '@type': 'GeoCoordinates', latitude: 40.69318, longitude: 29.61784 }
-};
+}];
 ---
 <Base {lang} page="home" {jsonld}>
-  <h1 class="vh">{t.brand} {t.brand2}</h1>
+  <h1 class="vh">{t.brand} {t.brand2}: {t.homeTitle}</h1>
   <section class="rail-sec" aria-labelledby="b-h">
     <div class="wrap rail-head"><h2 id="b-h">{t.areas}</h2></div>
     <div class:list={['wrap spots', { mosaic: areas.length === 4 }]}>{areas.map(a => (
-      <a class={'spot s-' + a.key} href={href(lang, {}) + '?bolge=' + a.key}><img src={a.img.src(720)} srcset={a.img.genis} sizes={SIZES[a.key] || '(min-width: 700px) 320px, (min-resolution: 2.5dppx) 130px, 45vw'} alt="" fetchpriority="high" decoding="async"><span><b><bdi>{a.name}</bdi></b>{count(lang, a.n)}</span></a>
+      <a class={'spot s-' + a.key} href={a.to}><img src={a.img.src(720)} srcset={a.img.genis} sizes={SIZES[a.key] || '(min-width: 700px) 320px, (min-resolution: 2.5dppx) 130px, 45vw'} alt="" fetchpriority="high" decoding="async"><span><b><bdi>{a.name}</bdi></b>{count(lang, a.n)}</span></a>
     ))}</div>
     <div class="wrap"><Recent {lang} {all} /></div>
   </section>

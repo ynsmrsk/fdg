@@ -6,15 +6,24 @@ import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Sell from '../components/Sell.astro';
 import { readFilters, filtered, arrange, noun } from '../scripts/filter.js';
-import { WA, UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, count } from '../i18n.js';
+import { WA, UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, count, fmt, listName } from '../i18n.js';
+import { related, crumbs } from '../lib/liste.js';
 
 const { lang, all, page, list } = Astro.props;
 const t = UI[lang];
-const title = page.durum || page.tur ? t.listTitle(page.durum && t[page.durum], page.tur && t.tur[page.tur]) : t.allTitle;
+const title = listName(lang, page, true);
+// Google'daki açıklama: kaç ilan, hangi fiyatlar arasında. Bölgesiz listelerde komşu ilçelerin ilanları da var
+const prices = list.map(l => l.fiyat).sort((a, b) => a - b), n = fmt(lang);
+const span = page.durum && prices.length > 1 ? `${lang === 'ar' ? '،' : ','} ${n.format(prices[0])}–${n.format(prices.at(-1))} TL` : '';
+const description = `${title}${page.bolge ? '' : t.near}: ${count(lang, list.length)}${span}. ${t.listDesc}`;
+const more = related(all, page);
 // Filtre adresi kurmak için var olan liste sayfaları ve haritadaki ilanlar
 const paths = {};
 for (const d of ['', 'satilik', 'kiralik']) for (const k of ['', ...Object.keys(TURLER)])
   if (!k && !d || all.some(l => (!d || l.durum === d) && (!k || turKey(l.tur) === k))) paths[d + '/' + k] = href(lang, { durum: d, tur: k });
+// Bölge sayfasındayken bölge adreste kalır; başka seçimde ?bolge= olur
+const key = [page.durum, page.tur, page.bolge].map(x => x || '').join('/');
+if (page.bolge) paths[key] = href(lang, page);
 const data = all.map(l => ({ id: l.id, durum: l.durum, tur: turKey(l.tur), fiyat: l.fiyat, oda: parseInt(l.oda) || 0, bolge: bolgeOf(l), mahalle: l.mahalle, sira: l.sira, title: l.baslik[lang], ll: MAHALLE[l.mahalle] }));
 // Filtreli adreste kartlar ilk çizimden önce ayıklanır
 const ask = `${WA[0]}?text=${encodeURIComponent(t.wantAny)}`;
@@ -42,10 +51,10 @@ const chips = [
   ...[2, 3].filter(o => data.some(l => l.oda === o)).map(o => ['oda:' + o, o + '+1', false, 'phone'])
 ];
 ---
-<Base {lang} {page} {title} description={`${title}: ${count(lang, list.length)}. ${t.desc}`} footer={false}>
+<Base {lang} {page} {title} {description} footer={false} jsonld={crumbs(lang, Astro.site, all, page)}>
   <style slot="head" is:inline set:html={leafletCss} />
   <script type="application/json" id="data" set:html={JSON.stringify({ paths, list: data })} />
-  <section id="map" aria-label={t.mapLabel} data-list={(page.durum || '') + '/' + (page.tur || '')}>
+  <section id="map" aria-label={t.mapLabel} data-list={key}>
     <i class="veil" aria-hidden="true"><b></b></i>
     <div class="mbar" role="group" aria-label={t.filter}>
       <button type="button" id="fbtn" class="phone" aria-haspopup="dialog" aria-label={t.filter}><span class="ic"><Icon name="filter" /><b class="badge" id="fnum" hidden></b></span><span class="hide-s">{t.filter}</span></button>
@@ -76,6 +85,7 @@ const chips = [
         <div class="empty none" id="empty" hidden><h2>{t.none}</h2><p>{t.want[1]}</p><div><a class="btn wa" href={ask} data-want={WA[0]}>{t.want[2]}</a><button class="btn" type="button" data-reset>{t.resetFilters}</button></div></div>
         <script is:inline set:html={early} />
         <Sell {lang} />
+        <nav class="lists" aria-label={t.lists}>{more.map(x => <a href={href(lang, x.page)}><bdi>{listName(lang, x.page)}</bdi> <small>{n.format(x.list.length)}</small></a>)}</nav>
       </div>
     </div>
     <button class="tomap" id="tomap" type="button"><Icon name="map" />{t.map}</button>

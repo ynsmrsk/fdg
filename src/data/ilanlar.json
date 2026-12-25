@@ -93,7 +93,31 @@
     ],
     "disa": "890bd1864ac7a6db1a93e9b68f3dcc23",
     "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkandemir-den-karamursel-4-temmuz-manzarali-3-plus1-satilik-daire-1337640369/detay",
-    "sira": 25
+    "sira": 25,
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz ve köprü manzaralı",
+        "Binanın kendi otoparkı var",
+        "Ara kat, ısınması kolay",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Sea and bridge view",
+        "The building has its own parking",
+        "Middle floor, easy to heat",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "إطلالة على البحر والجسر",
+        "للمبنى موقف سيارات خاص",
+        "طابق متوسط، سهل التدفئة",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1002",
@@ -165,7 +189,28 @@
     "disa": "5171509299d3df637f57b8836c5830bf",
     "eskiFiyat": 4250000,
     "sira": 56,
-    "kredi": "Evet"
+    "kredi": "Evet",
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Balkon mutfağa katılmış",
+        "Binanın kendi otoparkı var",
+        "Devlet hastanesine ve markete yürüme mesafesinde",
+        "Şehir içi otobüsler önünden geçiyor"
+      ],
+      "en": [
+        "Balcony has been added to the kitchen",
+        "The building has its own parking",
+        "Within walking distance of the state hospital and a supermarket",
+        "Local buses stop right outside"
+      ],
+      "ar": [
+        "ضُمت الشرفة إلى المطبخ",
+        "للمبنى موقف سيارات خاص",
+        "على مسافة مشي من المستشفى الحكومي والسوبرماركت",
+        "تمر الحافلات المحلية أمام المبنى"
+      ]
+    }
   },
   {
     "id": "1003",
@@ -227,7 +272,28 @@
       "164036bb08"
     ],
     "disa": "a9cbc8816ec89271a0f8a0585aec6845",
-    "sira": 64
+    "sira": 64,
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "D-100 karayolu üzerinde",
+        "Sahile yürüme mesafesinde, işlek bir konumda",
+        "İçinde mutfak ve lavabo var",
+        "Mağaza, showroom, büfe ya da fast food için uygun"
+      ],
+      "en": [
+        "On the D-100 highway",
+        "Busy spot within walking distance of the seafront",
+        "Has a kitchen and washroom",
+        "Suits a shop, showroom, kiosk or fast food outlet"
+      ],
+      "ar": [
+        "على طريق D-100 السريع",
+        "موقع حيوي على مسافة مشي من الساحل",
+        "يوجد مطبخ ومغسلة",
+        "مناسب لمتجر أو صالة عرض أو كشك أو وجبات سريعة"
+      ]
+    }
   },
   {
     "id": "1004",
@@ -319,7 +385,31 @@
       "16245d35c2"
     ],
     "disa": "cdde0dae32a3748471f49dfa85d772aa",
-    "sira": 55
+    "sira": 55,
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz ve köprü manzaralı",
+        "Ayrı mutfak",
+        "Binanın iki girişi var; arka girişten yüksek giriş kata denk gelir",
+        "Binanın kendi otoparkı var",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde"
+      ],
+      "en": [
+        "Sea and bridge view",
+        "Separate kitchen",
+        "Two entrances; raised ground floor level from the back",
+        "The building has its own parking",
+        "Within walking distance of the town centre, seafront and main road"
+      ],
+      "ar": [
+        "إطلالة على البحر والجسر",
+        "مطبخ منفصل",
+        "للمبنى مدخلان، ومن المدخل الخلفي تكون بمستوى الأرضي المرتفع",
+        "للمبنى موقف سيارات خاص",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي"
+      ]
+    }
   },
   {
     "id": "1005",
@@ -371,7 +461,31 @@
       "39529d9b84"
     ],
     "disa": "623f6b61234759e27bb0df7fc8f32f9f",
-    "sira": 43
+    "sira": 43,
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "12.365 ve 12.061 m² iki tapu; ayrı ayrı da satılıyor",
+        "Asfalt Yalakdere–İhsaniye yoluna cepheli",
+        "Elektrik altyapısı var",
+        "Doğal su kaynağı var",
+        "Tarım ve hayvancılık için uygun"
+      ],
+      "en": [
+        "Two deeds of 12,365 and 12,061 m², also sold separately",
+        "Fronts the paved Yalakdere–İhsaniye road",
+        "Electricity supply available",
+        "Natural water source",
+        "Suitable for farming and livestock"
+      ],
+      "ar": [
+        "سندان بمساحة 12,365 و12,061 م²، ويمكن بيع كل منهما على حدة",
+        "على طريق يالاكدره – إحسانية المعبّد",
+        "تتوفر بنية الكهرباء",
+        "يوجد مصدر مياه طبيعي",
+        "مناسبة للزراعة وتربية المواشي"
+      ]
+    }
   },
   {
     "id": "1006",
@@ -445,7 +559,28 @@
     ],
     "disa": "ba735085c741290f43606abbbc2d0808",
     "sira": 49,
-    "kredi": "Evet"
+    "kredi": "Evet",
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "İki balkonlu",
+        "Binanın en üst katında",
+        "Çarşıya ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında"
+      ],
+      "en": [
+        "Two balconies",
+        "On the top floor of the building",
+        "Within walking distance of the centre and main road",
+        "Close to the local bazaar, supermarkets and a bakery"
+      ],
+      "ar": [
+        "شرفتان",
+        "في الطابق الأخير من المبنى",
+        "على مسافة مشي من السوق والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز"
+      ]
+    }
   },
   {
     "id": "1007",
@@ -535,7 +670,31 @@
     ],
     "disa": "ebe595071727bee188aeb32664f69127",
     "sira": 48,
-    "otopark": "Açık otopark"
+    "otopark": "Açık otopark",
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "282 m² arsada üç katlı villa",
+        "Her katta banyo ve tuvalet, ayrıca ebeveyn banyosu",
+        "Geniş teras",
+        "Kumandalı garaj kapısı ve zaman ayarlı bahçe sulama",
+        "Tam eşyalı, oturmaya hazır"
+      ],
+      "en": [
+        "Three-storey villa on a 282 m² plot",
+        "Bathroom on every floor plus an en-suite",
+        "Large terrace",
+        "Remote-controlled garage and timed garden watering",
+        "Fully furnished and ready to move in"
+      ],
+      "ar": [
+        "فيلا من ثلاثة طوابق على أرض 282 م²",
+        "حمام في كل طابق إضافة إلى حمام خاص بغرفة النوم الرئيسية",
+        "تراس واسع",
+        "باب كراج بجهاز تحكم وري حديقة مؤقت",
+        "مفروشة بالكامل وجاهزة للسكن"
+      ]
+    }
   },
   {
     "id": "1008",
@@ -609,7 +768,31 @@
     ],
     "disa": "e9bc5ca6bf7d9fea702aaa4db592af16",
     "sira": 23,
-    "kredi": "Evet"
+    "kredi": "Evet",
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Önü açık, deniz ve köprü manzaralı",
+        "Yerden ısıtmalı",
+        "Oturmaya hazır",
+        "Devlet hastanesine ve markete yürüme mesafesinde",
+        "Yüzme havuzu yakınında, sakin bir çevrede"
+      ],
+      "en": [
+        "Open sea and bridge view",
+        "Underfloor heating",
+        "Ready to move in",
+        "Within walking distance of the state hospital and a supermarket",
+        "In a quiet area near the swimming pool"
+      ],
+      "ar": [
+        "إطلالة مفتوحة على البحر والجسر",
+        "تدفئة أرضية",
+        "جاهز للسكن",
+        "على مسافة مشي من المستشفى الحكومي والسوبرماركت",
+        "في منطقة هادئة قرب المسبح"
+      ]
+    }
   },
   {
     "id": "1009",
@@ -664,7 +847,31 @@
       "8efd56b7a7"
     ],
     "disa": "b9c845ed7086bd0f900e1f04d5499724",
-    "sira": 41
+    "sira": 41,
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "0,25 / 0,50 konut imarlı, 478 m² taban oturumu",
+        "İfrazı ve terkleri yapılmış, inşaata hazır",
+        "Dört tarafı yol",
+        "Elektrik, su ve doğalgaz altyapısı var",
+        "Denize ve D-100’e yürüme mesafesinde"
+      ],
+      "en": [
+        "Zoned residential at 0.25 / 0.50, 478 m² footprint",
+        "Subdivision completed, ready for construction",
+        "Roads on all four sides",
+        "Electricity, water and natural gas are connected",
+        "Within walking distance of the sea and the D-100"
+      ],
+      "ar": [
+        "سكنية بنسبة 0.25 / 0.50 ومساحة بناء أرضية 478 م²",
+        "أُنجز الفرز والتنازلات، جاهزة للبناء",
+        "الطرق تحيط بها من الجهات الأربع",
+        "تتوفر الكهرباء والماء والغاز الطبيعي",
+        "على مسافة مشي من البحر وطريق D-100"
+      ]
+    }
   },
   {
     "id": "1010",
@@ -731,7 +938,25 @@
       "bf2684d89f"
     ],
     "disa": "54b8ecabdd72691c476233f137d20d65",
-    "sira": 37
+    "sira": 37,
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Donanma ışıklarına yakın, servis güzergâhında",
+        "Çarşıya ve pazara yürüme mesafesinde",
+        "Kapalı balkon"
+      ],
+      "en": [
+        "Near the Donanma junction, on the shuttle route",
+        "Within walking distance of the shops and market",
+        "Enclosed balcony"
+      ],
+      "ar": [
+        "قرب إشارة دونانما وعلى خط حافلات الموظفين",
+        "على مسافة مشي من السوق والبازار",
+        "شرفة مغلقة"
+      ]
+    }
   },
   {
     "id": "1011",
@@ -819,7 +1044,31 @@
     "eskiFiyat": 5350000,
     "sira": 11,
     "net": 77,
-    "kredi": "Evet"
+    "kredi": "Evet",
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Alt kat: salon, Amerikan mutfak, balkon ve WC",
+        "Üst kat: iki oda, banyo ve balkon",
+        "Birinci sınıf malzemeyle yapılmış",
+        "İznik yolunda, sakin bir mahallede",
+        "Oturmaya hazır"
+      ],
+      "en": [
+        "Lower floor: living room, open kitchen, balcony and WC",
+        "Upper floor: two bedrooms, bathroom and balcony",
+        "Finished with top-quality materials",
+        "In a quiet neighbourhood on the İznik road",
+        "Ready to move in"
+      ],
+      "ar": [
+        "الطابق السفلي: صالة ومطبخ مفتوح وشرفة ومرحاض",
+        "الطابق العلوي: غرفتان وحمام وشرفة",
+        "تشطيب بمواد من الدرجة الأولى",
+        "في حي هادئ على طريق إزنيق",
+        "جاهز للسكن"
+      ]
+    }
   },
   {
     "id": "1012",
@@ -881,7 +1130,8 @@
       "e62d0e8c88",
       "ded9bcc281"
     ],
-    "sira": 2
+    "sira": 2,
+    "guncel": "2026-12-25"
   },
   {
     "id": "1013",
@@ -977,7 +1227,31 @@
       "c9f563ec8f"
     ],
     "disa": "47b84f677bc63496f859a43fbd189c02",
-    "sira": 16
+    "sira": 16,
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Önü kapanmayan deniz ve köprü manzarası",
+        "Güvenlikli sitede açık havuz, basketbol ve futbol sahası",
+        "Her katta banyo; geniş teras ve balkon",
+        "Kiralanınca terasa pergola yapılacak",
+        "Karamürsel merkeze 8–10, Osmangazi Köprüsü’ne yaklaşık 10 dakika"
+      ],
+      "en": [
+        "Open sea and bridge view that cannot be blocked",
+        "Secure complex with an outdoor pool, basketball and football courts",
+        "Bathroom on each floor, large terrace and balcony",
+        "A pergola will be added to the terrace once rented",
+        "8–10 minutes to central Karamürsel, about 10 to the Osmangazi Bridge"
+      ],
+      "ar": [
+        "إطلالة مفتوحة على البحر والجسر لا يمكن حجبها",
+        "مجمع محروس بمسبح خارجي وملعبي كرة سلة وقدم",
+        "حمام في كل طابق وتراس واسع وشرفة",
+        "ستُركّب مظلة على التراس بعد التأجير",
+        "8–10 دقائق إلى مركز كارامورسيل ونحو 10 دقائق إلى جسر عثمان غازي"
+      ]
+    }
   },
   {
     "id": "1014",
@@ -1005,7 +1279,8 @@
     "foto": [
       "40121d190d"
     ],
-    "sira": 1
+    "sira": 1,
+    "guncel": "2026-12-25"
   },
   {
     "id": "1015",
@@ -1095,7 +1370,31 @@
       "75dfefa24b",
       "7b0fa56f62",
       "838b4ca315"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz manzaralı",
+        "İki balkonlu",
+        "Ara kat, ısınması kolay",
+        "Açık otoparklı",
+        "Sağlık ocağı, market ve fırına yürüme mesafesinde"
+      ],
+      "en": [
+        "Sea view",
+        "Two balconies",
+        "Middle floor, easy to heat",
+        "Open parking",
+        "Within walking distance of a clinic, supermarket and bakery"
+      ],
+      "ar": [
+        "إطلالة على البحر",
+        "شرفتان",
+        "طابق متوسط، سهل التدفئة",
+        "موقف سيارات مكشوف",
+        "على مسافة مشي من مركز صحي وسوبرماركت ومخبز"
+      ]
+    }
   },
   {
     "id": "1016",
@@ -1185,7 +1484,31 @@
       "82e1a4c1bb",
       "d847d8e98e",
       "72a05fd00f"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz ve köprü manzaralı",
+        "Denize bakan balkon ve teras",
+        "Birinci sınıf malzemeyle yapılmış",
+        "İnşaatın %90’ı bitmiş; mutfak dolapları ve küçük işler kalmış",
+        "İznik yolunda, sakin bir mahallede"
+      ],
+      "en": [
+        "Sea and bridge view",
+        "Balcony and terrace facing the sea",
+        "Finished with top-quality materials",
+        "90% finished; kitchen units and small jobs remain",
+        "In a quiet neighbourhood on the İznik road"
+      ],
+      "ar": [
+        "إطلالة على البحر والجسر",
+        "شرفة وتراس يطلان على البحر",
+        "تشطيب بمواد من الدرجة الأولى",
+        "اكتمل 90% من العمل، وتبقى خزائن المطبخ وأعمال بسيطة",
+        "في حي هادئ على طريق إزنيق"
+      ]
+    }
   },
   {
     "id": "1017",
@@ -1268,7 +1591,31 @@
       "bc755f708b",
       "a06d3d725b",
       "11e69f6c29"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Alt kat: salon, Amerikan mutfak, oturma odası ve banyo",
+        "Üst kat: iki oda ve banyo",
+        "Çatı katının tavanı eğimsiz, odalar rahat kullanılır",
+        "Asansörlü, bakımlı bina",
+        "Semt pazarı, market ve fırın yakınında"
+      ],
+      "en": [
+        "Lower floor: living room, open kitchen, sitting room and bathroom",
+        "Upper floor: two bedrooms and a bathroom",
+        "No sloping ceilings on the top floor",
+        "Well-kept building with a lift",
+        "Close to the local bazaar, supermarkets and a bakery"
+      ],
+      "ar": [
+        "الطابق السفلي: صالة ومطبخ مفتوح وغرفة جلوس وحمام",
+        "الطابق العلوي: غرفتان وحمام",
+        "سقف الطابق العلوي مستوٍ بلا ميلان",
+        "مبنى معتنى به ومزود بمصعد",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز"
+      ]
+    }
   },
   {
     "id": "1018",
@@ -1346,7 +1693,28 @@
       "19ed3008ee",
       "336c626d24",
       "19b2ca6a68"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Balkondan çıkılan bahçe bu daireye ait",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "The garden off the balcony belongs to this flat",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to the local bazaar, supermarkets and a bakery",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "الحديقة المتصلة بالشرفة تابعة لهذه الشقة",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1019",
@@ -1435,7 +1803,28 @@
       "e20771637e",
       "b172fe4aca",
       "b0711b3b4b"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Ayrı mutfak",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Separate kitchen",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to the local bazaar, supermarkets and a bakery",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "مطبخ منفصل",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1020",
@@ -1516,7 +1905,25 @@
       "a2b7eac4e6",
       "dc2ba983ac",
       "34f080599b"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Asansörlü, bakımlı bina",
+        "Sahile yürüme mesafesinde, Cuma pazarına yakın",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Well-kept building with a lift",
+        "Within walking distance of the seafront, near the Friday market",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "مبنى معتنى به ومزود بمصعد",
+        "على مسافة مشي من الساحل وقرب سوق الجمعة",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1021",
@@ -1605,7 +2012,31 @@
       "beb234b700",
       "1aa679f9c7",
       "8217a2faa1"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Kısmi deniz manzaralı",
+        "Ebeveyn banyolu",
+        "Binanın kapalı otoparkı var",
+        "Devlet hastanesine ve markete yürüme mesafesinde",
+        "Yüzme havuzu yakınında, sakin bir çevrede"
+      ],
+      "en": [
+        "Partial sea view",
+        "En-suite master bathroom",
+        "The building has indoor parking",
+        "Within walking distance of the state hospital and a supermarket",
+        "In a quiet area near the swimming pool"
+      ],
+      "ar": [
+        "إطلالة جزئية على البحر",
+        "حمام خاص بغرفة النوم الرئيسية",
+        "للمبنى موقف سيارات مغطى",
+        "على مسافة مشي من المستشفى الحكومي والسوبرماركت",
+        "في منطقة هادئة قرب المسبح"
+      ]
+    }
   },
   {
     "id": "1022",
@@ -1690,7 +2121,25 @@
       "3056f60886",
       "60fdfedbde",
       "4e1d4538cd"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Buzdolabı, çamaşır ve bulaşık makinesi dahil eşyalı",
+        "D-100 karayolu üzerinde",
+        "Otobüs duraklarına yakın"
+      ],
+      "en": [
+        "Furnished, including fridge, washing machine and dishwasher",
+        "On the D-100 highway",
+        "Close to bus stops"
+      ],
+      "ar": [
+        "مفروشة وتشمل ثلاجة وغسالة ملابس وغسالة صحون",
+        "على طريق D-100 السريع",
+        "قريب من مواقف الحافلات"
+      ]
+    }
   },
   {
     "id": "1023",
@@ -1773,7 +2222,28 @@
       "ee6e1bcc84",
       "ddc7250b98",
       "be6c25cb0f"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Ayrı mutfak",
+        "Ara kat, ısınması kolay",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında"
+      ],
+      "en": [
+        "Separate kitchen",
+        "Middle floor, easy to heat",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to the local bazaar, supermarkets and a bakery"
+      ],
+      "ar": [
+        "مطبخ منفصل",
+        "طابق متوسط، سهل التدفئة",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز"
+      ]
+    }
   },
   {
     "id": "1024",
@@ -1856,7 +2326,28 @@
       "b84ac85805",
       "67e215b0cc",
       "93bdce87d3"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz manzaralı",
+        "7/24 güvenlikli sitede",
+        "Kapalı ve açık otopark, yürüyüş yolu, çocuk parkı ve sosyal tesisler",
+        "Toplu ulaşıma, alışveriş merkezlerine ve okullara yakın"
+      ],
+      "en": [
+        "Sea view",
+        "In a complex with 24/7 security",
+        "Indoor and outdoor parking, walking paths, playground and social facilities",
+        "Close to public transport, shopping centres and schools"
+      ],
+      "ar": [
+        "إطلالة على البحر",
+        "ضمن مجمع بحراسة على مدار الساعة",
+        "مواقف مغطاة ومكشوفة ومسارات للمشي وملعب أطفال ومرافق اجتماعية",
+        "قريب من المواصلات العامة ومراكز التسوق والمدارس"
+      ]
+    }
   },
   {
     "id": "1025",
@@ -1938,7 +2429,31 @@
       "f030ec9631",
       "26fe19469e",
       "ac5e051bc4"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Önü açık deniz manzarası",
+        "Yerden ısıtmalı",
+        "Oturmaya hazır",
+        "Devlet hastanesine ve markete yürüme mesafesinde",
+        "Yüzme havuzu yakınında, sakin bir çevrede"
+      ],
+      "en": [
+        "Open sea view",
+        "Underfloor heating",
+        "Ready to move in",
+        "Within walking distance of the state hospital and a supermarket",
+        "In a quiet area near the swimming pool"
+      ],
+      "ar": [
+        "إطلالة مفتوحة على البحر",
+        "تدفئة أرضية",
+        "جاهز للسكن",
+        "على مسافة مشي من المستشفى الحكومي والسوبرماركت",
+        "في منطقة هادئة قرب المسبح"
+      ]
+    }
   },
   {
     "id": "1026",
@@ -2016,7 +2531,28 @@
       "cf426aea03",
       "130e4ddf12",
       "54da72df02"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Ayrı mutfak",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Separate kitchen",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to the local bazaar, supermarkets and a bakery",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "مطبخ منفصل",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1027",
@@ -2063,7 +2599,31 @@
       "a17d20e53c",
       "39380e2e08",
       "ffc1dba08a"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "%5 yapılaşma payı olan tarım alanında",
+        "Resmi yola bir parsel uzaklıkta",
+        "Köye 2,5 km",
+        "Doğal su kaynağı var",
+        "Önü açık, doğa manzaralı"
+      ],
+      "en": [
+        "In a farming zone with a 5% building allowance",
+        "One plot away from the registered road",
+        "2.5 km from the village",
+        "Natural water source",
+        "Open outlook over the countryside"
+      ],
+      "ar": [
+        "ضمن منطقة زراعية بنسبة بناء 5%",
+        "يفصلها قطعة واحدة عن الطريق الرسمي",
+        "على بعد 2.5 كم من القرية",
+        "يوجد مصدر مياه طبيعي",
+        "إطلالة مفتوحة على الطبيعة"
+      ]
+    }
   },
   {
     "id": "1028",
@@ -2145,7 +2705,28 @@
       "e7b749f7aa",
       "34981232c3",
       "bce48e6105"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Ara kat, ısınması kolay",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Middle floor, easy to heat",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to the local bazaar, supermarkets and a bakery",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "طابق متوسط، سهل التدفئة",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1029",
@@ -2231,7 +2812,31 @@
       "1b71092a3c",
       "cfc02cccfa",
       "d4916c766e"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "520 m² imarlı köşe parselde üç katlı ev",
+        "Önü kapanmayan deniz ve köprü manzarası",
+        "Geniş kapalı balkonlar",
+        "En alt kat depo olarak kullanılıyor",
+        "Karamürsel merkeze 9 km, Osmangazi Köprüsü’ne 18 km"
+      ],
+      "en": [
+        "Three-storey house on a 520 m² zoned corner plot",
+        "Open sea and bridge view that cannot be blocked",
+        "Large enclosed balconies",
+        "The lowest floor is used for storage",
+        "9 km to central Karamürsel, 18 km to the Osmangazi Bridge"
+      ],
+      "ar": [
+        "منزل من ثلاثة طوابق على قطعة زاوية منظمة 520 م²",
+        "إطلالة مفتوحة على البحر والجسر لا يمكن حجبها",
+        "شرفات مغلقة واسعة",
+        "الطابق الأسفل مستخدم كمخزن",
+        "9 كم إلى مركز كارامورسيل و18 كم إلى جسر عثمان غازي"
+      ]
+    }
   },
   {
     "id": "1030",
@@ -2337,7 +2942,28 @@
       "a6ff677617",
       "ba6902d7be",
       "15b11c169d"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz manzaralı",
+        "7/24 güvenlikli sitede",
+        "Kapalı ve açık otopark, yürüyüş yolu, çocuk parkı ve sosyal tesisler",
+        "Toplu ulaşıma, alışveriş merkezlerine ve okullara yakın"
+      ],
+      "en": [
+        "Sea view",
+        "In a complex with 24/7 security",
+        "Indoor and outdoor parking, walking paths, playground and social facilities",
+        "Close to public transport, shopping centres and schools"
+      ],
+      "ar": [
+        "إطلالة على البحر",
+        "ضمن مجمع بحراسة على مدار الساعة",
+        "مواقف مغطاة ومكشوفة ومسارات للمشي وملعب أطفال ومرافق اجتماعية",
+        "قريب من المواصلات العامة ومراكز التسوق والمدارس"
+      ]
+    }
   },
   {
     "id": "1031",
@@ -2421,7 +3047,28 @@
       "23afc30486",
       "48f719b3ef",
       "a56142b6ca"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "İçinde 20.000 TL kira ödeyen kiracı var",
+        "Eşyalı satılıyor",
+        "Ara kat, ısınması kolay",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde"
+      ],
+      "en": [
+        "Tenant in place paying 20,000 TL a month",
+        "Sold furnished",
+        "Middle floor, easy to heat",
+        "Within walking distance of the town centre, seafront and main road"
+      ],
+      "ar": [
+        "مؤجرة حالياً مقابل 20,000 ليرة شهرياً",
+        "تُباع مفروشة",
+        "طابق متوسط، سهل التدفئة",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي"
+      ]
+    }
   },
   {
     "id": "1032",
@@ -2506,7 +3153,28 @@
       "ca3bf32f70",
       "5a2dabf89b",
       "9b74169b4d"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "İçi tamamen yenilenmiş",
+        "İki balkondan önü kapanmayan deniz ve köprü manzarası",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Fully renovated inside",
+        "Open sea and bridge view from two balconies",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "مجدد بالكامل من الداخل",
+        "إطلالة مفتوحة على البحر والجسر من شرفتين",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1033",
@@ -2602,7 +3270,28 @@
       "b69fe1465a",
       "9dc70b72c4",
       "dc550d318a"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Çatı katının tavanı eğimsiz, odalar rahat kullanılır",
+        "Kumandalı kapalı otopark ve asansör",
+        "Masrafsız, oturmaya hazır",
+        "Otobüs duraklarına yakın"
+      ],
+      "en": [
+        "No sloping ceilings on the top floor",
+        "Remote-controlled indoor parking and a lift",
+        "Needs no work, ready to move in",
+        "Close to bus stops"
+      ],
+      "ar": [
+        "سقف الطابق العلوي مستوٍ بلا ميلان",
+        "موقف مغطى بجهاز تحكم ومصعد",
+        "لا تحتاج إلى مصاريف وجاهزة للسكن",
+        "قريب من مواقف الحافلات"
+      ]
+    }
   },
   {
     "id": "1034",
@@ -2680,7 +3369,28 @@
       "56f2d32099",
       "d2ca512bfa",
       "9bc8c91f82"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Açık havuzlu sitede",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "In a complex with an outdoor pool",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to the local bazaar, supermarkets and a bakery",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "ضمن مجمع بمسبح خارجي",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1035",
@@ -2747,7 +3457,25 @@
       "c4d60bd912",
       "b628c5df99",
       "d331473ef3"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Bekârlara ve firma çalışanlarına da uygun",
+        "Anayola 3 dakika yürüme mesafesinde",
+        "Otobüs duraklarına yakın"
+      ],
+      "en": [
+        "Also available to single tenants and company staff",
+        "3-minute walk to the main road",
+        "Close to bus stops"
+      ],
+      "ar": [
+        "متاحة أيضاً للعزاب وموظفي الشركات",
+        "على بعد 3 دقائق سيراً من الطريق الرئيسي",
+        "قريب من مواقف الحافلات"
+      ]
+    }
   },
   {
     "id": "1036",
@@ -2831,7 +3559,28 @@
       "c8253f2ad9",
       "6538ea8090",
       "59d9c63b29"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "İki balkonlu",
+        "Binanın en üst katında",
+        "Çarşıya ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında"
+      ],
+      "en": [
+        "Two balconies",
+        "On the top floor of the building",
+        "Within walking distance of the centre and main road",
+        "Close to the local bazaar, supermarkets and a bakery"
+      ],
+      "ar": [
+        "شرفتان",
+        "في الطابق الأخير من المبنى",
+        "على مسافة مشي من السوق والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز"
+      ]
+    }
   },
   {
     "id": "1037",
@@ -2893,7 +3642,28 @@
       "cbc59b12fe",
       "65b1c4e7d8",
       "a7ae560d12"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "%20 taban, 2 kat konut imarlı; tabanda 140 m²",
+        "Asfalt yola cepheli",
+        "Elektrik, su ve kanalizasyon yakında",
+        "Alt sınırından dere geçiyor"
+      ],
+      "en": [
+        "Zoned residential: 20% coverage, 2 floors, 140 m² footprint",
+        "Fronts a paved road",
+        "Electricity, water and sewerage close by",
+        "A stream runs along the lower edge"
+      ],
+      "ar": [
+        "سكنية: نسبة بناء 20% وطابقان بمساحة أرضية 140 م²",
+        "على طريق معبّد",
+        "الكهرباء والماء والصرف الصحي قريبة",
+        "يمر جدول ماء عند طرفها السفلي"
+      ]
+    }
   },
   {
     "id": "1038",
@@ -2949,7 +3719,31 @@
       "3b7aea28d4",
       "9534c6ecaa",
       "dc4998df02"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Tabanda 152 m² yapı izni",
+        "Yolu tapuya işlenmiş, yaz kış açık",
+        "Ormana cepheli",
+        "Köy merkezine yürüme mesafesinde",
+        "Karamürsel merkeze 15 km"
+      ],
+      "en": [
+        "152 m² footprint allowance",
+        "Road access recorded on the deed, open all year",
+        "Borders the forest",
+        "Within walking distance of the village centre",
+        "15 km to central Karamürsel"
+      ],
+      "ar": [
+        "مساحة بناء أرضية مسموحة 152 م²",
+        "الطريق مسجل في السند ومفتوح طوال السنة",
+        "محاذية للغابة",
+        "على مسافة مشي من مركز القرية",
+        "15 كم إلى مركز كارامورسيل"
+      ]
+    }
   },
   {
     "id": "1039",
@@ -3053,7 +3847,31 @@
       "6f22b696b8",
       "ccc0550f65",
       "5284a27995"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz manzaralı",
+        "Kendine ait geniş bahçe ve teras",
+        "Şömineli salon, ahşap ayrıntılar",
+        "Ada tezgâhlı mutfak ve ayrı kiler",
+        "Ebeveyn banyosu ve elektrikli panjur"
+      ],
+      "en": [
+        "Sea view",
+        "Large private garden and terrace",
+        "Living room with fireplace and wood details",
+        "Kitchen with island and a separate pantry",
+        "En-suite bathroom and electric shutters"
+      ],
+      "ar": [
+        "إطلالة على البحر",
+        "حديقة خاصة واسعة وتراس",
+        "صالة بمدفأة وتفاصيل خشبية",
+        "مطبخ بجزيرة ومخزن مؤن منفصل",
+        "حمام خاص وستائر معدنية كهربائية"
+      ]
+    }
   },
   {
     "id": "1040",
@@ -3138,7 +3956,28 @@
       "b01b4ce5b6",
       "e7be751414",
       "f0c605706f"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "İçinde 20.000 TL kira ödeyen kiracı var",
+        "Balkonlu ve deniz manzaralı",
+        "D-100 karayolu üzerinde",
+        "Çarşıya ve pazara yürüme mesafesinde"
+      ],
+      "en": [
+        "Tenant in place paying 20,000 TL a month",
+        "Balcony with a sea view",
+        "On the D-100 highway",
+        "Within walking distance of the shops and market"
+      ],
+      "ar": [
+        "مؤجرة حالياً مقابل 20,000 ليرة شهرياً",
+        "شرفة بإطلالة على البحر",
+        "على طريق D-100 السريع",
+        "على مسافة مشي من السوق والبازار"
+      ]
+    }
   },
   {
     "id": "1041",
@@ -3195,7 +4034,28 @@
       "fe83f07354",
       "e2024f0569",
       "d9b9d86fa4"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "%20/40, 2 kat konut imarlı; tabanda 177 m²",
+        "Düz arazi, iki yola cepheli",
+        "Elektrik, su ve kanalizasyon var",
+        "Köy merkezine yürüme mesafesinde"
+      ],
+      "en": [
+        "Zoned residential at 20/40, 2 floors, 177 m² footprint",
+        "Flat plot facing two roads",
+        "Electricity, water and sewerage available",
+        "Within walking distance of the village centre"
+      ],
+      "ar": [
+        "سكنية بنسبة 20/40 وطابقان بمساحة أرضية 177 م²",
+        "أرض مستوية على طريقين",
+        "تتوفر الكهرباء والماء والصرف الصحي",
+        "على مسافة مشي من مركز القرية"
+      ]
+    }
   },
   {
     "id": "1042",
@@ -3284,7 +4144,31 @@
       "594b5cb48f",
       "821c6eb8d3",
       "edc53e5f62"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Önü kapanmayan deniz ve köprü manzarası",
+        "Ebeveyn banyolu",
+        "İskânı alınmış, boş ve hemen oturulabilir",
+        "Binanın kapalı otoparkı var",
+        "Devlet hastanesine ve markete yürüme mesafesinde"
+      ],
+      "en": [
+        "Open sea and bridge view that cannot be blocked",
+        "En-suite master bathroom",
+        "Occupancy permit in place, vacant and ready",
+        "The building has indoor parking",
+        "Within walking distance of the state hospital and a supermarket"
+      ],
+      "ar": [
+        "إطلالة مفتوحة على البحر والجسر لا يمكن حجبها",
+        "حمام خاص بغرفة النوم الرئيسية",
+        "رخصة الإشغال صادرة، شاغرة وجاهزة فوراً",
+        "للمبنى موقف سيارات مغطى",
+        "على مسافة مشي من المستشفى الحكومي والسوبرماركت"
+      ]
+    }
   },
   {
     "id": "1043",
@@ -3341,7 +4225,31 @@
       "44687c7708",
       "c700f770fe",
       "fdfdca3864"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "%35/85 ticari ve konut imarlı köşe parsel",
+        "İfrazı ve terkleri yapılmış, inşaata hazır",
+        "Elektrik, su ve doğalgaz altyapısı var",
+        "Şehirler arası otogarın yanında",
+        "Denize ve D-100’e yürüme mesafesinde"
+      ],
+      "en": [
+        "Corner plot zoned commercial and residential at 35/85",
+        "Subdivision completed, ready for construction",
+        "Electricity, water and natural gas are connected",
+        "Next to the intercity bus station",
+        "Within walking distance of the sea and the D-100"
+      ],
+      "ar": [
+        "قطعة زاوية تجارية وسكنية بنسبة 35/85",
+        "أُنجز الفرز والتنازلات، جاهزة للبناء",
+        "تتوفر الكهرباء والماء والغاز الطبيعي",
+        "بجانب محطة الحافلات بين المدن",
+        "على مسافة مشي من البحر وطريق D-100"
+      ]
+    }
   },
   {
     "id": "1044",
@@ -3433,7 +4341,31 @@
       "3be694faa3",
       "3adb65d8be",
       "229e750551"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz ve Osmangazi Köprüsü manzarası",
+        "Geniş balkon ve güçlendirilmiş teraslar",
+        "Dört banyo, ayrı mutfak",
+        "Odalar sonradan genişletilmiş",
+        "Doğakent Sitesi’nde, dört mevsim oturulur"
+      ],
+      "en": [
+        "View of the sea and the Osmangazi Bridge",
+        "Large balcony and reinforced terraces",
+        "Four bathrooms and a separate kitchen",
+        "The rooms have been enlarged",
+        "In the Doğakent complex, suitable all year round"
+      ],
+      "ar": [
+        "إطلالة على البحر وجسر عثمان غازي",
+        "شرفة واسعة وتراسات مدعّمة",
+        "أربعة حمامات ومطبخ منفصل",
+        "تم توسيع الغرف لاحقاً",
+        "في مجمع دوغاكنت ومناسبة للسكن طوال السنة"
+      ]
+    }
   },
   {
     "id": "1045",
@@ -3516,7 +4448,28 @@
       "ee434ec3b9",
       "f69aad7791",
       "46bf6f1112"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Kendine ait teras balkon",
+        "İçi sıfırdan, birinci sınıf malzemeyle yapılmış",
+        "Salonla birleşik Amerikan mutfak",
+        "Merkeze ve çarşıya yakın, sakin bir çevrede"
+      ],
+      "en": [
+        "Private terrace balcony",
+        "Rebuilt inside with top-quality materials",
+        "Open-plan kitchen and living room",
+        "Quiet area close to the centre and shops"
+      ],
+      "ar": [
+        "شرفة تراس خاصة",
+        "مجددة من الصفر بمواد من الدرجة الأولى",
+        "مطبخ مفتوح على الصالة",
+        "منطقة هادئة قريبة من المركز والسوق"
+      ]
+    }
   },
   {
     "id": "1046",
@@ -3595,7 +4548,28 @@
       "87ce6094c9",
       "236d10239b",
       "b5a7eb89a2"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz ve köprü manzaralı",
+        "Yerden ısıtmalı",
+        "Sıfır daire, iki bloklu sakin bir yapıda",
+        "Devlet hastanesine ve markete yürüme mesafesinde"
+      ],
+      "en": [
+        "Sea and bridge view",
+        "Underfloor heating",
+        "Brand-new flat in a quiet two-block development",
+        "Within walking distance of the state hospital and a supermarket"
+      ],
+      "ar": [
+        "إطلالة على البحر والجسر",
+        "تدفئة أرضية",
+        "شقة جديدة في مبنى هادئ من كتلتين",
+        "على مسافة مشي من المستشفى الحكومي والسوبرماركت"
+      ]
+    }
   },
   {
     "id": "1047",
@@ -3661,7 +4635,28 @@
       "0b9a3c7615",
       "452d4810aa",
       "3ad36c7222"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "D-100 karayolu üzerinde",
+        "Sahile yürüme mesafesinde, işlek bir konumda",
+        "İçinde mutfak ve lavabo var",
+        "Mağaza, showroom, büfe ya da fast food için uygun"
+      ],
+      "en": [
+        "On the D-100 highway",
+        "Busy spot within walking distance of the seafront",
+        "Has a kitchen and washroom",
+        "Suits a shop, showroom, kiosk or fast food outlet"
+      ],
+      "ar": [
+        "على طريق D-100 السريع",
+        "موقع حيوي على مسافة مشي من الساحل",
+        "يوجد مطبخ ومغسلة",
+        "مناسب لمتجر أو صالة عرض أو كشك أو وجبات سريعة"
+      ]
+    }
   },
   {
     "id": "1048",
@@ -3744,7 +4739,28 @@
       "c5004aef82",
       "2b07cfe286",
       "c278b0ef70"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Salonla birleşik Amerikan mutfak",
+        "Ara kat, ısınması kolay",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Open-plan kitchen and living room",
+        "Middle floor, easy to heat",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "مطبخ مفتوح على الصالة",
+        "طابق متوسط، سهل التدفئة",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1049",
@@ -3830,7 +4846,31 @@
       "ac70829920",
       "02649891f9",
       "4c6b69eaae"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Alt kat: salon, mutfak ve balkon",
+        "Üst kat: iki oda ve banyo",
+        "Çatı katının tavanı eğimsiz, odalar rahat kullanılır",
+        "Asansörlü, bakımlı bina",
+        "Semt pazarı, market ve fırın yakınında"
+      ],
+      "en": [
+        "Lower floor: living room, kitchen and balcony",
+        "Upper floor: two bedrooms and a bathroom",
+        "No sloping ceilings on the top floor",
+        "Well-kept building with a lift",
+        "Close to the local bazaar, supermarkets and a bakery"
+      ],
+      "ar": [
+        "الطابق السفلي: صالة ومطبخ وشرفة",
+        "الطابق العلوي: غرفتان وحمام",
+        "سقف الطابق العلوي مستوٍ بلا ميلان",
+        "مبنى معتنى به ومزود بمصعد",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز"
+      ]
+    }
   },
   {
     "id": "1050",
@@ -3881,7 +4921,31 @@
       "8398671c0e",
       "846cde1eb8",
       "bcd135384f"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Hayriye–İhsaniye bağlantı yolunda, asfalta cepheli",
+        "Hayvancılık için %30 ahır ve %5 mesken izni",
+        "Elektrik altyapısı var",
+        "Doğal su kaynağı var",
+        "Yaz kış ulaşım var"
+      ],
+      "en": [
+        "On the paved Hayriye–İhsaniye link road",
+        "Livestock use allows 30% barns and 5% housing",
+        "Electricity supply available",
+        "Natural water source",
+        "Accessible all year"
+      ],
+      "ar": [
+        "على الطريق المعبّد بين خيرية وإحسانية",
+        "لتربية المواشي: 30% حظائر و5% سكن",
+        "تتوفر بنية الكهرباء",
+        "يوجد مصدر مياه طبيعي",
+        "يمكن الوصول إليها طوال السنة"
+      ]
+    }
   },
   {
     "id": "1051",
@@ -3936,7 +5000,28 @@
       "d317170cb5",
       "ae6e64e7da",
       "19eb49b6af"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Kısmen konut imarına girmiş",
+        "Asfalt yola cepheli",
+        "Elektrik ve şebeke suyu yakında",
+        "Önü açık, doğa manzaralı"
+      ],
+      "en": [
+        "Partly within the residential zone",
+        "Fronts a paved road",
+        "Electricity and mains water close by",
+        "Open outlook over the countryside"
+      ],
+      "ar": [
+        "تقع جزئياً ضمن المنطقة السكنية",
+        "على طريق معبّد",
+        "الكهرباء ومياه الشبكة قريبة",
+        "إطلالة مفتوحة على الطبيعة"
+      ]
+    }
   },
   {
     "id": "1052",
@@ -4011,7 +5096,25 @@
       "b251579608",
       "790c97f8a7",
       "23309b9d91"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Sahile ve anayola yürüme mesafesinde",
+        "Kumyalı Plajı’na ve kafelere yakın",
+        "Marketlere ve okullara yakın"
+      ],
+      "en": [
+        "Within walking distance of the seafront and main road",
+        "Close to Kumyalı Beach and cafés",
+        "Close to supermarkets and schools"
+      ],
+      "ar": [
+        "على مسافة مشي من الساحل والطريق الرئيسي",
+        "قريبة من شاطئ كوميالي والمقاهي",
+        "قريبة من السوبرماركت والمدارس"
+      ]
+    }
   },
   {
     "id": "1053",
@@ -4092,7 +5195,31 @@
       "418a60cabb",
       "535a370966",
       "b8987d1c1d"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz manzaralı",
+        "İki balkonlu",
+        "Salonla birleşik Amerikan mutfak",
+        "Sağlık ocağı, market ve fırına yürüme mesafesinde",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Sea view",
+        "Two balconies",
+        "Open-plan kitchen and living room",
+        "Within walking distance of a clinic, supermarket and bakery",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "إطلالة على البحر",
+        "شرفتان",
+        "مطبخ مفتوح على الصالة",
+        "على مسافة مشي من مركز صحي وسوبرماركت ومخبز",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1054",
@@ -4168,7 +5295,28 @@
       "f39b145365",
       "1e8b448082",
       "b14839c1da"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Salonla birleşik Amerikan mutfak",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Open-plan kitchen and living room",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to the local bazaar, supermarkets and a bakery",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "مطبخ مفتوح على الصالة",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1055",
@@ -4257,7 +5405,28 @@
       "ed086317e2",
       "6809d8c531",
       "fc4db9ba73"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz ve köprü manzaralı",
+        "Sakin sitede, açık otoparklı",
+        "Sitede market, oyun parkı ve spor sahaları",
+        "Çarşıya giden otobüsler site önünden geçiyor"
+      ],
+      "en": [
+        "Sea and bridge view",
+        "Quiet complex with open parking",
+        "Supermarket, playground and sports courts on site",
+        "Buses to the centre stop outside the complex"
+      ],
+      "ar": [
+        "إطلالة على البحر والجسر",
+        "مجمع هادئ بموقف مكشوف",
+        "سوبرماركت وملعب أطفال وملاعب رياضية داخل المجمع",
+        "تمر الحافلات المتجهة إلى السوق أمام المجمع"
+      ]
+    }
   },
   {
     "id": "1056",
@@ -4311,7 +5480,31 @@
       "3a0eafd47e",
       "ae4124749a",
       "2f2e241d47"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "%5 yapılaşma payı olan tarım alanında",
+        "Resmi yolu var",
+        "Ormana cepheli",
+        "Elektrik altyapısı yakında",
+        "Karamürsel merkeze 2,5 km"
+      ],
+      "en": [
+        "In a farming zone with a 5% building allowance",
+        "Has registered road access",
+        "Borders the forest",
+        "Electricity supply close by",
+        "2.5 km to central Karamürsel"
+      ],
+      "ar": [
+        "ضمن منطقة زراعية بنسبة بناء 5%",
+        "لها طريق رسمي",
+        "محاذية للغابة",
+        "بنية الكهرباء قريبة",
+        "2.5 كم إلى مركز كارامورسيل"
+      ]
+    }
   },
   {
     "id": "1057",
@@ -4392,7 +5585,28 @@
       "cb5a536fbb",
       "5dd5cf2bd5",
       "cd563e6811"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Geniş teras balkon",
+        "Salonla birleşik Amerikan mutfak",
+        "Düz giriş, Salı pazarına yakın",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde"
+      ],
+      "en": [
+        "Large terrace balcony",
+        "Open-plan kitchen and living room",
+        "Step-free entrance, near the Tuesday market",
+        "Within walking distance of the town centre, seafront and main road"
+      ],
+      "ar": [
+        "شرفة تراس واسعة",
+        "مطبخ مفتوح على الصالة",
+        "مدخل بلا درج وقرب سوق الثلاثاء",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي"
+      ]
+    }
   },
   {
     "id": "1058",
@@ -4479,7 +5693,28 @@
       "614c00b683",
       "17611e5559",
       "0351117d6f"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "İçi tamamen yenilenmiş",
+        "Daireden çıkılan geniş bahçesi var",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Fully renovated inside",
+        "Large garden with direct access from the flat",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "مجدد بالكامل من الداخل",
+        "حديقة واسعة بمدخل مباشر من الشقة",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1059",
@@ -4561,7 +5796,28 @@
       "8ac92f3947",
       "d35758563b",
       "d17b115d9d"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Ayrı mutfak",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Separate kitchen",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to the local bazaar, supermarkets and a bakery",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "مطبخ منفصل",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1060",
@@ -4646,7 +5902,28 @@
       "4028f8327b",
       "f860697652",
       "eb8f8ee830"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Binanın kendi otoparkı var",
+        "Devlet hastanesine ve markete yürüme mesafesinde",
+        "Şehir içi otobüsler önünden geçiyor",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "The building has its own parking",
+        "Within walking distance of the state hospital and a supermarket",
+        "Local buses stop right outside",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "للمبنى موقف سيارات خاص",
+        "على مسافة مشي من المستشفى الحكومي والسوبرماركت",
+        "تمر الحافلات المحلية أمام المبنى",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1061",
@@ -4733,7 +6010,28 @@
       "fe804bdefa",
       "b8d2fd4605",
       "d3e7be8925"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Deniz manzaralı",
+        "7/24 güvenlikli sitede",
+        "Kapalı ve açık otopark, yürüyüş yolu, çocuk parkı ve sosyal tesisler",
+        "Toplu ulaşıma, alışveriş merkezlerine ve okullara yakın"
+      ],
+      "en": [
+        "Sea view",
+        "In a complex with 24/7 security",
+        "Indoor and outdoor parking, walking paths, playground and social facilities",
+        "Close to public transport, shopping centres and schools"
+      ],
+      "ar": [
+        "إطلالة على البحر",
+        "ضمن مجمع بحراسة على مدار الساعة",
+        "مواقف مغطاة ومكشوفة ومسارات للمشي وملعب أطفال ومرافق اجتماعية",
+        "قريب من المواصلات العامة ومراكز التسوق والمدارس"
+      ]
+    }
   },
   {
     "id": "1062",
@@ -4783,7 +6081,28 @@
       "e0976de61c",
       "92f83ccd44",
       "12b1217052"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "İki ayrı tapu olarak veriliyor",
+        "Kiracılı; şu an halı yıkama olarak çalışıyor",
+        "Geniş bahçe ve üstü kapalı kullanım alanı",
+        "Devlet hastanesinin çevresinde, yüzme havuzunun karşısında"
+      ],
+      "en": [
+        "Sold as two separate deeds",
+        "Tenanted, currently a carpet-cleaning business",
+        "Large garden and covered outdoor area",
+        "Near the state hospital, opposite the swimming pool"
+      ],
+      "ar": [
+        "تُباع بسندين منفصلين",
+        "مؤجرة حالياً كمغسلة سجاد",
+        "حديقة واسعة ومساحة خارجية مسقوفة",
+        "قرب المستشفى الحكومي ومقابل المسبح"
+      ]
+    }
   },
   {
     "id": "1063",
@@ -4864,7 +6183,28 @@
       "57cf1539c1",
       "3b550294d2",
       "ea52e0a1ca"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "İznik yolu üzerinde",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "On the İznik road",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to the local bazaar, supermarkets and a bakery",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "على طريق إزنيق",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1064",
@@ -4967,7 +6307,31 @@
       "5d6bbaed33",
       "bc77410201",
       "f0f8be21c9"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Önü kapanmayan deniz ve köprü manzarası",
+        "Üç açık balkon",
+        "Küçük tadilat işleri var",
+        "Binanın iskân ruhsat süresi geçmiş; ayrıntısını bize sorun",
+        "Binanın kendi otoparkı var"
+      ],
+      "en": [
+        "Open sea and bridge view that cannot be blocked",
+        "Three open balconies",
+        "Needs some minor repairs",
+        "The building’s occupancy permit period has lapsed; ask us for details",
+        "The building has its own parking"
+      ],
+      "ar": [
+        "إطلالة مفتوحة على البحر والجسر لا يمكن حجبها",
+        "ثلاث شرفات مفتوحة",
+        "تحتاج إلى بعض الإصلاحات البسيطة",
+        "انتهت مدة رخصة إشغال المبنى؛ اسألونا عن التفاصيل",
+        "للمبنى موقف سيارات خاص"
+      ]
+    }
   },
   {
     "id": "1065",
@@ -5015,7 +6379,25 @@
       "5f03026e4d",
       "56a06f6cd5",
       "d0e49ed444"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Düz giriş, önünde bir araçlık yük indirme yeri",
+        "Kocaeli–Yalova yoluna ve sahile yürüme mesafesinde",
+        "Nalbur ve marketlere yakın"
+      ],
+      "en": [
+        "Step-free, with a loading space for one vehicle",
+        "Within walking distance of the Kocaeli–Yalova road and the seafront",
+        "Close to a hardware shop and supermarkets"
+      ],
+      "ar": [
+        "مدخل مستوٍ وموقف لمركبة واحدة للتحميل والتنزيل",
+        "على مسافة مشي من طريق كوجالي – يالوفا والساحل",
+        "قريب من متجر أدوات وسوبرماركت"
+      ]
+    }
   },
   {
     "id": "1066",
@@ -5072,7 +6454,28 @@
       "2e7c75e215",
       "a01ecb2173",
       "b3207b5b58"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "%20/40, 2 kat konut imarlı; tabanda 67 m²",
+        "Düz zemin, resmi yola cepheli",
+        "Elektrik, su ve kanalizasyon var",
+        "Köye yürüme mesafesinde"
+      ],
+      "en": [
+        "Zoned residential at 20/40, 2 floors, 67 m² footprint",
+        "Flat ground on a registered road",
+        "Electricity, water and sewerage available",
+        "Within walking distance of the village"
+      ],
+      "ar": [
+        "سكنية بنسبة 20/40 وطابقان بمساحة أرضية 67 م²",
+        "أرض مستوية على طريق رسمي",
+        "تتوفر الكهرباء والماء والصرف الصحي",
+        "على مسافة مشي من القرية"
+      ]
+    }
   },
   {
     "id": "1067",
@@ -5162,7 +6565,31 @@
       "2245cb610e",
       "2962a1241e",
       "555e857aff"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Önü kapanmayan deniz ve köprü manzarası",
+        "Mutfak tezgâhı yeni, masrafsız",
+        "Binanın kendi otoparkı var",
+        "Devlet hastanesine ve markete yürüme mesafesinde",
+        "Şehir içi otobüsler önünden geçiyor"
+      ],
+      "en": [
+        "Open sea and bridge view that cannot be blocked",
+        "New kitchen worktop, needs no work",
+        "The building has its own parking",
+        "Within walking distance of the state hospital and a supermarket",
+        "Local buses stop right outside"
+      ],
+      "ar": [
+        "إطلالة مفتوحة على البحر والجسر لا يمكن حجبها",
+        "سطح مطبخ جديد ولا تحتاج إلى مصاريف",
+        "للمبنى موقف سيارات خاص",
+        "على مسافة مشي من المستشفى الحكومي والسوبرماركت",
+        "تمر الحافلات المحلية أمام المبنى"
+      ]
+    }
   },
   {
     "id": "1068",
@@ -5240,7 +6667,31 @@
       "6efc2b2546",
       "ec921ff7b5",
       "c34dba6cbc"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Salonla birleşik Amerikan mutfak",
+        "Ankastre set mevcut",
+        "Birinci sınıf malzemeyle yapılmış",
+        "Asansörlü bina",
+        "Altınova merkeze ve pazara yürüme mesafesinde"
+      ],
+      "en": [
+        "Open-plan kitchen and living room",
+        "Built-in kitchen appliances",
+        "Finished with top-quality materials",
+        "Building with a lift",
+        "Within walking distance of central Altınova and the market"
+      ],
+      "ar": [
+        "مطبخ مفتوح على الصالة",
+        "أجهزة مطبخ مدمجة",
+        "تشطيب بمواد من الدرجة الأولى",
+        "مبنى بمصعد",
+        "على مسافة مشي من مركز ألتين أوفا والبازار"
+      ]
+    }
   },
   {
     "id": "1069",
@@ -5323,7 +6774,28 @@
       "750efb1524",
       "ef9f2f733f",
       "3d662d0e64"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Salonla birleşik Amerikan mutfak",
+        "Çarşıya, sahile ve anayola yürüme mesafesinde",
+        "Semt pazarı, market ve fırın yakınında",
+        "Lise, ortaokul ve kreş yakınında"
+      ],
+      "en": [
+        "Open-plan kitchen and living room",
+        "Within walking distance of the town centre, seafront and main road",
+        "Close to the local bazaar, supermarkets and a bakery",
+        "Close to a high school, middle school and nursery"
+      ],
+      "ar": [
+        "مطبخ مفتوح على الصالة",
+        "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
+        "قريب من السوق الشعبي والسوبرماركت والمخبز",
+        "قريب من مدرسة ثانوية وإعدادية وحضانة"
+      ]
+    }
   },
   {
     "id": "1070",
@@ -5401,7 +6873,31 @@
       "13c2c11794",
       "7005e4eb61",
       "1e997ab303"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "İki ayrı tapulu bahçe; boş olanına ikinci ev yapılabilir",
+        "200’den fazla ceviz ağacı, ayrıca erik, armut ve hurma",
+        "Sondaj ve kuyuyla sulama, su havuzu",
+        "Elektrik ve şebeke suyu bağlı",
+        "Etrafı tel örgülü, raylı kapılı"
+      ],
+      "en": [
+        "Two garden plots with separate deeds; a second house can be built on the empty one",
+        "Over 200 walnut trees, plus plum, pear and persimmon",
+        "Borehole and well irrigation with a water pool",
+        "Electricity and mains water connected",
+        "Fully fenced with a sliding gate"
+      ],
+      "ar": [
+        "حديقتان بسندين منفصلين، ويمكن بناء منزل ثانٍ على الفارغة",
+        "أكثر من 200 شجرة جوز، إضافة إلى البرقوق والكمثرى والكاكي",
+        "ري من بئر ارتوازي وبئر عادي مع حوض ماء",
+        "الكهرباء ومياه الشبكة موصولة",
+        "مسيّجة بالكامل ببوابة منزلقة"
+      ]
+    }
   },
   {
     "id": "1071",
@@ -5490,7 +6986,31 @@
       "f9259d992f",
       "5cb0941a76",
       "a6477f0c52"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Kapalı balkonda çalışan şömine",
+        "Her cepheden güneş alır",
+        "Sahile ve plaja yürüme mesafesinde",
+        "Otobüs durağı önünde",
+        "Arsa payı yüksek"
+      ],
+      "en": [
+        "Working fireplace on the enclosed balcony",
+        "Gets sun from every side",
+        "Within walking distance of the seafront and beach",
+        "Bus stop right outside",
+        "High share of the land"
+      ],
+      "ar": [
+        "مدفأة عاملة في الشرفة المغلقة",
+        "تدخلها الشمس من كل الجهات",
+        "على مسافة مشي من الساحل والشاطئ",
+        "موقف الحافلات أمام المبنى",
+        "حصة مرتفعة من الأرض"
+      ]
+    }
   },
   {
     "id": "1072",
@@ -5542,7 +7062,31 @@
       "32717a0217",
       "d879bb13d4",
       "82f800762c"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Resmi yola cepheli, düz arazi",
+        "Elektrik altyapısı var",
+        "Küçük ev için hazır temel var",
+        "Köye yürüme mesafesinde",
+        "Önü açık, doğa manzaralı"
+      ],
+      "en": [
+        "Flat plot on a registered road",
+        "Electricity supply available",
+        "Foundation for a small cabin already in place",
+        "Within walking distance of the village",
+        "Open outlook over the countryside"
+      ],
+      "ar": [
+        "أرض مستوية على طريق رسمي",
+        "تتوفر بنية الكهرباء",
+        "يوجد أساس جاهز لبيت صغير",
+        "على مسافة مشي من القرية",
+        "إطلالة مفتوحة على الطبيعة"
+      ]
+    }
   },
   {
     "id": "1073",
@@ -5592,6 +7136,27 @@
       "acda27b344",
       "6787c22726",
       "f6263e6808"
-    ]
+    ],
+    "guncel": "2026-12-25",
+    "aciklama": {
+      "tr": [
+        "Mutlak tarım alanında",
+        "Resmi yola bir parsel uzaklıkta",
+        "Köye 1 km",
+        "Doğal su kaynağı var"
+      ],
+      "en": [
+        "In a protected farming zone",
+        "One plot away from the registered road",
+        "1 km from the village",
+        "Natural water source"
+      ],
+      "ar": [
+        "ضمن منطقة زراعية محمية",
+        "يفصلها قطعة واحدة عن الطريق الرسمي",
+        "على بعد 1 كم من القرية",
+        "يوجد مصدر مياه طبيعي"
+      ]
+    }
   }
 ]

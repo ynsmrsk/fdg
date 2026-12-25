@@ -471,6 +471,10 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .sell-end { padding-block: var(--gap-topic) var(--gutter); }
 .sell-end .sell { margin: 0; }
 .dbody .sell { margin: var(--gap-topic) 0 24px; }
+.lists { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.dbody .lists a { padding: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; color: var(--text-muted); }
+.lists small { font-size: 13px; opacity: .75; }
+@media (hover: hover) { .lists a:hover { color: var(--text); } }
 
 /* Hakkımızda */
 .about { margin-top: var(--gap-topic); padding-block: var(--gap-sec) max(var(--gutter), 30px); border-top: 1px solid var(--line); }
@@ -598,6 +602,9 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .sub { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
 .d h1 { font-size: 19px; font-weight: 500; line-height: 1.3; margin-top: 14px; }
 .d .loc { font-size: 15px; margin-top: 6px; }
+.points { display: grid; gap: 7px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.4; }
+.points li { position: relative; padding-inline-start: 17px; text-wrap: pretty; }
+.points li::before { content: ''; position: absolute; inset-inline-start: 1px; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--link); }
 .d h2 { font-size: 20px; font-weight: 600; margin: 40px 0 10px; }
 .kv, .oz { --line: light-dark(#e9e6db, #33312d); }
 .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; margin-top: 24px; border-top: 1px solid var(--line); }
@@ -610,7 +617,6 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 .oz dt { font-weight: 600; font-size: 15px; }
 .oz dd { color: var(--text-muted); font-size: 15px; }
 .similar { padding-bottom: 32px; }
-.similar h2 { font-size: 20px; font-weight: 600; margin-bottom: var(--gap-head); }
 .similar .rail > .card { flex-basis: clamp(220px, 64vw, 280px); }
 /* Telefonda kartlar üst üste durur, parmakla yana atılır (deck.js). İlk duruş burada da yazılıdır, betik gelmeden de aynı görünür */
 @media (max-width: 899px) {

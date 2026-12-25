@@ -5,17 +5,17 @@ export const LANGS = { tr: 'Türkçe', en: 'English', ar: 'العربية' };
 export const LOCALE = { tr: 'tr-TR', en: 'en-GB', ar: 'ar-u-nu-latn' };
 
 // Adres parçaları: Türkçe adresler Türkçe, diğer diller İngilizce
-const SLUG_EN = { ilanlar: 'listings', satilik: 'for-sale', kiralik: 'for-rent', daire: 'apartments', villa: 'villas', arsa: 'land', isyeri: 'commercial', ilan: 'listing', favoriler: 'favourites' };
-const SLUG = { tr: Object.fromEntries(Object.keys(SLUG_EN).map(k => [k, k])), en: SLUG_EN, ar: SLUG_EN };
+const SLUG_EN = { ilanlar: 'listings', satilik: 'for-sale', kiralik: 'for-rent', daire: 'apartments', villa: 'villas', arsa: 'land', isyeri: 'commercial', ilan: 'listing', favoriler: 'favourites', kayacik: 'kayacik', '4temmuz': '4-temmuz', koyler: 'villages', yalova: 'altinova-yalova', basiskele: 'basiskele' };
+const SLUG = { tr: { ...Object.fromEntries(Object.keys(SLUG_EN).map(k => [k, k])), '4temmuz': '4-temmuz', yalova: 'altinova-yalova' }, en: SLUG_EN, ar: SLUG_EN };
 export const TURLER = { daire: 'Daire', villa: 'Villa', arsa: 'Arsa', isyeri: 'İşyeri' };
 export const turKey = tur => Object.keys(TURLER).find(k => TURLER[k] === tur);
 
-// Sayfa anahtarından adres: { durum, tur } ilan listesi, { id } ilan, 'favoriler', 'home'
+// Sayfa anahtarından adres: { durum, tur, bolge } ilan listesi, { id } ilan, 'favoriler', 'home'
 export function href(lang, page = 'home') {
   const s = SLUG[lang], parts = [lang === 'tr' ? '' : lang];
   if (page === 'favoriler') parts.push(s.favoriler);
   else if (page.id) parts.push(s.ilan, page.id);
-  else if (page !== 'home') parts.push(page.durum ? s[page.durum] : s.ilanlar, page.tur && s[page.tur]);
+  else if (page !== 'home') parts.push(page.durum ? s[page.durum] : s.ilanlar, page.tur && s[page.tur], page.bolge && s[page.bolge]);
   return parts.filter(Boolean).map(p => '/' + p).join('') + '/';
 }
 
@@ -27,7 +27,7 @@ export const UI = {
     satilik: 'Satılık', kiralik: 'Kiralık', closed: { satilik: 'Satıldı', kiralik: 'Kiralandı' },
     sf: { what: 'Mülk', where: 'Nerede? Örn. Kayacık', write: 'Yazın', stars: ['Google’da 103 yorum', '5 yıldız'], send: 'WhatsApp’tan gönder', kinds: ['Daire', 'Villa', 'Arsa', 'İşyeri'], deal: ['Satmak', 'Kiraya vermek'], msg: (k, d, w) => `Merhaba, ${w} bölgesindeki ${k} mülkümü ${d} istiyorum.` }, arsaRow: 'Arsa ve tarla', n: { other: 'ilan' }, perMonth: '/ ay',
     tur: { daire: 'Daire', villa: 'Villa', arsa: 'Arsa', isyeri: 'İşyeri' },
-    listTitle: (d, t) => [d, t].filter(Boolean).join(' ') + ' ilanları', allTitle: 'Tüm ilanlar',
+    place: 'Karamürsel', near: ', yakın çevre dahil', homeTitle: 'Karamürsel satılık ve kiralık daire, villa, arsa', listWord: 'ilanları', lists: 'Diğer ilan listeleri', listDesc: 'Fotoğraflara ve haritaya bakın, arayın ya da WhatsApp’tan yazın.', points: 'Öne çıkanlar',
     about: 'Karamürsel’de satılık ve kiralık daire, villa, arsa ve işyeri. Beğendiğiniz ilan için arayın ya da WhatsApp’tan yazın.',
     phone: 'Telefon', address: 'Adres', call: 'Ara', officeMap: 'Ofisin haritadaki yeri', openMap: 'Haritada aç',
     filter: 'Filtrele', sort: 'Sırala', category: 'Kategori', area: 'Bölge', price: 'Fiyat (TL)', rooms: 'Oda Sayısı',
@@ -54,7 +54,7 @@ export const UI = {
     satilik: 'For sale', kiralik: 'For rent', closed: { satilik: 'Sold', kiralik: 'Rented' },
     sf: { what: 'Property', where: 'Where? E.g. Kayacık', write: 'Message', stars: ['103 reviews on Google', '5 stars'], send: 'Send on WhatsApp', kinds: ['Apartment', 'Villa', 'Land', 'Shop'], deal: ['Sell', 'Rent out'], msg: (k, d, w) => `Hello, I’d like to ${d} my ${k} in ${w}.` }, arsaRow: 'Land and fields', n: { one: 'listing', other: 'listings' }, perMonth: '/ month',
     tur: { daire: 'Apartments', villa: 'Villas', arsa: 'Land', isyeri: 'Commercial' },
-    listTitle: (d, t) => [t || 'Property', d && d.toLowerCase()].filter(Boolean).join(' '), allTitle: 'All listings',
+    place: 'Karamürsel', near: ' and nearby', homeTitle: 'Property for sale and rent in Karamürsel, Kocaeli', lists: 'More listings', listDesc: 'See photos and the map, then call or message us on WhatsApp.', points: 'Highlights',
     about: 'Apartments, villas, land and commercial property for sale and rent in Karamürsel. Call or message us on WhatsApp about any listing.',
     phone: 'Phone', address: 'Address', call: 'Call', officeMap: 'Office location on the map', openMap: 'Open in Maps',
     filter: 'Filters', sort: 'Sort', category: 'Category', area: 'Area', price: 'Price (TL)', rooms: 'Rooms',
@@ -81,7 +81,7 @@ export const UI = {
     satilik: 'للبيع', kiralik: 'للإيجار', closed: { satilik: 'تم البيع', kiralik: 'تم التأجير' },
     sf: { what: 'العقار', where: 'المكان، مثلاً Kayacık', write: 'راسلنا', stars: ['103 تقييمات على Google', '5 نجوم'], send: 'إرسال عبر واتساب', kinds: ['شقة', 'فيلا', 'أرض', 'محل'], deal: ['بيع', 'تأجير'], msg: (k, d, w) => `مرحباً، أريد ${d} ${k} في ${w}.` }, arsaRow: 'أراضٍ وحقول', n: { few: 'إعلانات', many: 'إعلانًا', other: 'إعلان' }, perMonth: '/ شهرياً',
     tur: { daire: 'شقق', villa: 'فلل', arsa: 'أراضٍ', isyeri: 'محلات تجارية' },
-    listTitle: (d, t) => [t || 'عقارات', d].filter(Boolean).join(' '), allTitle: 'كل الإعلانات',
+    place: 'كارامورسيل', near: ' ومحيطها', homeTitle: 'عقارات للبيع والإيجار في كارامورسيل', lists: 'قوائم أخرى', listDesc: 'شاهد الصور والخريطة، ثم اتصل أو راسلنا على واتساب.', points: 'أبرز المزايا',
     about: 'شقق وفلل وأراضٍ ومحلات للبيع والإيجار في كارامورسيل. اتصل بنا أو راسلنا على واتساب بخصوص أي إعلان.',
     phone: 'الهاتف', address: 'العنوان', call: 'اتصال', officeMap: 'موقع المكتب على الخريطة', openMap: 'افتح في الخرائط',
     filter: 'تصفية', sort: 'ترتيب', category: 'الفئة', area: 'المنطقة', price: 'السعر (ليرة)', rooms: 'عدد الغرف',
@@ -156,6 +156,20 @@ export const BOLGELER = [
 ];
 export const bolgeOf = l => BOLGELER.find(b => b[2](l))?.[0] || '';
 export const bolgeName = (lang, b) => typeof b[1] === 'string' ? b[1] : b[1][lang];
+
+// Liste sayfasının adı. Uzunu başlıkta ve Google'da (Karamürsel Kayacık satılık daire ilanları), kısası bağlantılarda (Kayacık satılık daire)
+export function listName(lang, { durum, tur, bolge }, long) {
+  const t = UI[lang], b = bolge && BOLGELER.find(b => b[0] === bolge), d = durum && t[durum], k = tur && t.tur[tur];
+  const ilce = b && typeof b[1] === 'string' && bolge !== 'basiskele';
+  const area = b ? bolgeName(lang, b) : long ? t.place : '';
+  if (lang === 'tr') {
+    const s = [ilce && long && t.place, area, d?.toLocaleLowerCase('tr'), k ? k.toLocaleLowerCase('tr') : long && 'emlak', long && t.listWord].filter(Boolean).join(' ');
+    return s[0].toLocaleUpperCase('tr') + s.slice(1);
+  }
+  if (!long && !d && !k) return area;
+  const at = area && [area, ilce && long && t.place].filter(Boolean).join(lang === 'ar' ? '، ' : ', ');
+  return [k === 'Commercial' ? 'Commercial property' : k || (lang === 'ar' ? 'عقارات' : 'Property'), lang === 'en' ? d?.toLowerCase() : d, at && (lang === 'ar' ? 'في ' : bolge === 'koyler' ? 'in the ' : 'in ') + at].filter(Boolean).join(' ');
+}
 
 // Tam adres paylaşılmadığı için iğne mahallenin ortasına konur
 export { MAHALLE };

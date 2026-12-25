@@ -41,7 +41,7 @@ async function uygula({ fiyat = [], yeni = [], foto = [], kalkan = [] }) {
     const l = bul(no);
     if (!l || !Number.isSafeInteger(f) || f <= 0) throw new Error(`${no}: fiyat uygulanamadı`);
     if (f < l.fiyat) l.eskiFiyat = l.fiyat; else delete l.eskiFiyat;
-    l.fiyat = f; say.fiyat++;
+    l.fiyat = f; l.guncel = new Date().toISOString().slice(0, 10); say.fiyat++;
   }
   for (const { no, n } of foto) {
     const l = bul(no);

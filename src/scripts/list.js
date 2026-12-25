@@ -8,8 +8,9 @@ const num = n => new Intl.NumberFormat(T.lang === 'ar' ? 'ar-u-nu-latn' : T.lang
 
 const readUrl = () => readFilters(location.search, $('#map').dataset.list);
 function toUrl(s) {
-  const one = s.tur.length === 1 && D.paths[s.durum + '/' + s.tur[0]];
-  const q = new URLSearchParams(Object.entries({ tur: one ? '' : s.tur.join(','), bolge: s.bolge.join(','), oda: s.oda.join(','), min: s.min || '', max: s.max || '', sira: s.sira === 'yeni' ? '' : s.sira }).filter(e => e[1]));
+  const own = s.bolge.length === 1 && s.tur.length < 2 && D.paths[[s.durum, s.tur[0] || '', s.bolge[0]].join('/')]; // bölgenin kendi sayfası
+  const one = own || (s.tur.length === 1 && D.paths[s.durum + '/' + s.tur[0]]);
+  const q = new URLSearchParams(Object.entries({ tur: one ? '' : s.tur.join(','), bolge: own ? '' : s.bolge.join(','), oda: s.oda.join(','), min: s.min || '', max: s.max || '', sira: s.sira === 'yeni' ? '' : s.sira }).filter(e => e[1]));
   return (one || D.paths[s.durum + '/']) + (q.size ? '?' + q.toString().replace(/%2C/g, ',') : '');
 }
 const swapped = s => s.min && s.max && s.min > s.max ? { ...s, min: s.max, max: s.min } : s;
