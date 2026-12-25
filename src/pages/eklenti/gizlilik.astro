@@ -1,0 +1,23 @@
+---
+// Chrome Web Mağazası her eklentiden herkese açık bir gizlilik sayfası ister
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="tr" page="home" title="Eklenti gizlilik açıklaması" noindex>
+  <div class="wrap gizlilik">
+    <h1>Eklenti gizlilik açıklaması</h1>
+    <p>Bu eklenti yalnız Furkan Demir Gayrimenkul ofisinin kendi ilanlarını kendi web sitesine aktarmak için kullanılır.</p>
+    <h2>Neleri okur</h2>
+    <p>Yalnız <b>ofisim.sahibinden.com</b> adresindeki ilan listesini, ilan düzenleme, önizleme ve kaldırma sayfalarını okur: başlık, fiyat, açıklama, mahalle, ilan özellikleri ve fotoğraflar. Başka hiçbir siteyi okumaz.</p>
+    <h2>Neleri almaz</h2>
+    <p>Şifre, mesaj, mülk sahibinin bilgileri, ilan notu, taşınmaz numarası, ada ve parsel alınmaz. Gezinme geçmişi tutulmaz.</p>
+    <h2>Nereye gider</h2>
+    <p>Okunan ilan bilgileri şifreli bağlantıyla yalnız bu siteye gönderilir ve ilan sayfalarında yayınlanır. Satılmaz, reklam için kullanılmaz, başka kimseyle paylaşılmaz. Gönderilen kopya yayınlanınca silinir; işlenemeyen kayıt en çok 30 gün durur.</p>
+    <h2>Kaldırma</h2>
+    <p>Eklenti tarayıcıdan kaldırılınca bilgisayardaki bütün kayıtları silinir ve aktarma durur.</p>
+  </div>
+</Base>
+<style is:global>
+  .gizlilik { max-width: 680px; padding-block: 32px 64px; display: grid; gap: 12px; }
+  .gizlilik h1 { font-size: 30px; letter-spacing: -.02em; } .gizlilik h2 { font-size: 18px; margin-top: 12px; }
+  .gizlilik p { color: var(--text-muted); line-height: 1.6; }
+</style>

@@ -1,0 +1,13 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "fdg-al",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "al.furkandemirgayrimenkul.com", "custom_domain": true }],
+  "durable_objects": { "bindings": [{ "name": "KUTU", "class_name": "Kutu" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Kutu"] }],
+  "vars": { "GITHUB": "https://api.github.com/repos/ynsmrsk/fdg/actions/workflows/yayinla.yml/dispatches" },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

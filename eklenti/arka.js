@@ -93,7 +93,28 @@ async function temizle() {
   for (const id of await foto('readonly', d => d.getAllKeys())) if (!kalan.has(id)) await foto('readwrite', d => d.delete(id));
 }
 
-chrome.runtime.onMessage.addListener((m, kim, yanit) => { sirayla(() => mesaj(m, kim.tab?.id ?? 0)).catch(console.error).finally(() => yanit({})); return true; });
+// Kurulum bağlantısındaki anahtar (site/eklenti/#…) alıcı kabul ederse saklanır; değişiklikler onunla gönderilir
+async function bagla(anahtar) {
+  if (anahtar) {
+    const r = await fetch(`${ADRES}/durum`, { headers: { 'X-FDG': anahtar } });
+    if (r.status !== 403 && !r.ok) throw new Error(`Site yanıtı ${r.status}`);
+    if (r.ok) { await depo.set({ anahtar }); gonder(); }
+  }
+  return !!(await depo.get('anahtar')).anahtar;
+}
+
+chrome.runtime.onMessage.addListener((m, kim, yanit) => {
+  if (m.is === 'bagla') bagla(m.anahtar).then(hazir => yanit({ hazir }), () => yanit({ hazir: false, tekrar: true }));
+  else sirayla(() => mesaj(m, kim.tab?.id ?? 0)).catch(console.error).finally(() => yanit({}));
+  return true;
+});
 chrome.alarms.onAlarm.addListener(a => a.name === 'gonder' ? gonder() : sirayla(temizle));
 chrome.runtime.onStartup.addListener(() => gonder());
-chrome.runtime.onInstalled.addListener(() => { chrome.alarms.create('temizle', { periodInMinutes: 720 }); gonder(); });
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  chrome.alarms.create('temizle', { periodInMinutes: 720 });
+  gonder();
+  if (reason !== 'install' || !KURULUM) return;
+  // Kurulum sayfası açıksa yenilenir ve bağlantıdaki anahtarı kendisi verir
+  const s = await chrome.tabs.query({ url: `${KURULUM}*` });
+  if (s.length) for (const t of s) chrome.tabs.reload(t.id); else chrome.tabs.create({ url: KURULUM });
+});

@@ -36,7 +36,15 @@ Beklemeden yayınlamak için: önce `git push`, sonra `npm run deploy` (yerelde 
 
 `scripts/esitle.mjs` yalnız Sahibinden'de değişen alanı yazar (`kaynak.json` son görülen hâldir), sitede elle düzeltilen metin ve fotoğraf sırası korunur. Kısa açıklamalar `scripts/aciklama.mjs` içindeki kurallarla çıkar; tanınmayan cümle yalnız Türkçe sayfada görünür.
 
-Denemek için: `npm run al`, sonra `chrome://extensions` → Geliştirici modu → Paketlenmemiş öğe yükle → `eklenti/`. Gelenler `src/data/` içine yazılır, yayınlanmaz.
+Yayın yolu (kimsenin bir şey yapması gerekmez):
+
+1. Eklenti değişikliği alıcıya gönderir: `alici/`, ayrı bir Cloudflare Worker (`al.furkandemirgayrimenkul.com`). Alıcı bekletir, yarım dakika sonra GitHub'daki işi başlatır.
+2. İş (`.github/workflows/yayinla.yml`, `scripts/yayinla.mjs`) değişiklikleri uygular, siteyi derler, önce fotoğrafları sonra sayfaları gönderir. Site derlenmezse yayınlanmaz; sorunlu kayıt ayrılır, alıcıda 30 gün durur, GitHub hatalı işi e-postayla bildirir.
+3. Yayınlanan kayıt alıcıdan silinir. İş kayıtları herkese açıktır, ilan bilgisi yazılmaz.
+
+Anahtarlar depoda durmaz. Alıcıda `EKLENTI_ANAHTARI`, `IS_ANAHTARI`, `GITHUB_ANAHTARI` (yalnız bu depoda Actions: yazma); GitHub'da `IS_ANAHTARI`. Eklenti anahtarını kurulum bağlantısından alır: `/eklenti/#<EKLENTI_ANAHTARI>`. Alıcıyı yayınlamak: `npx wrangler deploy -c alici/wrangler.json`. Mağaza paketi: `node scripts/paketle.mjs`.
+
+Bilgisayarda denemek için: `npm run al`, sonra `chrome://extensions` → Geliştirici modu → Paketlenmemiş öğe yükle → `eklenti/`. Gelenler `src/data/` içine yazılır, yayınlanmaz.
 
 ### Sahibinden dosyası
 

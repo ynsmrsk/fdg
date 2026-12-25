@@ -22,3 +22,6 @@ npm-debug.log*
 
 # eklentiden gelen, henüz uygulanmamış fotoğraflar
 src/data/.gelen/
+
+# mağazaya giden eklenti paketi
+paket/

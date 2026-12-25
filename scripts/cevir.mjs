@@ -15,7 +15,7 @@ export const duz = s => {
 
 // Türkçe başlık Furkan'ın yazdığı; diğer dillerde ilanın bilgilerinden kurulur
 export function basliklar(x, l) {
-  const tr = cumle(duz2(x.baslik).replace(/^Furkan ?Dem[iİ]r(['’]?den)?\s+/i, '')).replace(/\bM2\b/gi, 'm²').replace(/'/g, '’');
+  const tr = cumle(duz2(x.baslik).replace(/^Furkan ?Dem[iİ]r(['’]?den)?\s+/i, ''), [l.mahalle, l.ilce]).replace(/\bM2\b/gi, 'm²').replace(/'/g, '’');
   const satilik = l.durum === 'satilik', yer = `${l.mahalle}, ${l.ilce}`;
   const ne = l.tur === 'Arsa' ? [`${l.brut.toLocaleString('en')} m² ${IMAR_AD[l.imar][0]}`, `${IMAR_AD[l.imar][1]} ${l.brut.toLocaleString('en')} م²`]
     : [[l.oda, TUR_AD[l.tur][0]].filter(Boolean).join(' '), [TUR_AD[l.tur][1], l.oda].filter(Boolean).join(' ')];
@@ -24,10 +24,10 @@ export function basliklar(x, l) {
 }
 // BÜYÜK HARFLE yazılmış metni okunur hâle getirir; yer adları büyük harfle başlar
 const ADLAR = ['Karamürsel', 'Kocaeli', 'Yalova', 'Altınova', 'Çiftlikköy', 'Gölcük', 'Başiskele', 'İzmit', 'İstanbul', 'Beylikdüzü', 'Osmangazi', 'İznik', 'Kumyalı', 'Yalakdere', 'Donanma', 'Doğakent', 'Gazanferkent', 'Kalıcı Konutlar', 'Mercan Konakları', 'Deniz İstanbul', ...Object.keys(MAHALLE).filter(m => !/^(Sahil|Merkez|Konutlar)$/.test(m))];
-export function cumle(s) {
+export function cumle(s, yerler = []) {
   if (s !== s.toLocaleUpperCase('tr')) return s;
   let v = kucuk(s).replace(/\bm2\b/g, 'm²').replace(/\bd-100\b/g, 'D-100');
-  for (const ad of ADLAR) v = v.replace(new RegExp(`(?<![\\p{L}\\d])${kucuk(ad)}(?![\\p{L}])`, 'gu'), ad);
+  for (const ad of [...ADLAR, ...yerler]) v = v.replace(new RegExp(`(?<![\\p{L}\\d])${RegExp.escape(kucuk(ad))}(?![\\p{L}])`, 'gu'), ad);
   return v.replace(/\p{L}/u, h => h.toLocaleUpperCase('tr')).replace(/^(\d\S*\s)(\p{L})/u, (_, a, h) => a + h.toLocaleLowerCase('tr'));
 }
 const AR = {

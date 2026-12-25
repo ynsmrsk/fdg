@@ -1,0 +1,24 @@
+---
+// Eklentinin kurulum sayfası. Bağlantı anahtarıyla birlikte gönderilir (/eklenti/#…); anahtarı eklenti okur (eklenti/kur.js), sayfa okumaz.
+import Base from '../../layouts/Base.astro';
+const MAGAZA = ''; // Chrome Web Mağazası bağlantısı; eklenti yayınlanınca yazılır
+---
+<Base lang="tr" page="home" title="Eklenti" noindex>
+  <div class="wrap empty nf kur">
+    <div class="yok"><h1>Siteniz kendiliğinden güncellensin</h1>
+      <p class="pc">Eklentiyi bu bilgisayardaki Chrome ya da Edge'e bir kez ekleyin. Sahibinden'de ilan ekledikçe, düzenledikçe ve kaldırdıkça site de değişir.</p>
+      <p class="tel">Bu sayfayı ilanları yayınladığınız bilgisayarda açın.</p>
+      {MAGAZA ? <p class="pc"><a class="btn dark" href={MAGAZA}>Eklentiyi ekle</a></p> : <p class="pc">Eklenti çok yakında burada.</p>}</div>
+    <div class="hazir"><h1>Hazır</h1><p>Sahibinden'i her zamanki gibi kullanın. Değişiklikler birkaç dakika içinde sitede görünür.</p><p><a class="btn" href="https://ofisim.sahibinden.com/ilanlarim">İlanlarım sayfasını aç</a></p></div>
+    <div class="anahtar"><h1>Bir adım kaldı</h1><p>Eklenti kuruldu. Bağlanması için size gönderilen kurulum bağlantısını bu bilgisayarda açın.</p></div>
+    <div class="bekle"><h1>Bağlanıyor</h1><p>İnternet bağlantısı bekleniyor, kendiliğinden yeniden denenecek.</p></div>
+  </div>
+</Base>
+<style is:global>
+  .kur > div { display: grid; gap: 18px; justify-items: center; max-width: 520px; text-wrap: balance; }
+  .kur h1 { line-height: 1.15; }
+  .kur > :is(.hazir, .anahtar, .bekle), html[data-eklenti] .kur > .yok { display: none; }
+  html[data-eklenti=hazir] .kur > .hazir, html[data-eklenti=anahtar] .kur > .anahtar, html[data-eklenti=bekle] .kur > .bekle { display: grid; }
+  .kur .tel { display: none; }
+  @media (hover: none) and (max-width: 899px) { .kur .pc { display: none; } .kur .tel { display: block; } }
+</style>
