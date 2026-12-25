@@ -22,6 +22,8 @@ import Base from '../../layouts/Base.astro';
   </div>
 </Base>
 <script is:inline>
+  // Sayfa açıkken anahtarlı bağlantı yapıştırılırsa tarayıcı sayfayı yenilemez; yenilenince eklenti anahtarı okur
+  addEventListener('hashchange', () => location.reload());
   (() => {
     const b = document.getElementById('adres');
     if (!b) return;
