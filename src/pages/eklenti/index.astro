@@ -1,24 +1,48 @@
 ---
 // Eklentinin kurulum sayfası. Bağlantı anahtarıyla birlikte gönderilir (/eklenti/#…); anahtarı eklenti okur (eklenti/kur.js), sayfa okumaz.
+// Dosyayı scripts/paketle.mjs hazırlar (public/eklenti/)
 import Base from '../../layouts/Base.astro';
-const MAGAZA = ''; // Chrome Web Mağazası bağlantısı; eklenti yayınlanınca yazılır
 ---
 <Base lang="tr" page="home" title="Eklenti" noindex>
   <div class="wrap empty nf kur">
-    <div class="yok"><h1>Siteniz kendiliğinden güncellensin</h1>
-      <p class="pc">Eklentiyi bu bilgisayardaki Chrome ya da Edge'e bir kez ekleyin. Sahibinden'de ilan ekledikçe, düzenledikçe ve kaldırdıkça site de değişir.</p>
+    <div class="yok">
+      <h1><span class="ilk">Siteniz kendiliğinden güncellensin</span><span class="yeni">Eklentinin yeni sürümü var</span></h1>
       <p class="tel">Bu sayfayı ilanları yayınladığınız bilgisayarda açın.</p>
-      {MAGAZA ? <p class="pc"><a class="btn dark" href={MAGAZA}>Eklentiyi ekle</a></p> : <p class="pc">Eklenti çok yakında burada.</p>}</div>
-    <div class="hazir"><h1>Hazır</h1><p>Sahibinden'i her zamanki gibi kullanın. Değişiklikler birkaç dakika içinde sitede görünür.</p><p><a class="btn" href="https://ofisim.sahibinden.com/ilanlarim">İlanlarım sayfasını aç</a></p></div>
+      <ol class="pc">
+        <li><b>Eklentiyi indirin.</b> Dosyayı açmayın.<a class="btn dark" href="/eklenti/furkan-demir-eklenti.zip" download>Eklentiyi indir</a></li>
+        <li><b>Eklentiler sayfasını açın.</b> Bu adresi kopyalayıp yeni bir sekmenin adres çubuğuna yapıştırın.<button class="btn" type="button" id="adres">chrome://extensions</button></li>
+        <li><b>Geliştirici modu</b> anahtarını açın. Hep açık kalsın.</li>
+        <li><b>İndirilen dosyayı</b> o sayfanın üstüne sürükleyip bırakın.</li>
+      </ol>
+      <p class="pc not">Bırakınca kurulmazsa: dosyayı Belgeler klasörüne çıkarın, eklentiler sayfasında “Paketlenmemiş öğe yükle”ye basıp çıkan klasörü seçin. Klasörü sonra silmeyin.</p>
+    </div>
+    <div class="hazir"><h1>Hazır</h1><p>Sahibinden'i her zamanki gibi kullanın. Değişiklikler birkaç dakika içinde sitede görünür. Sahibinden açıksa sayfayı bir kez yenileyin.</p><p><a class="btn" href="https://ofisim.sahibinden.com/ilanlarim">İlanlarım sayfasını aç</a></p></div>
     <div class="anahtar"><h1>Bir adım kaldı</h1><p>Eklenti kuruldu. Bağlanması için size gönderilen kurulum bağlantısını bu bilgisayarda açın.</p></div>
     <div class="bekle"><h1>Bağlanıyor</h1><p>İnternet bağlantısı bekleniyor, kendiliğinden yeniden denenecek.</p></div>
   </div>
 </Base>
+<script is:inline>
+  (() => {
+    const b = document.getElementById('adres');
+    if (!b) return;
+    if (navigator.userAgent.includes('Edg/')) b.textContent = 'edge://extensions'; // tarayıcı bu adreslere bağlantı vermeye izin vermez
+    const ad = b.textContent;
+    b.onclick = () => navigator.clipboard.writeText(ad).then(() => { b.textContent = 'Kopyalandı'; setTimeout(() => { b.textContent = ad; }, 1500); }, () => {});
+  })();
+</script>
 <style is:global>
   .kur > div { display: grid; gap: 18px; justify-items: center; max-width: 520px; text-wrap: balance; }
   .kur h1 { line-height: 1.15; }
-  .kur > :is(.hazir, .anahtar, .bekle), html[data-eklenti] .kur > .yok { display: none; }
+  .kur > :is(.hazir, .anahtar, .bekle), .kur .yeni, html[data-eklenti]:not([data-eklenti=eski]) .kur > .yok, html[data-eklenti=eski] .kur .ilk { display: none; }
+  html[data-eklenti=eski] .kur .yeni { display: inline; }
   html[data-eklenti=hazir] .kur > .hazir, html[data-eklenti=anahtar] .kur > .anahtar, html[data-eklenti=bekle] .kur > .bekle { display: grid; }
+  .kur ol { list-style: none; counter-reset: adim; margin: 14px 0 0; padding: 0; display: grid; gap: 22px; width: 100%; text-align: start; text-wrap: pretty; line-height: 1.5; }
+  .kur li { counter-increment: adim; position: relative; padding-inline-start: 34px; }
+  .kur li::before { content: counter(adim); position: absolute; inset-inline-start: 0; font-weight: 700; color: var(--text); }
+  .kur li b { color: var(--text); }
+  .kur li .btn { display: flex; width: fit-content; margin-top: 10px; }
+  .kur #adres { min-width: 190px; justify-content: center; }
+  .kur .not { font-size: 14px; line-height: 1.5; text-align: start; text-wrap: pretty; padding-inline-start: 34px; }
   .kur .tel { display: none; }
   @media (hover: none) and (max-width: 899px) { .kur .pc { display: none; } .kur .tel { display: block; } }
 </style>

@@ -42,7 +42,9 @@ Yayın yolu (kimsenin bir şey yapması gerekmez):
 2. İş (`.github/workflows/yayinla.yml`, `scripts/yayinla.mjs`) değişiklikleri uygular, siteyi derler, önce fotoğrafları sonra sayfaları gönderir. Site derlenmezse yayınlanmaz; sorunlu kayıt ayrılır, alıcıda 30 gün durur, GitHub hatalı işi e-postayla bildirir.
 3. Yayınlanan kayıt alıcıdan silinir. İş kayıtları herkese açıktır, ilan bilgisi yazılmaz.
 
-Anahtarlar depoda durmaz. Alıcıda `EKLENTI_ANAHTARI`, `IS_ANAHTARI`, `GITHUB_ANAHTARI` (yalnız bu depoda Actions: yazma); GitHub'da `IS_ANAHTARI`. Eklenti anahtarını kurulum bağlantısından alır: `/eklenti/#<EKLENTI_ANAHTARI>`. Alıcıyı yayınlamak: `npx wrangler deploy -c alici/wrangler.json`. Mağaza paketi: `node scripts/paketle.mjs`.
+Anahtarlar depoda durmaz. Alıcıda `EKLENTI_ANAHTARI`, `IS_ANAHTARI`, `GITHUB_ANAHTARI` (yalnız bu depoda Actions: yazma); GitHub'da `IS_ANAHTARI`. Eklenti anahtarını kurulum bağlantısından alır: `/eklenti/#<EKLENTI_ANAHTARI>`. Alıcıyı yayınlamak: `npx wrangler deploy -c alici/wrangler.json`.
+
+Eklenti mağazada değildir, `/eklenti/` sayfasından indirilip kurulur. Yeni sürüm: `eklenti/manifest.json` içindeki `version` artırılır, `node scripts/paketle.mjs` çalıştırılır, push edilir. Kurulu eklentiler yeni sürümü simgelerinde haber verir; aynı sayfadan kurulunca eskisinin yerine geçer.
 
 Bilgisayarda denemek için: `npm run al`, sonra `chrome://extensions` → Geliştirici modu → Paketlenmemiş öğe yükle → `eklenti/`. Gelenler `src/data/` içine yazılır, yayınlanmaz.
 

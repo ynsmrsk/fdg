@@ -75,13 +75,24 @@ async function gonder() {
       for (const id of o.dosyalar || []) await foto('readwrite', d => d.delete(id));
       await sirayla(async () => { const { kuyruk: k = [] } = await depo.get('kuyruk'); await depo.set({ kuyruk: k.filter(x => x.id !== o.id) }); });
     }
-    await chrome.action.setBadgeText({ text: '' });
-    await chrome.action.setTitle({ title: 'Web sitesi güncel' });
+    await goster();
   } catch (e) {
     const { kuyruk = [] } = await depo.get('kuyruk');
     await chrome.action.setTitle({ title: `${kuyruk.length} değişiklik bekliyor, yeniden denenecek` });
     await chrome.alarms.create('gonder', { delayInMinutes: 1 });
   } finally { calisiyor = false; }
+}
+
+// Mağazasız kurulan eklenti kendiliğinden yenilenmez: yeni sürüm çıkınca simgede işaret durur, tıklanınca kurulum sayfası açılır
+async function goster() {
+  const { yeniSurum } = await depo.get('yeniSurum'), eski = yeniSurum && yeniSurum !== chrome.runtime.getManifest().version;
+  await chrome.action.setBadgeText({ text: eski ? '!' : '' });
+  await chrome.action.setTitle({ title: eski ? 'Eklentinin yeni sürümü var, kurmak için tıklayın' : 'Web sitesi güncel' });
+}
+async function surumBak() {
+  if (!KURULUM) return;
+  const r = await fetch(`${KURULUM}surum.json`, { cache: 'no-store' }).catch(() => {});
+  if (r?.ok) { await depo.set({ yeniSurum: (await r.json()).surum }); await goster(); }
 }
 
 // Bitirilmeyen taslakların fotoğrafları iki gün sonra silinir
@@ -108,13 +119,15 @@ chrome.runtime.onMessage.addListener((m, kim, yanit) => {
   else sirayla(() => mesaj(m, kim.tab?.id ?? 0)).catch(console.error).finally(() => yanit({}));
   return true;
 });
-chrome.alarms.onAlarm.addListener(a => a.name === 'gonder' ? gonder() : sirayla(temizle));
-chrome.runtime.onStartup.addListener(() => gonder());
+chrome.alarms.onAlarm.addListener(a => { if (a.name === 'gonder') return gonder(); sirayla(temizle); surumBak(); });
+chrome.runtime.onStartup.addListener(() => { gonder(); surumBak(); });
+chrome.action.onClicked.addListener(() => { if (KURULUM) chrome.tabs.create({ url: KURULUM }); });
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   chrome.alarms.create('temizle', { periodInMinutes: 720 });
   gonder();
-  if (reason !== 'install' || !KURULUM) return;
+  if (!KURULUM) return;
+  surumBak();
   // Kurulum sayfası açıksa yenilenir ve bağlantıdaki anahtarı kendisi verir
   const s = await chrome.tabs.query({ url: `${KURULUM}*` });
-  if (s.length) for (const t of s) chrome.tabs.reload(t.id); else chrome.tabs.create({ url: KURULUM });
+  if (s.length) for (const t of s) chrome.tabs.reload(t.id); else if (reason === 'install') chrome.tabs.create({ url: KURULUM });
 });
