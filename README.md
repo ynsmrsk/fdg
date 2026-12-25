@@ -28,14 +28,19 @@ Beklemeden yayınlamak için: önce `git push`, sonra `npm run deploy` (yerelde 
 
 ## İlanları eşitleme
 
-`eklenti/` bir Chrome eklentisidir: simgesine dokununca ofisin herkese açık Emlakjet sayfasını okur (giriş gerekmez), siteyle farkını gösterir. Fiyatlar ve kalkan ilanlar tek dokunuşla, yeni ilanlar fotoğrafları seçilince geçer. Emlakjet görselleri eklentilere kapalı olduğu için fotoğraflar oradan alınmaz.
+`eklenti/` Furkan'ın bilgisayarında çalışan bir Chrome/Edge eklentisidir. Paneli ve düğmesi yoktur: Sahibinden'de açtığı sayfaları okur, bir şeye basmaz, sayfa istemez.
 
-1. `npm run al` (eklentinin gönderdiklerini `src/data/` içine yazar, yayınlamaz)
-2. Chrome'da `chrome://extensions` → Geliştirici modu → Paketlenmemiş öğe yükle → `eklenti/`
+- **İlan yayınlanınca ya da düzenlenince** ("Tebrikler" sayfası) bütün bilgiler ve fotoğraflar gönderilir. Fotoğrafın aslı, bilgisayardan eklendiği anda alınır.
+- **İlan listesi açılınca** değişen fiyatlar ve ilan bağlantıları gönderilir. Bir ilanın listede görünmemesi kaldırıldığı anlamına gelmez.
+- **İlan yayından kaldırılınca** siteden kalkar, `arsiv.json` içinde 120 gün bekler; yeniden yayınlanırsa aynı adresle döner.
+
+`scripts/esitle.mjs` yalnız Sahibinden'de değişen alanı yazar (`kaynak.json` son görülen hâldir), sitede elle düzeltilen metin ve fotoğraf sırası korunur. Kısa açıklamalar `scripts/aciklama.mjs` içindeki kurallarla çıkar; tanınmayan cümle yalnız Türkçe sayfada görünür.
+
+Denemek için: `npm run al`, sonra `chrome://extensions` → Geliştirici modu → Paketlenmemiş öğe yükle → `eklenti/`. Gelenler `src/data/` içine yazılır, yayınlanmaz.
 
 ### Sahibinden dosyası
 
-Sahibinden'deki "Tüm ilanlar" dosyası açılır, sonra: `node scripts/sahibinden.mjs <klasör>`. Yeni ilanlar eklenir; var olanların fiyatı ve fotoğrafları yenilenir, seçilmiş fotoğraf sırası korunur; dosyada artık olmayan ilanlar yalnız bildirilir. İlanın tam yeri, ada ve parseli yazılmaz. Yeni ilanın kısa açıklaması (`aciklama`, üç dilde en çok beş madde) elle yazılır.
+Tam denetim ve yedek içindir. "Tüm ilanlar" dosyası açılır, sonra: `node scripts/sahibinden.mjs <klasör>`. Aynı kurallarla yeni ve değişen ilanları işler, damgalı ya da küçültülmüş fotoğrafların yerine aslını koyar; dosyada artık olmayan ilanlar yalnız bildirilir. İlanın tam yeri, ada ve parseli yazılmaz.
 
 ## Yerelde
 

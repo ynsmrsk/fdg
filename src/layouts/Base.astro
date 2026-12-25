@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { gom } from '../lib/json.js';
 import { Font } from 'astro:assets';
 import { LANGS, UI, href, PHONE, WA, ADDRESS } from '../i18n.js';
 import Icon from '../components/Icon.astro';
@@ -47,9 +48,9 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <Font cssVariable="--font" preload />
   <slot name="head" />
-  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  {jsonld && <script type="application/ld+json" set:html={gom(jsonld)} />}
   <script is:inline type="module" src="/vendor/blossom-carousel.js"></script>
-  <script type="application/json" id="t" set:html={JSON.stringify(client)} />
+  <script type="application/json" id="t" set:html={gom(client)} />
   <ClientRouter />
 </head>
 <body data-page={typeof page === 'string' ? page : page.id ? 'ilan' : 'liste'}>

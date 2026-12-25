@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { gom } from '../lib/json.js';
 import Icon from '../components/Icon.astro';
 import Card from '../components/Card.astro';
 import Recent from '../components/Recent.astro';
@@ -62,7 +63,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'F
       <figcaption>{ADDRESS} · <a href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784">{t.openMap}</a></figcaption>
     </figure>
   </section>
-  <script type="application/json" id="ids" set:html={JSON.stringify(Object.fromEntries(all.filter(l => l.kaynak.site === 'emlakjet').map(l => [l.kaynak.no, l.id])))} />
+  <script type="application/json" id="ids" set:html={gom(Object.fromEntries(all.filter(l => l.kaynak.site === 'emlakjet').map(l => [l.kaynak.no, l.id])))} />
   <script is:inline>
     // Eski tek sayfalık adresler (#ilan-…, #ilanlar-…, #favoriler) yeni adreslere gider
     (() => {

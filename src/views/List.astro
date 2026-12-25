@@ -1,6 +1,7 @@
 ---
 // Sayfanın içinde gelir: sonradan yüklenirse biçimsiz harita ekrandan taşar ve tarayıcı sayfa geçişini iptal eder
 import leafletCss from '../styles/leaflet.css?raw';
+import { gom } from '../lib/json.js';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
@@ -53,7 +54,7 @@ const chips = [
 ---
 <Base {lang} {page} {title} {description} footer={false} jsonld={crumbs(lang, Astro.site, all, page)}>
   <style slot="head" is:inline set:html={leafletCss} />
-  <script type="application/json" id="data" set:html={JSON.stringify({ paths, list: data })} />
+  <script type="application/json" id="data" set:html={gom({ paths, list: data })} />
   <section id="map" aria-label={t.mapLabel} data-list={key}>
     <i class="veil" aria-hidden="true"><b></b></i>
     <div class="mbar" role="group" aria-label={t.filter}>

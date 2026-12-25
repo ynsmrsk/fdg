@@ -1,16 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "FDG İlan Eşitleme",
-  "version": "0.1.0",
-  "description": "Emlakjet'teki ofis ilanlarını web sitesiyle karşılaştırır ve değişenleri aktarır.",
+  "name": "Furkan Demir Gayrimenkul",
+  "version": "1.0.0",
+  "description": "Sahibinden'de yayınladığınız, düzenlediğiniz ve kaldırdığınız ilanları web sitenize kendiliğinden aktarır.",
   "minimum_chrome_version": "116",
   "icons": { "128": "ikon.png" },
-  "action": { "default_title": "İlanları eşitle" },
+  "action": { "default_title": "Web sitesi güncel" },
   "background": { "service_worker": "arka.js" },
-  "side_panel": { "default_path": "panel.html" },
-  "permissions": ["sidePanel"],
-  "host_permissions": [
-    "https://www.emlakjet.com/*",
-    "http://127.0.0.1:4480/*"
-  ]
+  "content_scripts": [{ "matches": ["https://ofisim.sahibinden.com/*", "https://banaozel.sahibinden.com/*"], "js": ["oku.js", "izle.js"], "run_at": "document_start" }],
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["http://127.0.0.1:4480/*"]
 }
