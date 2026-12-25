@@ -14,7 +14,10 @@ let kilit = Promise.resolve();
 const sirayla = is => kilit = kilit.then(is, is); // aynı anda gelen iki olay depoyu bozmasın
 
 async function ekle(olay) {
-  const { kuyruk = [], gorulen = {}, kalkan = {} } = await depo.get(['kuyruk', 'gorulen', 'kalkan']);
+  const { kuyruk = [], gorulen = {}, kalkan = {}, inceleme = {} } = await depo.get(['kuyruk', 'gorulen', 'kalkan', 'inceleme']);
+  if (olay.incelemede) inceleme[olay.no] = Date.now();
+  // Düzenlenen ilan incelemedeyken "Yayında Değil"de görünebilir: bir gün boyunca kaldırılmış sayılmaz, sonra hâlâ oradaysa kalkar
+  if (olay.sekme === 'degil') olay = { ...olay, ilanlar: olay.ilanlar.filter(x => !(Date.now() - inceleme[x.no] < 864e5)) };
   if (olay.tur === 'liste') { // yalnız yeni ya da değişmiş satırlar gider; az önce kaldırılan ilan yenilenmemiş listede görünebilir
     olay = { ...olay, ilanlar: olay.ilanlar.filter(x => !(Date.now() - kalkan[x.no] < 12e4) && gorulen[x.no] !== `${olay.sekme} ${x.fiyat} ${x.baslik}`) };
     for (const x of olay.ilanlar) gorulen[x.no] = `${olay.sekme} ${x.fiyat} ${x.baslik}`;
@@ -22,7 +25,7 @@ async function ekle(olay) {
   }
   if (olay.tur === 'kalkti') { delete gorulen[olay.no]; kalkan[olay.no] = Date.now(); }
   kuyruk.push({ id: crypto.randomUUID(), ...olay });
-  await depo.set({ kuyruk, gorulen, kalkan });
+  await depo.set({ kuyruk, gorulen, kalkan, inceleme });
 }
 
 async function mesaj(m, sekme) {
