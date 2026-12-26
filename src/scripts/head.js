@@ -20,9 +20,7 @@ function measure() {
   const all = [...lg.children].reduce((n, el) => n + (el.localName === 'b' ? wide(el) : 0), short);
   for (const [el, x] of spot) el.style.setProperty('--x', x * dir + 'em');
   lg.style.setProperty('--x', (short - full) * dir + 'em');
-  const logo = lg.closest('.logo');
-  logo.style.setProperty('--w', all + 'em');
-  logo.style.setProperty('--c', (full - short) / 2 * dir + 'em');
+  lg.closest('.logo').style.setProperty('--w', all + 'em');
 }
 document.fonts.addEventListener('loadingdone', measure);
 for (const type of ['astro:after-swap', 'astro:page-load']) document.addEventListener(type, measure);

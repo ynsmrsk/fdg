@@ -1,9 +1,10 @@
 // Karşılaştırma. Favori gerekmez: ilan sayfasında o ilan, listede son bakılanlar, favorilerde favoriler seçili açılır.
-// Panel ya tabloyu ya da ilan listesini gösterir: iki ilan seçiliyse tablo, değilse ya da Ekle'ye basılınca liste (en çok 4 ilan)
+// Panel ya tabloyu ya da seçme ekranını gösterir. Seçme ekranı sekmeli ilan listesidir; seçilenler altta dört yerde durur,
+// tabloya yalnız Karşılaştır düğmesiyle geçilir (en az 2, en çok 4 ilan)
 import { $, $$, T, onPage, favs, store, toast, openSheet, closeSheet, readySheet, pageText, warm } from './ui.js';
 
 const MAX = 4;
-let seen = store('fdg-seen') || [], picks = [], adding = false;
+let seen = store('fdg-seen') || [], picks = [], adding = false, tab = '', chosen = [];
 onPage(() => {
   const id = document.body.dataset.page === 'ilan' && $('.gal')?.dataset.id;
   if (id) store('fdg-seen', seen = [id, ...seen.filter(x => x !== id)].slice(0, 6));
@@ -29,27 +30,47 @@ function choose(from, d) {
   if (me) return known([...same.slice(0, 3), ...(same.length < 2 ? near : [])]).slice(0, Math.max(2, Math.min(3, same.length)));
   return (same.length > 1 ? same : pool).slice(0, 3);
 }
-// Liste: seçilenler, favoriler, son bakılanlar, ötekiler. Her ilan bir kez geçer; boş grubun başlığı görünmez
-function group(d) {
-  const box = $('.adds', d), heads = $$('h3', box), rows = new Map($$('.add', box).map(b => [b.dataset.pick, b]));
-  [picks, [...favs].reverse(), seen, [...rows.keys()]].forEach((ids, i) => {
-    const own = ids.filter(id => rows.has(id)).map(id => { const b = rows.get(id); rows.delete(id); return b; });
-    heads[i].hidden = !own.length;
-    box.append(heads[i], ...own);
-  });
-  // Tek grup varsa başlığa gerek yok
-  const shown = heads.filter(h => !h.hidden);
-  if (shown.length === 1) shown[0].hidden = true;
+// Seçme ekranı açılırken bir kez kurulur; seçerken satırlar yer değiştirmez. Baştaki seçim zaten altta durduğu için listede yinelenmez
+function setup(d) {
+  const box = $('.adds', d), bar = $('.tabs > div', d), base = $(`[data-pick="${picks[0]}"]`, d);
+  chosen = picks;
+  // Önce favoriler, sonra son bakılanlar, sonra fiyatı ilk seçilene yakın olanlar
+  const rank = b => { const i = [...favs].reverse().indexOf(b.dataset.pick), j = seen.indexOf(b.dataset.pick); return i >= 0 ? i - 1e4 : j >= 0 ? j - 1e3 : base?.dataset.of === b.dataset.of ? Math.abs(Math.log(b.dataset.price / base.dataset.price)) : 0; };
+  box.append(...$$('.add', box).map(b => [rank(b), b]).sort((x, y) => x[0] - y[0]).map(x => x[1]));
+  // İlk sekme seçilenle aynı tür, ardından favoriler ve son bakılanlar
+  const order = b => (b.dataset.tab === base?.dataset.of ? 0 : ['favs', 'seen'].includes(b.dataset.tab) ? 1 : 2);
+  bar.append(...$$('button', bar).sort((x, y) => order(x) - order(y)));
+  for (const b of $$('button', bar)) b.hidden = !$$('.add', box).some(x => inTab(x, b.dataset.tab) && !chosen.includes(x.dataset.pick));
+  tab = $('button:not([hidden])', bar)?.dataset.tab;
+  bar.parentElement.scrollLeft = 0;
 }
+const inTab = (b, k) => (k === 'favs' ? favs.has(b.dataset.pick) : k === 'seen' ? seen.includes(b.dataset.pick) : b.dataset.of === k);
 function draw(d) {
-  const list = adding || picks.length < 2, add = $('[data-cmp-add]', d), note = $('#c-n', d);
-  for (const b of $$('.add', d)) b.setAttribute('aria-pressed', picks.includes(b.dataset.pick));
-  // Sıra yalnız liste açılırken kurulur; seçerken satırlar yer değiştirmez
-  if (list && ($('.adds', d).hidden || !d.open)) group(d);
-  $('.adds', d).hidden = !list;
-  note.textContent = picks.length ? note.dataset.one : note.dataset.two;
-  add.hidden = picks.length < 2 || (!list && picks.length >= MAX);
-  add.textContent = list ? add.dataset.cancel : add.dataset.add;
+  if (picks.length < 2) adding = true;
+  const list = adding, head = $('#c-h', d), tray = $('.tray', d), full = picks.length >= MAX;
+  if (list && (tray.hidden || !d.open)) setup(d);
+  d.classList.toggle('picking', list);
+  $('.adds', d).hidden = tray.hidden = !list;
+  $('[data-cmp-add]', d).hidden = list || full;
+  const title = list ? JSON.parse(head.dataset.how)[full ? 3 : Math.min(picks.length, 2)] : head.dataset.title;
+  if (head.textContent !== title) head.textContent = title;
+  for (const b of $$('[data-tab]', d)) b.setAttribute('aria-pressed', b.dataset.tab === tab);
+  for (const b of $$('.add', d)) {
+    const id = b.dataset.pick, on = picks.includes(id);
+    b.setAttribute('aria-pressed', on);
+    b.hidden = !inTab(b, tab) || (on && chosen.includes(id));
+    b.disabled = full && !on;
+  }
+  $$('.slot', d).forEach((s, i) => {
+    const id = picks[i], img = $('img', s);
+    s.disabled = !id;
+    s.dataset.slot = id || '';
+    img.hidden = !id;
+    if (!id) return s.removeAttribute('aria-label');
+    img.src = $(`[data-pick="${id}"] img`, d).getAttribute('src');
+    s.setAttribute('aria-label', $(`[data-drop="${id}"]`, d).getAttribute('aria-label'));
+  });
+  $('[data-cmp-go]', d).disabled = picks.length < 2;
   const box = $('.scroll-x', d), table = $('.cmp', d);
   box.hidden = list;
   table.style.setProperty('--n', Math.max(2, picks.length));
@@ -81,12 +102,15 @@ async function open(from, back) {
   $('.scroll-x', d).scrollLeft = back?.x || 0;
   $('.scroll-y', d).scrollTop = back?.y || 0;
 }
-function set(next, more = false) {
-  const d = $('#compare');
+// Liste ile tablo arasında geçerken başa dönülür; seçerken liste yerinde kalır
+function set(next, more = adding) {
+  const d = $('#compare'), was = adding;
   picks = next;
   adding = more;
   draw(d);
+  if (was === adding) return;
   $('.scroll-y', d).scrollTop = 0;
+  $('.scroll-y', d).focus({ preventScroll: true });
 }
 document.addEventListener('click', e => {
   const on = s => e.target.closest?.(s);
@@ -96,9 +120,17 @@ document.addEventListener('click', e => {
     open(b.dataset.cmp);
   } else if ((b = on('[data-pick]'))) {
     const id = b.dataset.pick;
-    set(picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id]);
+    if (picks.includes(id) || picks.length < MAX) set(picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id]);
   } else if ((b = on('[data-drop]'))) set(picks.filter(x => x !== b.dataset.drop));
-  else if (on('[data-cmp-add]')) set(picks, !adding);
+  else if ((b = on('[data-slot]'))) set(picks.filter(x => x !== b.dataset.slot));
+  else if (on('[data-cmp-add]')) set(picks, true);
+  else if (on('[data-cmp-go]')) set(picks, false);
+  else if ((b = on('[data-tab]'))) {
+    tab = b.dataset.tab;
+    draw($('#compare'));
+    $('#compare .scroll-y').scrollTop = 0;
+    b.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
 });
 // Tablodan açılan ilandan geri dönünce karşılaştırma kaldığı yerden sürer; bilgi tarayıcı geçmişinin o adımında durur
 document.addEventListener('click', e => {

@@ -6,7 +6,10 @@ import { foto } from '../lib/foto.js';
 
 const { lang, all } = Astro.props;
 const t = UI[lang], n = fmt(lang);
-const imgs = all.map(l => ({ src: foto(l.foto[0]).src(400) }));
+const imgs = all.map(l => foto(l.foto[0]));
+// Seçme ekranının sekmeleri: birbiriyle karşılaştırılabilecek ilanlar bir arada durur
+const kind = l => `${l.durum}-${l.tur === 'Arsa' ? 'arsa' : l.tur === 'İşyeri' ? 'isyeri' : 'ev'}`;
+const tabs = [...Object.entries(t.cmpKinds).filter(([k]) => all.some(l => kind(l) === k)), ['favs', t.favs], ['seen', t.cmpSeenTab]];
 // Satır: başlık, gösterilen değer, karşılaştırılan sayı ve hangisi iyi
 const rows = [
   [t.price.replace(/ \(.*\)/, ''), l => `${texts(lang, l).price} ${texts(lang, l).month}`, l => l.fiyat, 'low'],
@@ -20,16 +23,19 @@ const name = l => `${l.oda || turu(lang, l)} · ${l.mahalle}`;
 ---
 <dialog id="compare" class="sheet fit" aria-labelledby="c-h">
   <div class="grab" data-grab></div>
-  <div class="shead"><h2 id="c-h">{t.compare}</h2><button class="btn cmp-add" type="button" data-cmp-add data-add={'+ ' + t.cmpAdd} data-cancel={t.cmpCancel} hidden></button><button class="close" type="button" data-close aria-label={t.close}>×</button></div>
+  <div class="shead"><h2 id="c-h" aria-live="polite" data-title={t.compare} data-how={JSON.stringify(t.cmpHow)}>{t.compare}</h2><button class="btn cmp-add" type="button" data-cmp-add hidden>+ {t.cmpAdd}</button><button class="close" type="button" data-close aria-label={t.close}>×</button></div>
   <div class="scroll-y" tabindex="-1" autofocus>
-    <div class="adds" role="group" aria-labelledby="c-n">
-      <p id="c-n" data-two={t.cmpPick} data-one={t.cmpMore}></p>
-      {t.cmpGroups.map(g => <h3 hidden>{g}</h3>)}
-      {all.map((l, i) => <button class="add" type="button" data-pick={l.id} data-deal={l.durum} aria-pressed="false"><img src={imgs[i].src} alt="" loading="lazy"><span><b>{texts(lang, l).price} {texts(lang, l).month}</b><span>{texts(lang, l).facts}</span><small>{texts(lang, l).loc}</small></span><i aria-hidden="true"></i></button>)}
+    <div class="adds" role="group" aria-labelledby="c-h">
+      <div class="tabs"><div>{tabs.map(([k, x]) => <button type="button" data-tab={k} aria-pressed="false">{x}</button>)}</div></div>
+      {all.map((l, i) => <button class="add" type="button" data-pick={l.id} data-deal={l.durum} data-of={kind(l)} data-price={l.fiyat} aria-pressed="false"><img src={imgs[i].src(400)} srcset={imgs[i].kart} sizes="(min-width: 700px) 270px, 45vw" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i><b>{texts(lang, l).price} {texts(lang, l).month}</b><span>{texts(lang, l).facts}</span><small><bdi>{texts(lang, l).loc}</bdi></small></button>)}
     </div>
     <div class="scroll-x" hidden><div class="cmp" role="table" aria-labelledby="c-h">
-      <div class="tr" role="row"><span class="rh" role="cell"></span>{all.map((l, i) => <div class="ch" role="columnheader" data-fid={l.id}><a href={href(lang, l)}><img src={imgs[i].src} alt="" loading="lazy"><b>{name(l)}</b></a><button class="drop-it" type="button" data-drop={l.id} aria-label={t.cmpDrop + ': ' + name(l)}>×</button></div>)}</div>
+      <div class="tr" role="row"><span class="rh" role="cell"></span>{all.map((l, i) => <div class="ch" role="columnheader" data-fid={l.id}><a href={href(lang, l)}><img src={imgs[i].src(400)} alt="" loading="lazy"><b>{name(l)}</b></a><button class="drop-it" type="button" data-drop={l.id} aria-label={t.cmpDrop + ': ' + name(l)}>×</button></div>)}</div>
       {rows.map(([label, show, num, best]) => <div class="tr" role="row" data-best={best}><span class="rh" role="rowheader">{label}</span>{all.map(l => <span role="cell" data-fid={l.id} data-v={num?.(l)} data-kind={l.durum + l.tur}>{show(l)}</span>)}</div>)}
     </div></div>
+  </div>
+  <div class="actions sticky tray" hidden>
+    {[0, 1, 2, 3].map(() => <button class="slot" type="button" data-slot disabled><img alt="" hidden></button>)}
+    <button class="btn dark" type="button" data-cmp-go>{t.compare}</button>
   </div>
 </dialog>
