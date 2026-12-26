@@ -4,12 +4,12 @@ import { kapakYaz, temizle } from './foto.mjs';
 
 const KOK = process.env.FDG_VERI ? new URL(`file://${process.env.FDG_VERI}/`) : new URL('../src/data/', import.meta.url);
 export const dosya = ad => new URL(ad, KOK);
-const ADLAR = { ilanlar: ['ilanlar', 2], bilgi: ['foto', 0], yerler: ['mahalle', 2], sayac: ['sayac', 2], kaynak: ['kaynak', 0] };
+const ADLAR = { ilanlar: ['ilanlar', 2], bilgi: ['foto', 0], yerler: ['mahalle', 2], sayac: ['sayac', 2], kaynak: ['kaynak', 0], arsiv: ['arsiv', 0] };
 
 export const veriOku = async () => Object.fromEntries(await Promise.all(Object.entries(ADLAR).map(async ([k, [ad]]) => [k, JSON.parse(await readFile(dosya(`${ad}.json`), 'utf8'))])));
 
 export async function veriYaz(v) {
-  const kullanilan = new Set(v.ilanlar.flatMap(l => l.foto));
+  const kullanilan = new Set([...v.ilanlar, ...v.arsiv.map(a => a.l)].flatMap(l => l.foto)); // kalkan ilan geri gelebilir, fotoğrafı bir süre durur
   for (const k of Object.keys(v.bilgi)) if (!kullanilan.has(k)) delete v.bilgi[k];
   for (const l of v.ilanlar) await kapakYaz(l.foto[0]);
   for (const [k, [ad, bosluk]] of Object.entries(ADLAR)) { // yarım kalan yazma eski dosyayı bozmasın

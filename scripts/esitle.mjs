@@ -19,6 +19,7 @@ const ad = s => String(s ?? '').replace(/\s+/g, ' ').trim().toLocaleUpperCase('t
 export const ayni = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export const OLMADI = 'Site bu değişikliği işleyemedi.', COK_KALKAN = 'Çok sayıda ilan birden kalkmış görünüyor, hiçbiri siteden kaldırılmadı. Kalktılarsa yeni ilan dosyasını yükleyin.';
 export const fotoYolu = (url, boy) => url.replace(/\/(?:[a-z\d]+_)?([^/_]+)\.\w+$/, `/${boy}$1.jpg`);
+const fark = Number(process.env.FDG_ARSIV_GUN || 120);
 
 function fiyatYaz(l, fiyat) {
   if (fiyat < l.fiyat) l.eskiFiyat = l.fiyat; else delete l.eskiFiyat;
@@ -63,11 +64,28 @@ function kaldir(v, no, notlar) {
 }
 
 function cikar(v, l, notlar) {
+  const no = v.kaynak[l.id]?.no || '';
   if (v.ilanlar.length < 2) throw new Error('Site boş kalacaktı, hiçbir şey değiştirilmedi.');
   v.ilanlar.splice(v.ilanlar.indexOf(l), 1);
-  delete v.kaynak[l.id];
-  if (l.disa) (v.sayac.kalkan ||= {})[l.disa] = bugun(); // daha eski bir ilan dosyası geri getirmesin
+  v.arsiv = [...v.arsiv.filter(a => !no || a.no !== no), { no, gun: bugun(), l }];
+  delete v.kaynak[l.id]?.bitis;
   notlar.push(`${l.id} kalktı: ${l.baslik.tr}`);
+}
+
+// Kalkan ilan sitede görünmez ama bilgileri ve fotoğrafları bir süre durur: yeniden yayınlanınca aynı adresle kendiliğinden döner
+function geriAl(v, no, notlar, bul = x => x.no === no) {
+  const a = v.arsiv.find(bul);
+  if (!a || !a.l.foto.every(f => v.bilgi[f])) return;
+  v.arsiv = v.arsiv.filter(x => x !== a);
+  v.ilanlar.push(a.l);
+  notlar.push(`${a.l.id} yeniden yayında: ${a.l.baslik.tr}`);
+  return a.l;
+}
+
+// Numarası bilinmeden kalkmış ilan başlığı ve fiyatıyla bulunur; aynısından iki tane varsa hiçbiri
+function adsizi(v, baslik, fiyat) {
+  const b = v.arsiv.filter(a => !a.no && v.kaynak[a.l.id]?.baslik && ad(v.kaynak[a.l.id].baslik) === ad(baslik) && a.l.fiyat === fiyat);
+  return x => b.length === 1 && x === b[0];
 }
 
 function liste(v, o, notlar, atlanan) {
@@ -83,7 +101,7 @@ function liste(v, o, notlar, atlanan) {
   if (o.sekme !== 'yayinda') return;
   for (const x of satir) {
     if (!Number.isSafeInteger(x.fiyat) || x.fiyat <= 0) continue;
-    const l = numaradan(v, x.no) || basliktan(v, x.baslik, x.fiyat);
+    const l = numaradan(v, x.no) || geriAl(v, x.no, notlar) || basliktan(v, x.baslik, x.fiyat) || geriAl(v, '', notlar, adsizi(v, x.baslik, x.fiyat));
     if (!l) { notlar.push(`Sitede yok, düzenleme sayfasından gelmesi bekleniyor: ${x.no} ${x.baslik}`); continue; }
     bagla(v, l, x.no, x.link);
     if (BITIS.test(x.bitis)) v.kaynak[l.id].bitis = x.bitis;
@@ -156,7 +174,7 @@ async function kayit(v, o, arac, notlar) {
   const isaretli = Array.isArray(o.ozellikler) && o.ozellikler.slice(0, 300);
   const { fiyat: _, ...a } = alanlar({ 'Başlık': baslik, Kategoriler: o.kategori, Adres: o.adres, Fiyat: o.fiyat, 'Özellikler': { ...Object.fromEntries((isaretli || []).map(x => [String(x), 'Evet'])), ...okunan } });
   const yeniKaynak = { no: o.no, baslik, metin: ozet(metin), a };
-  let l = numaradan(v, o.no) || basliktan(v, baslik, fiyat) || await fotodan(v, o, arac);
+  let l = numaradan(v, o.no) || geriAl(v, o.no, notlar) || basliktan(v, baslik, fiyat) || geriAl(v, '', notlar, adsizi(v, baslik, fiyat)) || await fotodan(v, o, arac);
 
   if (!l) {
     if (!o.fotolar.length) throw ret(`${o.no}: fotoğrafı yok, eklenmedi`, 'Fotoğrafı yok.');
@@ -208,7 +226,7 @@ async function dosyadan(v, o, { dosya }, notlar, atlanan) {
     const x = liste[i], baslik = x.baslik.replace(/[<>]/g, '').slice(0, 140), metin = String(x.metin ?? '').slice(0, 20000);
     let l = esler[i] && v.ilanlar.find(y => y.id === esler[i].id), a, fiyat;
     if (l && l.guncel > o.gun) continue; // dosyadan sonra düzenlenmiş
-    if (!l && v.sayac.kalkan?.[x.disa] > o.gun) continue; // dosyadan sonra kaldırılmış
+    if (!l && v.arsiv.some(y => y.l.disa === x.disa && y.gun > o.gun)) continue; // dosyadan sonra kaldırılmış
     try { ({ fiyat, ...a } = alanlar({ 'Başlık': baslik, Kategoriler: x.kategori, Adres: x.adres, Fiyat: x.fiyat, 'Özellikler': x.alanlar })); } catch (e) { notlar.push(`Atlandı: ${e.message}`); atlanan.push([baslik, e.neden || OLMADI]); continue; }
     const foto = []; let eksik = false;
     for (const id of x.foto) {
@@ -223,6 +241,7 @@ async function dosyadan(v, o, { dosya }, notlar, atlanan) {
     }
     // İğne mahallenin yaklaşık yerinde durur, ilanın tam yeri siteye yazılmaz
     if (Array.isArray(x.yer) && x.yer.length === 2 && x.yer.every(Number.isFinite)) v.yerler[a.mahalle] ??= x.yer.map(n => Math.round(n * 100) / 100);
+    l ||= geriAl(v, '', notlar, y => y.l.disa === x.disa) || geriAl(v, '', notlar, adsizi(v, baslik, fiyat));
     const yeniKaynak = { baslik, metin: ozet(metin), a };
     if (!l) {
       if (!foto.length) { notlar.push(`Fotoğrafı yok, atlandı: ${baslik}`); atlanan.push([baslik, 'Fotoğrafı yok.']); continue; }
@@ -267,6 +286,9 @@ export async function uygula(v, o, arac) {
   else if (o?.tur === 'dosya') await dosyadan(y, o, arac, notlar, atlanan);
   else if (o?.tur === 'sure') for (const l of dolanlar(y)) cikar(y, l, notlar);
   else throw new Error('Bilinmeyen istek.');
+  const sinir = new Date(Date.now() - fark * 864e5).toISOString().slice(0, 10);
+  for (const a of y.arsiv) if (a.gun < sinir) delete y.kaynak[a.l.id];
+  y.arsiv = y.arsiv.filter(a => a.gun >= sinir);
   const degisti = !ayni(v, y);
   if (degisti) Object.assign(v, y);
   return { degisti, notlar, atlanan };
