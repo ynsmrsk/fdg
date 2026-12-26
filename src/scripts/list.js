@@ -388,16 +388,22 @@ function slid() {
   if (!mini && y - turn > 12) fold(true);
   else if (mini && turn - y > 40) fold(false);
 }
-// Filtre satırı menünün hemen yanında tek simgeye toplanır; satırın başında logo durur
+// Filtre satırı menünün yanında "Filtrele" düğmesine toplanır; satırın başında logo durur. Simge kullanılmaz: menü simgesine çok benziyordu
 const root = document.documentElement, rtl = () => document.dir === 'rtl' ? -1 : 1;
 let turn = 0, last = 0;
 function fold(on) {
   const bar = $('.mbar'), box = el => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
   if (on) {
-    const [m, y] = box($('.mnu summary')), x = m - 48 * rtl();
+    const [m, y] = box($('.mnu summary')), f = $('#fbtn'), text = document.createRange();
+    text.selectNodeContents($('.hide-s', f));
+    const w = Math.ceil(text.getBoundingClientRect().width) + 28, now = f.offsetWidth;
+    // Düğmenin menüye bakan kenarı menü çizgilerinden 24px uzakta kalır
+    const x = m - (35 + w / 2) * rtl();
+    f.style.setProperty('--w', w + 'px');
     for (const el of bar.children) {
       const [a, b] = box(el);
-      el.style.setProperty('--dx', x - a + 'px');
+      // Düğme uzarken satırın başındaki kenarı yerinde kalır, ortası kayar
+      el.style.setProperty('--dx', x - a - (el === f ? (w - now) / 2 * rtl() : 0) + 'px');
       el.style.setProperty('--dy', y - b + 'px');
     }
   }

@@ -76,8 +76,9 @@ button, a, summary, label { touch-action: manipulation; }
 .veil b, .drawer, .shead::before { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
 .veil b { --m: linear-gradient(var(--s)); position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; -webkit-mask: var(--m); mask: var(--m); }
 :is(.away .veil, #map > .veil) b { opacity: 1; }
-/* Logonun satırı boyunca doludur: arkadan geçen yazılar harflere karışmaz. Yumuşak geçiş logonun altında başlar */
-.veil b { --a: calc(var(--o) + 36px); --z: calc(var(--o) + 112px); background: var(--bg); }
+.veil b { --a: calc(var(--o) - 24px); --z: calc(var(--o) + 124px); background: color-mix(in srgb, var(--bg) 94%, transparent); }
+/* Masaüstünde bağlantılar da düz yazıdır; fotoğrafların üstünde okunsunlar diye geçiş biraz daha dolu başlar */
+@media (min-width: 900px) { .veil b { --a: 10px; --z: 116px; } }
 /* Harita açıkken geçiş filtre satırının altına kadar iner: satırın uçları açık renkli haritaya değil, üst çubukla aynı tona solar.
    Satır toplanınca eski boyuna yumuşakça döner (--a ve --z uzunluk olarak tanımlı olduğu için canlanır) */
 @property --a { syntax: '<length>'; inherits: false; initial-value: 0px; }
@@ -85,8 +86,6 @@ button, a, summary, label { touch-action: manipulation; }
 #map > .veil { --h: calc(var(--o) + 184px); }
 #map > .veil b { transition: --a .5s ease, --z .5s ease, background .5s ease; }
 :root:not(.away) #map > .veil b { --a: calc(var(--o) + 36px); --z: calc(var(--o) + 184px); background: color-mix(in srgb, var(--bg) 84%, transparent); }
-/* Harita ekrandan çıkınca arkadan kartların yazıları geçer; tül orada da dolu olur */
-:root:not(.away) #map:has(#tomap.on) > .veil b { background: var(--bg); }
 /* Kaydırmayı izleyen görünmez şerit. Doğrudan scroll(root) kullanılmaz: Safari çubuğu küçülünce sayfanın kaydırma boyunu
    ekranla aynı anda güncellemez ve izleyen öğe yaklaşık 28px sıçrar. Sapma şeridin boyuna bölünür; 300000px'te 1px'in altındadır */
 .track { position: absolute; top: -300000px; bottom: 0; inset-inline-start: 0; width: 1px; visibility: hidden; pointer-events: none; overflow-anchor: none; view-timeline: --page block; }
@@ -973,16 +972,19 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
   .mbar .desk { display: none; }
   /* pointer-events: none olan satırı iPhone parmakla kaydırmaz */
   .mbar { pointer-events: auto; overscroll-behavior-x: contain; }
-  /* Aşağı kaydırınca düğmeler üstte, menünün yanında yalın bir simgede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
+  /* Aşağı kaydırınca düğmeler üstte, menünün yanında tek düğmede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
   .mbar > * { --move: .5s cubic-bezier(.4, 0, .1, 1); transition: translate var(--move), scale var(--move), opacity .24s; }
-  .mbar > #fbtn { width: 44px; min-height: 36px; padding: 0; transition: translate var(--move), min-height var(--move), scale var(--move), background-color .3s, box-shadow .3s; }
-  #fbtn .ic > .i { transition: scale .5s cubic-bezier(.4, 0, .1, 1); }
-  #fbtn .hide-s { display: none; }
+  .mbar > #fbtn { position: relative; width: 44px; min-height: 36px; padding: 0; transition: translate var(--move), width var(--move), scale var(--move), background-color .3s, box-shadow .3s; }
+  #fbtn .ic > .i { transition: opacity .2s .1s; }
+  #fbtn .hide-s { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; opacity: 0; transition: opacity .15s; }
   .mbar.mini { overflow: hidden; pointer-events: none; }
   .mbar.mini > * { translate: var(--dx) var(--dy); scale: .5; opacity: 0; pointer-events: none; }
-  .mbar.mini > #fbtn { scale: 1; opacity: 1; min-height: 44px; pointer-events: auto; z-index: 1; background: transparent; backdrop-filter: none; box-shadow: none; }
-  .mbar.mini #fbtn .ic > .i { scale: 1.4; } /* menü ve geri simgesiyle aynı boy */
-  .mbar.mini #fbtn .badge { top: 3px; inset-inline-end: -10px; min-width: 16px; height: 16px; padding: 0 4px; }
+  /* Toplanınca simge yerini yazıya bırakır, seçili filtre sayısı köşede kalır */
+  .mbar.mini > #fbtn { width: var(--w); scale: 1; opacity: 1; pointer-events: auto; z-index: 1; }
+  .mbar.mini #fbtn .ic { position: static; }
+  .mbar.mini #fbtn .ic > .i { opacity: 0; transition-delay: 0s; }
+  .mbar.mini #fbtn .hide-s { opacity: 1; transition: opacity .25s .2s; }
+  .mbar.mini #fbtn .badge { top: -1px; inset-inline-end: -7px; }
   /* Kaydırılacak yer kaldıkça satırın o ucundaki düğmeler yumuşakça solar, harita temiz kalır; uca gelince solma kalkar.
      --e0 / --e1: baştaki ve sondaki solmanın genişliği. Toplanmış düğme (.mini) maskelenmez */
   @supports (scroll-timeline: --bar inline) {
