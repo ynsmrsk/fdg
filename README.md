@@ -32,7 +32,7 @@ Beklemeden yayınlamak için: önce `git push`, sonra `npm run deploy` (yerelde 
 
 - **İlan yayınlanınca ya da düzenlenince** ("Tebrikler" sayfası) bütün bilgiler ve fotoğraflar gönderilir. Fotoğrafın aslı, bilgisayardan eklendiği anda alınır.
 - **İlan listesi açılınca** değişen fiyatlar ve ilan bağlantıları gönderilir. Bir ilanın listede görünmemesi kaldırıldığı anlamına gelmez.
-- **İlan yayından kaldırılınca** siteden kalkar, `arsiv.json` içinde 120 gün bekler; yeniden yayınlanırsa aynı adresle döner.
+- **İlan yayından kaldırılınca** siteden silinir. Yeniden yayınlanırsa yeni ilan olarak eklenir.
 - **Yayın süresi dolunca** ilan kendiliğinden kalkar: listedeki "Yayından Kalkacağı Tarih" saklanır, geçince ilan en geç altı saat içinde siteden iner. Uzatılan ilanın yeni tarihi liste açılınca gelir. On gündür yeni tarih gelmediyse hiçbir ilan bu yolla kalkmaz. Alıcı altı saatte bir `/eklenti/site.json` içindeki tarihlere bakar, gerekiyorsa işi başlatır.
 - **"Tüm ilanlar" dosyası inince** eklenti dosyayı okur, ne değişeceğini gösterip sorar; onaylanırsa site dosyayla eşitlenir (`eklenti/dosya.js`). Dosyadan sonra düzenlenen ilana dokunulmaz, yalnız ekranda gösterilen ilanlar kalkar. Sonra yüklemek için eklenti simgesine basılır, açılan sayfada dosya seçilir (`eklenti/yukle.html`).
 
