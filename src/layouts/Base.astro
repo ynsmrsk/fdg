@@ -18,7 +18,7 @@ const alt = l => new URL(href(l, page), Astro.site).href;
 const menu = [
   [href(lang), t.home, page === 'home'],
   [href(lang, {}), t.listings, typeof page === 'object' && !page.id],
-  [href(lang, 'favoriler'), t.favs, page === 'favoriler', true],
+  [href(lang, 'favoriler'), t.favs, page === 'favoriler'],
   [footer ? '#sat' : href(lang) + '#sat', t.sellMenu],
   ['tel:' + PHONE[0], t.callUs],
   [WA[0], 'WhatsApp']
@@ -65,7 +65,7 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
         <a class="logo" href={href(lang)}><Logo {lang} /></a>
         <nav aria-label={t.menu}>
           <a href={href(lang, {})} class="wide" aria-current={typeof page === 'object' && !page.id ? 'page' : undefined}>{t.listings}</a>
-          <a href={href(lang, 'favoriler')} class="wide" aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><span class="ic"><Icon name="heart" /><b class="badge favn" hidden transition:persist="favn"></b></span><span class="hide-s">{t.favs}</span></a>
+          <a href={href(lang, 'favoriler')} class="wide" aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><Icon name="heart" /><span class="hide-s">{t.favs}</span></a>
           <a class="wide" href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
           <details class="lang">
             <summary aria-label={`${t.lang}: ${LANGS[lang]}`}><Icon name="globe" />{lang.toUpperCase()}</summary>
@@ -76,7 +76,7 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
           <summary aria-label={t.menu}><span aria-hidden="true"></span></summary>
           <div>
             <nav aria-label={t.menu}>
-              {menu.map(([to, text, on, count]) => <a href={to} aria-current={on ? 'page' : undefined}>{text}{count && <b class="favn" hidden transition:persist="favn-menu"></b>}</a>)}
+              {menu.map(([to, text, on]) => <a href={to} aria-current={on ? 'page' : undefined}>{text}</a>)}
             </nav>
             <p>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined} data-astro-reload>{name}</a>)}</p>
           </div>
