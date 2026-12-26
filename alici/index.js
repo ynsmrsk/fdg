@@ -54,7 +54,7 @@ export default {
     return yanit(404);
   },
 
-  // Saatte bir sitedeki tarihlere bakılır; süresi dolan ilan varsa değişiklik olmasa da iş başlar
+  // Altı saatte bir sitedeki tarihlere bakılır; süresi dolan ilan varsa değişiklik olmasa da iş başlar
   async scheduled(_, env) {
     const r = await fetch(env.SITE, { signal: AbortSignal.timeout(15000) });
     if (!r.ok) throw new Error(`Site yanıtı ${r.status}`);
