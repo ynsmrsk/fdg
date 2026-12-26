@@ -99,7 +99,7 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
         <nav class="langs" aria-label={t.lang}>
           {Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'page' : undefined} data-astro-reload>{name}</a>)}
         </nav>
-        <p class="note">© {new Date().getFullYear()} {t.brand} {t.brand2} · {t.licenceNo} <bdi>{YETKI}</bdi></p>
+        <p class="note"><span>© {new Date().getFullYear()} {t.brand} {t.brand2}</span> <span>{t.licenceNo} <bdi>{YETKI}</bdi></span></p>
       </div>
     </footer>
   )}
