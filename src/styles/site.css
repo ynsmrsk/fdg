@@ -481,16 +481,25 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .about h2 { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
 .about > p { margin-top: 14px; color: var(--text-muted); max-width: 60ch; }
 .facts-list { margin-top: 24px; max-width: 70ch; }
+/* Ofisin belgeleri: ikisi aynı yükseklikte (sütunlar en-boy oranı), dokununca tam ekran açılır */
+.docs { display: grid; grid-template-columns: minmax(0, 1.534fr) minmax(0, .704fr); gap: 16px; margin: 28px 0 0; padding: 0; max-width: 440px; list-style: none; }
+.doc { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; transition: scale .5s var(--spring); }
+.doc:active { scale: .97; }
+.doc img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.docs p { margin-top: 10px; font-size: 14px; font-weight: 500; line-height: 1.35; }
+.docs small { display: block; color: var(--text-muted); font-size: 13px; font-weight: 400; }
+@media (prefers-reduced-motion: reduce) { .doc { transition: none; } }
 .map { margin-top: 32px; }
 .map iframe { display: block; width: 100%; height: clamp(220px, 40vw, 300px); border: 0; border-radius: var(--radius); background: var(--surface-soft); }
 .map figcaption { margin-top: 12px; color: var(--text-muted); font-size: 15px; }
 .map figcaption a { color: var(--link); font-weight: 600; }
 /* Masaüstünde yazı solda, ofisin haritası sağda */
 @media (min-width: 900px) {
-  .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto) 1fr; column-gap: clamp(32px, 5vw, 80px); justify-items: start; }
+  .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto) 1fr; column-gap: clamp(32px, 5vw, 80px); justify-items: start; }
   .about { position: relative; border: 0; }
   .about::before { content: ''; position: absolute; top: 0; inset-inline: var(--gutter); height: 1px; background: var(--line); }
   .about > * { grid-column: 1; }
+  .about > astro-island { width: 100%; }
   .about .map { grid-column: 2; grid-row: 1 / -1; width: 100%; margin-top: 0; }
 }
 

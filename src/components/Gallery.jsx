@@ -27,6 +27,58 @@ function Photo({ imageRef, morphRef, open, active, ...img }) {
   return <img ref={ref} {...img} />;
 }
 
+// Tam ekran görüntüleyici: ilan fotoğrafları ve ofisin belgeleri
+function Viewer({ photos, t }) {
+  return (
+    <Lightbox.Portal>
+      <Lightbox.Backdrop className="lb-bg" />
+      <Lightbox.Content className="lb" aria-label={t.photos}>
+        <Lightbox.Slides className="lb-slides" aria-roledescription={t.carousel} aria-label={t.photos}>
+          {photos.map((p, i) => (
+            <Lightbox.Slide key={i} className="lb-slide">
+              <Lightbox.Item index={i} itemId={String(i)} aria-roledescription={t.slide} aria-label={`${i + 1} / ${photos.length}`}>
+                <Lightbox.Zoom>
+                  <Lightbox.Media width={p.w} height={p.h}><img src={p.big} alt={p.alt} draggable="false" /></Lightbox.Media>
+                </Lightbox.Zoom>
+              </Lightbox.Item>
+            </Lightbox.Slide>
+          ))}
+        </Lightbox.Slides>
+        <Lightbox.Close className="close" aria-label={t.close}>×</Lightbox.Close>
+        <Lightbox.Previous className="tnav prev" aria-label={t.prev}><Arrow d="M15 6l-6 6 6 6" /></Lightbox.Previous>
+        <Lightbox.Next className="tnav next" aria-label={t.next}><Arrow d="M9 6l6 6-6 6" /></Lightbox.Next>
+        <div className="tbar">
+          <Lightbox.Counter className="count" dir="ltr" />
+          {photos.length > 1 && (
+            <Lightbox.ThumbnailGroup className="thumbs" aria-label={t.photos}>
+              {photos.map((p, i) => <Lightbox.Thumbnail key={i} index={i} aria-label={`${t.open} ${i + 1}`}><img src={p.thumb} alt="" loading="lazy" /></Lightbox.Thumbnail>)}
+            </Lightbox.ThumbnailGroup>
+          )}
+        </div>
+      </Lightbox.Content>
+    </Lightbox.Portal>
+  );
+}
+
+// Ofisin belgeleri (ana sayfa)
+export function Docs({ photos, dir, t }) {
+  return (
+    <Lightbox.Root dir={dir}>
+      <ul className="docs">
+        {photos.map((p, i) => (
+          <li key={i}>
+            <Lightbox.Trigger itemId={String(i)} className="doc" aria-label={`${t.open}: ${p.alt}`}>
+              {refs => <Photo {...refs} src={p.src} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" />}
+            </Lightbox.Trigger>
+            <p>{p.alt}{p.note && <small>{p.note}</small>}</p>
+          </li>
+        ))}
+      </ul>
+      <Viewer photos={photos} t={t} />
+    </Lightbox.Root>
+  );
+}
+
 export default function Gallery({ photos, dir, t }) {
   return (
     <Lightbox.Root dir={dir} scrollTriggerIntoView={FOLLOW}>
@@ -46,33 +98,7 @@ export default function Gallery({ photos, dir, t }) {
           <svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg>{t.all}
         </button>
       )}
-      <Lightbox.Portal>
-        <Lightbox.Backdrop className="lb-bg" />
-        <Lightbox.Content className="lb" aria-label={t.photos}>
-          <Lightbox.Slides className="lb-slides" aria-roledescription={t.carousel} aria-label={t.photos}>
-            {photos.map((p, i) => (
-              <Lightbox.Slide key={i} className="lb-slide">
-                <Lightbox.Item index={i} itemId={String(i)} aria-roledescription={t.slide} aria-label={`${i + 1} / ${photos.length}`}>
-                  <Lightbox.Zoom>
-                    <Lightbox.Media width={p.w} height={p.h}><img src={p.big} alt={p.alt} draggable="false" /></Lightbox.Media>
-                  </Lightbox.Zoom>
-                </Lightbox.Item>
-              </Lightbox.Slide>
-            ))}
-          </Lightbox.Slides>
-          <Lightbox.Close className="close" aria-label={t.close}>×</Lightbox.Close>
-          <Lightbox.Previous className="tnav prev" aria-label={t.prev}><Arrow d="M15 6l-6 6 6 6" /></Lightbox.Previous>
-          <Lightbox.Next className="tnav next" aria-label={t.next}><Arrow d="M9 6l6 6-6 6" /></Lightbox.Next>
-          <div className="tbar">
-            <Lightbox.Counter className="count" dir="ltr" />
-            {photos.length > 1 && (
-              <Lightbox.ThumbnailGroup className="thumbs" aria-label={t.photos}>
-                {photos.map((p, i) => <Lightbox.Thumbnail key={i} index={i} aria-label={`${t.open} ${i + 1}`}><img src={p.thumb} alt="" loading="lazy" /></Lightbox.Thumbnail>)}
-              </Lightbox.ThumbnailGroup>
-            )}
-          </div>
-        </Lightbox.Content>
-      </Lightbox.Portal>
+      <Viewer photos={photos} t={t} />
     </Lightbox.Root>
   );
 }

@@ -6,7 +6,7 @@ import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Sah from '../components/Sah.astro';
 import Gallery from '../components/Gallery.jsx';
-import { UI, FIELDS, LOCALE, href, val, turu, m2, texts, fmt, MAHALLE, PHONE, WA, turKey, bolgeOf, listName } from '../i18n.js';
+import { UI, FIELDS, LOCALE, href, val, turu, m2, texts, fmt, MAHALLE, PHONE, WA, YETKI, turKey, bolgeOf, listName } from '../i18n.js';
 
 const { lang, all, page: l } = Astro.props;
 const kind = { durum: l.durum, tur: turKey(l.tur) }, inArea = { ...kind, bolge: bolgeOf(l) };
@@ -22,6 +22,7 @@ const value = k => {
   return typeof v === 'number' ? n.format(v) : val(lang, v);
 };
 const rows = FIELDS.map(f => [f[col], value(f[0])]).filter(r => r[1] != null);
+rows.push([t.licenceNo, YETKI]);
 // Benzer: aynı satılık/kiralık, önce aynı tür, sonra en yakın mahalle, sonra en yakın fiyat. Dört ilan; telefonda üst üste durur (deck.js).
 const near = (a, b = MAHALLE[l.mahalle]) => a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 1;
 const score = y => (y.tur === l.tur ? 0 : 10) + near(MAHALLE[y.mahalle]) * 20 + Math.abs(Math.log(y.fiyat / l.fiyat)) + (y.kapandi ? 5 : 0);
