@@ -14,7 +14,7 @@ import { benzer, fotoEkle, iz, siteFoto } from './foto.mjs';
 const { FDGD } = globalThis;
 export const bugun = () => new Date().toISOString().slice(0, 10);
 const NO = /^\d{9,11}$/, FOTO = /^https:\/\/(i\d+\.shbdn\.com|image\d+\.sahibinden\.com)\/photos\/\d\d\/\d\d\/\d\d\/(?:[a-z\d]+_)?(\d{9,11}[a-z\d]{2,4})\.(jpg|avif)$/;
-const BITIS = /^20\d\d-\d\d-\d\dT\d\d:\d\d$/, SAAT = 36e5;
+const BITIS = /^20\d\d-\d\d-\d\dT\d\d:\d\d$/;
 const ad = s => String(s ?? '').replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr');
 export const ayni = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export const fotoYolu = (url, boy) => url.replace(/\/(?:[a-z\d]+_)?([^/_]+)\.\w+$/, `/${boy}$1.jpg`);
@@ -208,13 +208,7 @@ async function kayit(v, o, arac, notlar) {
   if (degisen.length) { l.guncel = bugun(); notlar.push(`${l.id} güncellendi: ${degisen.join(', ')}`); }
 }
 
-// Listede yazan yayından kalkma tarihi üç saat önce geçmiş ilanlar. Uzatılan ilanın yeni tarihi liste açılınca gelir.
-// Son on günde hiç yeni tarih gelmediyse eklenti çalışmıyor olabilir: site kendi kendine boşalmasın diye hiçbiri kalkmaz.
-export function dolanlar(v, simdi = Date.now()) {
-  const t = l => Date.parse(`${v.kaynak[l.id]?.bitis}:00+03:00`), h = v.ilanlar.filter(t);
-  if (!h.length || Math.max(...h.map(t)) < simdi + 20 * 24 * SAAT) return [];
-  return h.filter(l => t(l) < simdi - 3 * SAAT).sort((a, b) => t(a) - t(b)).slice(0, 8);
-}
+export const dolanlar = (v, simdi) => FDGD.dolanlar(FDGD.gorunum(v.ilanlar, v.kaynak), simdi).map(s => v.ilanlar.find(l => l.id === s.id));
 
 // Dosyadaki ilanlar: { disa, baslik, metin, kategori, adres, fiyat, yer, alanlar, foto: [özet] }
 async function dosyadan(v, o, { dosya }, notlar) {

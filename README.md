@@ -33,8 +33,8 @@ Beklemeden yayınlamak için: önce `git push`, sonra `npm run deploy` (yerelde 
 - **İlan yayınlanınca ya da düzenlenince** ("Tebrikler" sayfası) bütün bilgiler ve fotoğraflar gönderilir. Fotoğrafın aslı, bilgisayardan eklendiği anda alınır.
 - **İlan listesi açılınca** değişen fiyatlar ve ilan bağlantıları gönderilir. Bir ilanın listede görünmemesi kaldırıldığı anlamına gelmez.
 - **İlan yayından kaldırılınca** siteden kalkar, `arsiv.json` içinde 120 gün bekler; yeniden yayınlanırsa aynı adresle döner.
-- **Yayın süresi dolunca** ilan kendiliğinden kalkar: listedeki "Yayından Kalkacağı Tarih" saklanır, üç saat geçince siteden iner. Uzatılan ilanın yeni tarihi liste açılınca gelir. On gündür yeni tarih gelmediyse hiçbir ilan bu yolla kalkmaz. Alıcı bunun için işi günde dört kez başlatır.
-- **"Tüm ilanlar" dosyası inince** eklenti dosyayı okur, ne değişeceğini gösterip sorar; onaylanırsa site dosyayla eşitlenir (`eklenti/dosya.js`). Dosyadan sonra düzenlenen ilana dokunulmaz, yalnız ekranda gösterilen ilanlar kalkar.
+- **Yayın süresi dolunca** ilan kendiliğinden kalkar: listedeki "Yayından Kalkacağı Tarih" saklanır, geçince ilan bir saat içinde siteden iner. Uzatılan ilanın yeni tarihi liste açılınca gelir. On gündür yeni tarih gelmediyse hiçbir ilan bu yolla kalkmaz. Alıcı saatte bir `/eklenti/site.json` içindeki tarihlere bakar, gerekiyorsa işi başlatır.
+- **"Tüm ilanlar" dosyası inince** eklenti dosyayı okur, ne değişeceğini gösterip sorar; onaylanırsa site dosyayla eşitlenir (`eklenti/dosya.js`). Dosyadan sonra düzenlenen ilana dokunulmaz, yalnız ekranda gösterilen ilanlar kalkar. Sonra yüklemek için eklenti simgesine basılır, açılan sayfada dosya seçilir (`eklenti/yukle.html`).
 
 `scripts/esitle.mjs` yalnız Sahibinden'de değişen alanı yazar (`kaynak.json` son görülen hâldir), sitede elle düzeltilen metin ve fotoğraf sırası korunur. Kısa açıklamalar `scripts/aciklama.mjs` içindeki kurallarla çıkar; tanınmayan cümle yalnız Türkçe sayfada görünür.
 
@@ -46,7 +46,7 @@ Yayın yolu (kimsenin bir şey yapması gerekmez):
 
 Anahtarlar depoda durmaz. Alıcıda `EKLENTI_ANAHTARI`, `IS_ANAHTARI`, `GITHUB_ANAHTARI` (yalnız bu depoda Actions: yazma); GitHub'da `IS_ANAHTARI`. Eklenti anahtarını kurulum bağlantısından alır: `/eklenti/#<EKLENTI_ANAHTARI>`. Alıcıyı yayınlamak: `npx wrangler deploy -c alici/wrangler.json`.
 
-Eklenti mağazada değildir, `/eklenti/` sayfasından indirilip kurulur. Yeni sürüm: `eklenti/manifest.json` içindeki `version` artırılır, `node scripts/paketle.mjs` çalıştırılır, push edilir. Kurulu eklentiler yeni sürümü simgelerinde haber verir; aynı sayfadan kurulunca eskisinin yerine geçer.
+Eklenti mağazada değildir, `/eklenti/` sayfasından indirilip kurulur. Yeni sürüm: `eklenti/manifest.json` içindeki `version` artırılır, `node scripts/paketle.mjs` çalıştırılır, push edilir. Kurulu eklentiler yeni sürümü simgelerinde haber verir; simgeye basınca kurulum bağlantısı çıkar, aynı sayfadan kurulunca eskisinin yerine geçer.
 
 Bilgisayarda denemek için: `npm run al`, sonra `chrome://extensions` → Geliştirici modu → Paketlenmemiş öğe yükle → `eklenti/`. Gelenler `src/data/` içine yazılır, yayınlanmaz.
 

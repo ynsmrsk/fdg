@@ -64,7 +64,7 @@ globalThis.FDGD = (() => {
   const ozet = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
 
   // Karşılaştırma için sitenin bilinen hâli (site/eklenti/site.json)
-  const gorunum = (ilanlar, kaynak) => ilanlar.map(l => ({ id: l.id, disa: l.disa, ad: l.baslik.tr, baslik: kaynak[l.id]?.baslik, fiyat: l.fiyat, onceki: kaynak[l.id]?.onceki, guncel: l.guncel, foto: l.foto }));
+  const gorunum = (ilanlar, kaynak) => ilanlar.map(l => ({ id: l.id, disa: l.disa, ad: l.baslik.tr, baslik: kaynak[l.id]?.baslik, fiyat: l.fiyat, onceki: kaynak[l.id]?.onceki, bitis: kaynak[l.id]?.bitis, guncel: l.guncel, foto: l.foto }));
 
   // Dosyadaki ilan sitede hangisi? Önce dosya numarası, sonra ortak fotoğraflar, sonra başlık. foto: fotoğraf özetleri
   const ad = s => String(s ?? '').replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr'), sayi = s => Number(String(s ?? '').replace(/\D/g, ''));
@@ -85,5 +85,13 @@ globalThis.FDGD = (() => {
     return { esler, yeni: ilanlar.filter((_, i) => !esler[i]), degisen, kalkan: [...bos].filter(s => s.disa ? s.guncel <= gun : s.guncel < gun) };
   }
 
-  return { oku, al, ozet, duzMetin, sadelestir, gorunum, esle };
+  // Listede yazan yayından kalkma tarihi geçmiş ilanlar. Uzatılan ilanın yeni tarihi liste açılınca gelir.
+  // Son on günde hiç yeni tarih gelmediyse eklenti çalışmıyor olabilir: site kendi kendine boşalmasın diye hiçbiri kalkmaz.
+  function dolanlar(site, simdi = Date.now()) {
+    const t = s => Date.parse(`${s.bitis}:00+03:00`), h = site.filter(t);
+    if (!h.length || Math.max(...h.map(t)) < simdi + 20 * 864e5) return [];
+    return h.filter(s => t(s) < simdi).sort((a, b) => t(a) - t(b)).slice(0, 8);
+  }
+
+  return { dolanlar, oku, al, ozet, duzMetin, sadelestir, gorunum, esle };
 })();

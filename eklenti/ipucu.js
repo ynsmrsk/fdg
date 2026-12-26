@@ -1,5 +1,6 @@
-// Sahibinden sayfasının köşesinde kısa bilgi gösterir: değişikliğin sitede ne yapacağı ve inen ilan dosyasıyla eşitleme sorusu.
+// Sahibinden sayfasının köşesinde (yukle.html'de düğmenin altında) kısa bilgi gösterir: değişikliğin sitede ne yapacağı ve inen ilan dosyasıyla eşitleme sorusu.
 (() => {
+  const yer = location.protocol === 'chrome-extension:' && document.getElementById('kart');
   let kutu, saat;
   const el = (ad, sinif, yazi) => { const e = document.createElement(ad); if (sinif) e.className = sinif; if (yazi) e.textContent = yazi; return e; };
   function kapat() { clearTimeout(saat); kutu?.remove(); kutu = null; }
@@ -7,9 +8,10 @@
   function goster(icerik, sure) {
     kapat();
     kutu = el('div');
-    const g = kutu.attachShadow({ mode: 'closed' }), k = el('div', 'k'), stil = el('style'), ust = el('div', 'u'), x = el('button', 'x', '×');
+    const g = kutu.attachShadow({ mode: 'closed' }), k = el('div', yer ? 'k s' : 'k'), stil = el('style'), ust = el('div', 'u'), x = el('button', 'x', '×');
     stil.textContent = `
       .k { position: fixed; right: 20px; bottom: 20px; z-index: 2147483647; box-sizing: border-box; width: 340px; max-width: calc(100vw - 40px); max-height: calc(100vh - 40px); overflow: auto; padding: 14px 16px 16px; border-radius: 16px; background: #fff; color: #1b2a20; border: 1px solid #e4e2da; box-shadow: 0 6px 28px rgb(27 42 32 / .1); font: 15px/1.45 system-ui, sans-serif; }
+      .k.s { position: static; width: auto; max-width: none; max-height: none; box-shadow: none; }
       .u { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #5d6a61; margin-bottom: 4px; }
       .x { all: unset; cursor: pointer; font-size: 20px; line-height: 1; padding: 6px; margin: -6px; color: #5d6a61; }
       b { font-weight: 650; } p, ul { margin: 0; } ul { padding: 0; margin-top: 8px; list-style: none; display: grid; gap: 3px; } li { overflow-wrap: anywhere; }
@@ -22,7 +24,7 @@
     ust.append(el('span', '', 'Web siteniz'), x);
     k.append(ust, ...icerik.parca);
     g.append(stil, k);
-    document.documentElement.append(kutu);
+    (yer || document.documentElement).append(kutu);
     if (sure) saat = setTimeout(kapat, sure);
   }
 
@@ -43,5 +45,5 @@
     if (m.is === 'sor') sor(m);
     if (m.is === 'kapat') kapat();
   });
-  chrome.runtime.sendMessage({ is: 'acildi' }).catch(() => {}); // dosya inerken Sahibinden açık değildiyse şimdi sorulur
+  if (!yer) chrome.runtime.sendMessage({ is: 'acildi' }).catch(() => {}); // dosya inerken Sahibinden açık değildiyse şimdi sorulur
 })();

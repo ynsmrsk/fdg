@@ -103,7 +103,7 @@ async function yayinla(olaylar) {
 
 if (git('status', '--porcelain')) throw new Error('Kaydedilmemiş değişiklik var; bu iş onları silerdi.');
 const { olaylar } = await (await al('/is')).json();
-// Süresi dolan ilanlar her işte ayrıca bakılır; alıcı günde birkaç kez değişiklik olmasa da işi başlatır
+// Süresi dolan ilanlar her işte ayrıca bakılır; alıcı süresi dolan ilan varsa değişiklik olmasa da işi başlatır
 if (dolanlar(await veriOku()).length) olaylar.push({ sira: 0, deneme: 0, olay: { tur: 'sure' } });
 if (!olaylar.length) console.log('Bekleyen değişiklik yok.');
 else if (await yayinla(olaylar)) process.exitCode = 1; // GitHub hatalı işi e-postayla bildirir

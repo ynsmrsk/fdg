@@ -8,8 +8,8 @@
   "routes": [{ "pattern": "al.furkandemirgayrimenkul.com", "custom_domain": true }],
   "durable_objects": { "bindings": [{ "name": "KUTU", "class_name": "Kutu" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Kutu"] }],
-  "triggers": { "crons": ["17 */6 * * *"] },
+  "triggers": { "crons": ["7 * * * *"] },
   "keep_vars": true,
-  "vars": { "GITHUB": "https://api.github.com/repos/ynsmrsk/fdg/actions/workflows/yayinla.yml/dispatches" },
+  "vars": { "SITE": "https://furkandemirgayrimenkul.com/eklenti/site.json", "GITHUB": "https://api.github.com/repos/ynsmrsk/fdg/actions/workflows/yayinla.yml/dispatches" },
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }

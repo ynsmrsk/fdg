@@ -3,6 +3,7 @@
 //   Eklenti (EKLENTI_ANAHTARI): POST /foto/<özet>, POST /olay, GET /durum
 //   Yayınlama işi (IS_ANAHTARI): GET /is, GET /is/foto/<özet>, POST /is/bitti
 import { DurableObject } from 'cloudflare:workers';
+import '../eklenti/dosya.js';
 
 const FOTO = /^[0-9a-f]{24}$/, KIMLIK = /^[0-9a-f-]{36}$/, TUR = ['liste', 'kayit', 'kalkti', 'dosya'];
 const PARCA = 1e6, DK = 6e4, GUN = 864e5;
@@ -53,8 +54,12 @@ export default {
     return yanit(404);
   },
 
-  // Yayın süresi dolan ilanlar için değişiklik olmasa da iş günde dört kez başlar
-  async scheduled(_, env) { await env.KUTU.get(env.KUTU.idFromName('site')).baslat(); }
+  // Saatte bir sitedeki tarihlere bakılır; süresi dolan ilan varsa değişiklik olmasa da iş başlar
+  async scheduled(_, env) {
+    const r = await fetch(env.SITE, { signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(`Site yanıtı ${r.status}`);
+    if (globalThis.FDGD.dolanlar(await r.json()).length) await env.KUTU.get(env.KUTU.idFromName('site')).baslat();
+  }
 };
 
 export class Kutu extends DurableObject {

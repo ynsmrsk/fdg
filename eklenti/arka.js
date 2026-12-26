@@ -79,8 +79,10 @@ const soyle = async (yazi, sekme, kal) => {
   if (!(await depo.get('anahtar')).anahtar && KURULUM) yazi = 'Eklenti siteye bağlı değil. Size gönderilen kurulum bağlantısını açın.';
   return duyur({ is: 'ipucu', yazi, kal }, sekme);
 };
-// Sekme verilmezse açık bütün Sahibinden sayfalarına
+// Sekme verilmezse açık bütün Sahibinden sayfalarına; SAYFA: eklentinin kendi sayfası (yukle.html)
+const SAYFA = -1;
 async function duyur(m, sekme) {
+  if (sekme === SAYFA) return chrome.runtime.sendMessage(m).catch(() => {});
   const s = sekme ? [{ id: sekme }] : await chrome.tabs.query({ url: 'https://ofisim.sahibinden.com/*' });
   for (const t of s) chrome.tabs.sendMessage(t.id, m).catch(() => {});
 }
@@ -114,18 +116,22 @@ async function bosalt() {
 }
 
 // "Tüm ilanlar" dosyası inince okunur ve siteyle karşılaştırılır; onaylanırsa site dosyayla eşitlenir.
-const surdur = is => { const t = setInterval(chrome.runtime.getPlatformInfo, 2e4); is.catch(e => { console.warn(e); soyle('İlan dosyası okunamadı. Dosyayı yeniden indirip deneyin.'); }).finally(() => clearInterval(t)); }; // uzun işte arka plan uyumasın
-const diskten = async yol => (await fetch(`file:///${encodeURI(yol.replace(/\\/g, '/').replace(/^\//, '')).replace(/#/g, '%23').replace(/\?/g, '%3F')}`)).blob();
+const surdur = (is, sekme) => { const t = setInterval(chrome.runtime.getPlatformInfo, 2e4); is.catch(e => { console.warn(e); soyle('İlan dosyası okunamadı. Dosyayı yeniden indirip deneyin.', sekme); }).finally(() => clearInterval(t)); }; // uzun işte arka plan uyumasın
+const diskten = async yol => (await fetch(yol.startsWith('blob:') ? yol : `file:///${encodeURI(yol.replace(/\\/g, '/').replace(/^\//, '')).replace(/#/g, '%23').replace(/\?/g, '%3F')}`)).blob();
 const siteOku = async () => (await fetch(`${KURULUM}site.json`, { cache: 'no-store' })).json();
 
 async function indi(id) {
   const [d] = await chrome.downloads.search({ id });
   if (!/\.zip$/i.test(d?.filename || '') || !/ilan|sahibinden/i.test(`${d.filename.split(/[\\/]/).pop()} ${d.url} ${d.finalUrl} ${d.referrer}`)) return;
   if (!await chrome.extension.isAllowedFileSchemeAccess()) return soyle('Site inen dosyayla eşitlenebilir. Bunun için eklentinin ayrıntılarında “Dosya URL\'lerine erişime izin ver” seçeneğini açın.', 0, true);
-  const zip = await diskten(d.filename), o = await FDGD.oku(zip);
-  if (!o) return; // başka bir zip
-  if (Date.now() - Date.parse(`${o.zaman}:00+03:00`) > 48 * 36e5) return soyle('Bu ilan dosyası eski. Siteyi eşitlemek için Sahibinden\'de yeni dosya oluşturun.', 0, true);
-  soyle('İlan dosyası siteyle karşılaştırılıyor.', 0, true);
+  await karsilastir(d.filename);
+}
+
+async function karsilastir(yol, sekme) {
+  const zip = await diskten(yol), o = await FDGD.oku(zip).catch(e => { if (sekme) return null; throw e; });
+  if (!o) return sekme && soyle('Bu, Sahibinden\'in ilan dosyası değil. Adı “TumIlanlar” ile başlayan zip dosyasını seçin.', sekme, true); // başka bir zip
+  if (Date.now() - Date.parse(`${o.zaman}:00+03:00`) > 48 * 36e5) return soyle('Bu ilan dosyası eski. Siteyi eşitlemek için Sahibinden\'de yeni dosya oluşturun.', sekme, true);
+  soyle('İlan dosyası siteyle karşılaştırılıyor.', sekme, true);
   for (const x of o.ilanlar) {
     x.foto = [];
     for (const g of x.gorseller) { const k = o.dizin.get(g); if (k) x.foto.push(await FDGD.ozet(await (await FDGD.al(zip, k)).arrayBuffer())); }
@@ -133,16 +139,21 @@ async function indi(id) {
   }
   const gun = o.zaman.slice(0, 10), f = FDGD.esle(o.ilanlar, await siteOku(), gun);
   const soru = { is: 'sor', toplam: o.ilanlar.length, yeni: f.yeni.map(x => x.baslik), degisen: f.degisen.length, kalkan: f.kalkan.map(s => s.ad) };
-  await depo.set({ dosya: { yol: d.filename, gun, ilanlar: o.ilanlar, kalksin: f.kalkan.map(s => s.id), soru } });
-  await duyur(soru);
+  await depo.set({ dosya: { yol, sekme, gun, ilanlar: o.ilanlar, kalksin: f.kalkan.map(s => s.id), soru } });
+  await duyur(soru, sekme);
 }
-async function vazgec() { await depo.remove('dosya'); await duyur({ is: 'kapat' }); }
+async function vazgec() {
+  const { dosya } = await depo.get('dosya');
+  await depo.remove('dosya');
+  await duyur({ is: 'kapat' });
+  if (dosya && !dosya.sekme) await soyle('Dosyayı sonra yüklemek için tarayıcının üstündeki eklenti simgesine basın.');
+}
 
 async function esitle() {
   const { dosya } = await depo.get('dosya');
   if (!dosya) return;
   await depo.remove('dosya'); // öteki sekmede yeniden sorulmasın
-  await soyle('Dosya siteye gönderiliyor.', 0, true);
+  await soyle('Dosya siteye gönderiliyor.', dosya.sekme, true);
   const zip = await diskten(dosya.yol), { dizin } = await FDGD.oku(zip), sitede = new Set((await siteOku()).flatMap(s => s.foto)), gidecek = new Set();
   for (const x of dosya.ilanlar) {
     for (const [i, id] of x.foto.entries()) {
@@ -161,11 +172,11 @@ async function esitle() {
   }
   const ilanlar = dosya.ilanlar.map(({ gorseller, ...x }) => x);
   await sirayla(() => ekle({ tur: 'dosya', gun: dosya.gun, ilanlar, kalksin: dosya.kalksin, dosyalar: [...gidecek] }));
-  await soyle(await gonder() ? 'Dosya gönderildi. Site birkaç dakika içinde Sahibinden\'le aynı olacak.' : ULASILMIYOR);
+  await soyle(await gonder() ? 'Dosya gönderildi. Site birkaç dakika içinde Sahibinden\'le aynı olacak.' : ULASILMIYOR, dosya.sekme, true);
 }
 
 
-// Mağazasız kurulan eklenti kendiliğinden yenilenmez: yeni sürüm çıkınca simgede işaret durur, tıklanınca kurulum sayfası açılır
+// Mağazasız kurulan eklenti kendiliğinden yenilenmez: yeni sürüm çıkınca simgede işaret durur, tıklanınca açılan sayfada (yukle.html) kurulum bağlantısı çıkar
 async function goster() {
   const { yeniSurum } = await depo.get('yeniSurum'), eski = yeniSurum && yeniSurum !== chrome.runtime.getManifest().version;
   await chrome.action.setBadgeText({ text: eski ? '!' : '' });
@@ -197,8 +208,9 @@ async function bagla(anahtar) {
 }
 
 chrome.runtime.onMessage.addListener((m, kim, yanit) => {
-  if (m.is === 'dosya') { yanit({}); surdur(m.evet ? esitle() : vazgec()); return; }
-  if (m.is === 'acildi') { yanit({}); depo.get('dosya').then(({ dosya }) => dosya?.soru && duyur(dosya.soru, kim.tab?.id)); return; }
+  if (m.is === 'dosya') { yanit({}); surdur(m.evet ? esitle() : vazgec(), kim.url?.startsWith('chrome-extension:') ? SAYFA : 0); return; }
+  if (m.is === 'yukle') { yanit({}); if (KURULUM) surdur(karsilastir(m.adres, SAYFA), SAYFA); return; }
+  if (m.is === 'acildi') { yanit({}); depo.get('dosya').then(({ dosya }) => dosya?.soru && !dosya.sekme && duyur(dosya.soru, kim.tab?.id)); return; }
   if (m.is === 'bagla') bagla(m.anahtar).then(hazir => yanit({ hazir }), () => yanit({ hazir: false, tekrar: true }));
   else sirayla(() => mesaj(m, kim.tab?.id ?? 0)).catch(console.error).finally(() => yanit({}));
   return true;
@@ -206,7 +218,7 @@ chrome.runtime.onMessage.addListener((m, kim, yanit) => {
 chrome.alarms.onAlarm.addListener(a => { if (a.name === 'gonder') return gonder(); sirayla(temizle); surumBak(); });
 chrome.runtime.onStartup.addListener(() => { gonder(); surumBak(); });
 chrome.downloads.onChanged.addListener(d => { if (KURULUM && d.state?.current === 'complete') surdur(indi(d.id)); });
-chrome.action.onClicked.addListener(() => { if (KURULUM) chrome.tabs.create({ url: KURULUM }); });
+chrome.action.onClicked.addListener(() => chrome.tabs.create({ url: 'yukle.html' }));
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   chrome.alarms.create('temizle', { periodInMinutes: 720 });
   gonder();
