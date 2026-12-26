@@ -372,6 +372,12 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .step::before { content: ''; position: absolute; inset: -8px; }
 .step.prev { inset-inline-start: 8px; }
 .step.next { inset-inline-end: 8px; }
+/* Kartta ok da kalp gibi dairesiz beyaz çizgidir ve onunla aynı hizadadır. Açık uçlu şekil ince göründüğünden çizgisi kalbinkinden bir tık kalındır;
+   koyu kenarı açık fotoğrafta seçilmesini sağlar */
+:is(.card, .mslide) .step { width: 44px; height: 44px; margin-top: -22px; background: none; box-shadow: none; color: #fff; }
+:is(.card, .mslide) .step .i { width: 34px; height: 34px; stroke-width: 1.75; stroke-linejoin: round; filter: drop-shadow(0 0 1px rgb(0 0 0 / .55)) drop-shadow(0 1px 4px rgb(0 0 0 / .6)); }
+:is(.card, .mslide) .step.prev { inset-inline-start: 4px; }
+:is(.card, .mslide) .step.next { inset-inline-end: 4px; }
 @media (hover: hover) { .step:hover { scale: 1.06; } }
 @media (hover: hover) and (pointer: fine) { .step { display: grid; } :is(.card, .mslide, .gal):hover .step, .step:focus-visible { opacity: 1; } }
 /* Airbnb gibi: öndeki nokta geniş bir hap olur */
