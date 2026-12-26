@@ -56,7 +56,7 @@ export function farklar(l, k, { fiyat, baslik, metin, a }) {
 function bagla(v, l, no, link) {
   const k = v.kaynak[l.id] ||= {};
   k.no = no;
-  if (link && new RegExp(`^https://www\\.sahibinden\\.com/ilan/[\\w%-]+-${no}/detay/?$`).test(link)) l.sahibinden = link;
+  if (link && new RegExp(`^https://www\\.sahibinden\\.com/ilan/[\\w%.-]+-${no}/detay/?$`).test(link)) l.sahibinden = link;
 }
 
 function kaldir(v, no, notlar) {

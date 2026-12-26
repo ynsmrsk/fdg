@@ -16,11 +16,11 @@ export const duz = s => {
 // Türkçe başlık Furkan'ın yazdığı; diğer dillerde ilanın bilgilerinden kurulur
 export function basliklar(x, l) {
   const tr = cumle(duz2(x.baslik).replace(/^Furkan ?Dem[iİ]r(['’]?den)?\s+/i, ''), [l.mahalle, l.ilce]).replace(/\bM2\b/gi, 'm²').replace(/'/g, '’');
-  const satilik = l.durum === 'satilik', yer = `${l.mahalle}, ${l.ilce}`;
+  const satilik = l.durum === 'satilik', yer = `${l.mahalle}, ${l.ilce}`, tur = VAL[l.cins] ? [VAL[l.cins][0].toLowerCase(), VAL[l.cins][1]] : TUR_AD[l.tur];
   const ne = l.tur === 'Arsa' ? [`${l.brut.toLocaleString('en')} m² ${IMAR_AD[l.imar][0]}`, `${IMAR_AD[l.imar][1]} ${l.brut.toLocaleString('en')} م²`]
-    : [[l.oda, TUR_AD[l.tur][0]].filter(Boolean).join(' '), [TUR_AD[l.tur][1], l.oda].filter(Boolean).join(' ')];
+    : [[l.oda, tur[0]].filter(Boolean).join(' '), [tur[1], l.oda].filter(Boolean).join(' ')];
   const en = `${ne[0]} for ${satilik ? 'sale' : 'rent'} in ${yer}`;
-  return { tr: tr || `${l.mahalle} ${satilik ? 'satılık' : 'kiralık'} ${kucuk(l.tur)}`, en: en[0].toUpperCase() + en.slice(1), ar: `${ne[1]} ${satilik ? 'للبيع' : 'للإيجار'} في ${ar(l.mahalle)}، ${ar(l.ilce)}` };
+  return { tr: tr || `${l.mahalle} ${satilik ? 'satılık' : 'kiralık'} ${kucuk(l.cins || l.tur)}`, en: en[0].toUpperCase() + en.slice(1), ar: `${ne[1]} ${satilik ? 'للبيع' : 'للإيجار'} في ${ar(l.mahalle)}، ${ar(l.ilce)}` };
 }
 // BÜYÜK HARFLE yazılmış metni okunur hâle getirir; yer adları büyük harfle başlar
 const ADLAR = ['Karamürsel', 'Kocaeli', 'Yalova', 'Altınova', 'Çiftlikköy', 'Gölcük', 'Başiskele', 'İzmit', 'İstanbul', 'Beylikdüzü', 'Osmangazi', 'İznik', 'Kumyalı', 'Yalakdere', 'Donanma', 'Doğakent', 'Gazanferkent', 'Kalıcı Konutlar', 'Mercan Konakları', 'Deniz İstanbul', ...Object.keys(MAHALLE).filter(m => !/^(Sahil|Merkez|Konutlar)$/.test(m))];
@@ -44,5 +44,5 @@ const IMAR_AD = {
 };
 
 // İngilizce ve Arapçada Türkçe kalacak değerler
-export const cevirisiz = l => ['binaYasi', 'isitma', 'mutfak', 'balkon', 'asansor', 'otopark', 'esya', 'kullanim', 'site', 'tapu', 'imar']
+export const cevirisiz = l => ['cins', 'binaYasi', 'isitma', 'mutfak', 'balkon', 'asansor', 'otopark', 'esya', 'kullanim', 'site', 'tapu', 'imar']
   .map(k => l[k]).filter(v => v && !VAL[v] && !/^[\d\s–-]+$/.test(v));

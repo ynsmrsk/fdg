@@ -118,6 +118,9 @@ export const FIELDS = [
 // Veri Türkçe; diğer dillerde değerler buradan çevrilir
 export const VAL = {
   Daire: ['Apartment', 'شقة'], Villa: ['Villa', 'فيلا'], Arsa: ['Land', 'أرض'], 'İşyeri': ['Commercial', 'محل تجاري'],
+  'Müstakil ev': ['Detached house', 'بيت مستقل'], 'Yazlık': ['Holiday home', 'بيت صيفي'], 'Çiftlik evi': ['Farmhouse', 'بيت ريفي'], 'Köşk & konak': ['Mansion', 'قصر'], 'Yalı': ['Waterfront mansion', 'قصر على البحر'],
+  'Yalı dairesi': ['Waterfront apartment', 'شقة على البحر'], 'Prefabrik ev': ['Prefabricated house', 'بيت جاهز'], Residence: ['Residence', 'ريزيدنس'], Bina: ['Building', 'مبنى'], 'Turistik tesis': ['Tourism property', 'منشأة سياحية'],
+  'Devren işyeri': ['Business transfer', 'محل للتنازل'],
   Zemin: ['Ground', 'أرضي'], 'Yüksek giriş': ['Raised ground', 'أرضي مرتفع'], 'Bahçe katı': ['Garden floor', 'طابق الحديقة'], 'Çatı katı': ['Top floor', 'الأخير'], 'Müstakil': ['Detached', 'مستقل'], '0 (oturuma hazır)': ['New (ready to move in)', 'جديد (جاهز للسكن)'], '31 ve üzeri': ['31+', '31 فأكثر'], '0 (yapım aşamasında)': ['Under construction', 'قيد الإنشاء'],
   'Kombi (doğalgaz)': ['Gas combi boiler', 'غلاية غاز'], Yok: ['None', 'لا يوجد'], Var: ['Yes', 'يوجد'], 'Yerden ısıtma': ['Underfloor heating', 'تدفئة أرضية'],
   'Doğalgaz sobası': ['Gas stove', 'مدفأة غاز'], Soba: ['Stove', 'مدفأة'], 'Kapalı': ['Closed', 'مغلق'], 'Açık (Amerikan)': ['Open plan', 'مفتوح'],
@@ -130,6 +133,11 @@ export const VAL = {
 };
 export const val = (lang, v) => lang === 'tr' || !VAL[v] ? v : VAL[v][lang === 'en' ? 0 : 1];
 
+// İlanın türü: süzgeçteki türden ayrıntılıysa o yazılır (Villa yerine Müstakil ev)
+export const turu = (lang, l) => val(lang, l.cins || l.tur);
+// m² fiyatı yalnız satılık arsada gösterilir
+export const m2 = l => l.tur === 'Arsa' && l.durum === 'satilik' && l.brut ? Math.round(l.fiyat / l.brut) : null;
+
 export const fmt = lang => new Intl.NumberFormat(LOCALE[lang]);
 export const count = (lang, n) => `${fmt(lang).format(n)} ${noun(UI[lang].n, lang, n)}`;
 
@@ -140,7 +148,7 @@ export function texts(lang, l) {
     title: l.baslik[lang],
     price: `${n.format(l.fiyat)}\u00a0TL`,
     month: l.durum === 'kiralik' ? t.perMonth : '',
-    facts: [l.oda || val(lang, l.tur), l.brut && `${n.format(l.brut)}\u00a0m²`, l.tur === 'Arsa' ? val(lang, l.imar) : l.kat && t.floor(l.kat)].filter(Boolean).join(' · '),
+    facts: [l.oda || turu(lang, l), l.brut && `${n.format(l.brut)}\u00a0m²`, l.tur === 'Arsa' ? val(lang, l.imar) : l.kat && t.floor(l.kat)].filter(Boolean).join(' · '),
     loc: `${l.mahalle}, ${l.ilce}`
   };
 }

@@ -4,7 +4,9 @@ import { OZ } from './ozellikler.mjs';
 
 export const sayi = s => Number(String(s ?? '').replace(/\D/g, '')) || undefined;
 
-const TUR = { Arsa: 'Arsa', Daire: 'Daire', Villa: 'Villa', 'Müstakil Ev': 'Villa' };
+// Sitedeki dört türden hangisi. Konutun burada olmayanı daire sayılır; asıl türü (cins) sayfada yazar
+const TUR = { Arsa: 'Arsa', 'İş Yeri': 'İşyeri', Bina: 'İşyeri', 'Turistik Tesis': 'İşyeri', Konut: 'Daire' };
+const EV = /^(Villa|Müstakil Ev|Yazlık|Çiftlik Evi|Köşk & Konak|Yalı|Prefabrik Ev)$/;
 const YAPI = {
   isitma: 'Isıtma', mutfak: 'Mutfak', balkon: 'Balkon', asansor: 'Asansör', otopark: 'Otopark', kullanim: 'Kullanım Durumu', site: 'Site İçerisinde', tapu: 'Tapu Durumu'
 };
@@ -17,9 +19,12 @@ export const ETIKET = {
 
 export function alanlar(x) {
   const o = x['Özellikler'] || {}, k = x.Kategoriler.split(', '), [il, ilce, mah] = x.Adres.split(' / ');
-  const tur = k[1] === 'İş Yeri' ? 'İşyeri' : TUR[k[3] || k[1]];
+  const tur = k[1] === 'Konut' && EV.test(k[3]) ? 'Villa' : TUR[k[1]], devren = k.some(s => /^Devren /.test(s)), kira = k.some(s => /Kiralık/.test(s));
   if (!tur) throw new Error(`Tür tanınmadı: ${x.Kategoriler}`);
-  const l = { durum: k.includes('Kiralık') ? 'kiralik' : 'satilik', tur, fiyat: sayi(x.Fiyat), il, ilce, mahalle: duz(mah).replace(/ (Mh|Mah|Bld)\.$/, '') };
+  if (k.some(s => /Günlük/.test(s))) throw new Error(`Günlük kiralık sitede gösterilmiyor: ${x['Başlık']}`); // sitede kira aylıktır
+  const cins = duz(devren ? 'Devren işyeri' : k[1] === 'Konut' ? k[3] || tur : k[1] === 'Bina' || k[1] === 'Turistik Tesis' ? k[1] : tur);
+  const l = { durum: kira ? 'kiralik' : 'satilik', tur, fiyat: sayi(x.Fiyat), il, ilce, mahalle: duz(mah).replace(/ (Mh|Mah|Bld)\.$/, '') };
+  if (cins !== tur) l.cins = cins;
   if (!l.fiyat) throw new Error(`Fiyat yok: ${x['Başlık']}`);
   if (o['Oda Sayısı']) l.oda = o['Oda Sayısı'];
   l.brut = sayi(o['m² (Brüt)'] || o['m²']);

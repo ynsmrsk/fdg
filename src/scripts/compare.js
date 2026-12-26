@@ -59,6 +59,8 @@ function draw(d) {
     c.style.order = i + 1;
     c.classList.remove('best');
   }
+  // Seçilenlerin hiçbirinde olmayan bilgi satırı görünmez (m² fiyatı yalnız arsada vardır)
+  for (const row of $$('.tr', table)) { const c = $$('[role=cell][data-fid]:not([hidden])', row); row.hidden = c.length > 0 && c.every(x => x.textContent === '–'); }
   // Aynı türden ilanlarda en iyi değer öne çıkar
   for (const row of $$('[data-best]', table)) {
     const cells = $$('[data-v]:not([hidden])', row), vals = cells.map(c => +c.dataset.v);

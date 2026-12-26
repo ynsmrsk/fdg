@@ -6,7 +6,7 @@ import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Sah from '../components/Sah.astro';
 import Gallery from '../components/Gallery.jsx';
-import { UI, FIELDS, LOCALE, href, val, texts, fmt, MAHALLE, PHONE, WA, turKey, bolgeOf, listName } from '../i18n.js';
+import { UI, FIELDS, LOCALE, href, val, turu, m2, texts, fmt, MAHALLE, PHONE, WA, turKey, bolgeOf, listName } from '../i18n.js';
 
 const { lang, all, page: l } = Astro.props;
 const kind = { durum: l.durum, tur: turKey(l.tur) }, inArea = { ...kind, bolge: bolgeOf(l) };
@@ -16,7 +16,7 @@ const value = k => {
   const v = l[k];
   if (v == null || v === '') return null;
   if (k === 'tarih') return new Date(v + 'T00:00').toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' });
-  if (k === 'tur') return `${t[l.durum]} · ${val(lang, v)}`;
+  if (k === 'tur') return `${t[l.durum]} · ${turu(lang, l)}`;
   if (k === 'kat') return t.floor(v);
   if (k === 'aidat' || k === 'depozito') return `${n.format(v)} TL`;
   return typeof v === 'number' ? n.format(v) : val(lang, v);
@@ -89,7 +89,7 @@ const jsonld = [crumbs(lang, Astro.site, all, { ...l, ...home }, x.title), {
           <button class="fav" type="button" data-share aria-label={t.share}><Icon name="share" /></button>
         </div>
       </div>
-      {l.eskiFiyat && <p class="sub"><s>{n.format(l.eskiFiyat)} TL</s></p>}
+      {(l.eskiFiyat || m2(l)) && <p class="sub">{l.eskiFiyat && <s>{n.format(l.eskiFiyat)} TL</s>}{l.eskiFiyat && m2(l) && ' · '}{m2(l) && `${t.perM2} ${n.format(m2(l))} TL`}</p>}
       <div class="actions side-actions"><a class="btn dark" href={'tel:' + PHONE[0]}><Icon name="phone" />{t.call}</a><a class="btn wa" href={wa}><Icon name="wa" />WhatsApp</a></div>
     </aside>
     <div class="d-main">
