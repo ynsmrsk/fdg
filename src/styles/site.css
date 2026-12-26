@@ -78,7 +78,7 @@ button, a, summary, label { touch-action: manipulation; }
    Tarayıcılarda yapışık (sticky) durur. iPhone'da duramaz: Safari yapışık öğeyi saatin altında keser ya da oraya düz renk boyar;
    orada kaydırma kadar aşağı itilir. --o: saatin payı. Geçiş --a'dan --z'ye yumuşak bir eğriyle (smoothstep) açılır */
 .veil { --o: 0px; --h: calc(var(--o) + 128px); position: sticky; top: 0; display: block; height: var(--h); margin-bottom: calc(-1 * var(--h)); z-index: 4; pointer-events: none; overflow-anchor: none; }
-.veil b, .drawer, .shead::before { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
+.veil b, .drawer, .shead::before, .sheet .actions.sticky::before { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
 .veil b { --m: linear-gradient(var(--s)); position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; -webkit-mask: var(--m); mask: var(--m); }
 :is(.away .veil, #map > .veil) b { opacity: 1; }
 .veil b { --a: calc(var(--o) - 24px); --z: calc(var(--o) + 124px); background: color-mix(in srgb, var(--bg) 94%, transparent); }
@@ -566,7 +566,7 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 /* Kart fotoğrafında etiket şeridin içindedir ki parmakla kaydırma bozulmasın; --x onu görünen fotoğrafın üstüne taşır (haptic.js) */
 .shots > .hap.hap.hap { translate: var(--x, 0px) 0 !important; }
 /* Zaten seçili seçenek titreşmez */
-:is(.seg [aria-pressed=true], .langs [aria-current]) > .hap { display: none !important; }
+.langs [aria-current] > .hap { display: none !important; }
 figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını büyütür */
 /* Görünen boy 32-40px'tir, parmak en az 44px'lik alana basar */
 @media (pointer: coarse) {
@@ -588,11 +588,13 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
 .scroll-y { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; }
 .actions.sticky { margin: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
 /* Paneldeki düğmeler de çubukta değil, kayan içeriğin üstünde yüzer */
-.sheet .actions.sticky { position: relative; margin-top: -88px; padding-top: 36px; background: linear-gradient(transparent, var(--bg) 62%); pointer-events: none; }
+/* İçerik altta da sitenin üst tülüyle (.veil) aynı eğriyle solar; --low: Safari'nin çubuğunun örttüğü pay */
+.sheet .actions.sticky { --low: 0px; --from: 22px; --top: 104px; position: relative; z-index: 0; margin-top: -88px; padding-top: 36px; pointer-events: none; }
+.sheet .actions.sticky::before { content: ''; --a: calc(var(--low) + var(--from)); --z: calc(var(--low) + var(--top)); --m: linear-gradient(to top, var(--s)); position: absolute; inset: auto 0 0; z-index: -1; height: var(--z); background: var(--bg); -webkit-mask: var(--m); mask: var(--m); }
 .sheet .actions.sticky .btn { pointer-events: auto; box-shadow: var(--glass-shadow); }
 .sheet .scroll-y:has(+ .actions.sticky) { padding-bottom: 96px; }
 /* Düğmeler ve son satır Safari'nin çubuğunun üstünde kalır */
-.sheet.under .actions.sticky { padding-bottom: calc(var(--floor) - 100dvh + 10px); }
+.sheet.under .actions.sticky { --low: calc(var(--floor) - 100dvh); padding-bottom: calc(var(--floor) - 100dvh + 10px); }
 .sheet.under .scroll-y:last-child { padding-bottom: calc(var(--floor) - 100dvh + 4px); }
 .actions.sticky .btn { flex: 1; }
 .actions.sticky .grow { flex: 2; }
@@ -794,8 +796,8 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
 .add[aria-pressed=true] > i { background: var(--accent); }
 .add[aria-pressed=true] > i::after { content: ''; position: absolute; inset: 6px 10px 9px; border: solid var(--on-accent); border-width: 0 2.2px 2.2px 0; rotate: 45deg; }
 .add:disabled { opacity: .4; cursor: default; }
-.sheet .actions.tray { align-items: center; gap: 8px; margin-top: -108px; padding-top: 48px; background: linear-gradient(transparent, var(--bg) 36px); }
-.sheet .scroll-y:has(+ .tray:not([hidden])) { padding-bottom: 92px; }
+.sheet .actions.tray { --from: 48px; --top: 150px; align-items: center; gap: 8px; margin-top: -108px; padding-top: 48px; }
+.sheet .scroll-y:has(+ .tray:not([hidden])) { padding-bottom: 130px; }
 .sheet .tray .btn { flex: 1; margin-inline-start: 4px; padding: 0 12px; }
 .sheet .actions.tray .btn:disabled { background: var(--surface-soft); border-color: transparent; box-shadow: none; color: var(--text-muted); cursor: default; }
 .slot { position: relative; flex: none; width: 50px; height: 48px; padding: 0; border: 1.5px dashed color-mix(in srgb, var(--text) 26%, transparent); border-radius: calc(12px * var(--k)); corner-shape: squircle; background: var(--bg); pointer-events: auto; }
@@ -861,7 +863,8 @@ dialog.sheet.still[open]:not(.closing) { transition: none; }
   .cmp .rh { grid-column: auto; font-size: 14px; }
   .adds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 20px; padding: 0 28px 24px; }
   .tabs { margin-inline: -28px; padding-inline: 28px; }
-  .sheet .actions.tray { padding: 48px 28px 22px; gap: 10px; }
+  .sheet .actions.tray { --from: 62px; --top: 172px; padding: 48px 28px 22px; gap: 10px; }
+  .sheet .scroll-y:has(+ .tray:not([hidden])) { padding-bottom: 148px; }
   .slot { width: 68px; height: 52px; }
   .sheet .tray .btn { flex: none; min-width: 190px; margin-inline-start: auto; }
 }
@@ -922,20 +925,20 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h, 58
 .mbar { position: absolute; inset: var(--top-h, 58px) 0 auto; z-index: 1003; display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; pointer-events: none; }
 .mbar::-webkit-scrollbar { display: none; }
 .mbar button { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--c); padding: 0 13px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: auto; transition: scale .5s var(--spring); }
-.mbar > :is(button, .seg) { background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .45)), inset 0 0 0 1px var(--glass-line); } /* küçük gölge: satır taşanı düz keser */
+.mbar > :is(button, .seg, .cost) { background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .45)), inset 0 0 0 1px var(--glass-line); } /* küçük gölge: satır taşanı düz keser */
 .mbar [data-chip] { --p: 14px; padding: 0 var(--p); font-weight: 500; }
 /* Aç kapa filtre: seçiliyken yazının yanında çarpı durur, yeniden basınca kalkar.
    Çarpı düğmenin kendi iç boşluğuna sığar, düğme genişlemez: 7px çarpı + 5px ara, iki yandan 4 ve 8px olarak alınır.
    Yazıdan ince ve soluktur ki düğmenin ağırlığı yazıda kalsın */
-.mbar > [data-chip][aria-pressed=true], .opts:not(.one) label:has(input:checked) { gap: 5px; padding-inline: calc(var(--p) - 4px) calc(var(--p) - 8px); }
-.mbar > [data-chip][aria-pressed=true]::after, .opts:not(.one) label:has(input:checked)::after { --x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1L1 7' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% no-repeat; content: ''; flex: none; width: 7px; height: 7px; background: currentColor; opacity: .75; -webkit-mask: var(--x); mask: var(--x); }
+.mbar [data-chip][aria-pressed=true], .opts:not(.one) label:has(input:checked) { gap: 5px; padding-inline: calc(var(--p) - 4px) calc(var(--p) - 8px); }
+.mbar [data-chip][aria-pressed=true]::after, .opts:not(.one) label:has(input:checked)::after { --x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 1l6 6M7 1L1 7' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% no-repeat; content: ''; flex: none; width: 7px; height: 7px; background: currentColor; opacity: .75; -webkit-mask: var(--x); mask: var(--x); }
 .mbar .seg { flex: none; display: flex; padding: 3px; border-radius: 999px; pointer-events: auto; }
-.mbar .seg button { background: none; min-height: calc(var(--c) - 6px); border: 0; padding: 0 12px; }
+.mbar .seg button { --p: 12px; background: none; min-height: calc(var(--c) - 6px); border: 0; }
 .mbar .seg button:not([aria-pressed=true]) { color: var(--text-muted); }
 @media (hover: hover) { .mbar .seg button:not([aria-pressed=true]):hover { color: var(--text); } }
-/* Telefonda "Tümü" yazmaz: ikisi de seçili değilken soluk durmaz, yoksa yandaki düğmeler seçili sanılır */
-@media (max-width: 899px) { .mbar .seg:not(:has([aria-pressed=true]:not(.desk))) button { color: var(--text); } }
-@media (pointer: coarse) { .mbar .seg button { position: relative; } .mbar .seg button::after { content: ''; position: absolute; inset: -9px 0; }
+/* İkisi de seçili değilken soluk durmaz, yoksa yandaki düğmeler seçili sanılır */
+.mbar .seg:not(:has([aria-pressed=true])) button { color: var(--text); }
+@media (pointer: coarse) { .mbar .seg button { position: relative; } .mbar .seg button::before { content: ''; position: absolute; inset: -9px 0; }
   .mbar .seg button > .hap.hap.hap { inset: -9px 0 !important; height: auto !important; z-index: 1; } }
 .mbar .sep { flex: none; width: 1px; height: 20px; margin-inline: 4px; background: var(--line); }
 @media (hover: hover) { .mbar button:hover { background: var(--surface-soft); } }
@@ -1029,6 +1032,14 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 .mbar button:disabled { color: color-mix(in srgb, var(--text) 38%, transparent); cursor: default; }
 .mbar .drop { position: relative; font-weight: 500; }
 .mbar .drop::after { content: ''; flex: none; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+.mbar .end { font-weight: 500; }
+/* Fiyat aralığı satırın içine yazılır; doluyken seçili menüyle aynı çerçeveyi alır */
+.mbar .cost { flex: none; display: flex; align-items: center; gap: 6px; height: var(--c); padding: 0 13px; border-radius: 999px; font-size: 14px; font-weight: 500; pointer-events: auto; }
+.cost input { width: 76px; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; text-align: center; }
+.cost input::placeholder { color: var(--text-muted); opacity: 1; }
+.cost span + input ~ span { color: var(--text-muted); }
+.mbar .cost:is(.on, :focus-within) { box-shadow: inset 0 0 0 1.5px var(--link); }
+@media (pointer: coarse) { .cost input { width: 88px; font-size: 16px; } } /* iPad'de küçük yazılı kutu sayfayı büyütür */
 .mbar .drop.on { box-shadow: inset 0 0 0 1.5px var(--link); }
 .mbar .drop .badge { position: absolute; top: -5px; inset-inline-end: -3px; min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; font-weight: 700; line-height: 1; }
 .mbar .clear { padding: 0 10px; background: none; backdrop-filter: none; box-shadow: none; color: var(--text-muted); font-weight: 500; }
@@ -1038,29 +1049,23 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 @media (min-width: 900px) and (max-width: 1339px) {
   .mbar { gap: 5px; }
   .mbar button { padding: 0 11px; font-size: 14px; }
-  .mbar [data-chip] { --p: 12px; }
-  .mbar > [data-chip][aria-pressed=true] { gap: 4px; padding-inline: 7px 6px; }
-  .mbar .seg button { padding: 0 11px; }
-  .mbar .sep { margin-inline: 0; }
   .mbar .clear { padding: 0 4px; }
 }
 @media (min-width: 900px) and (max-width: 1159px) { .mbar .end span { display: none; } }
 @media (min-width: 900px) and (max-width: 1039px) {
   .mbar { gap: 4px; }
-  .mbar button, .mbar .seg button { padding: 0 7px; }
-  .mbar [data-chip] { --p: 10px; }
-  .mbar > [data-chip][aria-pressed=true] { gap: 3px; padding-inline: 5px; }
+  .mbar button, .mbar .cost { padding: 0 9px; }
+  .cost span:first-child { display: none; }
   .mbar .drop { gap: 6px; }
 }
 .pop { position: fixed; inset: auto; margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); box-shadow: 0 12px 40px rgb(0 0 0 / .22); }
-.pop:popover-open { animation: drop .14s ease-out; }
+.pop:popover-open:not(.still) { animation: drop .14s ease-out; }
 @keyframes drop { from { opacity: 0; translate: 0 -6px; } }
 .pop.list { min-width: 250px; padding: 6px; }
 .pop.list label { position: relative; display: flex; align-items: center; gap: 12px; min-height: var(--c); padding: 0 12px; border-radius: 14px; font-size: 15px; cursor: pointer; }
 @media (hover: hover) { .pop.list label:hover { background: var(--surface-soft); } }
 .pop.list input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: inherit; }
 .pop.list small { margin-inline-start: auto; font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.pop .range { width: 320px; }
 :is(.pop, .opts) label:has(input:disabled) { opacity: .4; cursor: default; }
 .pop.list label:has(input:focus-visible) { outline: 2px solid var(--link); outline-offset: -2px; }
 .pop.list input:focus-visible { outline: none; }

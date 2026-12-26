@@ -47,7 +47,7 @@ function paintBar() {
     b.disabled = k !== 'durum' && !on && !left(k, v);
   }
   // Masaüstü menüleri
-  const f = $('#dform'), on = { oda: S.oda.length, bolge: S.bolge.length, fiyat: S.min || S.max ? 1 : 0 };
+  const f = $('#dform'), on = { tur: S.tur.length, oda: S.oda.length, bolge: S.bolge.length };
   fillInputs(f);
   for (const b of $$('[data-menu]')) {
     const k = b.dataset.menu, badge = $('.badge', b);
@@ -56,6 +56,7 @@ function paintBar() {
     badge.textContent = on[k];
     b.classList.toggle('on', !!on[k]);
   }
+  $('#cost').classList.toggle('on', !!(S.min || S.max));
   $('[data-menu=oda]').disabled = !odaFits(S.tur);
   $('#dclear').hidden = !n;
   $('#dsort').textContent = $('input[name=sira]:checked', f).parentElement.textContent;
@@ -100,25 +101,27 @@ document.addEventListener('astro:before-preparation', e => {
     await Promise.race([Promise.all(shots), new Promise(ok => setTimeout(ok, 400))]);
   };
 });
+// Menüden seçim yeni bir sayfa açarsa menü orada da açık kalır; art arda birkaç seçenek işaretlenebilir
+let menu;
+const keepMenu = () => { const p = $('.pop:popover-open'); if (p) menu = { id: p.id, value: p.contains(document.activeElement) && document.activeElement.value }; };
 function commit() {
   S = swapped(S);
   const url = toUrl(S), path = url.split('?')[0];
-  if (want || path !== location.pathname) { want = url; paintBar(); return navigate(url); }
+  if (want || path !== location.pathname) { want = url; keepMenu(); paintBar(); return navigate(url); }
   if (url !== location.pathname + location.search) history.replaceState(history.state, '', url);
   toStart();
   apply();
   if (!desktop()) repin();
 }
 
-// Hızlı filtre: dokununca açılır ya da kapanır; satılık/kiralıktan biri hep seçili kalır. Sayfa değişirse satırın yeri ve odak korunur
+// Hızlı filtre: dokununca açılır ya da kapanır; seçili satılık/kiralığa yeniden basınca ikisi de görünür. Sayfa değişirse satırın yeri ve odak korunur
 let lastChip;
 function toggleChip(b) {
   const [k, v] = b.dataset.chip.split(':');
   if (k === 'durum') {
-    if (S.durum === v) return;
-    S.durum = v;
+    S.durum = S.durum === v ? '' : v;
     // Yeni tarafta hiç ilanı olmayan tür seçili kalıp boş liste açmasın
-    S.tur = S.tur.filter(t => D.list.some(l => l.tur === t && (!v || l.durum === v)));
+    S.tur = S.tur.filter(t => D.list.some(l => l.tur === t && (!S.durum || l.durum === S.durum)));
   }
   else {
     const x = k === 'oda' ? +v : v;
@@ -148,7 +151,7 @@ let typing;
 // Sayfadan ayrılınca yarım kalan fiyat uygulanmaz
 document.addEventListener('astro:before-preparation', () => clearTimeout(typing));
 function onFilter(e) {
-  const t = e.target, f = e.currentTarget, price = t.name === 'min' || t.name === 'max';
+  const t = e.target, f = t.form, price = t.name === 'min' || t.name === 'max';
   const checked = name => $$(`input[name=${name}]:checked`, f).map(i => i.value);
   if (price) for (const k of ['min', 'max']) S[k] = Number(f[k].value.replace(/\D/g, '')) || 0;
   else if (t.name === 'tur') { S.tur = checked('tur'); if (!odaFits(S.tur)) S.oda = []; }
@@ -548,6 +551,8 @@ document.addEventListener('astro:after-swap', () => {
   paintBar();
   arrange(results(), num(results().length));
   if (lastChip) $('.mbar').scrollLeft = lastChip.left;
+  const p = menu && desktop() && $('#' + menu.id);
+  if (p) { p.classList.add('still'); p.showPopover(); place(p); }
 });
 onPage(() => {
   if (!$('#map')) return;
@@ -577,9 +582,13 @@ onPage(() => {
   $('#fform').addEventListener('input', onFilter);
   const df = $('#dform');
   df.addEventListener('input', onFilter);
-  df.addEventListener('submit', e => { e.preventDefault(); clearTimeout(typing); commit(); $('#p-fiyat').hidePopover(); });
-  df.addEventListener('focusout', () => setTimeout(() => { if (df.isConnected) fillInputs(df); }));
-  for (const p of $$('.pop')) p.addEventListener('beforetoggle', e => { if (e.newState === 'open') place(p); });
+  df.addEventListener('submit', e => { e.preventDefault(); clearTimeout(typing); commit(); });
+  // Fiyat kutuları filtre satırındadır, forma form="dform" ile bağlıdır
+  $('#cost').addEventListener('input', onFilter);
+  $('#cost').addEventListener('focusout', () => setTimeout(() => { if (df.isConnected) fillInputs(df); }));
+  for (const p of $$('.pop')) p.addEventListener('beforetoggle', e => { if (e.newState === 'open') place(p); else { p.classList.remove('still'); menu = null; } });
+  if (menu) $(`#${menu.id} input[value="${menu.value}"]`)?.focus({ preventScroll: true });
+  menu = null;
   let applied = false;
   $('#fform').addEventListener('submit', e => { e.preventDefault(); applied = true; closeSheet($('#filters')); });
   $('#filters').addEventListener('close', () => { if (applied) commit(); else S = readUrl(); applied = false; });

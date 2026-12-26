@@ -35,7 +35,7 @@ const early = `(() => { ${[readFilters, filtered, noun, arrange].join('\n')}
 })()`;
 // Telefonda sayfa ilk çizimde liste yarıya kadar açık başlar
 const place = `if (innerWidth < 900 && !location.hash && !history.state?.scrollY) { document.getElementById('map').dataset.half = ''; scrollTo({ top: (document.getElementById('drawer').offsetTop + 88) / 2, behavior: 'instant' }); }`;
-// Masaüstünde pencere açılmaz: her seçenek kendi düğmesinin altında küçük bir menüdedir ve dokununca uygulanır
+// Masaüstünde pencere açılmaz: tür, oda ve bölge kendi düğmesinin altında aynı biçimde birer listedir, fiyat satırın içine yazılır; hepsi hemen uygulanır
 const rooms = ['1+1', '2+1', '3+1', t.rooms4].map((x, i) => [i + 1, x]);
 const bolgeler = BOLGELER.filter(b => all.some(b[2]));
 const opt = (type, name, value, text) => ({ type, name, value, text });
@@ -43,13 +43,13 @@ const groups = [
   ['o-durum', [opt('radio', 'durum', '', t.all), opt('radio', 'durum', 'satilik', t.satilik), opt('radio', 'durum', 'kiralik', t.kiralik)]],
   ['o-tur', Object.keys(TURLER).map(k => opt('checkbox', 'tur', k, t.tur[k]))]
 ];
-// Panele girmeden dokunulan hızlı filtreler; yalnız ilanı olanlar
-// Satılık ve kiralıktan yalnız biri seçilir; ikisi tek çerçevede durur
-const deals = [['durum:', t.all, !page.durum, 'desk'], ...['satilik', 'kiralik'].map(d => ['durum:' + d, t[d], page.durum === d])];
+// Telefonda panele girmeden dokunulan hızlı filtreler; yalnız ilanı olanlar. Masaüstünde bunların yerini menüler tutar
+// Satılık ve kiralıktan yalnız biri seçilir; ikisi tek çerçevede durur, seçili olana yeniden basınca kalkar
+const deals = ['satilik', 'kiralik'].map(d => ['durum:' + d, t[d], page.durum === d]);
+const turler = Object.keys(TURLER).filter(k => data.some(l => l.tur === k));
 const chips = [
-  ...Object.keys(TURLER).filter(k => data.some(l => l.tur === k)).map(k => ['tur:' + k, t.tur[k], page.tur === k]),
-  // Masaüstünde oda sayısı kendi menüsündedir
-  ...[2, 3].filter(o => data.some(l => l.oda === o)).map(o => ['oda:' + o, o + '+1', false, 'phone'])
+  ...turler.map(k => ['tur:' + k, t.tur[k], page.tur === k]),
+  ...[2, 3].filter(o => data.some(l => l.oda === o)).map(o => ['oda:' + o, o + '+1', false])
 ];
 ---
 <Base {lang} {page} {title} {description} footer={false} jsonld={crumbs(lang, Astro.site, all, page)}>
@@ -62,14 +62,20 @@ const chips = [
       <button type="button" id="sbtn" class="phone" aria-haspopup="dialog" aria-label={t.sort}><Icon name="sort" /><span class="hide-s">{t.sort}</span></button>
       <span class="sep phone" aria-hidden="true"></span>
       <div class="seg" role="group" aria-label={`${t.satilik} / ${t.kiralik}`}>
-        {deals.map(([key, text, on, cls]) => <button type="button" class={cls} data-chip={key} aria-pressed={String(on)}>{text}</button>)}
+        {deals.map(([key, text, on]) => <button type="button" data-chip={key} aria-pressed={String(on)}>{text}</button>)}
       </div>
-      {chips.map(([key, text, on, cls]) => <button type="button" class={cls} data-chip={key} aria-pressed={String(on)}><bdi>{text}</bdi></button>)}
-      <span class="sep desk" aria-hidden="true"></span>
-      {[['oda', t.rooms], ['bolge', t.area], ['fiyat', t.price.replace(/ \(.*\)/, '')]].map(([k, x]) => (
-        <button type="button" class="desk drop" popovertarget={'p-' + k} data-menu={k}>{x}<b class="badge" hidden></b></button>
+      {chips.map(([key, text, on]) => <button type="button" class="phone" data-chip={key} aria-pressed={String(on)}><bdi>{text}</bdi></button>)}
+      {['tur', 'oda', 'bolge'].map(k => (
+        <button type="button" class:list={['desk', 'drop', { on: page[k] }]} popovertarget={'p-' + k} data-menu={k}>{t.bar[k]}<b class="badge" hidden={!page[k]}>{page[k] ? 1 : ''}</b></button>
       ))}
-      <button type="button" class="desk clear" id="dclear" data-reset hidden>{t.clear}</button>
+      <div class="desk cost" id="cost" role="group" aria-label={t.price}>
+        <span aria-hidden="true">{t.bar.fiyat}</span>
+        <input form="dform" name="min" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder={t.min} aria-label={t.min}>
+        <span aria-hidden="true">–</span>
+        <input form="dform" name="max" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder={t.max} aria-label={t.max}>
+        <span aria-hidden="true">TL</span>
+      </div>
+      <button type="button" class="desk clear" id="dclear" data-reset hidden={!page.tur && !page.bolge}>{t.clear}</button>
       <span class="desk total" id="dcount">{count(lang, list.length)}</span>
       <button type="button" class="desk end" data-cmp="seen"><Icon name="compare" /><span>{t.compare}</span></button>
       <button type="button" class="desk drop end" popovertarget="p-sira" data-menu="sira" aria-label={t.sort}><Icon name="sort" /><span id="dsort">{t.sorts.yeni}</span></button>
@@ -95,13 +101,9 @@ const chips = [
 
   <form id="dform">
     <button hidden></button>
-    <div popover id="p-oda" class="pop"><div class="opts" role="group" aria-label={t.rooms}>{rooms.map(([v, x]) => <label><input type="checkbox" name="oda" value={v}>{x}</label>)}</div></div>
-    <div popover id="p-bolge" class="pop list" role="group" aria-label={t.area}>{bolgeler.map(b => <label><input type="checkbox" name="bolge" value={b[0]}><span>{bolgeName(lang, b)}</span><small></small></label>)}</div>
-    <div popover id="p-fiyat" class="pop"><div class="range" role="group" aria-label={t.price}>
-      <input class="field" name="min" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder={t.min} aria-label={t.min}>
-      <span aria-hidden="true">–</span>
-      <input class="field" name="max" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder={t.max} aria-label={t.max}>
-    </div></div>
+    {[['tur', turler.map(k => [k, t.tur[k]])], ['oda', rooms], ['bolge', bolgeler.map(b => [b[0], bolgeName(lang, b)])]].map(([k, opts]) => (
+      <div popover id={'p-' + k} class="pop list" role="group" aria-label={t.bar[k]}>{opts.map(([v, x]) => <label><input type="checkbox" name={k} value={v}><span>{x}</span><small></small></label>)}</div>
+    ))}
     <div popover id="p-sira" class="pop list" role="radiogroup" aria-label={t.sort}>{Object.entries(t.sorts).map(([v, x]) => <label><input type="radio" name="sira" value={v}><span>{x}</span></label>)}</div>
   </form>
 
