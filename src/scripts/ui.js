@@ -161,9 +161,9 @@ export function openSheet(d) {
   $$('dialog[open]').forEach(o => o !== d && o.close());
   keep(d);
   if (d.open) return;
-  // Liste sayfasında iPhone Safari'de panel sayfanın içinde, o anki kayma yerinde (--y) açılır ki alttaki çubuk saydam kalsın.
-  // Tarayıcının üst katmanında (showModal) açılsaydı Safari çubuğunu düz renge boyardı
-  const under = !!$('#map') && underBar();
+  // iPhone Safari'de panel sayfanın içinde, o anki kayma yerinde (--y) açılır ki saatin arkası ve alttaki çubuk saydam kalsın.
+  // Tarayıcının üst katmanında (showModal) açılsaydı Safari ikisini de düz renge boyardı
+  const under = underBar();
   d.classList.toggle('under', under);
   if (!under) return d.showModal();
   const s = document.createElement('div');
@@ -184,7 +184,8 @@ const settle = () => { if ($('.under[open]') && !document.activeElement?.matches
 document.addEventListener('focusout', () => setTimeout(settle, 80));
 window.visualViewport?.addEventListener('resize', settle);
 // Panel açıkken arkadaki sayfaya dokunulmaz, klavyeyle geçilmez
-const behind = on => $$('.top, #map, #dform').forEach(x => { x.inert = on; });
+// Liste sayfasında paneller sayfanın içindedir, öbürlerinde yanında (compare.js)
+const behind = on => $$($('#map') ? '.top, #map, #dform' : '.page, .foot').forEach(x => { x.inert = on; });
 // iPhone Safari 26+ altta yüzen çubukla mı çalışıyor?
 // Chrome, Firefox ve Edge'in iPhone sürümleri çubuğun altına çizmez; onlarda panel görünen alanda kalır
 function underBar() {

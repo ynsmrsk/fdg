@@ -16,7 +16,7 @@ async function sheet() {
   if ($('#compare')) return $('#compare');
   const text = await pageText(home()), d = text && new DOMParser().parseFromString(text, 'text/html').getElementById('compare');
   if (!d || $('#compare')) return $('#compare');
-  $('main').append(document.adoptNode(d));
+  document.body.append(document.adoptNode(d)); // .page'in dışında: alt bilgi görünürken sayfa küçülür, panel küçülmez
   readySheet(d);
   return d;
 }
