@@ -1007,14 +1007,12 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
   /* Aşağı kaydırınca düğmeler üstte, menünün yanında tek simgede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
   .mbar > * { --move: .5s cubic-bezier(.4, 0, .1, 1); transition: translate var(--move), scale var(--move), opacity .24s; }
   .mbar > #fbtn { width: 42px; padding: 0; transition: translate var(--move), scale var(--move), background-color .3s, box-shadow .3s; }
-  #fbtn .ic > .i { transition: scale .5s cubic-bezier(.4, 0, .1, 1); }
   #fbtn .hide-s { display: none; }
   .mbar.mini { overflow: hidden; pointer-events: none; }
   .mbar.mini > * { translate: var(--dx) var(--dy); scale: .5; opacity: 0; pointer-events: none; }
-  /* Toplanınca camı kalkar, menüyle aynı kalınlıkta yalın bir huni kalır */
+  /* Toplanınca camı kalkar, huni aynı boyda yalın kalır */
   .mbar.mini > #fbtn { scale: 1; opacity: 1; pointer-events: auto; z-index: 1; background: transparent; backdrop-filter: none; box-shadow: none; }
-  .mbar.mini #fbtn .ic > .i { scale: 1.5; }
-  .mbar.mini #fbtn .badge { top: 1px; inset-inline-end: 4px; min-width: 16px; height: 16px; padding: 0 4px; } /* huninin köşesine oturur */
+  .mbar.mini #fbtn .badge { top: -1px; inset-inline-end: 1px; min-width: 16px; height: 16px; padding: 0 4px; } /* huninin köşesine oturur */
   /* Kaydırılacak yer kaldıkça satırın o ucundaki düğmeler yumuşakça solar, harita temiz kalır; uca gelince solma kalkar.
      --e0 / --e1: baştaki ve sondaki solmanın genişliği. Toplanmış düğme (.mini) maskelenmez */
   @supports (scroll-timeline: --bar inline) {
