@@ -8,5 +8,9 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /favicon.svg
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /belge/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

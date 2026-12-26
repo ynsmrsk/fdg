@@ -45,7 +45,9 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
   {image && <meta property="og:image" content={new URL(image, Astro.site).href}>}
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ee">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#201f1d">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="96x96">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <Font cssVariable="--font" preload />
   <slot name="head" />
   {jsonld && <script type="application/ld+json" set:html={gom(jsonld)} />}
