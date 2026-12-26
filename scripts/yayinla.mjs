@@ -2,7 +2,8 @@
 // Site derlenmezse hiçbir şey yayınlanmaz; sorunu çıkaran değişiklik ayrılır, ötekiler yayınlanır.
 // Bu işin kayıtları herkese açıktır: ilan bilgisi yazılmaz, yalnız sayılar yazılır.
 import { execFileSync } from 'node:child_process';
-import { dolanlar, uygula } from './esitle.mjs';
+import { ret } from './alan.mjs';
+import { COK_KALKAN, dolanlar, OLMADI, uygula } from './esitle.mjs';
 import { indir, veriOku, veriYaz } from './veri.mjs';
 import { yerBul } from './yer.mjs';
 
@@ -29,10 +30,10 @@ function derlenir() {
   try { execFileSync('npm', ['run', 'build'], { stdio: 'pipe', timeout: 3e5 }); return true; } catch { return false; }
 }
 
-// Döner: { tamam, sonra, hatali, idler }. Çalışma klasörü uygulanmış hâlde kalır
+// Döner: { tamam, sonra, hatali, atlanan, idler }. atlanan: [sıra, [[ad, neden]]], eklenti Furkan'a gösterir. Çalışma klasörü uygulanmış hâlde kalır
 async function dene(olaylar) {
   temizle();
-  const v = await veriOku(), s = { tamam: [], sonra: [], hatali: [], idler: new Set() }, ilk = new Map(v.ilanlar.map(l => [l.id, JSON.stringify(l)]));
+  const v = await veriOku(), s = { tamam: [], sonra: [], hatali: [], atlanan: [], idler: new Set() }, ilk = new Map(v.ilanlar.map(l => [l.id, JSON.stringify(l)]));
   let degisti = false;
   for (const { sira, deneme, olay } of olaylar) {
     const y = structuredClone(v);
@@ -42,20 +43,22 @@ async function dene(olaylar) {
       const r = await uygula(y, { ...olay, dosyalar: varOlan }, { indir, dosya });
       const simdi = new Set(y.ilanlar.map(l => l.id));
       // Bir seferde bu kadar ilanın kalkması olağan değildir
-      if ([...ilk.keys()].filter(id => !simdi.has(id)).length > (olay.tur === 'dosya' ? Math.max(EN_COK_KALKAN, ilk.size / 2) : EN_COK_KALKAN)) throw new Error('Bir seferde çok fazla ilan kalkacaktı.');
+      if ([...ilk.keys()].filter(id => !simdi.has(id)).length > (olay.tur === 'dosya' ? Math.max(EN_COK_KALKAN, ilk.size / 2) : EN_COK_KALKAN)) throw ret('Bir seferde çok fazla ilan kalkacaktı.', COK_KALKAN);
       if (r.degisti) { Object.assign(v, y); degisti = true; }
+      if (r.atlanan.length) s.atlanan.push([sira, r.atlanan]);
       s.tamam.push(sira);
     } catch (e) {
       if (olay.tur === 'sure') continue; // sonraki işte yeniden bakılır
       if (e.gecici && deneme < DENEME) { s.sonra.push(sira); break; } // sıra bozulmasın: arkasındakiler de bekler
       s.hatali.push([sira, e.message]);
+      s.atlanan.push([sira, [[FDGD.adi(olay), e.neden || OLMADI]]]);
     }
   }
   if (degisti) {
     for (const l of v.ilanlar) if (!v.yerler[l.mahalle]) { const yer = await yerBul(l); if (yer) v.yerler[l.mahalle] = yer; }
     await veriYaz(v);
     if (!derlenir()) {
-      if (s.tamam.length === 1) { temizle(); return { ...s, tamam: [], hatali: [...s.hatali, [s.tamam[0], 'Site bu değişiklikle derlenmiyor.']], idler: new Set() }; }
+      if (s.tamam.length === 1) { temizle(); return { ...s, tamam: [], hatali: [...s.hatali, [s.tamam[0], 'Site bu değişiklikle derlenmiyor.']], atlanan: [...s.atlanan.filter(x => x[0] !== s.tamam[0]), [s.tamam[0], [[FDGD.adi(olaylar.find(x => x.sira === s.tamam[0]).olay), OLMADI]]]], idler: new Set() }; }
       return null; // hangisinin bozduğu aranır
     }
     const son = new Map(v.ilanlar.map(l => [l.id, JSON.stringify(l)]));
@@ -96,7 +99,7 @@ async function yayinla(olaylar) {
   await onceFotograflar();
   git('add', '-A', '--', ...VERI);
   if (git('diff', '--cached', '--name-only')) gonder(s.idler.size ? `İlanlar güncellendi: ${[...s.idler].join(', ')}` : 'İlan kaynakları güncellendi');
-  await al('/is/bitti', { tamam: s.tamam, sonra: s.sonra, hatali: s.hatali }); // ancak yayınlandıktan sonra silinir
+  await al('/is/bitti', { tamam: s.tamam, sonra: s.sonra, hatali: s.hatali, atlanan: s.atlanan }); // ancak yayınlandıktan sonra silinir
   console.log(`${s.tamam.filter(Boolean).length} değişiklik işlendi, ${s.idler.size} ilan yenilendi, ${s.sonra.length} sonra denenecek, ${s.hatali.length} hatalı.`);
   return s.hatali.length;
 }

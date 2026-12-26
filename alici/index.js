@@ -1,6 +1,6 @@
 // Eklentinin gönderdiği değişiklikleri bekletir ve yayınlama işini başlatır (.github/workflows/yayinla.yml).
 // Siteden ayrı çalışır: burada bir sorun çıkarsa site etkilenmez, eklenti sonra yeniden dener.
-//   Eklenti (EKLENTI_ANAHTARI): POST /foto/<özet>, POST /olay, GET /durum
+//   Eklenti (EKLENTI_ANAHTARI): POST /foto/<özet>, POST /olay, POST /sonuc, GET /durum
 //   Yayınlama işi (IS_ANAHTARI): GET /is, GET /is/foto/<özet>, POST /is/bitti
 import { DurableObject } from 'cloudflare:workers';
 import '../eklenti/dosya.js';
@@ -50,6 +50,7 @@ export default {
       o.dosyalar = (Array.isArray(o.dosyalar) ? o.dosyalar : []).filter(x => FOTO.test(x)).slice(0, o.tur === 'dosya' ? 5000 : 60);
       return yanit(await kutu.olayEkle(o) ? 200 : 429);
     }
+    if (yol === '/sonuc') return yanit(200, await kutu.sonuc((Array.isArray(o?.idler) ? o.idler : []).filter(x => KIMLIK.test(x)).slice(0, 100)));
     if (yol === '/is/bitti') { await kutu.bitti(o); return yanit(200); }
     return yanit(404);
   },
@@ -67,7 +68,8 @@ export class Kutu extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS olay (sira INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT UNIQUE, veri TEXT, zaman INTEGER, deneme INTEGER DEFAULT 0, hata TEXT);
-      CREATE TABLE IF NOT EXISTS foto (id TEXT, parca INTEGER, veri BLOB, zaman INTEGER, PRIMARY KEY (id, parca))`);
+      CREATE TABLE IF NOT EXISTS foto (id TEXT, parca INTEGER, veri BLOB, zaman INTEGER, PRIMARY KEY (id, parca));
+      CREATE TABLE IF NOT EXISTS sonuc (id TEXT PRIMARY KEY, veri TEXT, zaman INTEGER)`);
   }
 
   async olayEkle(o) {
@@ -104,8 +106,10 @@ export class Kutu extends DurableObject {
     return s;
   }
 
-  // tamam: uygulandı, silinir. sonra: geçici sorun, yeniden denenir. hatali: [sıra, neden], bakılabilsin diye 30 gün durur
-  async bitti({ tamam = [], sonra = [], hatali = [] }) {
+  // tamam: uygulandı, silinir. sonra: geçici sorun, yeniden denenir. hatali: [sıra, neden], bakılabilsin diye 30 gün durur.
+  // atlanan: [sıra, [[ad, neden]]], eklenti sorunca verilir
+  async bitti({ tamam = [], sonra = [], hatali = [], atlanan = [] }) {
+    for (const [s, a] of atlanan) this.sql.exec('INSERT OR REPLACE INTO sonuc SELECT id, ?, ? FROM olay WHERE sira = ?', JSON.stringify(a.slice(0, 50)), Date.now(), s);
     for (const s of tamam) this.sql.exec('DELETE FROM olay WHERE sira = ?', s);
     for (const s of sonra) this.sql.exec('UPDATE olay SET deneme = deneme + 1 WHERE sira = ?', s);
     for (const [s, h] of hatali) this.sql.exec('UPDATE olay SET hata = ? WHERE sira = ?', String(h).slice(0, 500), s);
@@ -114,15 +118,27 @@ export class Kutu extends DurableObject {
     else await this.bekci();
   }
 
+  // Döner: { bekleyen: [kimlik], atlanan: [[ad, neden]] }. İkisinde de olmayan değişiklik siteye geçmiştir
+  sonuc(idler) {
+    const s = { bekleyen: [], atlanan: [] };
+    for (const id of idler) {
+      const [a] = this.sql.exec('SELECT veri FROM sonuc WHERE id = ?', id);
+      if (a) s.atlanan.push(...JSON.parse(a.veri));
+      else if (this.sql.exec('SELECT count(*) n FROM olay WHERE id = ?', id).one().n) s.bekleyen.push(id);
+    }
+    return s;
+  }
+
   ara() { return (+this.env.BEKLEME || 30) * 1000; }
 
   // Geride kayıt ya da fotoğraf kaldıysa ertesi gün yeniden bakılır, süresi dolan silinir
-  async bekci() { if (this.sql.exec('SELECT (SELECT count(*) FROM olay) + (SELECT count(*) FROM foto) n').one().n) await this.kur(GUN); }
+  async bekci() { if (this.sql.exec('SELECT (SELECT count(*) FROM olay) + (SELECT count(*) FROM foto) + (SELECT count(*) FROM sonuc) n').one().n) await this.kur(GUN); }
 
   kalan() { return this.sql.exec('SELECT count(*) n FROM olay WHERE hata IS NULL').one().n; }
 
   temizle() {
     this.sql.exec('DELETE FROM olay WHERE hata IS NOT NULL AND zaman < ?', Date.now() - 30 * GUN);
+    this.sql.exec('DELETE FROM sonuc WHERE zaman < ?', Date.now() - 30 * GUN);
     // Kaydı henüz gelmemiş fotoğraf iki gün bekler
     const gerekli = new Set(this.sql.exec('SELECT veri FROM olay').toArray().flatMap(x => JSON.parse(x.veri).dosyalar || []));
     for (const { id, z } of this.sql.exec('SELECT id, max(zaman) z FROM foto GROUP BY id').toArray()) if (!gerekli.has(id) && z < Date.now() - 2 * GUN) this.sql.exec('DELETE FROM foto WHERE id = ?', id);

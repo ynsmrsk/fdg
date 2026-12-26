@@ -14,7 +14,7 @@
       .k.s { position: static; width: auto; max-width: none; max-height: none; box-shadow: none; }
       .u { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #5d6a61; margin-bottom: 4px; }
       .x { all: unset; cursor: pointer; font-size: 20px; line-height: 1; padding: 6px; margin: -6px; color: #5d6a61; }
-      b { font-weight: 650; } p, ul { margin: 0; } ul { padding: 0; margin-top: 8px; list-style: none; display: grid; gap: 3px; } li { overflow-wrap: anywhere; }
+      b, .b { font-weight: 650; } p, ul { margin: 0; } ul { padding: 0; margin-top: 8px; list-style: none; display: grid; gap: 3px; } li { overflow-wrap: anywhere; }
       li.a { padding-left: 14px; color: #5d6a61; font-size: 14px; }
       .d { display: flex; gap: 8px; margin-top: 14px; } .d button { all: unset; cursor: pointer; padding: 9px 16px; border-radius: 12px; font-weight: 600; font-size: 14px; border: 1px solid #e4e2da; } .d .e { background: #f5bd3d; border-color: #f5bd3d; }
       button:focus-visible { outline: 2px solid #2c4a37; outline-offset: 2px; }`;
@@ -40,10 +40,18 @@
     goster({ kapaninca: cevap(false), parca: [el('p', '', `İnen dosyada ${toplam} ilan var. Site bu dosyayla eşitlensin mi?`), ...liste.children.length ? [liste] : [], dugmeler] });
   }
 
+  // Siteye geçmeyen değişiklikler: [[ad, neden]]
+  function sorunlar(sorun) {
+    const liste = el('ul');
+    for (const [ad, neden] of sorun) liste.append(el('li', '', ad), el('li', 'a', neden));
+    goster({ kapaninca: () => chrome.runtime.sendMessage({ is: 'gorundu' }).catch(() => {}), parca: [el('p', 'b', 'Siteye geçmeyenler'), liste] });
+  }
+
   chrome.runtime.onMessage.addListener(m => {
     if (m.is === 'ipucu') goster({ parca: [el('p', '', m.yazi)] }, m.kal ? 0 : 8000);
     if (m.is === 'sor') sor(m);
+    if (m.is === 'sorun') sorunlar(m.sorun);
     if (m.is === 'kapat') kapat();
   });
-  if (!yer) chrome.runtime.sendMessage({ is: 'acildi' }).catch(() => {}); // dosya inerken Sahibinden açık değildiyse şimdi sorulur
+  chrome.runtime.sendMessage({ is: 'acildi' }).catch(() => {}); // dosya inerken ya da sonuç gelince Sahibinden açık değildiyse şimdi gösterilir
 })();

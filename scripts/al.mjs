@@ -28,6 +28,7 @@ http.createServer(async (req, res) => {
       await writeFile(gelen(f[1]), b);
       return bitir(200, {});
     }
+    if (req.url === '/sonuc') return bitir(200, { bekleyen: [], atlanan: [] }); // burada sonuç hemen döner
     if (req.url !== '/olay') return bitir(404, { hata: 'Bulunamadı.' });
     const o = JSON.parse(await govde(req, 19e5)), dosyalar = (Array.isArray(o.dosyalar) ? o.dosyalar : []).filter(id => ID.test(id)).slice(0, 5000);
     const is = sira.then(async () => {

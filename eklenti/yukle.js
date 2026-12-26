@@ -1,15 +1,16 @@
 // Eklenti simgesine basınca açılan sayfa: durumu yazar, daha önce indirilen ilan dosyasını seçtirir.
 const $ = id => document.getElementById(id);
 async function durum() {
-  const { anahtar, kuyruk = [], yeniSurum } = await chrome.storage.local.get(['anahtar', 'kuyruk', 'yeniSurum']);
+  const { anahtar, kuyruk = [], yeniSurum, anahtarEski } = await chrome.storage.local.get(['anahtar', 'kuyruk', 'yeniSurum', 'anahtarEski']);
   $('durum').textContent = !anahtar ? 'Eklenti siteye bağlı değil. Size gönderilen kurulum bağlantısını açın.'
+    : anahtarEski ? 'Eklentinin siteyle bağlantısı yenilenmeli. Size gönderilen yeni kurulum bağlantısını açın.'
     : kuyruk.length ? `${kuyruk.length} değişiklik siteye gönderilmeyi bekliyor.` : 'Sahibinden\'deki değişiklikler siteye kendiliğinden geçiyor. Bekleyen değişiklik yok.';
   if (anahtar && yeniSurum && yeniSurum !== chrome.runtime.getManifest().version) {
     const a = document.createElement('a');
     a.href = KURULUM; a.textContent = 'Eklentinin yeni sürümünü kurun.';
     $('durum').append(' ', a);
   }
-  $('sec').hidden = !anahtar;
+  $('sec').hidden = !anahtar || anahtarEski;
 }
 let adres;
 function yukle(f) {

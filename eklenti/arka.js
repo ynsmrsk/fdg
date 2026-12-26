@@ -61,7 +61,7 @@ async function mesaj(m, sekme) {
     if (m.yayinda) await ekle(olay);
     else if (bilinen) await ekle({ ...olay, incelemede: true });
     else bekleyen[m.no] = olay;
-    ipucu = bilinen ? 'Değişiklikler birkaç dakika içinde sitede görünecek.' : m.yayinda ? 'İlan birkaç dakika içinde sitede görünecek.' : 'İlan yayına girip İlanlarım sayfasında görününce siteye eklenecek.';
+    ipucu = bilinen ? 'Değişiklik siteye gönderildi, birkaç dakika sürer.' : m.yayinda ? 'İlan siteye gönderildi, birkaç dakika sürer.' : 'İlan yayına girip İlanlarım sayfasında görününce siteye eklenecek.';
   }
   if (m.is === 'olay') {
     let yeni = 0;
@@ -71,10 +71,12 @@ async function mesaj(m, sekme) {
       : [yeni && `${yeni} yeni ilan siteye eklenecek.`, fiyat && `${fiyat} ilanın fiyatı sitede güncellenecek.`, kalkan && `${kalkan} ilan siteden kalkacak.`].filter(Boolean).join(' ');
   }
   await depo.set({ taslak, bekleyen });
-  if (m.is === 'olay' || m.is === 'bitti') gonder().then(oldu => ipucu && soyle(oldu ? ipucu : ULASILMIYOR, sekme));
+  if (m.is === 'olay' || m.is === 'bitti') gonder().then(sonuc => ipucu && bitince(sonuc, ipucu, sekme));
 }
 
 const ULASILMIYOR = 'Siteye şu an ulaşılamıyor. Değişiklik saklandı, kendiliğinden yeniden gönderilecek.';
+const BAGLANTI = 'Eklentinin siteyle bağlantısı yenilenmeli. Size gönderilen yeni kurulum bağlantısını açın. Değişiklikler saklandı, sonra kendiliğinden gönderilecek.';
+const bitince = (sonuc, yazi, sekme, kal) => sonuc === 'red' || soyle({ gitti: yazi, anahtar: BAGLANTI }[sonuc] || ULASILMIYOR, sekme, kal);
 const soyle = async (yazi, sekme, kal) => {
   if (!(await depo.get('anahtar')).anahtar && KURULUM) yazi = 'Eklenti siteye bağlı değil. Size gönderilen kurulum bağlantısını açın.';
   return duyur({ is: 'ipucu', yazi, kal }, sekme);
@@ -87,32 +89,69 @@ async function duyur(m, sekme) {
   for (const t of s) chrome.tabs.sendMessage(t.id, m).catch(() => {});
 }
 
-// Döner: hepsi gitti mi
+// Döner: 'gitti', 'red' (alıcı birini almadı), 'anahtar' (kurulum bağlantısı değişmiş) ya da 'yok' (ulaşılamıyor)
 let giden;
 const gonder = () => giden ||= bosalt().finally(() => { giden = null; });
 async function bosalt() {
+  let sonuc = 'gitti';
   try {
     for (;;) {
       const { kuyruk = [], anahtar = '' } = await depo.get(['kuyruk', 'anahtar']), o = kuyruk[0];
       if (!o) break;
       const istek = async (yol, govde) => {
         const r = await fetch(ADRES + yol, { method: 'POST', headers: { 'X-FDG': anahtar || '1' }, body: govde });
+        if (r.status === 403 && /json/.test(r.headers.get('content-type'))) throw Object.assign(new Error('Anahtar geçersiz'), { anahtar: true }); // bu yanıtı yalnız alıcı verir
         if (!r.ok && (r.status === 401 || r.status === 403 || r.status === 429 || r.status >= 500)) throw new Error(`Site yanıtı ${r.status}`);
         return r.ok;
       };
       for (const id of o.dosyalar || []) { const b = await foto('readonly', d => d.get(id)); if (b) await istek(`/foto/${id}`, b); }
-      await istek('/olay', JSON.stringify(o)); // kabul edilmeyen kayıt (400) sırayı tıkamaz
+      const alindi = await istek('/olay', JSON.stringify(o)); // kabul edilmeyen kayıt (400) sırayı tıkamaz
       for (const id of o.dosyalar || []) await foto('readwrite', d => d.delete(id));
-      await sirayla(async () => { const { kuyruk: k = [] } = await depo.get('kuyruk'); await depo.set({ kuyruk: k.filter(x => x.id !== o.id) }); });
+      await sirayla(async () => {
+        const { kuyruk: k = [], izlenen = {} } = await depo.get(['kuyruk', 'izlenen']);
+        if (alindi) izlenen[o.id] = [FDGD.adi(o), Date.now()];
+        await depo.set({ kuyruk: k.filter(x => x.id !== o.id), izlenen });
+      });
+      if (alindi) await chrome.alarms.create('sonuc', { delayInMinutes: 2 });
+      else { sonuc = 'red'; await sorunEkle([[FDGD.adi(o), OLMADI]]); }
+      await depo.remove('anahtarEski');
     }
     await goster();
-    return true;
+    return sonuc;
   } catch (e) {
     const { kuyruk = [] } = await depo.get('kuyruk');
+    await chrome.alarms.create('gonder', { delayInMinutes: e.anahtar ? 60 : 1 });
+    if (e.anahtar) { await depo.set({ anahtarEski: true }); await goster(); return 'anahtar'; }
     await chrome.action.setTitle({ title: `${kuyruk.length} değişiklik bekliyor, yeniden denenecek` });
-    await chrome.alarms.create('gonder', { delayInMinutes: 1 });
-    return false;
+    return 'yok';
   }
+}
+
+// Gönderilen değişikliğin siteye geçip geçmediği sonradan sorulur; geçmeyenler nedeniyle gösterilir, kapatılana kadar her sayfada durur
+const OLMADI = 'Site bu değişikliği işleyemedi.';
+async function sonucBak() {
+  const { izlenen = {}, anahtar = '' } = await depo.get(['izlenen', 'anahtar']), idler = Object.keys(izlenen).slice(0, 100);
+  if (!idler.length) return;
+  const s = await fetch(`${ADRES}/sonuc`, { method: 'POST', headers: { 'X-FDG': anahtar || '1' }, body: JSON.stringify({ idler }) }).then(r => r.ok ? r.json() : null).catch(() => null);
+  let kalan = 1;
+  if (s) await sirayla(async () => {
+    const { izlenen: iz = {} } = await depo.get('izlenen'), sorun = [...s.atlanan];
+    for (const id of idler) {
+      const [ad, zaman] = iz[id] || [];
+      if (s.bekleyen.includes(id)) { if (Date.now() - zaman < 864e5) continue; sorun.push([ad, 'Site bir gündür işleyemedi.']); }
+      delete iz[id];
+    }
+    kalan = Object.keys(iz).length;
+    await depo.set({ izlenen: iz });
+    if (sorun.length) await sorunEkle(sorun);
+  });
+  if (kalan) await chrome.alarms.create('sonuc', { delayInMinutes: s ? 2 : 15 });
+}
+async function sorunEkle(yeni) {
+  const { sorun = [] } = await depo.get('sorun');
+  const hepsi = [...new Map([...sorun, ...yeni].map(x => [x.join(), x])).values()].slice(-50);
+  await depo.set({ sorun: hepsi });
+  for (const s of [0, SAYFA]) await duyur({ is: 'sorun', sorun: hepsi }, s);
 }
 
 // "Tüm ilanlar" dosyası inince okunur ve siteyle karşılaştırılır; onaylanırsa site dosyayla eşitlenir.
@@ -172,15 +211,15 @@ async function esitle() {
   }
   const ilanlar = dosya.ilanlar.map(({ gorseller, ...x }) => x);
   await sirayla(() => ekle({ tur: 'dosya', gun: dosya.gun, ilanlar, kalksin: dosya.kalksin, dosyalar: [...gidecek] }));
-  await soyle(await gonder() ? 'Dosya gönderildi. Site birkaç dakika içinde Sahibinden\'le aynı olacak.' : ULASILMIYOR, dosya.sekme, true);
+  await bitince(await gonder(), 'Dosya siteye gönderildi, birkaç dakika sürer.', dosya.sekme, true);
 }
 
 
 // Mağazasız kurulan eklenti kendiliğinden yenilenmez: yeni sürüm çıkınca simgede işaret durur, tıklanınca açılan sayfada (yukle.html) kurulum bağlantısı çıkar
 async function goster() {
-  const { yeniSurum } = await depo.get('yeniSurum'), eski = yeniSurum && yeniSurum !== chrome.runtime.getManifest().version;
-  await chrome.action.setBadgeText({ text: eski ? '!' : '' });
-  await chrome.action.setTitle({ title: eski ? 'Eklentinin yeni sürümü var, kurmak için tıklayın' : 'Web sitesi güncel' });
+  const { yeniSurum, anahtarEski } = await depo.get(['yeniSurum', 'anahtarEski']), eski = yeniSurum && yeniSurum !== chrome.runtime.getManifest().version;
+  await chrome.action.setBadgeText({ text: eski || anahtarEski ? '!' : '' });
+  await chrome.action.setTitle({ title: anahtarEski ? 'Eklentinin siteyle bağlantısı yenilenmeli' : eski ? 'Eklentinin yeni sürümü var, kurmak için tıklayın' : 'Web sitesi güncel' });
 }
 async function surumBak() {
   if (!KURULUM) return;
@@ -202,21 +241,23 @@ async function bagla(anahtar) {
   if (anahtar) {
     const r = await fetch(`${ADRES}/durum`, { headers: { 'X-FDG': anahtar } });
     if (r.status !== 403 && !r.ok) throw new Error(`Site yanıtı ${r.status}`);
-    if (r.ok) { await depo.set({ anahtar }); gonder(); }
+    if (r.ok) { await depo.set({ anahtar }); await depo.remove('anahtarEski'); await goster(); gonder(); }
   }
-  return !!(await depo.get('anahtar')).anahtar;
+  const { anahtar: var_, anahtarEski } = await depo.get(['anahtar', 'anahtarEski']);
+  return !!var_ && !anahtarEski;
 }
 
 chrome.runtime.onMessage.addListener((m, kim, yanit) => {
   if (m.is === 'dosya') { yanit({}); surdur(m.evet ? esitle() : vazgec(), kim.url?.startsWith('chrome-extension:') ? SAYFA : 0); return; }
   if (m.is === 'yukle') { yanit({}); if (KURULUM) surdur(karsilastir(m.adres, SAYFA), SAYFA); return; }
-  if (m.is === 'acildi') { yanit({}); depo.get('dosya').then(({ dosya }) => dosya?.soru && !dosya.sekme && duyur(dosya.soru, kim.tab?.id)); return; }
+  if (m.is === 'acildi') { yanit({}); const yer = kim.url?.startsWith('chrome-extension:') ? SAYFA : kim.tab?.id; depo.get(['dosya', 'sorun']).then(({ dosya, sorun }) => dosya?.soru && !dosya.sekme && yer !== SAYFA ? duyur(dosya.soru, yer) : sorun && duyur({ is: 'sorun', sorun }, yer)); return; }
+  if (m.is === 'gorundu') { yanit({}); sirayla(() => depo.remove('sorun')); return; }
   if (m.is === 'bagla') bagla(m.anahtar).then(hazir => yanit({ hazir }), () => yanit({ hazir: false, tekrar: true }));
   else sirayla(() => mesaj(m, kim.tab?.id ?? 0)).catch(console.error).finally(() => yanit({}));
   return true;
 });
-chrome.alarms.onAlarm.addListener(a => { if (a.name === 'gonder') return gonder(); sirayla(temizle); surumBak(); });
-chrome.runtime.onStartup.addListener(() => { gonder(); surumBak(); });
+chrome.alarms.onAlarm.addListener(a => { if (a.name === 'gonder') return gonder(); if (a.name === 'sonuc') return sonucBak(); sirayla(temizle); surumBak(); });
+chrome.runtime.onStartup.addListener(() => { gonder(); sonucBak(); surumBak(); });
 chrome.downloads.onChanged.addListener(d => { if (KURULUM && d.state?.current === 'complete') surdur(indi(d.id)); });
 chrome.action.onClicked.addListener(() => chrome.tabs.create({ url: 'yukle.html' }));
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {

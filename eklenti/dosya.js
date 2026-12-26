@@ -66,6 +66,9 @@ globalThis.FDGD = (() => {
   // Karşılaştırma için sitenin bilinen hâli (site/eklenti/site.json)
   const gorunum = (ilanlar, kaynak) => ilanlar.map(l => ({ id: l.id, disa: l.disa, ad: l.baslik.tr, baslik: kaynak[l.id]?.baslik, fiyat: l.fiyat, onceki: kaynak[l.id]?.onceki, bitis: kaynak[l.id]?.bitis, guncel: l.guncel, foto: l.foto }));
 
+  // Bir değişikliğin Furkan'a gösterilen adı
+  const adi = o => o.baslik || { liste: 'İlan listesi', dosya: 'İlan dosyası', kalkti: `${o.no} numaralı ilanın kaldırılması` }[o.tur] || 'İlan';
+
   // Dosyadaki ilan sitede hangisi? Önce dosya numarası, sonra ortak fotoğraflar, sonra başlık. foto: fotoğraf özetleri
   const ad = s => String(s ?? '').replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr'), sayi = s => Number(String(s ?? '').replace(/\D/g, ''));
   function esle(ilanlar, site, gun) {
@@ -93,5 +96,5 @@ globalThis.FDGD = (() => {
     return h.filter(s => t(s) < simdi).sort((a, b) => t(a) - t(b)).slice(0, 8);
   }
 
-  return { dolanlar, oku, al, ozet, duzMetin, sadelestir, gorunum, esle };
+  return { dolanlar, oku, al, ozet, duzMetin, sadelestir, gorunum, esle, adi };
 })();

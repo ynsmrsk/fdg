@@ -2,6 +2,9 @@
 import { duz } from './cevir.mjs';
 import { OZ } from './ozellikler.mjs';
 
+// Siteye alınmayan ilan. neden: Furkan'a eklentide gösterilen kısa açıklama
+export const ret = (hata, neden) => Object.assign(new Error(hata), { neden });
+
 export const sayi = s => Number(String(s ?? '').replace(/\D/g, '')) || undefined;
 
 // Sitedeki dört türden hangisi. Konutun burada olmayanı daire sayılır; asıl türü (cins) sayfada yazar
@@ -20,12 +23,12 @@ export const ETIKET = {
 export function alanlar(x) {
   const o = x['Özellikler'] || {}, k = x.Kategoriler.split(', '), [il, ilce, mah] = x.Adres.split(' / ');
   const tur = k[1] === 'Konut' && EV.test(k[3]) ? 'Villa' : TUR[k[1]], devren = k.some(s => /^Devren /.test(s)), kira = k.some(s => /Kiralık/.test(s));
-  if (!tur) throw new Error(`Tür tanınmadı: ${x.Kategoriler}`);
-  if (k.some(s => /Günlük/.test(s))) throw new Error(`Günlük kiralık sitede gösterilmiyor: ${x['Başlık']}`); // sitede kira aylıktır
+  if (!tur) throw ret(`Tür tanınmadı: ${x.Kategoriler}`, 'Bu ilan türü sitede yok.');
+  if (k.some(s => /Günlük/.test(s))) throw ret(`Günlük kiralık sitede gösterilmiyor: ${x['Başlık']}`, 'Günlük kiralıklar sitede gösterilmiyor.'); // sitede kira aylıktır
   const cins = duz(devren ? 'Devren işyeri' : k[1] === 'Konut' ? k[3] || tur : k[1] === 'Bina' || k[1] === 'Turistik Tesis' ? k[1] : tur);
   const l = { durum: kira ? 'kiralik' : 'satilik', tur, fiyat: sayi(x.Fiyat), il, ilce, mahalle: duz(mah).replace(/ (Mh|Mah|Bld)\.$/, '') };
   if (cins !== tur) l.cins = cins;
-  if (!l.fiyat) throw new Error(`Fiyat yok: ${x['Başlık']}`);
+  if (!l.fiyat) throw ret(`Fiyat yok: ${x['Başlık']}`, 'Fiyatı yok.');
   if (o['Oda Sayısı']) l.oda = o['Oda Sayısı'];
   l.brut = sayi(o['m² (Brüt)'] || o['m²']);
   if (sayi(o['m² (Net)'])) l.net = sayi(o['m² (Net)']);

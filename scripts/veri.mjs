@@ -19,13 +19,13 @@ export async function veriYaz(v) {
   await temizle(kullanilan, new Set(v.ilanlar.map(l => l.foto[0])));
 }
 
-const CDN = process.env.FDG_CDN; // yalnız denemede
+const FOTO_YOK = 'Fotoğrafları Sahibinden\'den alınamadı.', CDN = process.env.FDG_CDN; // yalnız denemede
 export async function indir(url) {
   // Bağlantı sorunu geçicidir, olay sonra yeniden denenir
-  const gecici = m => Object.assign(new Error(`Fotoğraf alınamadı (${m})`), { gecici: true });
+  const gecici = m => Object.assign(new Error(`Fotoğraf alınamadı (${m})`), { gecici: true, neden: FOTO_YOK });
   const r = await fetch(CDN ? CDN + new URL(url).pathname : url, { signal: AbortSignal.timeout(20000) }).catch(e => { throw gecici(e.message); });
   if (r.status === 429 || r.status >= 500) throw gecici(r.status);
-  if (!r.ok) throw Object.assign(new Error(`Fotoğraf alınamadı (${r.status}): ${new URL(url).pathname}`), { yok: r.status === 404 });
+  if (!r.ok) throw Object.assign(new Error(`Fotoğraf alınamadı (${r.status}): ${new URL(url).pathname}`), { yok: r.status === 404, neden: FOTO_YOK });
   const b = Buffer.from(await r.arrayBuffer());
   if (b.length > 15e6) throw new Error('Fotoğraf çok büyük.');
   return b;
