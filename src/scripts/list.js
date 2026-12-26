@@ -147,6 +147,21 @@ function onFilter(e) {
 /* ---------- Harita: fiyat iğneleri, kart şeridi ve aşağıdan çekilen liste ---------- */
 let leaflet, map, pins = {}, groups = {}, places = {}, picked = null, fitted;
 const GROUP_UNTIL = 15;
+// Mac'te Safari iki parmakla yakınlaştırmayı kendi olayıyla bildirir; Leaflet bunu tanımaz ve harita yerine sayfa büyürdü
+export function pinch(map) {
+  if (navigator.maxTouchPoints || !('GestureEvent' in window)) return;
+  const el = map.getContainer();
+  let from, at, want;
+  const go = () => { if (map.getZoom() !== want) map.setZoomAround(at, want); };
+  el.addEventListener('gesturestart', e => { e.preventDefault(); from = map.getZoom(); at = map.mouseEventToContainerPoint(e); });
+  el.addEventListener('gesturechange', e => {
+    e.preventDefault();
+    want = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), Math.round(from + Math.log2(e.scale) * 1.4)));
+    go();
+  });
+  // Son istek önceki geçiş sürerken geldiyse o bitince uygulanır
+  el.addEventListener('gestureend', e => { e.preventDefault(); if (want !== undefined) setTimeout(go, 300); });
+}
 export const loadLeaflet = () => leaflet ||= new Promise((ok, fail) => {
   document.head.append(Object.assign(document.createElement('script'), { src: '/vendor/leaflet/leaflet.js', onload: () => ok(window.L), onerror: fail }));
 });
@@ -168,6 +183,7 @@ async function renderMap() {
   const L = await loadLeaflet();
   if (map || !$('#mapview')) return;
   map = L.map('mapview', { zoomControl: false });
+  pinch(map);
   map.wide = desktop();
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   if (desktop()) L.control.zoom({ position: 'topright' }).addTo(map);
