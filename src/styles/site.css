@@ -101,31 +101,6 @@ button, a, summary, label { touch-action: manipulation; }
   .veil b { --tl: --page; bottom: auto; height: var(--h); animation: veil 1s linear both; animation-timeline: var(--tl); animation-range: exit-crossing 300000px exit-crossing 340000px; }
 }
 @keyframes veil { to { translate: 0 40000px; } }
-/* Yazılar logonun ve bağlantıların arkasına girmez: ekranın tepesinden 66px'te solmaya başlar, 46px'te biter. Tül hafif kalır, fotoğraflar solmaz.
-   Çizgi ekranda durur, öğe altından geçer: maske öğenin iki katından uzundur ve kaydırma kadar kayar; yalnız geçiş sürerken vardır.
-   Zaman çizelgesi değişkenle verilir: derleyici onu animation kısaltmasına katıp geçersiz kılıyor */
-@keyframes cut {
-  from { -webkit-mask: linear-gradient(transparent calc(50% - 10px), #000 calc(50% + 10px)) 0 calc(100% + 10px) / 100% calc(200% + 40px) no-repeat; mask: linear-gradient(transparent calc(50% - 10px), #000 calc(50% + 10px)) 0 calc(100% + 10px) / 100% calc(200% + 40px) no-repeat; }
-  to { -webkit-mask: linear-gradient(transparent calc(50% - 10px), #000 calc(50% + 10px)) 0 -10px / 100% calc(200% + 40px) no-repeat; mask: linear-gradient(transparent calc(50% - 10px), #000 calc(50% + 10px)) 0 -10px / 100% calc(200% + 40px) no-repeat; }
-}
-@supports (animation-timeline: view()) {
-  :where(.d-main > :is(h1, h2, p), .points li, .kv div, .oz div, .rail-head > *, .sell h2, .about > :is(h2, p), .facts-list > *, .docs p, .map figcaption, .sum h1, #favlist .meta, .rail :is(.meta, .tag), .d-badges, .street, .g-btn, .gal > .count) {
-    --tl: view(block 66px 0px); animation: cut 1s linear forwards; animation-timeline: var(--tl); animation-range: exit-crossing 0% exit-crossing calc(100% + 20px);
-  }
-  /* Yana kayan sıranın içinden sayfanın kaydırması izlenemez: sıranın kendisi izlenir, yazı onun son 98px'idir */
-  .rail { view-timeline: --rail block; view-timeline-inset: 66px 0px; }
-  :where(.rail .meta) { --tl: --rail; animation-range: exit-crossing calc(100% - 98px) exit-crossing calc(100% + 20px); }
-  :where(.rail .tag) { --tl: --rail; animation-range: exit-crossing 12px exit-crossing 58px; }
-  /* Fotoğrafın üstündeki etiket ve düğmeler: galerinin kendisi izlenir */
-  .gal { view-timeline: --gal block; view-timeline-inset: 66px 0px; }
-  :where(.d-badges, .street) { --tl: --gal; animation-range: exit-crossing 12px exit-crossing 64px; }
-  :where(.g-btn, .gal > .count) { --tl: --gal; animation-range: exit-crossing calc(100% - 45px) exit-crossing calc(100% + 7px); }
-  @media (min-width: 900px) { :where(.street) { animation-range: exit-crossing calc(100% - 45px) exit-crossing calc(100% + 7px); } }
-  @media (max-width: 899px) {
-    .d-top > * { --tl: view(block 66px 0px); animation: cut 1s linear forwards; animation-timeline: var(--tl); animation-range: exit-crossing 0% exit-crossing calc(100% + 20px); }
-    .deck :is(.meta, .tag) { animation: none; } /* destedeki kartlar üst üste biner, kendi zemini vardır */
-  }
-}
 
 /* Üst: tam genişlikte çubuk yok; menü yüzen bir buzlu camdır, logo ise düğme gibi durmayan düz bir yazıdır */
 .top { position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); pointer-events: none; }
