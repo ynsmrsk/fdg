@@ -63,15 +63,27 @@ globalThis.FDGD = (() => {
 
   const ozet = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
 
-  // Karşılaştırma için sitenin bilinen hâli (site/eklenti/site.json)
-  const gorunum = (ilanlar, kaynak) => ilanlar.map(l => ({ id: l.id, disa: l.disa, ad: l.baslik.tr, baslik: kaynak[l.id]?.baslik, fiyat: l.fiyat, onceki: kaynak[l.id]?.onceki, bitis: kaynak[l.id]?.bitis, guncel: l.guncel, foto: l.foto }));
+  // Karşılaştırma için sitenin bilinen hâli (site/eklenti/site.json). zaman: son değişikliğin anı; onceki: incelemedeki düzenlemeden önceki hâl
+  const gorunum = (ilanlar, kaynak) => ilanlar.map(l => { const k = kaynak[l.id] || {}; return { id: l.id, no: k.no, disa: l.disa, ad: l.baslik.tr, baslik: k.baslik, fiyat: l.fiyat, onceki: k.onceki, bitis: k.bitis, link: !!l.sahibinden, zaman: k.zaman, guncel: l.guncel, foto: l.foto }; });
+
+  const ad = s => String(s ?? '').replace(/[<>]/g, '').slice(0, 140).replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr'), sayi = s => Number(String(s ?? '').replace(/\D/g, ''));
+  const gun = zaman => new Date(zaman + 3 * 36e5).toISOString().slice(0, 10); // Türkiye'deki gün
+
+  // Düzenlenen ilan incelemedeyken Sahibinden eski hâlini gösterir. Üç saat sonra hâlâ eskiyse düzenleme kabul edilmemiştir, eski hâli geçerlidir
+  const INCELEME = 3 * 36e5;
+  const eskiHali = (s, fiyat, baslik, zaman) => !!s.onceki && zaman - s.onceki.zaman < INCELEME && fiyat === s.onceki.fiyat && ad(baslik) === ad(s.onceki.baslik);
+  // Listedeki satır siteden farklı mı
+  const farkli = (s, x, simdi) => !!x.bitis && x.bitis !== s.bitis || !!x.link && !s.link
+    || !!x.fiyat && !eskiHali(s, x.fiyat, x.baslik, simdi) && (x.fiyat !== s.fiyat || !!x.baslik && ad(x.baslik) !== ad(s.baslik));
+  // Dosya hazırlandıktan sonra değişmiş mi. Eski kayıtlarda yalnız gün var
+  const sonra = (s, zaman) => s.zaman ? s.zaman > zaman : s.guncel > gun(zaman);
 
   // Bir değişikliğin Furkan'a gösterilen adı
   const adi = o => o.baslik || { liste: 'İlan listesi', dosya: 'İlan dosyası', kalkti: `${o.no} numaralı ilanın kaldırılması` }[o.tur] || 'İlan';
 
+  // zaman: dosyanın hazırlandığı an
   // Dosyadaki ilan sitede hangisi? Önce dosya numarası, sonra ortak fotoğraflar, sonra başlık. foto: fotoğraf özetleri
-  const ad = s => String(s ?? '').replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr'), sayi = s => Number(String(s ?? '').replace(/\D/g, ''));
-  function esle(ilanlar, site, gun) {
+  function esle(ilanlar, site, zaman) {
     const bos = new Set(site), esler = ilanlar.map(() => null), bul = f => ilanlar.forEach((x, i) => { if (esler[i]) return; const s = f(x); if (s) { esler[i] = s; bos.delete(s); } });
     bul(x => [...bos].find(s => s.disa === x.disa));
     bul(x => {
@@ -82,10 +94,10 @@ globalThis.FDGD = (() => {
     bul(x => { const b = [...bos].filter(s => ad(s.baslik) === ad(x.baslik) && s.fiyat === sayi(x.fiyat)); return b.length === 1 && b[0]; });
     const degisen = ilanlar.filter((x, i) => {
       const s = esler[i], f = x.foto.map(y => y.slice(0, 10));
-      return s && s.guncel <= gun && (![s.fiyat, s.onceki].includes(sayi(x.fiyat)) || ad(s.baslik) !== ad(x.baslik) || f.some(y => !s.foto.includes(y)) || s.foto.some(y => !f.includes(y)));
+      return s && !sonra(s, zaman) && !eskiHali(s, sayi(x.fiyat), x.baslik, zaman) && (s.fiyat !== sayi(x.fiyat) || ad(s.baslik) !== ad(x.baslik) || f.some(y => !s.foto.includes(y)) || s.foto.some(y => !f.includes(y)));
     });
     // Dosya hazırlandıktan sonra eklenen ya da düzenlenen ilan dosyada yok diye kalkmaz
-    return { esler, yeni: ilanlar.filter((_, i) => !esler[i]), degisen, kalkan: [...bos].filter(s => s.disa ? s.guncel <= gun : s.guncel < gun) };
+    return { esler, yeni: ilanlar.filter((_, i) => !esler[i]), degisen, kalkan: [...bos].filter(s => !sonra(s, zaman) && (s.zaman || s.disa || s.guncel < gun(zaman))) };
   }
 
   // Listede yazan yayından kalkma tarihi geçmiş ilanlar. Uzatılan ilanın yeni tarihi liste açılınca gelir.
@@ -96,5 +108,5 @@ globalThis.FDGD = (() => {
     return h.filter(s => t(s) < simdi).sort((a, b) => t(a) - t(b)).slice(0, 8);
   }
 
-  return { dolanlar, oku, al, ozet, duzMetin, sadelestir, gorunum, esle, adi };
+  return { dolanlar, oku, al, ozet, duzMetin, sadelestir, gorunum, esle, adi, ad, gun, eskiHali, farkli, sonra, INCELEME };
 })();

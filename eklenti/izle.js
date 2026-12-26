@@ -12,6 +12,7 @@
       son.liste = o;
       return;
     }
+    son.liste = son.gonderilen = ''; // listeye dönünce yeniden okunur. Açık bekleyen liste yeniden gönderilmez: eskimiş olabilir
     if (!location.pathname.startsWith('/ilan-ver')) return;
     if (adim() === '2') {
       const f = FDG.form(), o = JSON.stringify(f);

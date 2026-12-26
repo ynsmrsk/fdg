@@ -11,13 +11,13 @@ import { basliklar, cevirisiz } from './cevir.mjs';
 import { maddeler, ozet } from './aciklama.mjs';
 import { benzer, fotoEkle, iz, siteFoto } from './foto.mjs';
 
-const { FDGD } = globalThis;
-export const bugun = () => new Date().toISOString().slice(0, 10);
+const { FDGD } = globalThis, { ad } = FDGD;
+export const bugun = () => FDGD.gun(Date.now());
 const NO = /^\d{9,11}$/, FOTO = /^https:\/\/(i\d+\.shbdn\.com|image\d+\.sahibinden\.com)\/photos\/\d\d\/\d\d\/\d\d\/(?:[a-z\d]+_)?(\d{9,11}[a-z\d]{2,4})\.(jpg|avif)$/;
 const BITIS = /^20\d\d-\d\d-\d\dT\d\d:\d\d$/;
-const ad = s => String(s ?? '').replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr');
 export const ayni = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export const OLMADI = 'Site bu değişikliği işleyemedi.', COK_KALKAN = 'Çok sayıda ilan birden kalkmış görünüyor, hiçbiri siteden kaldırılmadı. Kalktılarsa yeni ilan dosyasını yükleyin.';
+const temiz = s => String(s ?? '').replace(/[<>]/g, '').slice(0, 140);
 export const fotoYolu = (url, boy) => url.replace(/\/(?:[a-z\d]+_)?([^/_]+)\.\w+$/, `/${boy}$1.jpg`);
 const fark = Number(process.env.FDG_ARSIV_GUN || 120);
 
@@ -58,24 +58,25 @@ function bagla(v, l, no, link) {
   if (link && new RegExp(`^https://www\\.sahibinden\\.com/ilan/[\\w%.-]+-${no}/detay/?$`).test(link)) l.sahibinden = link;
 }
 
-function kaldir(v, no, notlar) {
+function kaldir(v, no, notlar, an) {
   const l = numaradan(v, no);
-  if (l) cikar(v, l, notlar);
+  if (l) cikar(v, l, notlar, an);
 }
 
-function cikar(v, l, notlar) {
+function cikar(v, l, notlar, an = Date.now()) {
   const no = v.kaynak[l.id]?.no || '';
   if (v.ilanlar.length < 2) throw new Error('Site boş kalacaktı, hiçbir şey değiştirilmedi.');
   v.ilanlar.splice(v.ilanlar.indexOf(l), 1);
-  v.arsiv = [...v.arsiv.filter(a => !no || a.no !== no), { no, gun: bugun(), l }];
-  delete v.kaynak[l.id]?.bitis;
+  v.arsiv = [...v.arsiv.filter(a => !no || a.no !== no), { no, gun: bugun(), zaman: an, l }];
+  if (v.kaynak[l.id]) { delete v.kaynak[l.id].bitis; delete v.kaynak[l.id].onceki; }
   notlar.push(`${l.id} kalktı: ${l.baslik.tr}`);
 }
 
 // Kalkan ilan sitede görünmez ama bilgileri ve fotoğrafları bir süre durur: yeniden yayınlanınca aynı adresle kendiliğinden döner
-function geriAl(v, no, notlar, bul = x => x.no === no) {
+// an: ilanın yayında görüldüğü an; ondan sonra kaldırılmışsa dönmez
+function geriAl(v, no, notlar, an, bul = x => x.no === no) {
   const a = v.arsiv.find(bul);
-  if (!a || !a.l.foto.every(f => v.bilgi[f])) return;
+  if (!a || a.zaman > an || !a.l.foto.every(f => v.bilgi[f])) return;
   v.arsiv = v.arsiv.filter(x => x !== a);
   v.ilanlar.push(a.l);
   notlar.push(`${a.l.id} yeniden yayında: ${a.l.baslik.tr}`);
@@ -88,28 +89,37 @@ function adsizi(v, baslik, fiyat) {
   return x => b.length === 1 && x === b[0];
 }
 
-function liste(v, o, notlar, atlanan) {
+function liste(v, o, notlar, atlanan, an) {
   if (!Array.isArray(o.ilanlar) || o.ilanlar.length > 200) throw new Error('Liste geçersiz.');
   const satir = o.ilanlar.filter(x => NO.test(x?.no));
   if (o.sekme === 'degil') {
-    const n = satir.filter(x => numaradan(v, x.no));
+    const n = satir.filter(x => { const l = numaradan(v, x.no); return l && !(v.kaynak[l.id].zaman > an); });
     // Bir sayfada bu kadar ilanın birden kalkması olağan değildir; sayfa yanlış okunmuş olabilir
     if (n.length > 8) { notlar.push(`${n.length} ilan birden kalkmış görünüyor, dokunulmadı.`); atlanan.push([FDGD.adi(o), COK_KALKAN]); return; }
-    for (const x of n) kaldir(v, x.no, notlar);
+    for (const x of n) kaldir(v, x.no, notlar, an);
     return;
   }
   if (o.sekme !== 'yayinda') return;
   for (const x of satir) {
     if (!Number.isSafeInteger(x.fiyat) || x.fiyat <= 0) continue;
-    const l = numaradan(v, x.no) || geriAl(v, x.no, notlar) || basliktan(v, x.baslik, x.fiyat) || geriAl(v, '', notlar, adsizi(v, x.baslik, x.fiyat));
+    const l = numaradan(v, x.no) || geriAl(v, x.no, notlar, an) || basliktan(v, x.baslik, x.fiyat) || geriAl(v, '', notlar, an, adsizi(v, x.baslik, x.fiyat));
     if (!l) { notlar.push(`Sitede yok, düzenleme sayfasından gelmesi bekleniyor: ${x.no} ${x.baslik}`); continue; }
     bagla(v, l, x.no, x.link);
     if (BITIS.test(x.bitis)) v.kaynak[l.id].bitis = x.bitis;
-    // İnceleme bitene kadar listede düzenlemeden önceki fiyat durur
-    const k = v.kaynak[l.id];
-    if (k.onceki === x.fiyat && l.fiyat !== x.fiyat) continue;
+    const k = v.kaynak[l.id], baslik = temiz(x.baslik), once = JSON.stringify([l.fiyat, l.baslik]);
+    if (k.zaman > an || FDGD.eskiHali(k, x.fiyat, baslik, an)) continue;
+    if (l.fiyat !== x.fiyat) {
+      notlar.push(`${l.id} fiyat: ${l.fiyat} → ${x.fiyat}`);
+      const geri = k.onceki?.fiyat === x.fiyat && k.onceki.eskiFiyat; // düzenleme kabul edilmedi: indirim yazısı da eski hâline döner
+      fiyatYaz(l, x.fiyat);
+      if (k.onceki?.fiyat === x.fiyat) { if (geri) l.eskiFiyat = geri; else delete l.eskiFiyat; }
+    }
+    if (baslik && ad(k.baslik) !== ad(baslik)) { // telefondan değiştirilen başlık yalnız listede görülür
+      if (k.baslik) { l.baslik = basliklar({ baslik }, l); notlar.push(`${l.id} başlık: ${l.baslik.tr}`); }
+      k.baslik = baslik;
+    }
     delete k.onceki;
-    if (l.fiyat !== x.fiyat) { notlar.push(`${l.id} fiyat: ${l.fiyat} → ${x.fiyat}`); fiyatYaz(l, x.fiyat); l.guncel = bugun(); }
+    if (once !== JSON.stringify([l.fiyat, l.baslik])) { l.guncel = bugun(); k.zaman = an; }
   }
 }
 
@@ -163,18 +173,18 @@ async function fotodan(v, o, { indir }) {
   }
 }
 
-async function kayit(v, o, arac, notlar) {
+async function kayit(v, o, arac, notlar, an) {
   if (!NO.test(o.no) || !o.alanlar || typeof o.alanlar !== 'object') throw new Error('İlan bilgisi eksik.');
   if (o.para !== 'TL') throw ret(`${o.no}: fiyat TL değil`, 'Fiyatı TL değil.');
   if (!Array.isArray(o.fotolar) || o.fotolar.length > 60 || !o.fotolar.every(u => FOTO.test(u))) throw new Error(`${o.no}: fotoğraf listesi geçersiz`);
-  const fiyat = sayi(o.fiyat), baslik = String(o.baslik ?? '').replace(/[<>]/g, '').slice(0, 140), metin = String(o.metin ?? '').slice(0, 20000);
+  const fiyat = sayi(o.fiyat), baslik = temiz(o.baslik), metin = String(o.metin ?? '').slice(0, 20000);
   if (!baslik || !o.kategori || !/ \/ .* \/ /.test(o.adres)) throw new Error(`${o.no}: ilan bilgisi eksik`);
   const sozluk = s => s && typeof s === 'object' && !Array.isArray(s) ? s : {}, bos = Array.isArray(o.bos) ? o.bos : [], okunan = { ...sozluk(o.onizleme), ...o.alanlar };
   for (const b of bos) if (!(b in o.alanlar)) delete okunan[b]; // düzenleme sayfasında boş bırakılmış
   const isaretli = Array.isArray(o.ozellikler) && o.ozellikler.slice(0, 300);
   const { fiyat: _, ...a } = alanlar({ 'Başlık': baslik, Kategoriler: o.kategori, Adres: o.adres, Fiyat: o.fiyat, 'Özellikler': { ...Object.fromEntries((isaretli || []).map(x => [String(x), 'Evet'])), ...okunan } });
-  const yeniKaynak = { no: o.no, baslik, metin: ozet(metin), a };
-  let l = numaradan(v, o.no) || geriAl(v, o.no, notlar) || basliktan(v, baslik, fiyat) || geriAl(v, '', notlar, adsizi(v, baslik, fiyat)) || await fotodan(v, o, arac);
+  const yeniKaynak = { no: o.no, baslik, metin: ozet(metin), a, zaman: an };
+  let l = numaradan(v, o.no) || geriAl(v, o.no, notlar, an) || basliktan(v, baslik, fiyat) || geriAl(v, '', notlar, an, adsizi(v, baslik, fiyat)) || await fotodan(v, o, arac);
 
   if (!l) {
     if (!o.fotolar.length) throw ret(`${o.no}: fotoğrafı yok, eklenmedi`, 'Fotoğrafı yok.');
@@ -194,7 +204,7 @@ async function kayit(v, o, arac, notlar) {
     return;
   }
 
-  const k = v.kaynak[l.id] ||= {}, degisen = [], onceki = k.onceki ?? l.fiyat;
+  const k = v.kaynak[l.id] ||= {}, degisen = [], onceki = k.onceki || { fiyat: l.fiyat, eskiFiyat: l.eskiFiyat, baslik: k.baslik || baslik };
   if (!isaretli && k.a?.ozellikler) a.ozellikler = k.a.ozellikler; // önizleme görülmediyse özellikler bilinmiyor demektir
   // Sayfada hiç bulunamayan alan silinmez, sitedeki değeri kalır
   if (k.a && a.tur === k.a.tur) for (const [alan, adlar] of Object.entries(ETIKET)) if (k.a[alan] !== undefined && a[alan] === undefined && !adlar.some(e => e in okunan || bos.includes(e))) {
@@ -210,7 +220,7 @@ async function kayit(v, o, arac, notlar) {
   }
   bagla(v, l, o.no);
   Object.assign(k, yeniKaynak);
-  if (o.incelemede === true && onceki !== fiyat) k.onceki = onceki; else delete k.onceki;
+  if (o.incelemede === true) k.onceki = { ...onceki, zaman: an }; else delete k.onceki;
   if (degisen.length) { l.guncel = bugun(); notlar.push(`${l.id} güncellendi: ${degisen.join(', ')}`); }
 }
 
@@ -219,14 +229,15 @@ export const dolanlar = (v, simdi) => FDGD.dolanlar(FDGD.gorunum(v.ilanlar, v.ka
 // Dosyadaki ilanlar: { disa, baslik, metin, kategori, adres, fiyat, yer, alanlar, foto: [özet] }
 async function dosyadan(v, o, { dosya }, notlar, atlanan) {
   const metinMi = x => typeof x === 'string' && x, liste = o.ilanlar;
-  if (!Array.isArray(liste) || !liste.length || liste.length > 500 || !/^20\d\d-\d\d-\d\d$/.test(o.gun)) throw new Error('İlan dosyası geçersiz.');
+  if (!Array.isArray(liste) || !liste.length || liste.length > 500 || !Number.isSafeInteger(o.zaman)) throw new Error('İlan dosyası geçersiz.');
   if (!liste.every(x => /^[\w-]{1,64}$/.test(x?.disa) && [x.baslik, x.kategori, x.adres].every(metinMi) && Array.isArray(x.foto) && x.foto.length <= 100 && x.foto.every(f => /^[0-9a-f]{24}$/.test(f)))) throw new Error('Dosyadaki ilan bilgisi geçersiz.');
-  const { esler, kalkan } = FDGD.esle(liste, FDGD.gorunum(v.ilanlar, v.kaynak), o.gun);
+  const { esler, kalkan } = FDGD.esle(liste, FDGD.gorunum(v.ilanlar, v.kaynak), o.zaman);
   for (let i = liste.length - 1; i >= 0; i--) { // dosyada en yeni ilan en üsttedir; en eski yeni ilan küçük numarayı alır
-    const x = liste[i], baslik = x.baslik.replace(/[<>]/g, '').slice(0, 140), metin = String(x.metin ?? '').slice(0, 20000);
+    const x = liste[i], baslik = temiz(x.baslik), metin = String(x.metin ?? '').slice(0, 20000);
     let l = esler[i] && v.ilanlar.find(y => y.id === esler[i].id), a, fiyat;
-    if (l && l.guncel > o.gun) continue; // dosyadan sonra düzenlenmiş
-    if (!l && v.arsiv.some(y => y.l.disa === x.disa && y.gun > o.gun)) continue; // dosyadan sonra kaldırılmış
+    if (l && FDGD.sonra({ ...v.kaynak[l.id], guncel: l.guncel }, o.zaman)) continue; // dosyadan sonra düzenlenmiş
+    if (l && FDGD.eskiHali(v.kaynak[l.id] || {}, sayi(x.fiyat), baslik, o.zaman)) continue; // düzenleme incelemede, dosyada eski hâli var
+    if (!l && v.arsiv.some(y => y.l.disa === x.disa && FDGD.sonra({ zaman: y.zaman, guncel: y.gun }, o.zaman))) continue; // dosyadan sonra kaldırılmış
     try { ({ fiyat, ...a } = alanlar({ 'Başlık': baslik, Kategoriler: x.kategori, Adres: x.adres, Fiyat: x.fiyat, 'Özellikler': x.alanlar })); } catch (e) { notlar.push(`Atlandı: ${e.message}`); atlanan.push([baslik, e.neden || OLMADI]); continue; }
     const foto = []; let eksik = false;
     for (const id of x.foto) {
@@ -241,8 +252,8 @@ async function dosyadan(v, o, { dosya }, notlar, atlanan) {
     }
     // İğne mahallenin yaklaşık yerinde durur, ilanın tam yeri siteye yazılmaz
     if (Array.isArray(x.yer) && x.yer.length === 2 && x.yer.every(Number.isFinite)) v.yerler[a.mahalle] ??= x.yer.map(n => Math.round(n * 100) / 100);
-    l ||= geriAl(v, '', notlar, y => y.l.disa === x.disa) || geriAl(v, '', notlar, adsizi(v, baslik, fiyat));
-    const yeniKaynak = { baslik, metin: ozet(metin), a };
+    l ||= geriAl(v, '', notlar, o.zaman, y => y.l.disa === x.disa) || geriAl(v, '', notlar, o.zaman, adsizi(v, baslik, fiyat));
+    const yeniKaynak = { baslik, metin: ozet(metin), a, zaman: o.zaman };
     if (!l) {
       if (!foto.length) { notlar.push(`Fotoğrafı yok, atlandı: ${baslik}`); atlanan.push([baslik, 'Fotoğrafı yok.']); continue; }
       const id = String(Math.max(v.sayac.son, ...v.ilanlar.map(y => +y.id)) + 1), m = maddeler(metin);
@@ -255,7 +266,7 @@ async function dosyadan(v, o, { dosya }, notlar, atlanan) {
       if (cevirisiz(l).length) notlar.push(`${id}: çevirisi yok: ${cevirisiz(l).join(', ')}`);
       continue;
     }
-    const k = v.kaynak[l.id] ||= {}, degisen = farklar(l, k, { fiyat: k.onceki === fiyat ? l.fiyat : fiyat, baslik, metin, a });
+    const k = v.kaynak[l.id] ||= {}, degisen = farklar(l, k, { fiyat, baslik, metin, a });
     if (!eksik && foto.length) {
       // Dosyadaki fotoğraf sırası karışıktır; sitedeki sıra korunur, yeni fotoğraf sona eklenir.
       // Eklentiden gelen küçültülmüş ya da damgalı kopyanın yerine dosyadaki aslı geçer.
@@ -270,19 +281,20 @@ async function dosyadan(v, o, { dosya }, notlar, atlanan) {
     }
     l.disa = x.disa;
     Object.assign(k, yeniKaynak);
-    if (Date.parse(`${k.bitis}:00+03:00`) < Date.parse(o.gun)) delete k.bitis; // dosyada olduğuna göre uzatılmış
+    delete k.onceki;
+    if (Date.parse(`${k.bitis}:00+03:00`) < o.zaman) delete k.bitis; // dosyada olduğuna göre uzatılmış
     if (degisen.length) { l.guncel = bugun(); notlar.push(`${l.id} güncellendi: ${degisen.join(', ')}`); }
   }
   const izinli = new Set(Array.isArray(o.kalksin) ? o.kalksin : []);
-  for (const s of kalkan) if (izinli.has(s.id)) cikar(v, v.ilanlar.find(l => l.id === s.id), notlar); else notlar.push(`${s.id} dosyada yok: ${s.ad}`);
+  for (const s of kalkan) if (izinli.has(s.id)) cikar(v, v.ilanlar.find(l => l.id === s.id), notlar, o.zaman); else notlar.push(`${s.id} dosyada yok: ${s.ad}`);
 }
 
 // v yalnız iş hatasız biterse değişir. Döner: { degisti, notlar, atlanan }; atlanan: siteye geçmeyenler, [ad, neden]
 export async function uygula(v, o, arac) {
-  const y = structuredClone(v), notlar = [], atlanan = [];
-  if (o?.tur === 'liste') liste(y, o, notlar, atlanan);
-  else if (o?.tur === 'kayit') await kayit(y, o, arac, notlar);
-  else if (o?.tur === 'kalkti' && NO.test(o.no)) kaldir(y, o.no, notlar);
+  const y = structuredClone(v), notlar = [], atlanan = [], an = Number.isSafeInteger(o?.zaman) ? Math.min(o.zaman, Date.now()) : Date.now(); // an: değişikliğin görüldüğü an
+  if (o?.tur === 'liste') liste(y, o, notlar, atlanan, an);
+  else if (o?.tur === 'kayit') await kayit(y, o, arac, notlar, an);
+  else if (o?.tur === 'kalkti' && NO.test(o.no)) kaldir(y, o.no, notlar, an);
   else if (o?.tur === 'dosya') await dosyadan(y, o, arac, notlar, atlanan);
   else if (o?.tur === 'sure') for (const l of dolanlar(y)) cikar(y, l, notlar);
   else throw new Error('Bilinmeyen istek.');

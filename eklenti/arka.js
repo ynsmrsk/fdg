@@ -10,6 +10,7 @@ const ac = () => db ||= new Promise((ok, hata) => {
 });
 const foto = async (kip, is) => { const t = (await ac()).transaction('foto', kip), r = is(t.objectStore('foto')); return new Promise((ok, hata) => { t.oncomplete = () => ok(r?.result); t.onerror = () => hata(t.error); }); };
 
+// Son gönderilen satırlar: gorulen[no] = [iz, zaman]
 const iz = (sekme, x) => `${sekme} ${x.fiyat} ${x.bitis || ''} ${x.baslik}`;
 let kilit = Promise.resolve();
 const sirayla = is => kilit = kilit.then(is, is); // aynı anda gelen iki olay depoyu bozmasın
@@ -19,20 +20,28 @@ async function ekle(olay) {
   const say = { fiyat: 0, kalkan: 0 };
   const { kuyruk = [], gorulen = {}, kalkan = {}, inceleme = {} } = await depo.get(['kuyruk', 'gorulen', 'kalkan', 'inceleme']);
   if (olay.incelemede) inceleme[olay.no] = Date.now();
-  // Düzenlenen ilan incelemedeyken "Yayında Değil"de görünebilir: üç saat boyunca kaldırılmış sayılmaz, sonra hâlâ oradaysa kalkar
-  if (olay.sekme === 'degil') olay = { ...olay, ilanlar: olay.ilanlar.filter(x => !(Date.now() - inceleme[x.no] < 108e5)) };
-  if (olay.tur === 'liste') { // yalnız yeni ya da değişmiş satırlar gider; az önce kaldırılan ilan yenilenmemiş listede görünebilir
-    olay = { ...olay, ilanlar: olay.ilanlar.filter(x => !(Date.now() - kalkan[x.no] < 12e4) && gorulen[x.no] !== iz(olay.sekme, x)) };
+  if (olay.tur === 'liste') { // yalnız siteden farklı satırlar gider
+    const site = await siteHali(), simdi = Date.now();
+    olay = { ...olay, ilanlar: olay.ilanlar.filter(x => {
+      const s = site?.get(x.no), [son, zaman] = gorulen[x.no] || [], ayni = son === iz(olay.sekme, x);
+      if (simdi - kalkan[x.no] < 12e4) return false; // az önce kaldırılan ilan yenilenmemiş listede görünebilir
+      // Düzenlenen ilan incelemedeyken "Yayında Değil"de görünebilir: üç saat boyunca kaldırılmış sayılmaz, sonra hâlâ oradaysa kalkar
+      if (olay.sekme === 'degil' && simdi - Math.max(inceleme[x.no] || 0, s?.onceki?.zaman || 0) < FDGD.INCELEME) return false;
+      if (!site || simdi - zaman < 6e5) return !ayni; // site okunamadı ya da az önce gönderilen daha yayınlanmadı
+      if (ayni && simdi - zaman < 864e5) return false; // site almadıysa ertesi gün yeniden denenir
+      return olay.sekme === 'degil' ? !!s : !s || FDGD.farkli(s, x, simdi);
+    }) };
     for (const x of olay.ilanlar) {
-      const [sekme, fiyat] = (gorulen[x.no] || '').split(' ');
+      const s = site?.get(x.no), [sekme, fiyat] = s ? ['yayinda', s.fiyat] : (gorulen[x.no]?.[0] || '').split(' ');
       if (sekme === 'yayinda' && olay.sekme === 'degil') say.kalkan++;
       if (sekme === 'yayinda' && olay.sekme === 'yayinda' && +fiyat !== x.fiyat) say.fiyat++;
-      gorulen[x.no] = iz(olay.sekme, x);
+      gorulen[x.no] = [iz(olay.sekme, x), simdi];
     }
     if (!olay.ilanlar.length) return say;
   }
+  if (olay.tur === 'kayit') delete gorulen[olay.no];
   if (olay.tur === 'kalkti') { delete gorulen[olay.no]; kalkan[olay.no] = Date.now(); }
-  kuyruk.push({ id: crypto.randomUUID(), ...olay });
+  kuyruk.push({ id: crypto.randomUUID(), zaman: Date.now(), ...olay });
   await depo.set({ kuyruk, gorulen, kalkan, inceleme });
   await chrome.alarms.create('gonder', { delayInMinutes: 1 }); // gönderim yarıda kalırsa yeniden dener
   return say;
@@ -57,7 +66,7 @@ async function mesaj(m, sekme) {
     delete bekleyen[m.no];
     // Ofis ilanlarında her değişiklik birkaç saat Sahibinden incelemesinde kalır. Yayındaki ilanın düzenlemesi beklemeden gider,
     // yeni ilan listede yayında görününce gider
-    const bilinen = gorulen[m.no]?.startsWith('yayinda');
+    const site = await siteHali(), bilinen = site ? site.has(m.no) : gorulen[m.no]?.[0].startsWith('yayinda');
     if (m.yayinda) await ekle(olay);
     else if (bilinen) await ekle({ ...olay, incelemede: true });
     else bekleyen[m.no] = olay;
@@ -157,7 +166,9 @@ async function sorunEkle(yeni) {
 // "Tüm ilanlar" dosyası inince okunur ve siteyle karşılaştırılır; onaylanırsa site dosyayla eşitlenir.
 const surdur = (is, sekme) => { const t = setInterval(chrome.runtime.getPlatformInfo, 2e4); is.catch(e => { console.warn(e); soyle('İlan dosyası okunamadı. Dosyayı yeniden indirip deneyin.', sekme); }).finally(() => clearInterval(t)); }; // uzun işte arka plan uyumasın
 const diskten = async yol => (await fetch(yol.startsWith('blob:') ? yol : `file:///${encodeURI(yol.replace(/\\/g, '/').replace(/^\//, '')).replace(/#/g, '%23').replace(/\?/g, '%3F')}`)).blob();
-const siteOku = async () => (await fetch(`${KURULUM}site.json`, { cache: 'no-store' })).json();
+const siteOku = async () => (await fetch(`${KURULUM || `${ADRES}/`}site.json`, { cache: 'no-store', signal: AbortSignal.timeout(8000) })).json();
+// Sitedeki ilanlar, numarasıyla. Site okunamazsa null
+const siteHali = async () => { try { return new Map((await siteOku()).filter(s => s.no).map(s => [s.no, s])); } catch { return null; } };
 
 async function indi(id) {
   const [d] = await chrome.downloads.search({ id });
@@ -176,9 +187,9 @@ async function karsilastir(yol, sekme) {
     for (const g of x.gorseller) { const k = o.dizin.get(g); if (k) x.foto.push(await FDGD.ozet(await (await FDGD.al(zip, k)).arrayBuffer())); }
     if (x.foto.length < x.gorseller.length) throw new Error('Dosyada eksik fotoğraf var.');
   }
-  const gun = o.zaman.slice(0, 10), f = FDGD.esle(o.ilanlar, await siteOku(), gun);
+  const zaman = Date.parse(`${o.zaman}:00+03:00`), f = FDGD.esle(o.ilanlar, await siteOku(), zaman);
   const soru = { is: 'sor', toplam: o.ilanlar.length, yeni: f.yeni.map(x => x.baslik), degisen: f.degisen.length, kalkan: f.kalkan.map(s => s.ad) };
-  await depo.set({ dosya: { yol, sekme, gun, ilanlar: o.ilanlar, kalksin: f.kalkan.map(s => s.id), soru } });
+  await depo.set({ dosya: { yol, sekme, zaman, ilanlar: o.ilanlar, kalksin: f.kalkan.map(s => s.id), soru } });
   await duyur(soru, sekme);
 }
 async function vazgec() {
@@ -210,7 +221,7 @@ async function esitle() {
     }
   }
   const ilanlar = dosya.ilanlar.map(({ gorseller, ...x }) => x);
-  await sirayla(() => ekle({ tur: 'dosya', gun: dosya.gun, ilanlar, kalksin: dosya.kalksin, dosyalar: [...gidecek] }));
+  await sirayla(() => ekle({ tur: 'dosya', zaman: dosya.zaman, ilanlar, kalksin: dosya.kalksin, dosyalar: [...gidecek] }));
   await bitince(await gonder(), 'Dosya siteye gönderildi, birkaç dakika sürer.', dosya.sekme, true);
 }
 

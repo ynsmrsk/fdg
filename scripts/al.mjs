@@ -16,6 +16,7 @@ let sira = Promise.resolve(); // iki olay aynı dosyayı birden yazmasın
 
 http.createServer(async (req, res) => {
   const bitir = (kod, veri) => { res.writeHead(kod, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(veri)); };
+  if (req.method === 'GET' && req.url === '/site.json') { const v = await veriOku(); return bitir(200, globalThis.FDGD.gorunum(v.ilanlar, v.kaynak)); } // sitedeki site.json yerine
   // Web siteleri bu başlığı gönderemez ve taklit edemez; yanıta CORS izni de konmaz
   const eklenti = req.headers['x-fdg'] === '1' && req.headers.host === `127.0.0.1:${PORT}` && (!req.headers.origin || req.headers.origin.startsWith('chrome-extension://'));
   if (!eklenti || req.method !== 'POST') return bitir(403, { hata: 'İzin yok.' });
