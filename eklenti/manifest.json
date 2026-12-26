@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Furkan Demir Gayrimenkul",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAws1UE5aX/szO9R4iUhOp+Umo83E500kKJC03U4MvGe2y3Ib+BhXaz0ezhnZRTVVbVdUGXEK86AsJPFmwodalbLPryVfzGEYewDlEZ9giKUu/CU2tHh5sb020d8cT1pocH5tzqqE96pG5BA8VjMpPE7TytPLRE6k5xrp8VZz6xCizU6bxStJLJr8/1yU2m3KvKCSiJVYcyuXphwL7dV1fvZPPuveH0jgULGH4fS0HVFkW4W5Je6sLq6QN8CWEvhcPlQUjzfl3rSaX5jUFoIwnemV32cPBM9nEjgEVfs0wKyaZPnDnQJ3n6Jr5WTRmsSwTtjlAtrPpyB3zeycFavK6kwIDAQAB",
   "description": "Sahibinden'de yayınladığınız, düzenlediğiniz ve kaldırdığınız ilanları web sitenize kendiliğinden aktarır.",
   "minimum_chrome_version": "116",

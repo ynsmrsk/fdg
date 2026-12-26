@@ -76,7 +76,7 @@ globalThis.FDGD = (() => {
       const [n, s] = [...bos].map(s => [s.foto.filter(f => k.has(f)).length, s]).sort((a, b) => b[0] - a[0])[0] || [0];
       return n >= 2 && n >= Math.min(k.size, s.foto.length) / 2 && s;
     });
-    bul(x => { const a = [...bos].filter(s => ad(s.baslik) === ad(x.baslik)), b = a.filter(s => s.fiyat === sayi(x.fiyat)); return b.length === 1 ? b[0] : a.length === 1 && a[0]; });
+    bul(x => { const b = [...bos].filter(s => ad(s.baslik) === ad(x.baslik) && s.fiyat === sayi(x.fiyat)); return b.length === 1 && b[0]; });
     const degisen = ilanlar.filter((x, i) => {
       const s = esler[i], f = x.foto.map(y => y.slice(0, 10));
       return s && s.guncel <= gun && (![s.fiyat, s.onceki].includes(sayi(x.fiyat)) || ad(s.baslik) !== ad(x.baslik) || f.some(y => !s.foto.includes(y)) || s.foto.some(y => !f.includes(y)));

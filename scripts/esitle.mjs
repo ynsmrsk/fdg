@@ -27,11 +27,9 @@ function fiyatYaz(l, fiyat) {
 
 export function numaradan(v, no) { return v.ilanlar.find(l => v.kaynak[l.id]?.no === no); }
 
-// Numarası henüz bilinmeyen ilan başlığından, aynı başlıktan birkaç tane varsa fiyatından tanınır
-export function basliktan(v, baslik, fiyat, bosta = l => !v.kaynak[l.id].no) {
-  const a = v.ilanlar.filter(l => ad(v.kaynak[l.id]?.baslik) === ad(baslik)), bos = a.filter(bosta);
-  if (a.length < 2) return bos[0];
-  const b = bos.filter(l => l.fiyat === fiyat);
+// Numarası bilinmeyen ilan başlığı ve fiyatıyla tanınır. Aynı başlık başka ilanda da kullanılıyor, tek başına yetmez
+export function basliktan(v, baslik, fiyat) {
+  const b = v.ilanlar.filter(l => !v.kaynak[l.id]?.no && ad(v.kaynak[l.id]?.baslik) === ad(baslik) && l.fiyat === fiyat);
   return b.length === 1 ? b[0] : undefined;
 }
 

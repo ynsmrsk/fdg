@@ -304,7 +304,7 @@
     },
     "durum": "kiralik",
     "tur": "Daire",
-    "fiyat": 24000,
+    "fiyat": 27500,
     "il": "Kocaeli",
     "ilce": "Karamürsel",
     "mahalle": "Kayacık",
@@ -387,7 +387,7 @@
     ],
     "disa": "cdde0dae32a3748471f49dfa85d772aa",
     "sira": 55,
-    "guncel": "2026-12-25",
+    "guncel": "2026-12-26",
     "aciklama": {
       "tr": [
         "Deniz ve köprü manzaralı",
@@ -411,8 +411,7 @@
         "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي"
       ]
     },
-    "eskiFiyat": 27500,
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-manzarali-3-plus1-kiralik-daire-1352042486/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-manzarali-3-plus1-kiralik-daire-1357189996/detay/"
   },
   {
     "id": "1005",
@@ -6529,7 +6528,7 @@
     "sira": 67,
     "durum": "kiralik",
     "tur": "Daire",
-    "fiyat": 25000,
+    "fiyat": 24000,
     "il": "Kocaeli",
     "ilce": "Karamürsel",
     "mahalle": "Kayacık",
@@ -6608,7 +6607,7 @@
       "2962a1241e",
       "555e857aff"
     ],
-    "guncel": "2026-12-25",
+    "guncel": "2026-12-26",
     "aciklama": {
       "tr": [
         "Önü kapanmayan deniz ve köprü manzarası",
@@ -6631,7 +6630,9 @@
         "على مسافة مشي من المستشفى الحكومي والسوبرماركت",
         "تمر الحافلات المحلية أمام المبنى"
       ]
-    }
+    },
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-manzarali-3-plus1-kiralik-daire-1352042486/detay/",
+    "eskiFiyat": 25000
   },
   {
     "id": "1068",
