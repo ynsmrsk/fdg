@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { readFilters, filtered, arrange, noun } from './filter.js';
-import { $, $$, clamp, desktop, smooth, onPage, repin, ready, T, openSheet, closeSheet, settled } from './ui.js';
+import { $, $$, clamp, desktop, reduced, smooth, onPage, repin, ready, T, openSheet, closeSheet, settled } from './ui.js';
 
 /* ---------- Filtreler adreste durur: /kiralik/daire/?oda=2,3&max=30000&sira=artan ---------- */
 let D, S, byId;
@@ -76,12 +76,30 @@ function apply() {
   arrange(list, num(list.length));
   closeCard();
   // Önce görünüm, sonra iğneler: harita hazır olmadan iğne kaldırmak Leaflet'te hata verir
-  if (map) { if (fitted !== fitKey()) fitView(); drawPins(list); }
+  // İğneler haritanın yeni yerine onunla birlikte gider
+  if (map && (fitted === fitKey() || !fitView())) drawPins(list);
 }
 // Değişiklik aynı sayfadaysa adres yerinde güncellenir, değilse o sayfaya gidilir
 let want;
 // Başka bir bağlantıya gidilirse bekleyen seçim unutulur
 document.addEventListener('astro:before-preparation', e => { if (e.to.pathname + e.to.search !== want) want = null; });
+// Filtreyle açılan listenin görünecek ilk fotoğrafları sayfa değişmeden indirilir (en çok 0,4 sn beklenir); yoksa kart bir an boş görünür
+document.addEventListener('astro:before-preparation', e => {
+  const load = e.loader;
+  if (!$('#map') || e.navigationType === 'traverse' || e.to.pathname + e.to.search !== want) return;
+  e.loader = async () => {
+    await load();
+    const doc = e.newDocument, map = doc?.querySelector('#map');
+    if (!map) return;
+    const first = filtered(D.list, readFilters(e.to.search, map.dataset.list)).slice(0, desktop() ? 4 : 1);
+    const shots = first.map(l => doc.querySelector(`#mlist [data-id="${l.id}"] .shots img`)).filter(Boolean).map(i => {
+      const x = new Image();
+      x.sizes = i.sizes; x.srcset = i.srcset; x.src = i.getAttribute('src');
+      return x.decode().catch(() => {});
+    });
+    await Promise.race([Promise.all(shots), new Promise(ok => setTimeout(ok, 400))]);
+  };
+});
 function commit() {
   S = swapped(S);
   const url = toUrl(S), path = url.split('?')[0];
@@ -117,7 +135,8 @@ function toggleChip(b) {
 function fillForm() {
   const f = $('#fform');
   fillInputs(f);
-  $('#f-oda').hidden = !odaFits(S.tur);
+  // Oda sorulmayan türde bölüm yerinde durur ama soluktur; gizlenince panel birden kısalıyordu
+  $('#f-oda').disabled = !odaFits(S.tur);
   const n = results().length;
   // Uygun ilan yoksa "göster" düğmesinin yerini haber isteme alır
   $('#fgo').hidden = !n;
@@ -146,7 +165,7 @@ function onFilter(e) {
 
 /* ---------- Harita: fiyat iğneleri, kart şeridi ve aşağıdan çekilen liste ---------- */
 let leaflet, map, pins = {}, groups = {}, places = {}, picked = null, fitted;
-const GROUP_UNTIL = 15;
+const GROUP_UNTIL = 15, TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 // Mac'te Safari iki parmakla yakınlaştırmayı kendi olayıyla bildirir; Leaflet bunu tanımaz ve harita yerine sayfa büyürdü
 export function pinch(map) {
   if (navigator.maxTouchPoints || !('GestureEvent' in window)) return;
@@ -182,10 +201,19 @@ async function renderMap() {
   if (map) { map.invalidateSize(); return apply(); }
   const L = await loadLeaflet();
   if (map || !$('#mapview')) return;
-  map = L.map('mapview', { zoomControl: false });
+  map = L.map('mapview', { zoomControl: false, zoomAnimationThreshold: 8 });
   pinch(map);
   map.wide = desktop();
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+  // Leaflet birden çok düzey atlarken yeni karoları ancak geçiş bitince koyar, o arada harita boş görünür.
+  // Varılacak düzey ona baştan söylenince karolar geçişle birlikte gelir
+  const Tiles = L.TileLayer.extend({
+    _update(center) {
+      const m = this._map, z = m?._zoom;
+      if (m?._animatingZoom) m._zoom = m._animateToZoom;
+      try { L.TileLayer.prototype._update.call(this, center); } finally { if (m) m._zoom = z; }
+    }
+  });
+  new Tiles(TILES, { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   if (desktop()) L.control.zoom({ position: 'topright' }).addTo(map);
   map.on('zoomend', () => { goal = undefined; layout(); });
   // Haritaya dokunmak açık kartı kapatır, kart yoksa listeyi aşağı indirir
@@ -196,7 +224,16 @@ async function renderMap() {
 // Filtre değişince harita kalan ilanlara yakınlaşır; bölge seçili değilse uzaktaki tek tük ilanlar sayılmaz; telefonda alttaki yarım liste hesaba katılır
 const fitKey = () => toUrl({ ...S, sira: 'yeni' });
 const seen = () => { const c = map.getCenter(); return [map.getZoom(), c.lat.toFixed(3), c.lng.toFixed(3)].join(); };
-let view;
+let view, kept;
+// Bir görünümün karolarını önceden indirir; tarayıcı bırakmasın diye resimler elde tutulur
+function tiles(center, z) {
+  const size = map.getSize(), at = map.project(center, z).subtract(size.divideBy(2)), end = at.add(size), max = 2 ** z;
+  kept = [];
+  for (let x = Math.floor(at.x / 256); x <= end.x / 256; x++) for (let y = Math.max(0, Math.floor(at.y / 256)); y <= end.y / 256 && y < max; y++)
+    kept.push(Object.assign(new Image(), { src: TILES.replace('{z}', z).replace('{x}', ((x % max) + max) % max).replace('{y}', y) }));
+  return Promise.all(kept.map(i => i.decode().catch(() => {})));
+}
+// Harita birazdan yola çıkacaksa true döner; o zaman iğneleri de kendisi yeniler
 function fitView() {
   fitted = fitKey();
   // Uygun ilan yoksa harita boş kalmaz: seçili bölge, o da yoksa bütün ilanların çevresi görünür
@@ -205,11 +242,32 @@ function fitView() {
   const at = spots(list).filter(Boolean);
   if (!at.length) return;
   const box = L.latLngBounds(at).pad(0.05);
-  map.fitBounds(box, { paddingTopLeft: [40, covered().over + 40], paddingBottomRight: [40, desktop() ? 40 : map.getSize().y - 62 - $('#drawer').offsetTop + stops().half + 16], maxZoom: GROUP_UNTIL, animate: false });
+  let { center, zoom } = map._getBoundsCenterZoom(box, { paddingTopLeft: [40, covered().over + 40], paddingBottomRight: [40, desktop() ? 40 : map.getSize().y - 62 - $('#drawer').offsetTop + stops().half + 16], maxZoom: GROUP_UNTIL });
   // Tek mahallelik bölgede fiyatlar görünsün
-  if (S.bolge.length && map.getZoom() < GROUP_UNTIL && new Set(list.map(l => l.mahalle)).size === 1)
-    map.setZoomAround(map.latLngToContainerPoint(box.getCenter()), GROUP_UNTIL, { animate: false });
-  view = seen();
+  if (S.bolge.length && zoom < GROUP_UNTIL && new Set(list.map(l => l.mahalle)).size === 1) {
+    const mid = box.getCenter(), off = map.project(mid, zoom).subtract(map.project(center, zoom));
+    zoom = GROUP_UNTIL;
+    center = map.unproject(map.project(mid, zoom).subtract(off), zoom);
+  }
+  if (!map._loaded) { map.setView(center, zoom); view = seen(); return; }
+  // Harita yeni yerine kayarak gider: birden atlarsa Leaflet bütün karoları siler, yenileri gelene kadar harita boş kalır.
+  // Yeni yerin karoları önce indirilir (en çok 0,6 sn beklenir), o arada eski görünüm durur
+  const key = fitted;
+  const go = () => {
+    if (fitted !== key) return;
+    // O arada başka sayfaya geçildiyse dönüşte yeniden hesaplanır
+    if (map?.getContainer() !== $('#mapview')) { fitted = undefined; return; }
+    // Yakınlaşma sürerken gelen isteği Leaflet yok sayar; bitince yeniden denenir
+    if (map._animatingZoom) return map.once('zoomend', go);
+    map.stop();
+    goal = zoom === map.getZoom() ? undefined : zoom; // iğneler varılacak yakınlığa göre toplanır
+    drawPins(found);
+    map._fadeAnimated = false; // karolar elde: solarak gelmez
+    map.once('moveend', () => { view = seen(); setTimeout(() => { if (map) map._fadeAnimated = true; }, 100); });
+    map.setView(center, zoom, { animate: true, duration: reduced() ? .01 : .25 });
+  };
+  Promise.race([tiles(center, zoom), new Promise(ok => setTimeout(ok, 600))]).then(go);
+  return true;
 }
 // Haritanın üstünü filtre satırı, altını açık kart ya da telefonda liste kapatır; iğneler arada görünen kısmın ortasına gelir
 function covered() {
@@ -247,8 +305,8 @@ function drawPins(list) {
 }
 const icon = (cls, text) => L.divIcon({ className: 'pin-box', html: `<span class="pin ${cls}">${text}</span>`, iconSize: null });
 // Uzaktan bakınca aynı mahalledekiler, iğneleri üst üste binen komşu mahalleler de, tek iğnede toplanır: [ilanlar, yer]
-function clusters() {
-  const all = Object.values(places).map(ids => ({ ids, p: map.project(ids.length > 1 ? byId[ids[0]].ll : pins[ids[0]].getLatLng()) }));
+function clusters(z) {
+  const all = Object.values(places).map(ids => ({ ids, p: map.project(ids.length > 1 ? byId[ids[0]].ll : pins[ids[0]].getLatLng(), z) }));
   for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
     const a = all[i], b = all[j], n = a.ids.length, k = b.ids.length;
     if (Math.abs(a.p.x - b.p.x) > 60 || Math.abs(a.p.y - b.p.y) > 30) continue;
@@ -259,12 +317,13 @@ function clusters() {
   return all.filter(c => c.ids.length > 1);
 }
 function layout() {
-  const now = map.getZoom() < GROUP_UNTIL ? clusters() : [], keys = now.map(c => c.ids.join());
+  // Harita yoldaysa varacağı yakınlığa göre toplanır; iğneler varınca bir daha değişmez
+  const z = goal ?? map.getZoom(), now = z < GROUP_UNTIL ? clusters(z) : [], keys = now.map(c => c.ids.join());
   for (const k in groups) if (!keys.includes(k)) { groups[k].remove(); delete groups[k]; }
   now.forEach(({ ids, p }, i) => {
-    if (groups[keys[i]]) return void groups[keys[i]].setLatLng(map.unproject(p));
+    if (groups[keys[i]]) return void groups[keys[i]].setLatLng(map.unproject(p, z));
     const names = [...new Set(ids.map(id => byId[id].mahalle))];
-    const g = groups[keys[i]] = L.marker(map.unproject(p), { icon: icon('group', `${num(ids.length)} ${noun(T.n, T.lang, ids.length)}`), title: names.join(', '), riseOnHover: true }).on('click', () => {
+    const g = groups[keys[i]] = L.marker(map.unproject(p, z), { icon: icon('group', `${num(ids.length)} ${noun(T.n, T.lang, ids.length)}`), title: names.join(', '), riseOnHover: true }).on('click', () => {
       closeCard();
       const { over, under } = covered(), bounds = L.latLngBounds(ids.map(id => pins[id].getLatLng()));
       const fit = map.getBoundsZoom(bounds.pad(0.3), false, L.point(0, over + under));
@@ -296,6 +355,8 @@ const resync = box => $$('.shots', box).forEach(s => s.dispatchEvent(new Event('
 function pick(id, fromPin) {
   // Seçili iğneye yeniden dokunmak kartı kapatır
   if (fromPin && id === picked) return closeCard();
+  // Harita yeni seçime göre yenilenmeden eski bir iğneye dokunulduysa
+  if (fromPin && !results().some(l => l.id === id)) return;
   picked = id;
   // Kart kaydırılınca ilanın kendi yeri görünür: mahalle iğnesinin içindeyse oraya yakınlaşılır, fiyatı hemen ortaya çıkar
   if (!fromPin && pins[id]) {
@@ -388,22 +449,16 @@ function slid() {
   if (!mini && y - turn > 12) fold(true);
   else if (mini && turn - y > 40) fold(false);
 }
-// Filtre satırı menünün yanında "Filtrele" düğmesine toplanır; satırın başında logo durur. Simge kullanılmaz: menü simgesine çok benziyordu
+// Filtre satırı menünün yanında tek simgeye toplanır; satırın başında logo durur
 const root = document.documentElement, rtl = () => document.dir === 'rtl' ? -1 : 1;
 let turn = 0, last = 0;
 function fold(on) {
   const bar = $('.mbar'), box = el => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
   if (on) {
-    const [m, y] = box($('.mnu summary')), f = $('#fbtn'), text = document.createRange();
-    text.selectNodeContents($('.hide-s', f));
-    const w = Math.ceil(text.getBoundingClientRect().width) + 28, now = f.offsetWidth;
-    // Düğmenin menüye bakan kenarı menü çizgilerinden 24px uzakta kalır
-    const x = m - (35 + w / 2) * rtl();
-    f.style.setProperty('--w', w + 'px');
+    const [m, y] = box($('.mnu summary')), x = m - 54 * rtl();
     for (const el of bar.children) {
       const [a, b] = box(el);
-      // Düğme uzarken satırın başındaki kenarı yerinde kalır, ortası kayar
-      el.style.setProperty('--dx', x - a - (el === f ? (w - now) / 2 * rtl() : 0) + 'px');
+      el.style.setProperty('--dx', x - a + 'px');
       el.style.setProperty('--dy', y - b + 'px');
     }
   }
@@ -440,8 +495,10 @@ addEventListener('touchstart', () => { touching = true; rising = false; }, { pas
 for (const t of ['touchend', 'touchcancel']) addEventListener(t, e => { touching = e.touches.length > 0; clearTimeout(idle); idle = setTimeout(rest, 120); }, { passive: true });
 // Filtre değişince liste durduğu yerde kalır, uzun listede başına döner; başka sayfadan gelince yarım açılır.
 // Geri dönüşte yeri Astro kendi geri koyar
-let from = null, back = false;
-document.addEventListener('astro:before-swap', e => { from = $('#map') ? scrollY : null; back = e.navigationType === 'traverse'; if ($('#map') && !back && e.newDocument.querySelector('#map')) toStart(); });
+let from = null, back = false, same = false;
+// Listeden listeye geçiş aynı sayfanın yenilenmesidir, solma olmaz (site.css, .same)
+document.addEventListener('astro:after-swap', () => root.classList.toggle('same', same));
+document.addEventListener('astro:before-swap', e => { from = $('#map') ? scrollY : null; back = e.navigationType === 'traverse'; same = !!($('#map') && e.newDocument.querySelector('#map')); if ($('#map') && !back && e.newDocument.querySelector('#map')) toStart(); });
 document.addEventListener('astro:after-swap', () => {
   if (!$('#map') || desktop() || location.hash || back) return;
   const { half, full } = stops();

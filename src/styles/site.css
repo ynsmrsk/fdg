@@ -104,10 +104,11 @@ button, a, summary, label { touch-action: manipulation; }
 /* Cam ayrı bir katmandadır; üstündeki dil menüsü de kendi camını kullanabilsin */
 .top .row > :not(.logo)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--glass-line); }
 /* Logo açık temada marka yeşili ve sarı bir noktadır (sarı yazı açık zeminde okunmuyordu), koyu temada marka sarısıdır */
-@media (prefers-color-scheme: light) { .top .logo .lg::after { content: ''; flex: none; align-self: end; width: .3em; height: .3em; margin: 0 0 .22em; margin-inline-start: .12em; border-radius: 50%; background: var(--yellow); } }
+@media (prefers-color-scheme: light) { .top .logo .lg::after { content: ''; flex: none; align-self: end; width: .3em; height: .3em; margin: 0 0 calc(14px - .33em); margin-inline-start: .12em; border-radius: 50%; background: var(--yellow); } }
 .top .logo { color: light-dark(var(--green-800), var(--yellow)); transition: scale .6s var(--spring), opacity .25s; }
 /* Ad satırın başında durur, kısalınca da yerinden oynamaz */
-.top .row > .logo { z-index: 1; overflow-x: clip; } /* clip: kısalan adın görünmeyen ucu sayfayı genişletmesin */
+/* Burada overflow: clip olmaz: iPhone Safari kırpılan kutunun içini 2px kaydırarak çiziyor, logo toplanırken yukarı aşağı sıçrıyordu */
+.top .row > .logo { z-index: 1; }
 .top .logo { display: grid; align-content: center; min-width: 0; height: 42px; border-radius: 6px; font-size: 24px; letter-spacing: -.025em; white-space: nowrap; }
 /* Masaüstünde bağlantılar ve dil satırın sonundadır */
 .top nav { padding: 2px 0; }
@@ -120,7 +121,7 @@ button, a, summary, label { touch-action: manipulation; }
 /* Kaydırınca ad harflerine toplanır, farede üstüne gelince yeniden açılır (head.js: .away, .open).
    Yalnız konum ve saydamlık değişir, yazı her karede yeniden dizilmez: D ile G kayar, aradaki harfler yerinde durur ve gelen harfin altında silinir.
    --x: parçanın kısa addaki yeri, --w: kısa adın eni (head.js ölçer, em cinsinden) */
-.lg { display: flex; align-items: baseline; white-space: pre; --move: .5s cubic-bezier(.4, 0, .1, 1); }
+.lg { display: flex; align-items: baseline; height: 28px; line-height: 28px; white-space: pre; --move: .5s cubic-bezier(.4, 0, .1, 1); }
 .lg > * { flex: none; font-weight: inherit; }
 .lg > *, .lg i, .top .logo .lg::after { transition: translate var(--move), opacity .22s ease-out; will-change: translate; }
 .lg .r { overflow-x: clip; }
@@ -412,8 +413,8 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .want { margin-top: 32px; }
 .want > span { flex: 1; }
 .want small { display: block; margin-top: 2px; line-height: 1.4; }
-#fnone { flex: 0 0 100%; color: var(--text-muted); font-size: 14px; text-align: center; }
-.actions:has(> #fnone:not([hidden])) { flex-wrap: wrap; }
+/* Düğmelerin üstünde durur, onları itmez */
+#fnone { position: absolute; inset: 10px 16px auto; color: var(--text-muted); font-size: 14px; line-height: 20px; text-align: center; }
 
 /* Mülk sahiplerine */
 .sell { container: sell / inline-size; margin-block: var(--gap-topic) 0; }
@@ -732,10 +733,12 @@ dialog.sheet.under { --floor: calc(100lvh + 58px); position: absolute; inset: ca
 @media (max-width: 899px) { ::view-transition-image-pair(hero) { overflow: clip; border-radius: var(--radius); corner-shape: squircle; } }
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: fade .2s ease-out; }
+/* Filtre değişince liste yerinde yenilenir: sayfa solup yeniden belirmez (list.js) */
+.same::view-transition-new(root) { animation: none; }
 /* Safari sayfanın resmini alt çubuğun altına çizmez, çubuk geçiş boyunca düz renk kalır. Dokunmatikte sayfanın resmi çekilmez, yeni sayfanın kendisi görünür */
 @media (pointer: coarse) {
   html[data-astro-transition] { view-transition-name: none; }
-  .turned main { animation: fade .2s ease-out; }
+  .turned:not(.same) main { animation: fade .2s ease-out; }
 }
 .tail { position: absolute; z-index: 1; pointer-events: none; animation: fade .3s ease-out; }
 /* Fotoğraf yerine otururken yazılar arkasından sırayla, hafifçe belirir (.arriving: ui.js) */
@@ -896,22 +899,26 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h, 58
 .mbar::-webkit-scrollbar { display: none; }
 .mbar button { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 13px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: auto; transition: scale .5s var(--spring); }
 .mbar > :is(button, .seg) { background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .45)), inset 0 0 0 1px var(--glass-line); } /* küçük gölge: satır taşanı düz keser */
-.mbar [data-chip] { padding: 0 12px; font-weight: 500; }
-/* Aç kapa filtre: seçiliyken yazının yanında çarpı durur, yeniden basınca kalkar */
-.mbar > [data-chip][aria-pressed=true], .opts:not(.one) label:has(input:checked) { gap: 6px; padding-inline-end: 10px; }
-.mbar > [data-chip][aria-pressed=true]::after, .opts:not(.one) label:has(input:checked)::after { content: ''; flex: none; width: 8px; height: 8px; background: linear-gradient(45deg, transparent calc(50% - .8px), currentColor 0 calc(50% + .8px), transparent 0), linear-gradient(-45deg, transparent calc(50% - .8px), currentColor 0 calc(50% + .8px), transparent 0); }
+.mbar [data-chip] { --p: 14px; padding: 0 var(--p); font-weight: 500; }
+/* Aç kapa filtre: seçiliyken yazının yanında çarpı durur, yeniden basınca kalkar.
+   Çarpı düğmenin kendi iç boşluğuna sığar, düğme genişlemez: 7px çarpı + 5px ara, iki yandan 5 ve 7px olarak alınır */
+.mbar > [data-chip][aria-pressed=true], .opts:not(.one) label:has(input:checked) { gap: 5px; padding-inline: calc(var(--p) - 5px) calc(var(--p) - 7px); }
+.mbar > [data-chip][aria-pressed=true]::after, .opts:not(.one) label:has(input:checked)::after { content: ''; flex: none; width: 7px; height: 7px; background: linear-gradient(45deg, transparent calc(50% - .8px), currentColor 0 calc(50% + .8px), transparent 0), linear-gradient(-45deg, transparent calc(50% - .8px), currentColor 0 calc(50% + .8px), transparent 0); }
 .mbar .seg { flex: none; display: flex; padding: 3px; border-radius: 999px; pointer-events: auto; }
 .mbar .seg button { background: none; min-height: 30px; border: 0; padding: 0 12px; }
 .mbar .seg button:not([aria-pressed=true]) { color: var(--text-muted); }
 @media (hover: hover) { .mbar .seg button:not([aria-pressed=true]):hover { color: var(--text); } }
 /* Telefonda "Tümü" yazmaz: ikisi de seçili değilken soluk durmaz, yoksa yandaki düğmeler seçili sanılır */
 @media (max-width: 899px) { .mbar .seg:not(:has([aria-pressed=true]:not(.desk))) button { color: var(--text); } }
-@media (pointer: coarse) { .mbar .seg button { position: relative; } .mbar .seg button::after { content: ''; position: absolute; inset: -7px 0; } }
+@media (pointer: coarse) { .mbar .seg button { position: relative; } .mbar .seg button::after { content: ''; position: absolute; inset: -7px 0; }
+  .mbar .seg button > .hap.hap.hap { inset: -7px 0 !important; height: auto !important; z-index: 1; } }
 .mbar .sep { flex: none; width: 1px; height: 24px; margin-inline: 4px; background: var(--line); }
 @media (hover: hover) { .mbar button:hover { background: var(--surface-soft); } }
 .mbar button.on .i { stroke: var(--link); }
 .mbar button[aria-pressed=true], .mbar button[aria-pressed=true]:hover { background: var(--accent); color: var(--on-accent); }
-.mapview { position: absolute; inset: 0; background: var(--surface-soft); }
+/* Karolar gelene kadar deniz rengi durur: karolar koyu temada da açık renklidir, koyu zemin aralarında parlayıp sönüyordu */
+.mapview { position: absolute; inset: 0; }
+.mapview, .mapview.leaflet-container { background: #aad3df; }
 .pin-box { background: none; border: 0; }
 .pin { display: inline-block; translate: -50% -100%; padding: 4px 9px; border-radius: 999px; background: var(--green-900); color: var(--cream); font: 600 13px/1.2 var(--font), system-ui, sans-serif; white-space: nowrap; box-shadow: 0 1px 4px rgb(0 0 0 / .35); transition: scale .15s; }
 .pin.kiralik { background: var(--yellow); color: var(--green-950); }
@@ -972,19 +979,17 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
   .mbar .desk { display: none; }
   /* pointer-events: none olan satırı iPhone parmakla kaydırmaz */
   .mbar { pointer-events: auto; overscroll-behavior-x: contain; }
-  /* Aşağı kaydırınca düğmeler üstte, menünün yanında tek düğmede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
+  /* Aşağı kaydırınca düğmeler üstte, menünün yanında tek simgede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
   .mbar > * { --move: .5s cubic-bezier(.4, 0, .1, 1); transition: translate var(--move), scale var(--move), opacity .24s; }
-  .mbar > #fbtn { position: relative; width: 44px; min-height: 36px; padding: 0; transition: translate var(--move), width var(--move), scale var(--move), background-color .3s, box-shadow .3s; }
-  #fbtn .ic > .i { transition: opacity .2s .1s; }
-  #fbtn .hide-s { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; opacity: 0; transition: opacity .15s; }
+  .mbar > #fbtn { width: 44px; min-height: 36px; padding: 0; transition: translate var(--move), scale var(--move), background-color .3s, box-shadow .3s; }
+  #fbtn .ic > .i { transition: scale .5s cubic-bezier(.4, 0, .1, 1); }
+  #fbtn .hide-s { display: none; }
   .mbar.mini { overflow: hidden; pointer-events: none; }
   .mbar.mini > * { translate: var(--dx) var(--dy); scale: .5; opacity: 0; pointer-events: none; }
-  /* Toplanınca simge yerini yazıya bırakır, seçili filtre sayısı köşede kalır */
-  .mbar.mini > #fbtn { width: var(--w); scale: 1; opacity: 1; pointer-events: auto; z-index: 1; }
-  .mbar.mini #fbtn .ic { position: static; }
-  .mbar.mini #fbtn .ic > .i { opacity: 0; transition-delay: 0s; }
-  .mbar.mini #fbtn .hide-s { opacity: 1; transition: opacity .25s .2s; }
-  .mbar.mini #fbtn .badge { top: -1px; inset-inline-end: -7px; }
+  /* Toplanınca camı kalkar, menüyle aynı kalınlıkta yalın bir huni kalır */
+  .mbar.mini > #fbtn { scale: 1; opacity: 1; pointer-events: auto; z-index: 1; background: transparent; backdrop-filter: none; box-shadow: none; }
+  .mbar.mini #fbtn .ic > .i { scale: 1.5; }
+  .mbar.mini #fbtn .badge { top: 1px; inset-inline-end: 4px; min-width: 16px; height: 16px; padding: 0 4px; } /* huninin köşesine oturur */
   /* Kaydırılacak yer kaldıkça satırın o ucundaki düğmeler yumuşakça solar, harita temiz kalır; uca gelince solma kalkar.
      --e0 / --e1: baştaki ve sondaki solmanın genişliği. Toplanmış düğme (.mini) maskelenmez */
   @supports (scroll-timeline: --bar inline) {
@@ -1008,8 +1013,8 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 @media (min-width: 1800px) { #map { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #mlist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 900px) and (max-width: 1339px) {
   .mbar { gap: 5px; }
-  .mbar button, .mbar [data-chip] { padding: 0 11px; font-size: 14px; }
-  .mbar > [data-chip][aria-pressed=true] { gap: 5px; padding-inline-end: 8px; }
+  .mbar button { padding: 0 11px; font-size: 14px; }
+  .mbar [data-chip] { --p: 12px; }
   .mbar .seg button { padding: 0 11px; }
   .mbar .sep { margin-inline: 0; }
   .mbar .clear { padding: 0 4px; }
@@ -1017,8 +1022,8 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 @media (min-width: 900px) and (max-width: 1159px) { .mbar .end span { display: none; } }
 @media (min-width: 900px) and (max-width: 1039px) {
   .mbar { gap: 4px; }
-  .mbar button, .mbar [data-chip], .mbar .seg button { padding: 0 7px; }
-  .mbar > [data-chip][aria-pressed=true] { gap: 4px; padding-inline-end: 5px; }
+  .mbar button, .mbar .seg button { padding: 0 7px; }
+  .mbar [data-chip] { --p: 10px; }
   .mbar .drop { gap: 6px; }
 }
 .pop { position: fixed; inset: auto; margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); box-shadow: 0 12px 40px rgb(0 0 0 / .22); }
@@ -1044,7 +1049,7 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 .opts.one { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 4px; border-radius: 999px; background: var(--surface-soft); }
 .opts.one label { justify-content: center; border: 0; }
 .opts.one label:not(:has(input:checked)) { background: none; color: var(--text-muted); }
-.opts label { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 500; cursor: pointer; }
+.opts label { position: relative; display: inline-flex; align-items: center; min-height: 36px; --p: 15px; padding: 0 var(--p); border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 500; cursor: pointer; }
 .opts input, .sortlist input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .opts label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .opts label:has(input:focus-visible), .sortlist label:has(input:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
