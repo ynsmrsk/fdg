@@ -637,7 +637,7 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
 .gal .route { z-index: 1; inset-inline-end: var(--e); top: var(--e); }
 .gal:not(.on-map) .route { display: none; }
 /* Google'ın sol üstteki adres kutusu çerçevenin dışında kalır. Alttaki Google yazısı ve hakları kesilmez, kuralı böyle.
-   Telefonda sayfa biraz küçültülür: Google'ın düğmeleri az yer tutar, bizimkinin altına girmez */
+   Sayfa biraz küçültülür: Google'ın düğmeleri bizimkilerle aynı boya iner (32px), az yer tutar */
 .g-street { overflow: hidden; --s: .8; }
 .g-street iframe { position: absolute; left: 0; bottom: 0; width: calc(100% / var(--s)); height: calc(100% / var(--s) + 68px); border: 0; transform: scale(var(--s)); transform-origin: 0 100%; }
 .on-map .route { box-shadow: 0 1px 6px rgb(0 0 0 / .25); }
@@ -714,7 +714,6 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
   .gal .step .i { width: 42px; height: 42px; stroke-width: 1.5; }
   .gal .step.prev { inset-inline-start: 10px; }
   .gal .step.next { inset-inline-end: 10px; }
-  .g-street { --s: 1; }
   .g-tools { position: absolute; z-index: 1; inset-inline-start: var(--e); bottom: var(--e); display: flex; gap: 8px; }
   .gal .route { position: static; display: inline-flex; align-items: center; gap: 8px; width: auto; height: var(--c); padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 14px; font-weight: 600; }
   :is(.views, .route) span { display: inline; }

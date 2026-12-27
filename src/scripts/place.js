@@ -21,7 +21,7 @@ async function draw(el) {
 // Google'ın sayfası gelene kadar fotoğraflar (ya da harita) durur
 function look(el) {
   return el.firstChild ? undefined : new Promise(done => {
-    const f = Object.assign(document.createElement('iframe'), { src: el.dataset.src, title: el.ariaLabel, referrerPolicy: 'strict-origin-when-cross-origin', onload: done });
+    const f = Object.assign(document.createElement('iframe'), { src: el.dataset.src, ariaLabel: el.ariaLabel, /* title olsa fare altında etiket çıkar */ referrerPolicy: 'strict-origin-when-cross-origin', onload: done });
     el.append(f);
   });
 }

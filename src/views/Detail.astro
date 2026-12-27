@@ -85,7 +85,7 @@ const jsonld = [crumbs(lang, Astro.site, all, { ...l, ...home }, x.title), {
         <div class="seg views" role="group" aria-label={`${t.photosLabel}, ${t.map}${sokak ? ', ' + t.street : ''}`}>
           <button type="button" data-view="" aria-pressed="true" aria-label={t.photosLabel}><Icon name="camera" /><span>{t.photosLabel}</span></button>
           <button type="button" data-view="map" aria-pressed="false" aria-label={t.map}><Icon name="map" /><span>{t.map}</span></button>
-          {sokak && <button type="button" data-view="street" aria-pressed="false" aria-label={t.street} title={streetTip}><Icon name="street" /><span>{t.street}</span></button>}
+          {sokak && <button type="button" data-view="street" aria-pressed="false" aria-label={t.street} title={l.konum ? undefined : streetTip}><Icon name="street" /><span>{t.street}</span></button>}
         </div>
         <a class="fav route" href={route} target="_blank" rel="noopener" aria-label={t.route}><Icon name="route" /><span>{t.route}</span></a>
       </div>
