@@ -70,7 +70,7 @@ export function Docs({ photos, dir, t }) {
             <Lightbox.Trigger itemId={String(i)} className="doc" aria-label={`${t.open}: ${p.alt}`}>
               {refs => <Photo {...refs} src={p.src} width={p.iw} height={p.ih} alt="" loading="lazy" decoding="async" />}
             </Lightbox.Trigger>
-            <p>{p.alt}{p.note && <small>{p.note}</small>}</p>
+            <p>{p.title}{p.note && <small>{p.note}</small>}</p>
           </li>
         ))}
       </ul>

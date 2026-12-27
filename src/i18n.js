@@ -45,7 +45,7 @@ export const UI = {
     reviews: 'Google’da 103 yorumda 5 yıldız', team: 'Danışmanlar', served: 'Hizmet bölgeleri',
     areasText: 'Karamürsel (Kayacık, 4 Temmuz ve köyler), Altınova, Çiftlikköy, Başiskele, Gölcük ve İzmit',
     sell: 'Mülkünüzü satmak veya kiralamak mı istiyorsunuz?', sellWa: 'Merhaba, mülkümü satmak/kiralamak istiyorum.',
-    docs: 'Belgeler', openDoc: 'Belgeyi büyüt', licence: 'Taşınmaz Ticareti Yetki Belgesi', licenceNo: 'Yetki belgesi no', store: 'Sahibinden Kurumsal Mağaza',
+    docs: 'Belgeler', openDoc: 'Belgeyi büyüt', licence: 'Taşınmaz Ticareti Yetki Belgesi', licenceNo: 'Yetki belgesi no', store: 'Sahibinden Kurumsal Mağaza', storeNote: 'Kurumsal mağaza', hepsi: 'Hepsiemlak Kurumsal Üyelik', hepsiTil: '20.08.2025’e kadar',
     sellMenu: 'Mülkünüzü ilana koyun', callUs: 'Telefonla ara', notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil'
   },
   en: {
@@ -73,7 +73,7 @@ export const UI = {
     reviews: '5 stars from 103 reviews on Google', team: 'Advisors', served: 'Areas we cover',
     areasText: 'Karamürsel (Kayacık, 4 Temmuz and the villages), Altınova, Çiftlikköy, Başiskele, Gölcük and İzmit',
     sell: 'Want to sell or rent out your property?', sellWa: 'Hello, I’d like to sell/rent out my property.',
-    docs: 'Licence and membership', openDoc: 'Enlarge document', licence: 'Real estate trade licence', licenceNo: 'Licence no.', store: 'Sahibinden corporate member',
+    docs: 'Licence and membership', openDoc: 'Enlarge document', licence: 'Real estate trade licence', licenceNo: 'Licence no.', store: 'Sahibinden corporate member', storeNote: 'Corporate member', hepsi: 'Hepsiemlak corporate member', hepsiTil: 'Until 20.08.2025',
     sellMenu: 'List your property', callUs: 'Call us', notFound: 'Page not found', home: 'Home', lang: 'Language'
   },
   ar: {
@@ -101,7 +101,7 @@ export const UI = {
     reviews: '5 نجوم من 103 تقييمات على Google', team: 'المستشارون', served: 'المناطق التي نخدمها',
     areasText: 'كارامورسيل (كاياجيك و4 تموز والقرى)، ألتين أوفا، جيفتليك كوي، باشيسكله، غولجوك وإزميت',
     sell: 'هل تريد بيع عقارك أو تأجيره؟', sellWa: 'مرحباً، أريد بيع/تأجير عقاري.',
-    docs: 'الرخصة والعضوية', openDoc: 'تكبير الوثيقة', licence: 'رخصة تجارة العقارات', licenceNo: 'رقم الرخصة', store: 'عضو مؤسسي في Sahibinden',
+    docs: 'الرخصة والعضوية', openDoc: 'تكبير الوثيقة', licence: 'رخصة تجارة العقارات', licenceNo: 'رقم الرخصة', store: 'عضو مؤسسي في Sahibinden', storeNote: 'عضو مؤسسي', hepsi: 'عضو مؤسسي في Hepsiemlak', hepsiTil: 'حتى 20.08.2025',
     sellMenu: 'اعرض عقارك معنا', callUs: 'اتصل بنا', notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة'
   }
 };

@@ -487,12 +487,12 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .about > p { margin-top: 14px; color: var(--text-muted); max-width: 60ch; }
 .facts-list { margin-top: 24px; max-width: 70ch; }
 /* Ofisin belgeleri: ikisi aynı yükseklikte (sütunlar en-boy oranı). Küçük resimde belgenin renkli çerçevesi yoktur; dokununca aslı tam ekran açılır */
-.docs { display: grid; grid-template-columns: minmax(0, 1.604fr) minmax(0, .703fr); gap: 16px; margin: 28px 0 0; padding: 0; max-width: 440px; list-style: none; }
+.docs { display: grid; grid-template-columns: minmax(0, 1.604fr) minmax(0, .703fr) minmax(0, .703fr); gap: clamp(10px, 3vw, 16px); margin: 28px 0 0; padding: 0; max-width: 586px; list-style: none; }
 .doc { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; transition: scale .5s var(--spring); }
 .doc:active { scale: .97; }
 .doc img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .12), transparent); }
-.docs p { margin-top: 10px; font-size: 14px; font-weight: 500; line-height: 1.35; }
-.docs small { display: block; color: var(--text-muted); font-size: 13px; font-weight: 400; }
+.docs p { margin-top: 10px; font-size: min(14px, 3.5vw); font-weight: 500; line-height: 1.35; }
+.docs small { display: block; color: var(--text-muted); font-size: min(13px, 3.4vw); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) { .doc { transition: none; } }
 .map { margin-top: 32px; }
 .map iframe { display: block; width: 100%; height: clamp(220px, 40vw, 300px); border: 0; border-radius: var(--radius); background: var(--surface-soft); }
