@@ -156,7 +156,8 @@ document.addEventListener('pointerover', e => {
 
 /* ---------- Alttan açılan paneller ---------- */
 let opener, at = 0, stuck = false, slidAt = -1e3, queued;
-addEventListener('scroll', () => { slidAt = performance.now(); }, { passive: true });
+export const sliding = () => { slidAt = performance.now(); }; // kayma istenince de çağrılır: ilk scroll olayı biraz sonra gelir
+addEventListener('scroll', sliding, { passive: true });
 /* Sayfa kendi kayıyorsa (haritaya dönerken, liste yukarı çıkarken) panel onun durmasını bekler, en çok 0,6 saniye.
    Safari başlamış kaymayı durdurtmuyor; yolda açılan panel ve perdesi geride, ekranın yarısında kalıyordu */
 export function openSheet(d, then, tries = 12) {
@@ -194,10 +195,12 @@ function pin(d) {
   for (const x of [d, d.nextElementSibling]) x.style.setProperty('--y', at + 'px');
 }
 // Sayfa buna rağmen oynarsa panel de onunla gider. Yazı yazılırken değil: orada sayfayı klavye iter, settle geri koyar
-addEventListener('scroll', () => { const d = stuck && scrollY !== at && $('.under[open]'); if (d) pin(d); }, { passive: true });
-document.addEventListener('focusin', e => { if (e.target.matches('.under input:not([type=checkbox], [type=radio])')) stuck = false; });
-// Klavye alanı göstermek için sayfayı yukarı iter, kapanınca Safari yerine koymaz
-const settle = () => { if ($('.under[open]') && !document.activeElement?.matches('input:not([type=checkbox], [type=radio])')) scrollTo({ top: at, behavior: reduced() ? 'auto' : 'smooth' }); };
+for (const type of ['scroll', 'scrollend']) addEventListener(type, () => { const d = stuck && scrollY !== at && $('.under[open]'); if (d) pin(d); }, { passive: true });
+const writing = el => el?.matches('.under input:not([type=checkbox], [type=radio])');
+document.addEventListener('focusin', e => { if (writing(e.target)) stuck = false; });
+// Klavye alanı göstermek için sayfayı yukarı iter, kapanınca Safari yerine koymaz. Yazı yazılmadıysa sayfaya karışılmaz:
+// açılan panelin arkasında gereksiz istenen kaydırma, telefonda sayfayı en başa götürüyordu
+const settle = () => { if (!stuck && $('.under[open]') && !writing(document.activeElement) && Math.abs(scrollY - at) > 1) scrollTo({ top: at, behavior: reduced() ? 'auto' : 'smooth' }); };
 document.addEventListener('focusout', () => setTimeout(settle, 80));
 window.visualViewport?.addEventListener('resize', settle);
 // Panel açıkken arkadaki sayfaya dokunulmaz, klavyeyle geçilmez

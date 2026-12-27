@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { readFilters, filtered, arrange, noun } from './filter.js';
-import { $, $$, clamp, desktop, reduced, smooth, onPage, repin, ready, T, openSheet, closeSheet, settled } from './ui.js';
+import { $, $$, clamp, desktop, reduced, smooth, onPage, repin, ready, T, openSheet, closeSheet, settled, sliding } from './ui.js';
 
 /* ---------- Filtreler adreste durur: /kiralik/daire/?oda=2,3&max=30000&sira=artan ---------- */
 let D, S, byId;
@@ -432,7 +432,9 @@ function toStart() {
   if (!desktop() && scrollY > stops().full) scrollTo({ top: stops().full, behavior: 'instant' });
 }
 function setDrawer(state, behavior = smooth()) {
-  if (!desktop()) scrollTo({ top: stops()[state], behavior });
+  if (desktop()) return;
+  sliding();
+  scrollTo({ top: stops()[state], behavior });
 }
 function drawer() {
   $('#dhead').addEventListener('click', () => {

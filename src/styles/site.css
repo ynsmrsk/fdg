@@ -202,9 +202,8 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--c
   .mnu.show span, .mnu.show span::after { transition: translate .13s cubic-bezier(.42, 0, 1, 1), rotate .13s cubic-bezier(0, 0, .58, 1) .13s; }
   .mnu.show span { rotate: 45deg; translate: 0 0; }
   .mnu.show span::after { rotate: -90deg; translate: 0 0; clip-path: inset(0 round 2px); transition: translate .13s cubic-bezier(.42, 0, 1, 1), clip-path .13s cubic-bezier(.42, 0, 1, 1), rotate .13s cubic-bezier(0, 0, .58, 1) .13s; }
-  /* Safari, ekranın dibine değen sabit öğenin rengini alt çubuğuna boyar ve öğe gidince de geri almaz. Menü bu yüzden dibe 16px kala biter;
-     altındaki sayfa menüyle birlikte zemin rengine solduğu için arada iz görünmez */
-  .mnu > div { position: fixed; inset: 12px 0 auto; z-index: -2; display: flex; flex-direction: column; height: calc(100svh - 28px); overflow-y: auto; overscroll-behavior: contain; padding: calc(62px + env(safe-area-inset-top)) var(--gutter) 16px; background: var(--bg); pointer-events: auto; }
+  /* Safari, ekranın dibine değen sabit öğenin rengini alt çubuğuna boyar ve öğe gidince de geri almaz. Bağlantılar bu yüzden dibe 16px kala biter */
+  .mnu > div { position: fixed; inset: 12px 0 auto; z-index: -2; display: flex; flex-direction: column; height: calc(100svh - 28px); overflow-y: auto; overscroll-behavior: contain; padding: calc(62px + env(safe-area-inset-top)) var(--gutter) 16px; pointer-events: auto; }
   .mnu > div :is(nav, p) { flex: none; margin: 0; display: grid; gap: 0; padding: 0; }
   .mnu > div a { color: var(--text); display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; border-radius: 6px; background: none; font-size: 24px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
   .mnu.show > div a:active { opacity: .5 !important; transition: none !important; }
@@ -216,23 +215,14 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--c
   /* apple.com'un telefondaki menüsüyle aynı sıra ve süreler: önce sayfa yukarıdan aşağı serilir, .2 sn sonra satırlar 20'şer ms arayla iner.
      Kapanırken satırlar hep birlikte solar, sayfa hemen ardından yukarı toplanır (head.js, .show) */
   .mnu { --move: cubic-bezier(.4, 0, .6, 1); }
-  /* Panelin altındaki ve üstündeki (saatin arkası) boşluğu gölgesi doldurur: Safari çubuklarını gölgeden boyamaz. Serilme ekranın en üstünden başlar */
-  .mnu > div { clip-path: inset(-90px 0 calc(100% + 90px)); background: color-mix(in srgb, var(--bg) 80%, transparent); box-shadow: 0 240px 0 color-mix(in srgb, var(--bg) 80%, transparent), 0 -90px 0 color-mix(in srgb, var(--bg) 80%, transparent); transition: clip-path .406s var(--move) .08s, background-color .406s var(--move) .08s, box-shadow .406s var(--move) .08s; }
-  .mnu.show > div { clip-path: inset(-90px 0 -240px); background: var(--bg); box-shadow: 0 240px 0 var(--bg), 0 -90px 0 var(--bg); transition-delay: 0s; }
-  /* Menü serilirken arkadaki sayfa bulanıklaşıp solar */
-  .mnu[open]::after { content: ''; position: fixed; inset: 12px 0 auto; height: calc(100svh - 28px); z-index: -3; background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(20px); box-shadow: 0 240px 0 color-mix(in srgb, var(--bg) 60%, transparent), 0 -90px 0 color-mix(in srgb, var(--bg) 60%, transparent); opacity: 0; transition: opacity .32s var(--move) .08s; }
-  .mnu.show::after { opacity: 1; }
-  /* Safari sabit (fixed) öğeyi saatin arkasına çizmez. Orayı sayfanın içindeki bu parça kaplar (head.js): perdesi ve serilen paneli
-     menününkiyle aynı anda, aynı hızda ilerler. 78px ve 224px panelin baştaki ve sondaki alt kenarıdır, saatin altından ölçülür */
-  .cap { --move: cubic-bezier(.4, 0, .6, 1); position: absolute; top: calc(var(--y) - 90px); left: 0; width: 100%; height: 90px; z-index: 1010; pointer-events: none; }
+  /* Zemini sayfanın içindeki tek parça (.cap, head.js) çizer: Safari sabit (fixed) öğeyi saatin ve alttaki çubuğun arkasına çizmez.
+     Önce arkadaki sayfa bulanıklaşıp solar, panel ekranın en üstünden en dibine serilir; kapanırken geri toplanır */
+  .cap { --move: cubic-bezier(.4, 0, .6, 1); position: absolute; top: calc(var(--y) - 90px); left: 0; width: 100%; height: calc(100lvh + 232px); z-index: 1009; }
   .cap::before, .cap::after { content: ''; position: absolute; inset: 0; }
-  .cap::before { background: color-mix(in srgb, var(--bg) 60%, transparent); opacity: 0; transition: opacity .32s var(--move) .08s; }
-  .cap::after { background: color-mix(in srgb, var(--bg) 80%, transparent); clip-path: inset(0 0 78px); transition: clip-path .406s var(--move) .08s, background-color .406s var(--move) .08s; }
+  .cap::before { background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(20px); opacity: 0; transition: opacity .32s var(--move) .08s; }
+  .cap::after { background: color-mix(in srgb, var(--bg) 80%, transparent); clip-path: inset(0 0 100%); transition: clip-path .406s var(--move) .08s, background-color .406s var(--move) .08s; }
   body:has(.mnu.show) .cap::before { opacity: 1; }
-  body:has(.mnu.show) .cap::after { background: var(--bg); clip-path: inset(0 0 calc(-100svh - 224px)); transition-delay: 0s; }
-  /* Sayfa perdenin arkasında bulanık görünür; ancak panel onu örtünce solar, panel kalkmadan geri gelir */
-  :is(main, .foot, .sell-end), body:has(> .foot)::before { transition: opacity .08s; }
-  body:has(.mnu.show) :is(main, .foot, .sell-end), body:has(.mnu.show)::before { opacity: 0; transition: opacity .14s .27s; }
+  body:has(.mnu.show) .cap::after { background: var(--bg); clip-path: inset(0); transition-delay: 0s; }
   .mnu > div a { opacity: 0; translate: 0 -8px; transition: opacity .24s var(--move), translate .24s var(--move); }
   .mnu.show > div a { opacity: 1; translate: none; }
   .mnu > div nav a:nth-child(1) { transition-duration: 0.24s; } .mnu.show > div nav a:nth-child(1) { transition-duration: .24s; transition-delay: 0.20s; }
@@ -245,14 +235,17 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--c
   .mnu > div p a:nth-child(2) { transition-duration: 0.18s; } .mnu.show > div p a:nth-child(2) { transition-duration: .24s; transition-delay: 0.34s; }
   .mnu > div p a:nth-child(3) { transition-duration: 0.16s; } .mnu.show > div p a:nth-child(3) { transition-duration: .24s; transition-delay: 0.36s; }
   .top:has(.mnu[open]) { z-index: 1010; }
-  html:is(.at-foot, :root):has(.mnu[open]) { overflow: hidden; background: var(--bg); }
+  html:has(.mnu[open]) { overflow: hidden; }
+  /* Sayfanın sonunda alttaki çubuğun arkasını bu zemin boyar: panelin kenarı oraya varınca menünün rengine döner, oradan kalkınca geri gelir */
+  html.at-foot:has(.mnu[open]) { transition: background-color .1s linear .12s; }
+  html.at-foot:has(.mnu.show) { background: var(--bg); transition-delay: .3s; }
   /* Alt bilgide küçülen sayfa, içindeki menüyü de küçültüp ekranın dışında bırakırdı */
   html .page:has(.mnu[open]) { transform: none !important; will-change: auto !important; overflow: visible; }
 }
 .sell { scroll-margin-top: 84px; }
 @supports not (backdrop-filter: blur(1px)) { :root { --glass: var(--surface); } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root { --glass: var(--surface); --glass-line: var(--line); } }
-@media (prefers-reduced-motion: reduce) { .top *, .top .lg::after, .mbar > *, .mbar button, .bottom-actions .btn { transition: none !important; } .lang[open] > div { animation: none; } .mnu > div { clip-path: none !important; opacity: 0; transition: opacity .2s !important; } .mnu.show > div { opacity: 1; } .cap::before { display: none; } .cap::after { clip-path: none !important; opacity: 0; transition: opacity .2s !important; } body:has(.mnu.show) .cap::after { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .top *, .top .lg::after, .mbar > *, .mbar button, .bottom-actions .btn { transition: none !important; } .lang[open] > div { animation: none; } .mnu > div { opacity: 0; transition: opacity .2s !important; } .mnu.show > div { opacity: 1; } .cap::before { display: none; } .cap::after { clip-path: none !important; opacity: 0; transition: opacity .2s !important; } body:has(.mnu.show) .cap::after { opacity: 1; } }
 .badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; display: inline-grid; place-items: center; }
 /* Sayı düğmenin kenarına oturur: simgeyi örtmez, üstten taşmaz (toplanan satır taşanı keser), belirince yanındakileri itmez */
 #fbtn { position: relative; }

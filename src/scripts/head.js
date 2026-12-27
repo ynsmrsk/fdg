@@ -43,14 +43,16 @@ document.addEventListener('toggle', e => {
 matchMedia('(min-width: 900px)').addEventListener('change', () => { const m = document.querySelector('.mnu[open]'); if (m) { m.classList.remove('show'); m.open = false; cap.remove(); } });
 // <details> kapanınca içeriği hemen gizlenir; kapanış canlandırması bitsin diye open sonra kalkar. Yarıda yeniden basılırsa olduğu yerden döner
 let shut;
-const cap = Object.assign(document.createElement('div'), { className: 'cap' }); // saatin arkası (site.css)
+const cap = Object.assign(document.createElement('div'), { className: 'cap' }); // menünün zemini (site.css)
+const seat = () => cap.style.setProperty('--y', scrollY + 'px');
+addEventListener('scroll', () => { if (cap.isConnected) seat(); }, { passive: true });
 export function menu(m, on) {
   clearTimeout(shut);
   if (on) {
     m.open = true;
     if (!cap.isConnected) {
-      cap.style.setProperty('--y', scrollY + 'px');
-      document.body.append(cap);
+      seat();
+      document.querySelector('.page').append(cap);
     }
     m.offsetWidth; // başlangıç durumu çizilsin
     m.classList.add('show');

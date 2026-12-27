@@ -14,7 +14,7 @@ const QUIET = '.seg [aria-pressed=true], .langs [aria-current]';
 function add(el) {
   // React'ın kurmadığı galeriye dokunulmaz: fazladan öğe görürse bütün galeriyi baştan çizer
   if (el.querySelector(':scope > .hap') || el.closest('astro-island[ssr]')) return;
-  const i = Object.assign(document.createElement('input'), { type: 'checkbox', tabIndex: -1 });
+  const i = Object.assign(document.createElement('input'), { type: 'checkbox' }); // tabindex verilmez: verilirse dokunuş odağı buna taşır, açılan panelden çalar
   i.setAttribute('switch', '');
   const l = Object.assign(document.createElement('label'), { className: 'hap' });
   l.setAttribute('aria-hidden', 'true');
