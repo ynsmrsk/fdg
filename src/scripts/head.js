@@ -1,11 +1,11 @@
-import { $, $$ } from './dom.js';
+import { $, $$, landing } from './dom.js';
 
 const root = document.documentElement;
 // Telefonda liste sayfasında logoyu filtrelerle birlikte list.js toplar
 const byList = () => innerWidth < 900 && $('.mbar');
 
 // Sayfanın başından ayrılınca logo FDG'ye toplanır
-const away = () => root.matches('.held') || root.classList.toggle('away', byList() ? byList().classList.contains('mini') : scrollY > (root.classList.contains('away') ? 8 : 32));
+const away = () => landing || root.classList.toggle('away', byList() ? byList().classList.contains('mini') : scrollY > (root.classList.contains('away') ? 8 : 32));
 // Kısa adda her harfin duracağı yeri bir kez ölçer; em olduğu için yazı boyu değişse de geçerli kalır
 function measure() {
   const lg = $('.top .lg');
@@ -25,11 +25,9 @@ function measure() {
   lg.closest('.logo').style.setProperty('--w', all + 'em');
 }
 document.fonts.addEventListener('loadingdone', measure);
-for (const type of ['astro:after-swap', 'astro:page-load']) document.addEventListener(type, measure);
+measure();
 document.addEventListener('scroll', away, { capture: true, passive: true });
-document.addEventListener('astro:after-swap', away);
-document.addEventListener('astro:page-load', away);
-document.addEventListener('fdg:return', away);
+away();
 // Farede üstüne gelince tam ad açılır; kısa bir gecikme yoldan geçen fareyi saymaz
 let over;
 document.addEventListener('pointerover', e => {

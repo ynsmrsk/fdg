@@ -102,7 +102,7 @@ export default function Gallery({ photos, dir, t }) {
         {photos.map((p, i) => (
           <Lightbox.Trigger key={i} itemId={String(i)} className="shot" aria-label={`${t.open} ${i + 1}`}>
             {refs => <Photo {...refs} src={p.src} srcSet={p.srcset} sizes={p.sizes} width={p.w} height={p.h} alt={p.alt}
-              loading={i ? 'lazy' : 'eager'} fetchPriority={i ? undefined : 'high'} decoding="async" />}
+              loading={i ? 'lazy' : 'eager'} fetchPriority={i ? undefined : 'high'} decoding={i ? 'async' : 'sync'} />}
           </Lightbox.Trigger>
         ))}
       </blossom-carousel>

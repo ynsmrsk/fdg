@@ -1,6 +1,5 @@
-import { $, $$ } from './dom.js';
+import { $, $$, onLanded } from './dom.js';
 import { menu } from './head.js';
-import { navigate } from 'astro:transitions/client';
 
 export { $, $$ };
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -10,7 +9,10 @@ export const smooth = () => reduced() ? 'instant' : 'smooth';
 // Sağdan sola dilde yatay kaydırma ters yöndedir
 export const rtl = () => document.dir === 'rtl' ? -1 : 1;
 export let T = {};
-export const onPage = fn => document.addEventListener('astro:page-load', fn);
+// Modüller sayfa okununca çalışır; DOMContentLoaded'da hepsi hazırdır
+export const onPage = fn => document.addEventListener('DOMContentLoaded', fn, { once: true });
+// Geri dönülünce tarayıcı sayfayı bıraktığı gibi gösterir, betikler yeniden çalışmaz; öbür sayfada değişen bilgi burada tazelenir
+export const onReturn = fn => addEventListener('pageshow', e => { if (e.persisted) fn(); });
 
 export function store(key, value) {
   try {
@@ -33,12 +35,10 @@ export function toast(text, { btn, saved } = {}) {
 
 /* ---------- Favoriler ---------- */
 export const favs = new Set(store('fdg-fav') || []);
-export const onFavs = new Set();
-// Katmandaki ilanda basılan kalp, altta bekleyen karta da işlenir (document yerine body: dom.js yalnız ekrandakini verir)
-export function syncFavs(el) {
-  for (const b of $$('[data-fav]', el ?? document.body)) { const on = String(favs.has(b.dataset.fav)); if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on); }
-  if (!el) onFavs.forEach(fn => fn());
+export function syncFavs() {
+  for (const b of $$('[data-fav]')) { const on = String(favs.has(b.dataset.fav)); if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on); }
 }
+onReturn(() => { favs.clear(); for (const id of store('fdg-fav') || []) favs.add(id); syncFavs(); });
 
 /* ---------- Kart fotoğrafları ---------- */
 export const shotIndex = el => el ? Math.round(Math.abs(el.scrollLeft) / (el.clientWidth || 1)) : 0;
@@ -86,7 +86,7 @@ function load(shots, upTo = Infinity) {
 const nearing = new IntersectionObserver(list => {
   const near = list.filter(e => e.isIntersecting).map(e => e.target);
   near.forEach(c => nearing.unobserve(c));
-  if (near.length) settled().then(() => near.forEach(c => fill($('.shots', c))));
+  near.forEach(c => fill($('.shots', c)));
 }, { rootMargin: '100%' });
 export const ready = cards => cards.forEach(c => nearing.observe(c));
 // Fotoğraf kaydıkça noktalar, sayaç ve oklar güncellenir
@@ -227,6 +227,14 @@ export function repin() {
   if (all.length) all[0].offsetWidth;
   for (const x of all) x.style.animationName = '';
 }
+// Geri dönülen sayfada Safari yapışık satırları (logo, filtreler) kaydırılmamış gibi ekranın üstünde bırakıyor; bir piksellik kaydırma yerine oturtur
+onLanded(y => {
+  const go = top => scrollTo({ top, behavior: 'instant' });
+  repin();
+  if (!y) return;
+  go(y - 1);
+  requestAnimationFrame(() => go(y));
+});
 /* Panel CSS geçişiyle kayar: yarıda kapatılır ya da yeniden açılırsa olduğu yerden döner, parmakla yolda yakalanır.
    speed: parmağın bırakırkenki hızı (px/ms); fırlatılan panel aynı hızla gider */
 const yOf = d => new DOMMatrixReadOnly(getComputedStyle(d).transform).m42;
@@ -311,23 +319,22 @@ function grabToClose(d) {
   grab.addEventListener('pointercancel', end);
 }
 
-/* ---------- Sayfa geçişleri: kartın fotoğrafı ilanın fotoğrafına büyür ----------
-   Dokununca hemen başlasın diye: sayfa önceden alınır (warm) ve büyük fotoğraf beklenmez, yerine karttaki konur (cover) */
-const pages = new Map(), FRESH = 3e5;
+/* ---------- Sayfaların önceden alınması ----------
+   Sayfa normal bağlantıyla açılır. Ekrandaki kartların sayfaları önceden istenir; tarayıcı onları kısa süre saklar (public/_headers), dokununca beklenmez */
+const pages = new Map(), FRESH = 5e4; // tarayıcının sakladığı süreden (60 sn) biraz kısa
 const pathOf = href => { const url = new URL(href, location.href); return url.origin === location.origin ? url.pathname : null; };
 export function warm(href, priority = 'auto') {
   const path = href && pathOf(href), had = pages.get(path);
   if (!path || path === location.pathname || (had && Date.now() - had.at < FRESH)) return;
   const text = fetch(path, { priority }).then(r => r.ok && !r.redirected && /html/.test(r.headers.get('content-type')) ? r.text() : null).catch(() => null);
   pages.set(path, { at: Date.now(), text });
-  text.then(x => { x ? document.dispatchEvent(new Event('fdg:page')) : pages.delete(path); });
+  text.then(x => { if (!x) pages.delete(path); });
 }
-export const hasPage = href => Date.now() - pages.get(pathOf(href))?.at < FRESH;
 export const pageText = href => { warm(href); return pages.get(pathOf(href))?.text; };
 // Parmak değdiği an (tıklama daha sonra gelir), farede üstüne gelince
 for (const type of ['touchstart', 'pointerdown', 'pointerover', 'focusin']) document.addEventListener(type, e => {
   const el = e.target.closest?.('.card, .mslide, a[href]'), a = el && (el.matches('a') ? el : $('a.meta', el));
-  if (a && !a.target && !a.hasAttribute('data-astro-reload')) warm(a.href);
+  if (a && !a.target && !a.hasAttribute('data-lang')) warm(a.href);
 }, { passive: true });
 // Ekranda duran kartın sayfası da alınır (23 KB); hızla geçilen kart ve veri tasarrufu sayılmaz
 const slow = () => navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType);
@@ -347,7 +354,7 @@ const coming = new Map(), near = new IntersectionObserver(list => list.forEach((
   if (isIntersecting) coming.set(target, setTimeout(() => { if (!slow()) warm($('a.meta', target)?.href, 'low'); }, 150));
   else coming.delete(target);
 }), { rootMargin: '0px 0px 50% 0px' });
-const watch = () => {
+export const watch = () => {
   seen.disconnect();
   near.disconnect();
   nearing.disconnect();
@@ -357,132 +364,18 @@ const watch = () => {
   if (back && !slow()) setTimeout(() => warm(back.href), 900);
 };
 onPage(watch);
-document.addEventListener('fdg:landed', watch);
-
-let fromId = null, vt = null, photo = null, texts = [], opened = false; // photo: açık olan fotoğrafın sırası ve ekrandaki dosyası
-// Fotoğraf uçarken ağır iş yapılmaz (harita kurmak gibi); geçiş yoksa hemen çözülür
-export const settled = () => photo && vt ? vt.finished.catch(() => {}) : Promise.resolve();
-const cardOf = id => $$(`.card[data-id="${id}"] .ph`).find(el => el.getClientRects().length);
-const shotsIn = box => $$('.shots img', box);
-export const atShot = box => { const el = $('.shots', box), i = desktop() && box.matches('.gal') ? 0 : shotIndex(el); return { i, src: shotsIn(box)[i]?.currentSrc }; };
-// Telefonda galerinin kendisi büyür: köşeleri ve etiketleri de onunla gelir. Masaüstünde galeri birkaç fotoğraftır, ilki büyür
-const galBox = () => innerWidth < 900 ? $('.gal') : $('.gal img');
-// Ekranda görünmeyen fotoğraf uçup gelmesin, sayfa yalnızca solarak geçer
-const hero = el => {
-  const r = el?.getBoundingClientRect();
-  if (!r || r.bottom <= 80 || r.top >= innerHeight - 40 || r.right <= 40 || r.left >= innerWidth - 40) return false;
-  el.style.viewTransitionName = 'hero';
-  return true;
-};
-// Fiyat, başlık ve yer kartta da ilanda da vardır: fotoğrafla birlikte yerlerine uçarlar. Ekranda görünmeyen uçmaz, fotoğraf uçmuyorsa yazı da uçmaz
-const TEXTS = { price: ['.meta .price', '.d-top .price'], title: ['.meta .facts', '.d-main > h1'], place: ['.meta .loc', '.d-main > .loc'] };
-function carry(box, page, only = Object.keys(TEXTS)) {
-  return only.filter(name => {
-    if (name === 'price' && desktop()) return; // masaüstünde fiyat sağdaki kutudadır, bütün ekranı aşardı
-    const el = $(TEXTS[name][+page], page ? document : box.parentElement), r = el?.getBoundingClientRect();
-    if (!r?.width || r.top < 64 || r.bottom > innerHeight) return;
-    el.style.viewTransitionName = name;
-    el.style.viewTransitionClass = 'text';
-    el.dataset.flies = '';
-    return true;
-  });
-}
-// Aynı fotoğraf açılır; büyüğü çözülene kadar ekrandaki küçüğü arkasında durur, boş kutu görünmez
-export function cover(box, photo) {
-  if (!photo || !box) return;
-  const el = $('.shots', box);
-  if (photo.i) load(el);
-  const i = desktop() && box.matches('.gal') ? 0 : photo.i, img = shotsIn(box)[i];
-  if (!img) return;
-  if (i) goToShot(el, i);
-  img.loading = 'eager';
-  if (!photo.src || photo.i !== i) return;
-  img.style.background = `url("${photo.src}") center / cover`;
-  const clear = () => { img.style.background = ''; };
-  img.decode().then(clear, clear);
-}
-document.addEventListener('astro:before-preparation', e => {
-  const card = e.sourceElement?.closest('.card, .mslide');
-  fromId = document.body.dataset.page === 'ilan' ? $('.gal').dataset.id : null;
-  $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = el.style.viewTransitionClass = ''; });
-  opened = !!card;
-  const box = card ? $('.ph', card) : fromId && $('.gal');
-  photo = box ? atShot(box) : null;
-  texts = box && hero(card ? box : galBox()) ? carry(box, !card) : [];
-  const load = e.loader, had = !e.formData && pages.get(e.to.pathname);
-  if (had && Date.now() - had.at < FRESH) e.loader = async () => {
-    const text = await had.text;
-    if (e.signal.aborted) return;
-    if (!text) return load();
-    const doc = new DOMParser().parseFromString(text, 'text/html');
-    if (!doc.querySelector('[name="astro-view-transitions-enabled"]')) return load();
-    doc.querySelectorAll('noscript').forEach(n => n.remove());
-    e.newDocument = doc;
-  };
-});
-document.addEventListener('astro:after-swap', () => {
-  const page = document.body.dataset.page === 'ilan', box = page ? $('.gal') : fromId && cardOf(fromId);
-  document.documentElement.classList.toggle('arriving', page && !!photo);
-  document.documentElement.classList.toggle('turned', !box || !photo);
-  cover(box, photo);
-  // Ekrandaki fotoğraflar beklemeden çizilir; yoksa geri dönünce bir an boş kutu görünür
-  for (const i of document.images) {
-    if (i.style.background) continue;
-    const r = i.getBoundingClientRect();
-    if (r.width && r.bottom > -100 && r.top < innerHeight + 200 && r.right > 0 && r.left < innerWidth) { i.loading = 'eager'; i.decoding = 'sync'; }
-  }
-  // Bir ilandan önceki ilana dönülünce yazılar uçmaz, başka ilanındır
-  if (box && hero(page ? galBox() : box) && (opened || !page)) carry(box, page, texts);
-  if (box && !page) tail(box);
-});
-// iPhone uçan fotoğrafı Safari'nin alt çubuğunun üstünde keser: çubuğun altında kalan parçayı sayfa kendisi çizer, sonda birden belirmez
-function tail(box) {
-  const r = box.getBoundingClientRect(), cut = innerHeight - r.top;
-  if (!box.style.viewTransitionName || !photo?.src || cut <= 0 || cut >= r.height) return;
-  const el = box.cloneNode(false);
-  el.className = 'ph tail';
-  el.style.cssText = `inset: ${box.offsetTop}px auto auto ${box.offsetLeft}px; width: ${r.width}px; height: ${r.height}px; clip-path: inset(${cut}px 0 0); background: url("${photo.src}") center / cover`;
-  box.after(el);
-}
-// Tarayıcı uçan kutunun enini ve boyunu değiştirir, her karede yeniden yerleşim ister. Kutu baştan son boyunda durur,
-// yalnız ölçeklenip kayar: işi ekran kartı yapar. Fotoğrafın en boy oranı değişiyorsa (benzer ilanlar) tarayıcınınki kalır
-function scaleOnly() {
-  for (const a of document.getAnimations()) {
-    const name = a.effect?.pseudoElement?.match(/^::view-transition-group\((hero|price|title|place)\)$/)?.[1];
-    const el = name && $$('[style*="view-transition-name"]').find(el => el.style.viewTransitionName === name);
-    if (!el) continue;
-    const k = a.effect.getKeyframes()[0], w = parseFloat(k?.width), h = parseFloat(k?.height), to = [el.offsetWidth, el.offsetHeight];
-    if (!w || !h || !k.transform) continue;
-    let fit;
-    if (name === 'hero') {
-      if (Math.abs(w / h / (to[0] / to[1]) - 1) > .03) continue;
-      fit = `scale(${w / to[0]}, ${h / to[1]})`;
-    } else {
-      // Fiyat harf boyuyla büyür, ötekiler yalnız kayar. Sağdan sola dilde sağ kenar tutulur
-      const z = name === 'price' ? h / to[1] : 1;
-      fit = `translateX(${rtl() < 0 ? w - to[0] * z : 0}px) scale(${z})`;
-    }
-    a.effect.setKeyframes([{ offset: 0, easing: k.easing, transform: `${k.transform === 'none' ? '' : k.transform} ${fit}` }]);
-  }
-}
-
-// Yeni sayfanın ilk karesi ağırdır, iPhone'da 0,1 saniyeyi bulur; hareketin saati o sırada işlerse yolun çoğu görünmeden geçer.
-// Hareket o kare ekrana gelince başlar
-function hold() {
-  const all = document.getAnimations().filter(a => a.timeline === document.timeline && a.playState === 'running');
-  all.forEach(a => a.pause());
-  let gone = false;
-  const go = () => { if (!gone) { gone = true; all.forEach(a => { if (a.playState === 'paused') a.play(); }); } };
-  requestAnimationFrame(() => requestAnimationFrame(go));
-  setTimeout(go, 400);
-}
 
 /* ---------- Tıklamalar ---------- */
-let fromList = false;
-// Geri düğmesi yalnız bir önceki sayfa liste ise geri gider; ana sayfadan gelindiyse listeyi açar
-document.addEventListener('astro:before-preparation', e => { fromList = e.navigationType === 'push' && (document.body.dataset.page === 'liste' || !!$('#compare[open]')); });
-// Bilgi geçmişteki adımda durur; geri gidip gelince de sayfa yenilenince de unutulmaz
-document.addEventListener('astro:page-load', () => { if (fromList) history.replaceState({ ...history.state, back: true }, ''); fromList = false; });
+// Dönülünce ekrandaki fotoğraflar beklemeden çizilsin, bir an boş kutu görünmesin
+addEventListener('pagehide', () => { for (const i of document.images) { const b = i.getBoundingClientRect(); if (b.width && b.bottom > 0 && b.top < innerHeight) i.decoding = 'sync'; } });
+// Geri düğmesi, ilana listeden (ya da karşılaştırmadan) gelindiyse geri gider: liste kaldığı yerde, hemen görünür. Yoksa listeyi açar.
+// Bilgi geçmişteki adımda durur; sayfa yenilenince de unutulmaz
+addEventListener('pagehide', () => { try { sessionStorage.setItem('fdg-from', document.body.dataset.page === 'liste' || $('#compare[open]') ? location.href.split('#')[0] : ''); } catch {} });
+onPage(() => {
+  let from;
+  try { from = sessionStorage.getItem('fdg-from'); } catch {}
+  if (from && from === document.referrer && performance.getEntriesByType('navigation')[0]?.type === 'navigate') history.replaceState({ ...history.state, back: true }, '');
+});
 document.addEventListener('click', e => {
   const on = s => e.target.closest(s);
   let el;
@@ -499,11 +392,10 @@ document.addEventListener('click', e => {
     const s = $('.shots', el.parentElement);
     return s.scrollBy({ left: rtl() * +el.dataset.step * s.clientWidth * (s.closest('.gal') && desktop() ? .5 : 1), behavior: smooth() });
   }
-  if ((el = on('[data-go]'))) return navigate(el.dataset.go, { sourceElement: el });
+  if ((el = on('[data-go]'))) return void (location.href = el.dataset.go);
   if ((el = on('[data-close]'))) return closeSheet(el.closest('dialog'));
   if (on('[data-share]')) return share();
 });
-// Astro bağlantıyı açmadan önce yakalanır; yoksa liste filtresiz açılır
 document.addEventListener('click', e => {
   if (!history.state?.back || e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest?.('[data-back]')) return;
   e.preventDefault();
@@ -555,14 +447,6 @@ onPage(() => {
   $$('[data-new]').forEach(t => { t.hidden = (Date.now() - new Date(t.dataset.new + 'T00:00')) / 864e5 > 3; });
   $$('dialog').forEach(readySheet);
 });
-// Ad geçiş bitince kalkar; Safari ad erken kalkarsa fotoğrafı geçişin ortasında siler
-document.addEventListener('astro:before-swap', e => {
-  const clear = () => { if (vt === e.viewTransition) $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = el.style.viewTransitionClass = ''; }), $('.tail')?.remove(); };
-  vt = e.viewTransition;
-  vt.ready?.then(() => { scaleOnly(); hold(); }).catch(() => {});
-  vt.finished.then(clear, clear);
-});
-
 // Mülk sahibi formu: alanlardan mesajı yazıp WhatsApp'ı açar
 document.addEventListener('submit', e => {
   const f = e.target.closest('form.sf');

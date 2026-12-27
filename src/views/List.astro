@@ -1,5 +1,5 @@
 ---
-// Sayfanın içinde gelir: sonradan yüklenirse biçimsiz harita ekrandan taşar ve tarayıcı sayfa geçişini iptal eder
+// Sayfanın içinde gelir: sonradan yüklenirse biçimsiz harita ekrandan taşar
 import leafletCss from '../styles/leaflet.css?raw';
 import { gom } from '../lib/json.js';
 import Base from '../layouts/Base.astro';
@@ -33,8 +33,8 @@ const early = `(() => { ${[readFilters, filtered, noun, arrange].join('\n')}
   const list = filtered(JSON.parse(document.getElementById('data').textContent).list, readFilters(location.search, document.getElementById('map').dataset.list));
   arrange(list, list.length);
 })()`;
-// Telefonda sayfa ilk çizimde liste yarıya kadar açık başlar
-const place = `if (innerWidth < 900 && !location.hash && !history.state?.scrollY) { document.getElementById('map').dataset.half = ''; scrollTo({ top: (document.getElementById('drawer').offsetTop + 88) / 2, behavior: 'instant' }); }`;
+// Telefonda sayfa ilk çizimde liste yarıya kadar açık başlar; geri dönünce ve yenileyince yerini tarayıcı kendi koyar
+const place = `if (innerWidth < 900 && !location.hash && !/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type)) { document.getElementById('map').dataset.half = ''; scrollTo({ top: (document.getElementById('drawer').offsetTop + 88) / 2, behavior: 'instant' }); }`;
 // Masaüstünde pencere açılmaz: tür, oda ve bölge kendi düğmesinin altında aynı biçimde birer listedir, fiyat satırın içine yazılır; hepsi hemen uygulanır
 const rooms = ['1+1', '2+1', '3+1', t.rooms4].map((x, i) => [i + 1, x]);
 const bolgeler = BOLGELER.filter(b => all.some(b[2]));
@@ -80,7 +80,7 @@ const chips = [
       <button type="button" class="desk end" data-cmp="seen"><Icon name="compare" /><span>{t.compare}</span></button>
       <button type="button" class="desk drop end" popovertarget="p-sira" data-menu="sira" aria-label={t.sort}><Icon name="sort" /><span id="dsort">{t.sorts.yeni}</span></button>
     </div>
-    <div class="mapview" id="mapview" transition:persist></div>
+    <div class="mapview" id="mapview"></div>
     <div class="mfloat" id="mfloat" hidden><button class="vh" type="button" data-mclose>{t.closeCard}</button><blossom-carousel class="mrail" id="mrail"></blossom-carousel></div>
     <div class="drawer" id="drawer">
       <button class="dhead" id="dhead" type="button" aria-expanded="false" aria-controls="mlist"><span class="bar" aria-hidden="true"></span><b id="mcount" data-n={JSON.stringify(t.n)}>{count(lang, list.length)}</b></button>

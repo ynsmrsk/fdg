@@ -14,7 +14,8 @@ function target() {
   return Math.min(1, Math.max(0, (innerHeight - f.top) / range - over / range)) + Math.min(.6, over / range);
 }
 function draw() {
-  document.documentElement.classList.toggle('at-foot', x > 1e-4);
+  // Alt bilgi ekrandan çıkınca zemin hemen sayfa rengine döner: başa hızla fırlatınca üstteki esneme boşluğunda sarı görünmesin
+  document.documentElement.classList.toggle('at-foot', x > 1e-4 && target() > 0);
   if (still) return;
   if (x < 1e-4) { page.style.transform = page.style.transformOrigin = ''; return; }
   // Küçülme ekranın üst kenarından olur; ne kadar uzun olursa olsun her sayfada aynı görünür
@@ -55,6 +56,4 @@ function set() {
 }
 addEventListener('scroll', update, { passive: true });
 addEventListener('resize', () => { size(); update(); });
-for (const type of ['astro:page-load', 'fdg:landed']) document.addEventListener(type, set);
-// İlan kartına dönerken (layer.js) altbilgi yoktur; liste yerine oturunca yeniden kurulur
-document.addEventListener('fdg:return', () => { cancelAnimationFrame(raf); raf = x = v = 0; watch.disconnect(); page = foot = null; document.documentElement.classList.remove('at-foot'); });
+set();

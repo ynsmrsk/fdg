@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import { gom } from '../lib/json.js';
 import { Font } from 'astro:assets';
 import { LANGS, UI, href, PHONE, WA, ADDRESS, YETKI } from '../i18n.js';
@@ -31,8 +30,8 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
 <head>
   {/* Eski adres (…workers.dev) yeni alan adına gider; yerel önizleme etkilenmez */}
   <script is:inline>if (location.hostname === 'fdg.emres.workers.dev') location.replace('https://furkandemirgayrimenkul.com' + location.pathname + location.search + location.hash);</script>
-  {/* Geri tuşunu Astro'dan önce layer.js görür */}
-  <script is:inline>addEventListener('popstate', e => window.fdgPop?.(e));</script>
+  {/* Yayından hemen önce saklanmış sayfa, artık olmayan betiği isterse sayfa bir kez yenilenir */}
+  <script is:inline>addEventListener('error', e => { if (e.target.src?.includes('/_astro/') && e.target.localName === 'script' && performance.getEntriesByType('navigation')[0]?.type !== 'reload') location.reload(); }, true);</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>{fullTitle}</title>
@@ -55,7 +54,6 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
   {jsonld && <script type="application/ld+json" set:html={gom(jsonld)} />}
   <script is:inline type="module" src="/vendor/blossom-carousel.js"></script>
   <script type="application/json" id="t" set:html={gom(client)} />
-  <ClientRouter />
 </head>
 <body data-page={typeof page === 'string' ? page : page.id ? 'ilan' : 'liste'}>
   <div class="page">
@@ -71,7 +69,7 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
           <a class="wide" href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
           <details class="lang">
             <summary aria-label={`${t.lang}: ${LANGS[lang]}`}><Icon name="globe" />{lang.toUpperCase()}</summary>
-            <div>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined} data-astro-reload>{name}</a>)}</div>
+            <div>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined}>{name}</a>)}</div>
           </details>
         </nav>
         <details class="mnu">
@@ -80,7 +78,7 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
             <nav aria-label={t.menu}>
               {menu.map(([to, text, on]) => <a href={to} aria-current={on ? 'page' : undefined}>{text}</a>)}
             </nav>
-            <p>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined} data-astro-reload>{name}</a>)}</p>
+            <p>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined}>{name}</a>)}</p>
           </div>
         </details>
       </div>
@@ -98,7 +96,7 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
           <a class="btn" href={WA[0]}><Icon name="wa" />WhatsApp</a>
         </div>
         <nav class="langs" aria-label={t.lang}>
-          {Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'page' : undefined} data-astro-reload>{name}</a>)}
+          {Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'page' : undefined}>{name}</a>)}
         </nav>
         <p class="note"><span>© {new Date().getFullYear()} {t.brand} {t.brand2}</span> <span>{t.licenceNo} <bdi>{YETKI}</bdi></span></p>
       </div>

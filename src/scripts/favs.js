@@ -1,4 +1,4 @@
-import { $, $$, onPage, favs } from './ui.js';
+import { $, $$, onPage, onReturn, favs } from './ui.js';
 
 // Kalbi kaldırılan kart yerinde kalır; yanlışlıkla basılırsa tekrar basmak yeter
 function show() {
@@ -8,5 +8,4 @@ function show() {
   $('.sum [data-cmp]').hidden = !favs.size;
 }
 onPage(show);
-document.addEventListener('fdg:return', show);
-document.addEventListener('astro:after-swap', show, { capture: true }); // kartlar, geri uçan fotoğraf yerini ararken (ui.js) hazır olsun
+onReturn(show);

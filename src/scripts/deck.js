@@ -5,7 +5,6 @@ import { $, clamp, desktop, reduced, rtl } from './ui.js';
    Burada her kaydırışın kendi uçuşu vardır: gönderilen kart yoluna devam eder, yeni kaydırış hep o an üstteki kartı tutar. */
 const FULL = 400;   // bir kart için parmağın yolu (px)
 const SIDE = 280;   // kart en çok bu kadar yana açılır, sonra alta girer
-const last = {};    // sayfa -> üstteki kart; geri gelince deste aynı yerde açılır
 
 let deck, cards = [], base = 0, flights = [], raf = 0, time = 0, press = null, moved = false;
 const top = () => base + flights.reduce((s, f) => s + f.to, 0);
@@ -45,7 +44,6 @@ function run() {
 function show(k) {
   cancelAnimationFrame(raf);
   raf = 0; flights = []; base = k;
-  last[location.pathname] = k;
   draw();
 }
 
@@ -83,7 +81,6 @@ function up(e) {
   f.held = false;
   f.to = clamp(Math.round(f.d + Math.sign(v) / 2), Math.max(-1, -f.k), Math.min(1, cards.length - 1 - f.k)) || 0;
   f.ease = reduced() ? 1 : 9 - 6 * Math.abs(v);
-  last[location.pathname] = top();
   run();
 }
 // Sürükledikten sonra gelen tıklama ilanı açmaz; arkadan görünen karta dokununca o kart öne gelir
@@ -95,7 +92,6 @@ function click(e) {
   e.stopPropagation();
   if (moved) return;
   flights.push({ k: n, d: 0, to: Math.sign(k - n), ease: reduced() ? 1 : 6 });
-  last[location.pathname] = top();
   run();
 }
 // Klavyeyle gezerken odaklanan kart öndedir
@@ -111,13 +107,9 @@ function reset() {
 }
 
 function mount() {
-  const el = $('.deck');
-  if (el === deck) return;
-  cancelAnimationFrame(raf);
-  deck = el; raf = 0; flights = []; press = null; base = 0; cards = [];
+  deck = $('.deck');
   if (!deck) return;
   cards = [...deck.querySelectorAll('.card')];
-  base = Math.min(last[location.pathname] || 0, cards.length - 1);
   deck.addEventListener('pointerdown', down);
   deck.addEventListener('pointermove', move);
   deck.addEventListener('pointerup', up);
@@ -128,6 +120,4 @@ function mount() {
   if (!desktop()) draw();
 }
 matchMedia('(min-width: 900px)').addEventListener('change', () => { if (deck) reset(); });
-document.addEventListener('astro:after-swap', mount);
-document.addEventListener('astro:page-load', mount);
-document.addEventListener('fdg:landed', mount);
+mount();

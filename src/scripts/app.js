@@ -4,8 +4,6 @@ import './list.js';
 import './place.js';
 import './favs.js';
 import './deck.js';
-import './layer.js';
-import './pull.js';
 import './compare.js';
 import './foot.js';
 import './head.js';

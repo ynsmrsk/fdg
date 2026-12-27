@@ -1,7 +1,7 @@
 // Karşılaştırma. Favori gerekmez: ilan sayfasında o ilan, listede son bakılanlar, favorilerde favoriler seçili açılır.
 // Panel ya tabloyu ya da seçme ekranını gösterir. Seçme ekranı sekmeli ilan listesidir; seçilenler altta dört yerde durur,
 // tabloya yalnız Karşılaştır düğmesiyle geçilir (en az 2, en çok 4 ilan)
-import { $, $$, T, onPage, favs, store, toast, openSheet, closeSheet, readySheet, pageText, warm } from './ui.js';
+import { $, $$, T, onPage, onReturn, favs, store, toast, openSheet, closeSheet, readySheet, pageText, warm } from './ui.js';
 
 const MAX = 4;
 let seen = store('fdg-seen') || [], picks = [], adding = false, tab = '', chosen = [];
@@ -9,7 +9,7 @@ onPage(() => {
   const id = document.body.dataset.page === 'ilan' && $('.gal')?.dataset.id;
   if (id) store('fdg-seen', seen = [id, ...seen.filter(x => x !== id)].slice(0, 6));
 });
-document.addEventListener('astro:after-swap', () => window.fdgRecent?.());
+onReturn(() => { seen = store('fdg-seen') || []; window.fdgRecent?.(); });
 
 const home = () => $('#toast').dataset.favs;
 async function sheet() {
@@ -145,12 +145,13 @@ document.addEventListener('click', e => {
   }
   history.replaceState({ ...history.state, cmp: { picks, x: $('.scroll-x', d).scrollLeft, y: $('.scroll-y', d).scrollTop } }, '');
 }, { capture: true });
-document.addEventListener('astro:page-load', () => {
+const kept = () => {
   const { cmp, ...rest } = history.state || {};
-  if (!cmp) return;
-  history.replaceState(rest, '');
-  requestAnimationFrame(() => open('', cmp));
-});
+  if (cmp) history.replaceState(rest, '');
+  return cmp;
+};
+onPage(() => { const cmp = kept(); if (cmp) requestAnimationFrame(() => open('', cmp)); });
+onReturn(kept); // sayfa bıraktığı gibi döndüyse tablo zaten açıktır
 for (const type of ['pointerover', 'touchstart']) document.addEventListener(type, e => { if (e.target.closest?.('[data-cmp]') && !$('#compare')) warm(home()); }, { passive: true });
 // Kalbe basınca karşılaştırma da öğrenilir
 document.addEventListener('fdg:fav', () => {

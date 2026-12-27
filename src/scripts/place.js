@@ -45,13 +45,3 @@ document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-view]');
   if (b && b.dataset.view !== view) show(b.closest('.gal'), b.dataset.view);
 });
-// Sayfadan çıkarken fotoğraf görünür, karta o uçar
-for (const type of ['astro:before-preparation', 'fdg:leave']) document.addEventListener(type, () => {
-  map?.remove();
-  map = null;
-  view = '';
-  const gal = $('.gal');
-  if (gal) { gal.style.transition = 'none'; gal.classList.remove('on-map', 'on-street'); } // kısalması beklenmez
-  $('.g-map')?.remove();
-  $('.g-street')?.remove();
-});

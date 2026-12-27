@@ -14,3 +14,17 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /belge/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Sayfalar: ekrandaki kartın sayfası önceden alınır (ui.js), dokununca yeniden sorulmadan açılır
+/ilan/*
+  Cache-Control: public, max-age=60
+/ilanlar/*
+  Cache-Control: public, max-age=60
+/satilik/*
+  Cache-Control: public, max-age=60
+/kiralik/*
+  Cache-Control: public, max-age=60
+/en/*
+  Cache-Control: public, max-age=60
+/ar/*
+  Cache-Control: public, max-age=60

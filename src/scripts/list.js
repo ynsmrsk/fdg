@@ -1,6 +1,6 @@
-import { navigate } from 'astro:transitions/client';
 import { readFilters, filtered, arrange, noun } from './filter.js';
-import { $, $$, clamp, desktop, reduced, smooth, onPage, repin, ready, T, openSheet, closeSheet, settled, sliding } from './ui.js';
+import { landing } from './dom.js';
+import { $, $$, clamp, desktop, reduced, smooth, onPage, repin, ready, T, openSheet, closeSheet, sliding, pageText, syncFavs, watch } from './ui.js';
 
 /* ---------- Filtreler adreste durur: /kiralik/daire/?oda=2,3&max=30000&sira=artan ---------- */
 let D, S, byId;
@@ -80,42 +80,55 @@ function apply() {
   // İğneler haritanın yeni yerine onunla birlikte gider
   if (map && (fitted === fitKey() || !fitView())) drawPins(list);
 }
-// Değişiklik aynı sayfadaysa adres yerinde güncellenir, değilse o sayfaya gidilir
-let want;
-// Başka bir bağlantıya gidilirse bekleyen seçim unutulur
-document.addEventListener('astro:before-preparation', e => { if (e.to.pathname + e.to.search !== want) want = waiting = null; });
-// Filtreyle açılan listenin görünecek ilk fotoğrafları sayfa değişmeden indirilir (en çok 0,4 sn beklenir); yoksa kart bir an boş görünür
-document.addEventListener('astro:before-preparation', e => {
-  const load = e.loader;
-  if (!$('#map') || e.navigationType === 'traverse' || e.to.pathname + e.to.search !== want) return;
-  e.loader = async () => {
-    await load();
-    const doc = e.newDocument, map = doc?.querySelector('#map');
-    if (!map) return;
-    const first = filtered(D.list, readFilters(e.to.search, map.dataset.list)).slice(0, desktop() ? 4 : 1);
-    const shots = first.map(l => doc.querySelector(`#mlist [data-id="${l.id}"] .shots img`)).filter(Boolean).map(i => {
-      const x = new Image();
-      x.sizes = i.sizes; x.srcset = i.srcset; x.src = i.getAttribute('src');
-      return x.decode().catch(() => {});
-    });
-    await Promise.race([Promise.all(shots), new Promise(ok => setTimeout(ok, 400))]);
-  };
-});
-// Menüden seçim yeni bir sayfa açarsa menü orada da açık kalır; art arda birkaç seçenek işaretlenebilir
-let menu;
-const keepMenu = () => { const p = $('.pop:popover-open'); if (p) menu = { id: p.id, value: p.contains(document.activeElement) && document.activeElement.value }; };
-function commit() {
+// Kartları bu sayfada olan seçim yerinde uygulanır. Olmayanda (satılıktan kiralığa geçmek gibi) o listenin sayfası arkada alınır,
+// kartları buraya konur; harita, filtre satırı ve açık menü yerinde kalır
+let going;
+async function commit() {
   S = swapped(S);
-  const url = toUrl(S), path = url.split('?')[0];
-  if (want || path !== location.pathname) { want = url; keepMenu(); paintBar(); return navigate(url); }
-  if (url !== location.pathname + location.search) history.replaceState(history.state, '', url);
-  toStart();
-  apply();
+  const url = going = toUrl(S), path = url.split('?')[0];
+  if (path !== location.pathname) {
+    paintBar();
+    const text = await pageText(path), doc = text && new DOMParser().parseFromString(text, 'text/html');
+    if (doc) await firstShots(doc, url);
+    if (going !== url) return; // o arada başka seçim yapıldı
+    if (!doc) return void (location.href = url);
+    toStart();
+    take(doc, url);
+  } else {
+    if (url !== location.pathname + location.search) history.replaceState(history.state, '', url);
+    toStart();
+    apply();
+  }
   if (!desktop()) repin();
 }
+// Görünecek ilk fotoğraflar önceden iner (en çok 0,4 sn beklenir); yoksa kart bir an boş görünür
+function firstShots(doc, url) {
+  const first = filtered(D.list, readFilters(new URL(url, location).search, doc.querySelector('#map').dataset.list)).slice(0, desktop() ? 4 : 1);
+  const shots = first.map(l => doc.querySelector(`#mlist [data-id="${l.id}"] .shots img`)).filter(Boolean).map(i => {
+    const x = new Image();
+    x.sizes = i.sizes; x.srcset = i.srcset; x.src = i.getAttribute('src');
+    return x.decode().catch(() => {});
+  });
+  return Promise.race([Promise.all(shots), new Promise(ok => setTimeout(ok, 400))]);
+}
+function take(doc, url) {
+  $('#map').dataset.list = doc.querySelector('#map').dataset.list;
+  for (const s of ['#mlist', '#map h1', '.lists']) $(s).replaceChildren(...doc.querySelector(s).childNodes);
+  const langs = doc.querySelectorAll('[data-lang]');
+  $$('[data-lang]').forEach((a, i) => a.setAttribute('href', langs[i].getAttribute('href')));
+  document.title = doc.title;
+  history.replaceState(history.state, '', url);
+  load(doc);
+  // Panel açıksa oradaki yarım seçim korunur
+  const half = $('#filters').open && S;
+  S = readUrl();
+  apply();
+  if (half) { S = half; fillForm(); }
+  syncFavs();
+  watch();
+}
 
-// Hızlı filtre: dokununca açılır ya da kapanır; seçili satılık/kiralığa yeniden basınca ikisi de görünür. Sayfa değişirse satırın yeri ve odak korunur
-let lastChip;
+// Hızlı filtre: dokununca açılır ya da kapanır; seçili satılık/kiralığa yeniden basınca ikisi de görünür
 function toggleChip(b) {
   const [k, v] = b.dataset.chip.split(':');
   if (k === 'durum') {
@@ -130,7 +143,6 @@ function toggleChip(b) {
   // Arsa ve işyerinde oda olmaz: son dokunulan geçerli kalır
   if (k === 'oda' && S.oda.length) S.tur = S.tur.filter(t => odaFits([t]));
   if (!odaFits(S.tur)) S.oda = [];
-  lastChip = { key: b.dataset.chip, left: $('.mbar').scrollLeft };
   commit();
 }
 
@@ -147,16 +159,11 @@ function fillForm() {
   $('#fgo').textContent = T.show.replace('{n}', num(n)).replace('{w}', noun(T.n, T.lang, n));
   paintWant();
 }
-// Hızlı filtre başka sayfa açıyorsa panel orada açılır; burada açılsaydı sayfayla birlikte silinirdi
-let waiting;
 function panel(id) {
-  if (want) return void (waiting = id);
   if (id === '#filters') fillForm(); else $$('#sform input').forEach(i => { i.checked = i.value === S.sira; });
   openSheet($(id));
 }
 let typing;
-// Sayfadan ayrılınca yarım kalan fiyat uygulanmaz
-document.addEventListener('astro:before-preparation', () => clearTimeout(typing));
 function onFilter(e) {
   const t = e.target, f = t.form, price = t.name === 'min' || t.name === 'max';
   const checked = name => $$(`input[name=${name}]:checked`, f).map(i => i.value);
@@ -446,8 +453,7 @@ function drawer() {
   slid();
 }
 function slid() {
-  if (!$('#map') || desktop()) return;
-  if (root.matches('.held')) { turn = last = scrollY; return; } // Safari'nin kendi geri hareketi bitiyor (layer.js)
+  if (!$('#map') || desktop() || landing) return;
   $('#tomap').classList.toggle('on', scrollY > stops().full + 40);
   $('#dhead').setAttribute('aria-expanded', scrollY > REST + 8);
   // Kart açıkken yukarı itmek listeyi geri getirir
@@ -491,7 +497,7 @@ const halfway = () => {
 };
 const rest = () => {
   if (halfway()) return;
-  if (touching || rising || !$('#map') || desktop() || scrollY >= REST - 1 || $('dialog[open], .mnu[open]')) return;
+  if (landing || touching || rising || !$('#map') || desktop() || scrollY >= REST - 1 || $('dialog[open], .mnu[open]')) return;
   rising = true;
   scrollTo({ top: REST, behavior: smooth() });
   setTimeout(() => { rising = false; rest(); }, 600);
@@ -504,19 +510,6 @@ addEventListener('scroll', () => {
 }, { passive: true });
 addEventListener('touchstart', () => { touching = true; rising = false; }, { passive: true });
 for (const t of ['touchend', 'touchcancel']) addEventListener(t, e => { touching = e.touches.length > 0; clearTimeout(idle); idle = setTimeout(rest, 120); }, { passive: true });
-// Filtre değişince liste durduğu yerde kalır, uzun listede başına döner; başka sayfadan gelince yarım açılır.
-// Geri dönüşte yeri Astro kendi geri koyar
-let from = null, back = false, same = false;
-// Listeden listeye geçiş aynı sayfanın yenilenmesidir, solma olmaz (site.css, .same)
-document.addEventListener('astro:after-swap', () => root.classList.toggle('same', same));
-document.addEventListener('astro:before-swap', e => { from = $('#map') ? scrollY : null; back = e.navigationType === 'traverse'; same = !!($('#map') && e.newDocument.querySelector('#map')); if ($('#map') && !back && e.newDocument.querySelector('#map')) toStart(); });
-document.addEventListener('astro:after-swap', () => {
-  if (!$('#map') || desktop() || location.hash || back) return;
-  const { half, full } = stops();
-  scrollTo({ top: from === null ? half : Math.min(from, full), behavior: 'instant' });
-  repin();
-});
-
 // Sayfa doğrudan açılınca Safari baştaki kaydırmayı bazen unutuyor, bazen de haritayı kaydırılmamış gibi eski yerinde çiziyor
 // (iğneler ekranın üstünde kalıyor). Yükleme bitince ikisi de düzeltilir; o arada dokunulduysa liste oynatılmaz
 const opened = () => [400, 1500].forEach(ms => setTimeout(() => {
@@ -543,32 +536,14 @@ addEventListener('resize', () => {
   sizing = setTimeout(() => { if (map && $('#mapview') === map.getContainer() && desktop() && view === seen()) fitView(); }, 200);
 });
 
-function load() {
-  D = JSON.parse($('#data').textContent);
+function load(doc = document) {
+  D = JSON.parse($('#data', doc).textContent);
   byId = Object.fromEntries(D.list.map(l => [l.id, l]));
 }
-// Yeni sayfa daha çizilmeden kartlar ve filtre satırı yerini alır; sonradan kaymaz
-document.addEventListener('astro:after-swap', () => {
-  if (!$('#map') || (want && want !== location.pathname + location.search)) return;
-  topH();
-  // Haritasız bir sayfadan dönülünce eski harita yerine konur; yeniden kurulmaz, bir an boş kalmaz
-  const box = map?.getContainer();
-  if (box && map.wide === desktop() && box !== $('#mapview')) $('#mapview').replaceWith(box);
-  load();
-  S = readUrl();
-  paintBar();
-  arrange(results(), num(results().length));
-  if (lastChip) $('.mbar').scrollLeft = lastChip.left;
-  const p = menu && desktop() && $('#' + menu.id);
-  if (p) { p.classList.add('still'); p.showPopover(); place(p); }
-});
 onPage(() => {
   if (!$('#map')) return;
   load();
-  // Sayfa açılırken yeni bir seçim yapıldıysa ona gidilir
-  const next = want && want !== location.pathname + location.search ? want : null;
-  want = null;
-  if (next) { paintBar(); navigate(next); } else S = readUrl();
+  S = readUrl();
   drawer();
   // Kartlar kaydırılıp durunca ortadaki ilanın iğnesi seçilir
   let wait;
@@ -583,6 +558,7 @@ onPage(() => {
   }, { passive: true });
   // Masaüstünde listedeki karta gelince iğnesi belirginleşir
   $('#mlist').addEventListener('mouseover', e => {
+    if (!desktop()) return; // telefonda dokunuş da bu olayı yollar
     const id = e.target.closest('.card')?.dataset.id;
     for (const [k, m] of Object.entries(pins)) m.getElement()?.firstChild.classList.toggle('hover', k === id);
     for (const g of Object.values(groups)) g.getElement()?.firstChild.classList.toggle('hover', g.ids.includes(id));
@@ -594,22 +570,14 @@ onPage(() => {
   // Fiyat kutuları filtre satırındadır, forma form="dform" ile bağlıdır
   $('#cost').addEventListener('input', onFilter);
   $('#cost').addEventListener('focusout', () => setTimeout(() => { if (df.isConnected) fillInputs(df); }));
-  for (const p of $$('.pop')) p.addEventListener('beforetoggle', e => { if (e.newState === 'open') place(p); else { p.classList.remove('still'); menu = null; } });
-  if (menu) $(`#${menu.id} input[value="${menu.value}"]`)?.focus({ preventScroll: true });
-  menu = null;
+  for (const p of $$('.pop')) p.addEventListener('beforetoggle', e => { if (e.newState === 'open') place(p); });
   let applied = false;
   $('#fform').addEventListener('submit', e => { e.preventDefault(); applied = true; closeSheet($('#filters')); });
   $('#filters').addEventListener('close', () => { if (applied) commit(); else S = readUrl(); applied = false; });
   // Sıralama dokununca uygulanır ve panel kapanır
   $('#sform').addEventListener('change', e => { S.sira = e.target.value; closeSheet($('#sorts')); commit(); });
-  if (lastChip) {
-    $('.mbar').scrollLeft = lastChip.left;
-    $(`[data-chip="${lastChip.key}"]`)?.focus({ preventScroll: true });
-    lastChip = null;
-  }
   apply();
-  settled().then(() => requestAnimationFrame(() => { if ($('#map')) renderMap(); }));
-  if (waiting && !next) { const id = waiting; waiting = null; panel(id); }
+  requestAnimationFrame(renderMap);
 });
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#map')) closeCard(); });
