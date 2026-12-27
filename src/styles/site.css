@@ -216,12 +216,20 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--c
   /* apple.com'un telefondaki menüsüyle aynı sıra ve süreler: önce sayfa yukarıdan aşağı serilir, .2 sn sonra satırlar 20'şer ms arayla iner.
      Kapanırken satırlar hep birlikte solar, sayfa hemen ardından yukarı toplanır (head.js, .show) */
   .mnu { --move: cubic-bezier(.4, 0, .6, 1); }
-  /* Panelin altındaki boşluğu gölgesi doldurur: Safari çubuğunu gölgeden boyamaz */
-  .mnu > div { clip-path: inset(-90px 0 100%); background: color-mix(in srgb, var(--bg) 80%, transparent); box-shadow: 0 240px 0 color-mix(in srgb, var(--bg) 80%, transparent), 0 -90px 0 color-mix(in srgb, var(--bg) 80%, transparent); transition: clip-path .406s var(--move) .08s, background-color .406s var(--move) .08s, box-shadow .406s var(--move) .08s; }
+  /* Panelin altındaki ve üstündeki (saatin arkası) boşluğu gölgesi doldurur: Safari çubuklarını gölgeden boyamaz. Serilme ekranın en üstünden başlar */
+  .mnu > div { clip-path: inset(-90px 0 calc(100% + 90px)); background: color-mix(in srgb, var(--bg) 80%, transparent); box-shadow: 0 240px 0 color-mix(in srgb, var(--bg) 80%, transparent), 0 -90px 0 color-mix(in srgb, var(--bg) 80%, transparent); transition: clip-path .406s var(--move) .08s, background-color .406s var(--move) .08s, box-shadow .406s var(--move) .08s; }
   .mnu.show > div { clip-path: inset(-90px 0 -240px); background: var(--bg); box-shadow: 0 240px 0 var(--bg), 0 -90px 0 var(--bg); transition-delay: 0s; }
   /* Menü serilirken arkadaki sayfa bulanıklaşıp solar */
-  .mnu[open]::after { content: ''; position: fixed; inset: 12px 0 auto; height: calc(100svh - 28px); z-index: -3; background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(20px); opacity: 0; transition: opacity .32s var(--move) .08s; }
+  .mnu[open]::after { content: ''; position: fixed; inset: 12px 0 auto; height: calc(100svh - 28px); z-index: -3; background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(20px); box-shadow: 0 240px 0 color-mix(in srgb, var(--bg) 60%, transparent), 0 -90px 0 color-mix(in srgb, var(--bg) 60%, transparent); opacity: 0; transition: opacity .32s var(--move) .08s; }
   .mnu.show::after { opacity: 1; }
+  /* Safari sabit (fixed) öğeyi saatin arkasına çizmez. Orayı sayfanın içindeki bu parça kaplar (head.js): perdesi ve serilen paneli
+     menününkiyle aynı anda, aynı hızda ilerler. 78px ve 224px panelin baştaki ve sondaki alt kenarıdır, saatin altından ölçülür */
+  .cap { --move: cubic-bezier(.4, 0, .6, 1); position: absolute; top: calc(var(--y) - 90px); left: 0; width: 100%; height: 90px; z-index: 1010; pointer-events: none; }
+  .cap::before, .cap::after { content: ''; position: absolute; inset: 0; }
+  .cap::before { background: color-mix(in srgb, var(--bg) 60%, transparent); opacity: 0; transition: opacity .32s var(--move) .08s; }
+  .cap::after { background: color-mix(in srgb, var(--bg) 80%, transparent); clip-path: inset(0 0 78px); transition: clip-path .406s var(--move) .08s, background-color .406s var(--move) .08s; }
+  body:has(.mnu.show) .cap::before { opacity: 1; }
+  body:has(.mnu.show) .cap::after { background: var(--bg); clip-path: inset(0 0 calc(-100svh - 224px)); transition-delay: 0s; }
   /* Sayfa perdenin arkasında bulanık görünür; ancak panel onu örtünce solar, panel kalkmadan geri gelir */
   :is(main, .foot, .sell-end), body:has(> .foot)::before { transition: opacity .08s; }
   body:has(.mnu.show) :is(main, .foot, .sell-end), body:has(.mnu.show)::before { opacity: 0; transition: opacity .14s .27s; }
@@ -244,7 +252,7 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--c
 .sell { scroll-margin-top: 84px; }
 @supports not (backdrop-filter: blur(1px)) { :root { --glass: var(--surface); } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root { --glass: var(--surface); --glass-line: var(--line); } }
-@media (prefers-reduced-motion: reduce) { .top *, .top .lg::after, .mbar > *, .mbar button, .bottom-actions .btn { transition: none !important; } .lang[open] > div { animation: none; } .mnu > div { clip-path: none !important; opacity: 0; transition: opacity .2s !important; } .mnu.show > div { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .top *, .top .lg::after, .mbar > *, .mbar button, .bottom-actions .btn { transition: none !important; } .lang[open] > div { animation: none; } .mnu > div { clip-path: none !important; opacity: 0; transition: opacity .2s !important; } .mnu.show > div { opacity: 1; } .cap::before { display: none; } .cap::after { clip-path: none !important; opacity: 0; transition: opacity .2s !important; } body:has(.mnu.show) .cap::after { opacity: 1; } }
 .badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; display: inline-grid; place-items: center; }
 /* Sayı düğmenin kenarına oturur: simgeyi örtmez, üstten taşmaz (toplanan satır taşanı keser), belirince yanındakileri itmez */
 #fbtn { position: relative; }

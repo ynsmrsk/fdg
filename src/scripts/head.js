@@ -40,13 +40,18 @@ document.addEventListener('pointerover', e => {
 document.addEventListener('toggle', e => {
   if (e.target.matches('.mnu')) document.querySelectorAll('main, .foot, .sell-end').forEach(x => { x.inert = e.target.open; });
 }, { capture: true });
-matchMedia('(min-width: 900px)').addEventListener('change', () => { const m = document.querySelector('.mnu[open]'); if (m) { m.classList.remove('show'); m.open = false; } });
+matchMedia('(min-width: 900px)').addEventListener('change', () => { const m = document.querySelector('.mnu[open]'); if (m) { m.classList.remove('show'); m.open = false; cap.remove(); } });
 // <details> kapanınca içeriği hemen gizlenir; kapanış canlandırması bitsin diye open sonra kalkar. Yarıda yeniden basılırsa olduğu yerden döner
 let shut;
+const cap = Object.assign(document.createElement('div'), { className: 'cap' }); // saatin arkası (site.css)
 export function menu(m, on) {
   clearTimeout(shut);
   if (on) {
     m.open = true;
+    if (!cap.isConnected) {
+      cap.style.setProperty('--y', scrollY + 'px');
+      document.body.append(cap);
+    }
     m.offsetWidth; // başlangıç durumu çizilsin
     m.classList.add('show');
     return;
@@ -55,6 +60,7 @@ export function menu(m, on) {
   shut = setTimeout(() => {
     const page = document.querySelector('.page'), at = page.style.transform;
     m.open = false;
+    cap.remove();
     // Alt bilgide küçülmüş sayfa eski boyuna sıçramadan döner
     if (at) page.animate([{ transform: 'none' }, { transform: at }], { duration: 220, easing: 'ease-out' });
   }, 520);
