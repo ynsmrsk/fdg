@@ -1,4 +1,5 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import { useLightboxContext } from '@ramka/react';
 import * as Lightbox from '@ramka/react/lightbox';
 
 // İlan fotoğrafları ve tam ekran görüntüleyici (Ramka). Sayfanın geri kalanı React'sız.
@@ -27,6 +28,23 @@ function Photo({ imageRef, morphRef, open, active, ...img }) {
   return <img ref={ref} {...img} />;
 }
 
+// Küçük resimler. Ramka'nın bu şeridi kendi kaymaz; bakılan fotoğrafınki hep ortaya gelir. Kendi ortalayan şeridi (ThumbnailStrip)
+// parmakla kaydırılamadığı için kullanılmadı
+function Thumbs({ photos, t }) {
+  const { activeIndex } = useLightboxContext(), strip = useRef(null), shown = useRef(false);
+  useEffect(() => {
+    const el = strip.current, a = el.children[activeIndex].getBoundingClientRect(), b = el.getBoundingClientRect();
+    const smooth = shown.current && !matchMedia('(prefers-reduced-motion: reduce)').matches; // açılırken kaymaz, yerinde durur
+    el.scrollTo({ left: el.scrollLeft + a.x + a.width / 2 - b.x - b.width / 2, behavior: smooth ? 'smooth' : 'instant' });
+    shown.current = true;
+  }, [activeIndex]);
+  return (
+    <Lightbox.ThumbnailGroup ref={strip} className="thumbs" aria-label={t.photos}>
+      {photos.map((p, i) => <Lightbox.Thumbnail key={i} index={i} aria-label={`${t.open} ${i + 1}`}><img src={p.thumb} alt="" loading="lazy" /></Lightbox.Thumbnail>)}
+    </Lightbox.ThumbnailGroup>
+  );
+}
+
 // Tam ekran görüntüleyici: ilan fotoğrafları ve ofisin belgeleri
 function Viewer({ photos, t }) {
   return (
@@ -49,11 +67,7 @@ function Viewer({ photos, t }) {
         <Lightbox.Next className="tnav next" aria-label={t.next}><Arrow d="M9 6l6 6-6 6" /></Lightbox.Next>
         <div className="tbar">
           <Lightbox.Counter className="count" dir="ltr" />
-          {photos.length > 1 && (
-            <Lightbox.ThumbnailGroup className="thumbs" aria-label={t.photos}>
-              {photos.map((p, i) => <Lightbox.Thumbnail key={i} index={i} aria-label={`${t.open} ${i + 1}`}><img src={p.thumb} alt="" loading="lazy" /></Lightbox.Thumbnail>)}
-            </Lightbox.ThumbnailGroup>
-          )}
+          {photos.length > 1 && <Thumbs photos={photos} t={t} />}
         </div>
       </Lightbox.Content>
     </Lightbox.Portal>
