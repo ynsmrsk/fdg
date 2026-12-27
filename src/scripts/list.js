@@ -40,6 +40,7 @@ function paintBar() {
   $('#fnum').textContent = n;
   $('#fbtn').classList.toggle('on', n > 0);
   $('#sbtn').classList.toggle('on', S.sira !== 'yeni');
+  $('#sbtn select').value = S.sira;
   for (const b of $$('[data-chip]')) {
     const [k, v] = b.dataset.chip.split(':');
     const on = Array.isArray(S[k]) ? S[k].map(String).includes(v) : S[k] === v;
@@ -158,10 +159,6 @@ function fillForm() {
   $('#fnone').hidden = $('#fwant').hidden = n > 0;
   $('#fgo').textContent = T.show.replace('{n}', num(n)).replace('{w}', noun(T.n, T.lang, n));
   paintWant();
-}
-function panel(id) {
-  if (id === '#filters') fillForm(); else $$('#sform input').forEach(i => { i.checked = i.value === S.sira; });
-  openSheet($(id));
 }
 let typing;
 function onFilter(e) {
@@ -451,6 +448,11 @@ function drawer() {
   $('#tomap').addEventListener('click', () => setDrawer('peek'));
   turn = scrollY;
   slid();
+  // Yenilenen sayfada logo ve filtreler toplu bırakıldıysa (dom.js) oynamadan toplu gelir
+  if (!('half' in $('#map').dataset) && !desktop() && scrollY > stops().half + 24 && sessionStorage['fdg-y:' + location.pathname + location.search]?.endsWith('mini')) {
+    fold(true);
+    for (const a of document.getAnimations()) if (a.transitionProperty) a.finish();
+  }
 }
 function slid() {
   if (!$('#map') || desktop() || landing) return;
@@ -515,7 +517,7 @@ for (const t of ['touchend', 'touchcancel']) addEventListener(t, e => { touching
 const opened = () => [400, 1500].forEach(ms => setTimeout(() => {
   if (!$('#map') || desktop()) return;
   halfway();
-  if (!touching) repin();
+  if (!touching && !(touched && scrollY > stops().half + 24)) repin(); // kaydırılmış listede gerek yok; o an ilana geçiliyorsa harita bir an öne çıkardı
 }, ms));
 document.readyState === 'complete' ? opened() : addEventListener('load', opened, { once: true });
 
@@ -574,8 +576,7 @@ onPage(() => {
   let applied = false;
   $('#fform').addEventListener('submit', e => { e.preventDefault(); applied = true; closeSheet($('#filters')); });
   $('#filters').addEventListener('close', () => { if (applied) commit(); else S = readUrl(); applied = false; });
-  // Sıralama dokununca uygulanır ve panel kapanır
-  $('#sform').addEventListener('change', e => { S.sira = e.target.value; closeSheet($('#sorts')); commit(); });
+  $('#sbtn select').addEventListener('change', e => { S.sira = e.target.value; commit(); }); // telefonun kendi menüsü açılır
   apply();
   requestAnimationFrame(renderMap);
 });
@@ -587,7 +588,7 @@ document.addEventListener('click', e => {
   if (on('[data-mclose]')) return closeCard();
   if (on('[data-chip]')) return toggleChip(on('[data-chip]'));
   if (on('#fbtn') && $('.mbar').classList.contains('mini')) return fold(false);
-  if (on('#fbtn, #sbtn')) return panel(on('#sbtn') ? '#sorts' : '#filters');
+  if (on('#fbtn')) { fillForm(); return openSheet($('#filters')); }
   if (on('[data-reset]')) {
     Object.assign(S, { bolge: [], tur: [], oda: [], min: 0, max: 0 });
     return $('#filters').open ? fillForm() : commit();

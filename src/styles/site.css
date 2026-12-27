@@ -121,7 +121,7 @@ button, a, summary, label { touch-action: manipulation; }
 .top nav { padding: 2px 0; }
 .top .row > nav { margin-inline-start: auto; }
 .top :is(nav > a, summary) { transition: scale .5s var(--spring), background .2s; }
-.top :is(nav > a, summary):active, .top .logo:active, .mbar button:active, .bottom-actions .btn:active { scale: .93; }
+.top :is(nav > a, summary):active, .top .logo:active, .mbar :is(button, :where(.sbtn)):active, .bottom-actions .btn:active { scale: .93; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
 @media (pointer: coarse) { .top nav > a { position: relative; } .top nav > a::after { content: ''; position: absolute; inset: -6px 0; } }
 .logo { color: var(--link); font-weight: 700; font-size: 16px; letter-spacing: -.01em; line-height: 1.1; }
@@ -816,6 +816,10 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 /* Fotoğraf tam ekrana büyürken (Ramka) arkadaki sayfa */
 ::view-transition-group(*) { animation-duration: .28s; }
 ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+/* Sayfa geçişinde yenisinin resmi yoktur: eskisi canlı sayfanın üstünde söner. İlanın yazıları, fiyat üstlerinden geçtikten sonra belirir */
+::view-transition-old(root):only-child { animation: fade .12s ease-out reverse both; }
+@media (max-width: 899px) { html.gelen :is(.d-main > :not(.loc), .d-top > div, .d-side > .sub) { animation: fade-in .2s ease-out .22s both; } }
+@keyframes fade-in { from { opacity: 0; } }
 ::view-transition-new(root) { animation: fade .2s ease-out both; mix-blend-mode: normal; }
 
 /* Karşılaştırma: satır adı değerlerin üstünde durur, telefonda iki ilan ekrana sığar */
@@ -969,8 +973,8 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h, 58
 .page:has(#map) .top .wrap { max-width: none; }
 .mbar { position: absolute; inset: var(--top-h, 58px) 0 auto; z-index: 1003; display: flex; align-items: center; gap: 6px; height: 46px; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; pointer-events: none; }
 .mbar::-webkit-scrollbar { display: none; }
-.mbar button { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--c); padding: 0 13px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: auto; transition: scale .5s var(--spring); }
-.mbar > :is(button, .seg, .cost) { background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .45)), inset 0 0 0 1px var(--glass-line); } /* küçük gölge: satır taşanı düz keser */
+.mbar :is(button, :where(.sbtn)) { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--c); padding: 0 13px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: auto; transition: scale .5s var(--spring); }
+.mbar > :is(button, .sbtn, .seg, .cost) { background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .45)), inset 0 0 0 1px var(--glass-line); } /* küçük gölge: satır taşanı düz keser */
 .mbar [data-chip] { --p: 14px; padding: 0 var(--p); font-weight: 500; }
 /* Aç kapa filtre: seçiliyken yazının yanında çarpı durur, yeniden basınca kalkar.
    Çarpı düğmenin kendi iç boşluğuna sığar, düğme genişlemez: 7px çarpı + 4px ara, iki yandan 5 ve 6px olarak alınır.
@@ -986,8 +990,8 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h, 58
 @media (pointer: coarse) { .mbar .seg button { position: relative; } .mbar .seg button::before { content: ''; position: absolute; inset: -9px 0; }
   .mbar .seg button > .hap.hap.hap { inset: -9px 0 !important; height: auto !important; z-index: 1; } }
 .mbar .sep { flex: none; width: 1px; height: 20px; margin-inline: 4px; background: var(--line); }
-@media (hover: hover) { .mbar button:hover { background: var(--hover); } }
-.mbar button.on .i { stroke: var(--link); }
+@media (hover: hover) { .mbar :is(button, :where(.sbtn)):hover { background: var(--hover); } }
+.mbar :is(button, .sbtn).on .i { stroke: var(--link); }
 .mbar button[aria-pressed=true], .mbar button[aria-pressed=true]:hover { background: var(--accent); color: var(--on-accent); }
 /* Karolar gelene kadar deniz rengi durur: karolar koyu temada da açık renklidir, koyu zemin aralarında parlayıp sönüyordu */
 .mapview { position: absolute; inset: 0; }
@@ -1135,17 +1139,16 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 .opts.one label { justify-content: center; min-height: calc(var(--c) - 6px); border: 0; }
 .opts.one label:not(:has(input:checked)) { background: none; color: var(--text-muted); }
 .opts label { position: relative; display: inline-flex; align-items: center; min-height: var(--c); --p: 14px; padding: 0 var(--p); border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 500; cursor: pointer; }
-.opts input, .sortlist input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.opts input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .opts label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.opts label:has(input:focus-visible), .sortlist label:has(input:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
+.opts label:has(input:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
 .range { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
 .field { width: 100%; min-height: var(--cl); padding: 0 14px; border: 1px solid var(--line); border-radius: calc(16px * var(--k)); background: var(--surface); font-size: 16px; }
 .field::placeholder { color: var(--text-muted); }
-/* Sıralama: dokununca seçilir, seçili olanın yanında tik */
-.sortlist { padding: 0 0 calc(12px + env(safe-area-inset-bottom)); }
-.sortlist label { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 16px; border-top: 1px solid var(--line); cursor: pointer; }
-.sortlist label:has(input:checked) { color: var(--link); font-weight: 600; }
-.sortlist label:has(input:checked)::after { content: ""; width: 7px; height: 13px; margin-inline-end: 4px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
+/* Sıralama: simgenin üstünde görünmeyen bir select durur, telefonun kendi menüsü açılır */
+.sbtn { position: relative; }
+.sbtn select { position: absolute; inset: -6px -3px; width: calc(100% + 6px); opacity: 0; font-size: 16px; cursor: pointer; }
+@media (hover: hover) { .sbtn:has(select:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; } } /* telefonda dokununca da çıkardı */
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }

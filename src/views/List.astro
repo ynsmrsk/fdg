@@ -34,7 +34,7 @@ const early = `(() => { ${[readFilters, filtered, noun, arrange].join('\n')}
   arrange(list, list.length);
 })()`;
 // Telefonda sayfa ilk çizimde liste yarıya kadar açık başlar; geri dönünce ve yenileyince yerini tarayıcı kendi koyar
-const place = `if (innerWidth < 900 && !location.hash && !/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type)) { document.getElementById('map').dataset.half = ''; scrollTo({ top: (document.getElementById('drawer').offsetTop + 88) / 2, behavior: 'instant' }); }`;
+const place = `if (innerWidth < 900 && !location.hash && !(/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type) && sessionStorage['fdg-y:' + location.pathname + location.search])) { document.getElementById('map').dataset.half = ''; scrollTo({ top: (document.getElementById('drawer').offsetTop + 88) / 2, behavior: 'instant' }); }`;
 // Masaüstünde pencere açılmaz: tür, oda ve bölge kendi düğmesinin altında aynı biçimde birer listedir, fiyat satırın içine yazılır; hepsi hemen uygulanır
 const rooms = ['1+1', '2+1', '3+1', t.rooms4].map((x, i) => [i + 1, x]);
 const bolgeler = BOLGELER.filter(b => all.some(b[2]));
@@ -59,7 +59,7 @@ const chips = [
     <i class="veil" aria-hidden="true"><b></b></i>
     <div class="mbar" role="group" aria-label={t.filter}>
       <button type="button" id="fbtn" class="phone" aria-haspopup="dialog" aria-label={t.filter}><span class="ic"><Icon name="filter" /><b class="badge" id="fnum" hidden></b></span><span class="hide-s">{t.filter}</span></button>
-      <button type="button" id="sbtn" class="phone" aria-haspopup="dialog" aria-label={t.sort}><Icon name="sort" /><span class="hide-s">{t.sort}</span></button>
+      <label id="sbtn" class="phone sbtn"><Icon name="sort" /><span class="hide-s" aria-hidden="true">{t.sort}</span><select aria-label={t.sort} autocomplete="off">{Object.entries(t.sorts).map(([v, x]) => <option value={v}>{x}</option>)}</select></label>
       <span class="sep phone" aria-hidden="true"></span>
       <div class="seg" role="group" aria-label={`${t.satilik} / ${t.kiralik}`}>
         {deals.map(([key, text, on]) => <button type="button" data-chip={key} aria-pressed={String(on)}>{text}</button>)}
@@ -134,13 +134,5 @@ const chips = [
       <button class="btn dark grow" type="submit" form="fform" id="fgo"></button>
       <a class="btn wa grow" id="fwant" href={ask} data-want={WA[0]} hidden>{t.want[2]}</a>
     </div>
-  </dialog>
-
-  <dialog id="sorts" class="sheet fit" aria-labelledby="s-h">
-    <div class="grab" data-grab></div>
-    <div class="shead"><h2 id="s-h">{t.sort}</h2><button class="close" type="button" data-close aria-label={t.close}>×</button></div>
-    <form class="scroll-y sortlist" id="sform" tabindex="-1" autofocus>
-      {Object.entries(t.sorts).map(([v, x]) => <label><input type="radio" name="sira" value={v}>{x}</label>)}
-    </form>
   </dialog>
 </Base>
