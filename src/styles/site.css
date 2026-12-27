@@ -613,8 +613,8 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
 .d-badges b { padding: 4px 10px; border-radius: 999px; background: var(--green-900); color: var(--yellow); font-size: 13px; font-weight: 600; }
 .d-badges b.down { background: var(--accent); color: var(--on-accent); }
 /* Harita ve sokak görünümü fotoğrafların yerinde açılır, galeri aşağı doğru uzar (place.js). İçleri baştan uzun boydadır:
-   galeri uzarken harita ve Google her karede yeniden ölçülmez. Telefonda en çok enin bir buçuk katıdır; küçük ekranda altta sayfayı kaydıracak yer kalsın diye 190px eksik durur */
-.gal { --short: calc(75vw - 1.5 * var(--gutter)); --tall: max(var(--short), min(150vw - 3 * var(--gutter), 100svh - 190px)); height: var(--short); }
+   galeri uzarken harita ve Google her karede yeniden ölçülmez. Boy telefonda ene, yan tutulan ya da geniş ekranda pencereye göredir */
+.gal { --short: calc(75vw - 1.5 * var(--gutter)); --tall: min(125vw - 2.5 * var(--gutter), max(72svh, var(--short))); height: var(--short); }
 .gal:is(.on-map, .on-street) { height: var(--tall); }
 .gal .shots { height: var(--short); }
 @media (prefers-reduced-motion: no-preference) { .gal { transition: height .3s var(--ease); } }
@@ -711,7 +711,7 @@ html:has(.gal) { overflow-anchor: none; }
   .d-bar > .btn { margin-inline-start: -12px; }
   .d-top > div { display: none; }
   /* Fotoğraflar, yazılar ve benzer ilanlar aynı kenardan başlar */
-  .gal.gal { --e: 16px; --short: min(64vh, 600px); --tall: max(var(--short), min(84vh, 820px, 100vh - 150px)); margin: 0 max(var(--gutter), (100% - var(--max)) / 2); }
+  .gal.gal { --e: 16px; --short: min(64vh, 600px); --tall: min(78vh, 760px); margin: 0 max(var(--gutter), (100% - var(--max)) / 2); }
   .gal .dots, .gal .count { display: none; }
   .gal .all { display: inline-flex; position: absolute; inset-inline-end: var(--e); bottom: var(--e); min-height: var(--c); padding: 0 14px; font-size: 14px; }
   .gal .step .i { width: 42px; height: 42px; stroke-width: 1.5; }
