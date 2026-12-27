@@ -82,9 +82,9 @@ const jsonld = [crumbs(lang, Astro.site, all, { ...l, ...home }, x.title), {
       <div class="g-map" data-at={at.join()} data-tam={l.konum && ''} role="region" aria-label={t.location} inert></div>
       {sokak && <div class="g-street" data-src={sokakAdres(sokak)} role="region" aria-label={streetTip} inert></div>}
       <div class="g-tools">
-        {sokak && <button class="fav street" type="button" aria-pressed="false" aria-label={t.street} title={streetTip}><Icon name="street" /><span>{t.street}</span><Icon name="grid" /><span>{t.photosLabel}</span></button>}
+        {sokak && <button class="fav street" type="button" aria-pressed="false" aria-label={t.street} title={streetTip}><Icon name="street" /><span>{t.street}</span><Icon name="camera" /><span>{t.photosLabel}</span></button>}
         {sokak === undefined && <a class="fav street" href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}`} target="_blank" rel="noopener" aria-label={t.street} title={streetTip}><Icon name="street" /><span>{t.street}</span></a>}
-        <button class="g-btn" type="button" aria-pressed="false" aria-label={t.map}><Icon name="map" /><span>{t.map}</span><Icon name="grid" /><span>{t.photosLabel}</span></button>
+        <button class="g-btn" type="button" aria-pressed="false" aria-label={t.map}><Icon name="map" /><span>{t.map}</span><Icon name="camera" /><span>{t.photosLabel}</span></button>
         <a class="fav street route" href={route} target="_blank" rel="noopener" aria-label={t.route}><Icon name="route" /><span>{t.route}</span></a>
       </div>
     </>}
