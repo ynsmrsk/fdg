@@ -1,5 +1,5 @@
-// İlan sayfası: "Harita" düğmesi fotoğrafların yerinde mahallenin haritasını açar, aynı düğme fotoğraflara döner.
-// Tam adres verilmez, o yüzden iğne değil daire çizilir. Harita ilk dokunuşta yüklenir
+// İlan sayfası: "Harita" ve "Sokak görünümü" fotoğrafların yerinde açılır, aynı düğme fotoğraflara döner. İkisi de ilk dokunuşta yüklenir.
+// Tam adres verilmez, o yüzden haritada iğne değil daire çizilir; sokak görünümü de mahallenin merkezindedir
 import { $, desktop, rtl } from './ui.js';
 import { loadLeaflet, pinch } from './list.js';
 
@@ -16,23 +16,44 @@ async function draw(el) {
   if (desktop()) L.control.zoom({ position: 'topright' }).addTo(map);
   L.circle(at, { radius: 450, weight: 2, interactive: false }).addTo(map);
 }
-async function toggle(btn) {
-  const gal = btn.closest('.gal'), el = $('.g-map', gal), on = btn.getAttribute('aria-pressed') !== 'true';
-  btn.setAttribute('aria-pressed', on);
-  btn.setAttribute('aria-label', btn.querySelectorAll('span')[on ? 1 : 0].textContent);
-  if (on) try { await draw(el); } catch { return btn.getAttribute('aria-pressed') === 'true' && toggle(btn); }
-  // Harita yüklenirken vazgeçilmiş olabilir
-  const open = btn.getAttribute('aria-pressed') === 'true';
-  gal.classList.toggle('on-map', open);
-  el.inert = !open;
-  // Haritanın altında kalan fotoğraflara klavyeyle girilmez
-  for (const c of gal.children) if (!c.matches('.g-map, .g-tools')) c.inert = open;
+// Google'ın sayfası gelene kadar fotoğraflar (ya da harita) durur
+function look(el) {
+  return el.firstChild ? undefined : new Promise(done => {
+    const f = Object.assign(document.createElement('iframe'), { src: el.dataset.src, title: el.ariaLabel, referrerPolicy: 'strict-origin-when-cross-origin', onload: done });
+    el.append(f);
+  });
 }
-document.addEventListener('click', e => { const b = e.target.closest?.('.g-btn'); if (b) toggle(b); });
+const VIEWS = { map: ['.g-btn', '.g-map', draw], street: ['.street[aria-pressed]', '.g-street', look] };
+let view = null;
+async function show(gal, next) {
+  view = next;
+  for (const [name, [b]] of Object.entries(VIEWS)) {
+    const btn = $(b, gal), on = name === next;
+    btn?.setAttribute('aria-pressed', on);
+    btn?.setAttribute('aria-label', btn.querySelectorAll('span')[on ? 1 : 0].textContent);
+  }
+  if (next) try { await VIEWS[next][2]($(VIEWS[next][1], gal)); } catch { return view === next && show(gal, null); }
+  // Yüklenirken vazgeçilmiş ya da ötekine geçilmiş olabilir
+  if (view !== next) return;
+  for (const [name, [, p]] of Object.entries(VIEWS)) {
+    gal.classList.toggle('on-' + name, name === next);
+    const pane = $(p, gal);
+    if (pane) pane.inert = name !== next;
+  }
+  // Google kendi düğmelerini tarayıcının diline göre dizer; bizimkiler karşı kenarda kalır
+  $('.g-tools', gal).dir = next === 'street' ? /^(ar|fa|he|ur)/.test(navigator.language) ? 'rtl' : 'ltr' : '';
+  // Altta kalan fotoğraflara klavyeyle girilmez
+  for (const c of gal.children) if (!c.matches('.g-map, .g-street, .g-tools')) c.inert = !!next;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('.g-btn, .street[aria-pressed]');
+  if (b) show(b.closest('.gal'), b.ariaPressed === 'true' ? null : b.matches('.g-btn') ? 'map' : 'street');
+});
 // Sayfadan çıkarken fotoğraf görünür, karta o uçar
 document.addEventListener('astro:before-preparation', () => {
   map?.remove();
-  map = null;
-  $('.gal.on-map')?.classList.remove('on-map');
+  map = view = null;
+  $('.gal')?.classList.remove('on-map', 'on-street');
   $('.g-map')?.remove();
+  $('.g-street')?.remove();
 });

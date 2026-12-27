@@ -4,6 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { ret } from './alan.mjs';
 import { COK_KALKAN, dolanlar, OLMADI, uygula } from './esitle.mjs';
+import { sokakBul } from './sokak.mjs';
 import { indir, veriOku, veriYaz } from './veri.mjs';
 import { yerBul } from './yer.mjs';
 
@@ -55,7 +56,10 @@ async function dene(olaylar) {
     }
   }
   if (degisti) {
-    for (const l of v.ilanlar) if (!v.yerler[l.mahalle]) { const yer = await yerBul(l); if (yer) v.yerler[l.mahalle] = yer; }
+    for (const { mahalle: m, ilce, il } of v.ilanlar) {
+      v.yerler[m] ||= await yerBul({ mahalle: m, ilce, il });
+      if (v.yerler[m] && v.sokak[m] === undefined) v.sokak[m] = await sokakBul(v.yerler[m]); // undefined yazılmaz, sonra yeniden bakılır
+    }
     await veriYaz(v);
     if (!derlenir()) {
       if (s.tamam.length === 1) { temizle(); return { ...s, tamam: [], hatali: [...s.hatali, [s.tamam[0], 'Site bu değişiklikle derlenmiyor.']], atlanan: [...s.atlanan.filter(x => x[0] !== s.tamam[0]), [s.tamam[0], [[FDGD.adi(olaylar.find(x => x.sira === s.tamam[0]).olay), OLMADI]]]], idler: new Set() }; }

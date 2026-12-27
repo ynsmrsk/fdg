@@ -387,7 +387,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .tag.down { background: var(--accent); color: var(--on-accent); }
 .tag.closed { background: #fff; color: var(--green-950); }
 .fav { position: absolute; inset-inline-end: 8px; top: 8px; width: var(--c); height: var(--c); border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; display: grid; place-items: center; }
-.fav[aria-pressed=true] .i { fill: #e0484f; stroke: #e0484f; }
+.fav:not(.street)[aria-pressed=true] .i { fill: #e0484f; stroke: #e0484f; }
 /* Fotoğrafın üstündeki kalp dairesizdir: beyaz çizgisi koyu, içindeki yarı saydam koyuluk açık fotoğrafta seçilir. Basma alanı 44px */
 :is(.card, .mslide) .fav { inset-inline-end: 4px; top: 4px; width: 44px; height: 44px; background: none; color: #fff; }
 :is(.card, .mslide) .fav .i { width: 28px; height: 28px; stroke-width: 1.8; fill: rgb(0 0 0 / .18); filter: drop-shadow(0 1px 3px rgb(0 0 0 / .45)); }
@@ -611,17 +611,18 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
 .d-badges b.down { background: var(--accent); color: var(--on-accent); }
 /* Sokak görünümü: telefonda kartlardaki kalbin yerinde ve boyunda yuvarlak düğme (.fav), masaüstünde fotoğraf düğmesiyle aynı yazılı düğme */
 .street { z-index: 1; }
-/* Harita fotoğrafların yerinde, aynı ölçüde açılır; sayfa kıpırdamaz (place.js) */
-.g-map { position: absolute; inset: 0; z-index: 1; isolation: isolate; opacity: 0; visibility: hidden; transition: opacity .25s ease-out, visibility 0s .25s; }
-.on-map .g-map { opacity: 1; visibility: visible; transition-delay: 0s; }
+/* Harita ve sokak görünümü fotoğrafların yerinde, aynı ölçüde açılır; sayfa kıpırdamaz (place.js) */
+:is(.g-map, .g-street) { position: absolute; inset: 0; z-index: 1; isolation: isolate; opacity: 0; visibility: hidden; transition: opacity .25s ease-out, visibility 0s .25s; }
+:is(.on-map .g-map, .on-street .g-street) { opacity: 1; visibility: visible; transition-delay: 0s; }
 .g-map path { fill: var(--green-900); fill-opacity: .16; stroke: var(--green-900); }
 .g-btn { position: absolute; z-index: 1; inset-inline-start: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px; height: var(--c); padding: 0 14px 0 12px; border: 0; border-radius: 999px; background: rgb(255 255 255 / .92); color: #161513; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: scale .5s var(--spring); }
-.on-map :is(.g-btn, .street) { box-shadow: 0 1px 6px rgb(0 0 0 / .25); }
+.g-street iframe { display: block; width: 100%; height: 100%; border: 0; }
+:is(.on-map, .on-street) :is(.g-btn, .street) { box-shadow: 0 1px 6px rgb(0 0 0 / .25); }
 .gal .g-map .leaflet-control-attribution { margin: 0 18px 5px; border-radius: 6px; }
 .g-tools { display: contents; }
 .g-btn:active { scale: .95; }
 .g-btn .i { width: 18px; height: 18px; }
-.g-btn[aria-pressed=false] > .i ~ .i, .g-btn[aria-pressed=false] > .i ~ .i + span, .g-btn[aria-pressed=true] > .i:first-child, .g-btn[aria-pressed=true] > .i:first-child + span { display: none; }
+:is(.g-btn, .street)[aria-pressed=false] > .i ~ .i, :is(.g-btn, .street)[aria-pressed=false] > .i ~ .i + span, :is(.g-btn, .street)[aria-pressed=true] > .i:first-child, :is(.g-btn, .street)[aria-pressed=true] > .i:first-child + span { display: none; }
 .street span { display: none; }
 .gal .all, .d-bar, .side-actions { display: none; }
 .d { display: flex; flex-direction: column; padding-block: 22px var(--gap-sec); }

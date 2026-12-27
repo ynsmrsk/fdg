@@ -1,5 +1,7 @@
 ---
 import { foto } from '../lib/foto.js';
+import { sokakAdres } from '../lib/sokak.js';
+import SOKAK from '../data/sokak.json';
 import { lists, same, crumbs } from '../lib/liste.js';
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
@@ -28,6 +30,9 @@ const near = (a, b = MAHALLE[l.mahalle]) => a && b ? Math.hypot(a[0] - b[0], a[1
 const score = y => (y.tur === l.tur ? 0 : 10) + near(MAHALLE[y.mahalle]) * 20 + Math.abs(Math.log(y.fiyat / l.fiyat)) + (y.kapandi ? 5 : 0);
 const similar = all.filter(y => y.id !== l.id && y.durum === l.durum).sort((a, b) => score(a) - score(b)).slice(0, 4);
 const at = MAHALLE[l.mahalle];
+// Sokak görünümü galeride açılır. Görüntüsü olmayan mahallede (null) düğme çıkmaz; henüz bakılmamışsa Google Haritalar'a gider
+const sokak = SOKAK[l.mahalle];
+const streetTip = `${t.street}: ${l.mahalle} ${t.streetTip}`;
 const points = l.aciklama?.[lang] || [];
 // Bu ilana en yakın liste: varsa bölgesinin sayfası
 const home = lists(all).some(x => same(x.page, inArea)) ? inArea : kind;
@@ -74,8 +79,10 @@ const jsonld = [crumbs(lang, Astro.site, all, { ...l, ...home }, x.title), {
     </>}
     {at && <>
       <div class="g-map" data-at={at.join()} role="region" aria-label={t.location} inert></div>
+      {sokak && <div class="g-street" data-src={sokakAdres(sokak)} role="region" aria-label={streetTip} inert></div>}
       <div class="g-tools">
-        <a class="fav street" href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}`} target="_blank" rel="noopener" aria-label={t.street} title={`${t.street}: ${l.mahalle} ${t.streetTip}`}><Icon name="street" /><span>{t.street}</span></a>
+        {sokak && <button class="fav street" type="button" aria-pressed="false" aria-label={t.street} title={streetTip}><Icon name="street" /><span>{t.street}</span><Icon name="grid" /><span>{t.photosLabel}</span></button>}
+        {sokak === undefined && <a class="fav street" href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}`} target="_blank" rel="noopener" aria-label={t.street} title={streetTip}><Icon name="street" /><span>{t.street}</span></a>}
         <button class="g-btn" type="button" aria-pressed="false" aria-label={t.map}><Icon name="map" /><span>{t.map}</span><Icon name="grid" /><span>{t.photosLabel}</span></button>
       </div>
     </>}
