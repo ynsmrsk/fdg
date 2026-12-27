@@ -107,7 +107,7 @@ const jsonld = [crumbs(lang, Astro.site, all, { ...l, ...home }, x.title), {
     </aside>
     <div class="d-main">
       <h1>{x.title}</h1>
-      <p class="loc"><bdi>{l.mahalle} {t.mah} {l.ilce} / {l.il}</bdi></p>
+      <p class="loc" id="yer"><bdi>{l.mahalle} {t.mah} {l.ilce} / {l.il}</bdi></p>
       {points.length > 0 && <ul class="points" aria-label={t.points}>{points.map(p => <li>{p}</li>)}</ul>}
       <dl class="kv">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <button class="btn cmp-this" type="button" data-cmp="this"><Icon name="compare" />{t.cmpThis}</button>

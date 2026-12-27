@@ -9,7 +9,7 @@ let left = 0;
 addEventListener('pagehide', () => {
   left = scrollY;
   landing = true;
-  try { sessionStorage['fdg-y:' + location.pathname + location.search] = left; } catch {}
+  try { sessionStorage['fdg-y:' + location.pathname + location.search] = left + ' ' + ($('#drawer')?.scrollTop || 0); } catch {}
 });
 export const onLanded = fn => addEventListener('pageshow', e => {
   if (!e.persisted) return;

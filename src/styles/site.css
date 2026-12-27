@@ -797,10 +797,26 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 @media (hover: hover) and (pointer: fine) and (min-width: 700px) { .lb-slide { padding: 64px 88px 104px; } }
 @keyframes fade { from { opacity: 0; } }
 
+/* Sayfa geçişi tarayıcınındır: karttaki fotoğraf, fiyat ve yer ilandaki yerlerine kayar (gecis.js adlarını verir), geri kalan solarak gelir.
+   Eskisi hep tam görünür durur, yenisi üstünde belirir: iki yarı saydam katmanı karıştırmaktan ucuzdur, arada solukluk da olmaz */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-group(shot), ::view-transition-group(price), ::view-transition-group(loc) { transform-origin: 0 0; animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .2, .1, 1); }
+::view-transition-old(shot), ::view-transition-new(shot) { height: 100%; object-fit: cover; overflow: clip; }
+::view-transition-old(shot), ::view-transition-old(price) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(shot) { animation: fade .2s ease-out both; mix-blend-mode: normal; }
+::view-transition-group(top), ::view-transition-group(mbar) { animation-duration: .2s; }
+/* Fiyat iki sayfada aynı yazıdır: yalnız yenisi görünür */
+::view-transition-old(price) { opacity: 0; }
+::view-transition-new(price) { animation: none; mix-blend-mode: normal; }
+/* Yerin yazısı uzayıp kısalır: esnetilmez. Yolda başlığın üstünden geçer; orada görünmesin diye eskisi hemen söner, yenisi yerine varırken belirir */
+::view-transition-old(loc), ::view-transition-new(loc) { width: auto; height: auto; inset-inline: 0 auto; mix-blend-mode: normal; }
+::view-transition-old(loc) { animation: fade .1s ease-out reverse both; }
+::view-transition-new(loc) { animation: fade .2s ease-out .18s both; }
+
 /* Fotoğraf tam ekrana büyürken (Ramka) arkadaki sayfa */
 ::view-transition-group(*) { animation-duration: .28s; }
-::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: fade .2s ease-out; }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: fade .2s ease-out both; mix-blend-mode: normal; }
 
 /* Karşılaştırma: satır adı değerlerin üstünde durur, telefonda iki ilan ekrana sığar */
 .cmp-add { min-height: var(--c); margin-inline: auto 8px; padding: 0 14px; font-size: 14px; }
