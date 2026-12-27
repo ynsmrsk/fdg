@@ -5,7 +5,7 @@ const root = document.documentElement;
 const byList = () => innerWidth < 900 && $('.mbar');
 
 // Sayfanın başından ayrılınca logo FDG'ye toplanır
-const away = () => root.classList.toggle('away', byList() ? byList().classList.contains('mini') : scrollY > (root.classList.contains('away') ? 8 : 32));
+const away = () => root.matches('.held') || root.classList.toggle('away', byList() ? byList().classList.contains('mini') : scrollY > (root.classList.contains('away') ? 8 : 32));
 // Kısa adda her harfin duracağı yeri bir kez ölçer; em olduğu için yazı boyu değişse de geçerli kalır
 function measure() {
   const lg = $('.top .lg');

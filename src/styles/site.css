@@ -285,11 +285,14 @@ html.at-foot .page { will-change: transform; }
 /* Ekranın altında kalanlar açılış bitince kurulur: dokunuştan harekete geçen süreyi onlar uzatıyordu */
 .brief :is(.similar, .sell-end, .d-main > .kv ~ *, .kv > :nth-child(n + 14)) { display: none; }
 /* Kendi katmanında durur: dönerken yeniden çizilmez (transform olmaz: içindeki sabit harita ona göre yerleşirdi) */
-.page.parked { will-change: opacity; }
+@media (max-width: 899px) { .page:not(.sheet-page) { will-change: opacity; } } /* hep: altta beklemeye geçerken ve dönerken de yeniden çizilmesin */
+/* Ara ve WhatsApp ilan açılırken Safari'nin büyük çubuğuna göre durur, çubuk büyüyünce yukarı sıçramaz */
+.sheet-page:is(.brief, .lands) .bottom-actions { bottom: calc(12px + 100dvh - 100svh + env(safe-area-inset-bottom)); }
 html.at-foot .page.parked { opacity: 0; } /* küçülen ilanın yanlarından görünmesin */
 .page.parked { position: absolute; inset-inline: 0; z-index: 0; overflow: clip; }
 /* Aşağı çekilen ilan (pull.js): parmağın altında küçülür, arkasında liste soluk durur */
 .pulling .page:not(.parked) { will-change: transform; border-radius: calc(40px * var(--k)); }
+:is(.pulling, .flying) body:has(> .foot)::before { background: var(--bg); } /* soluk listenin arkasından alt bilginin yeşili görünmesin */
 .pulling .page.parked { opacity: .5; transition: opacity .25s ease-out; }
 .let-go .page:not(.parked) { transition: transform .4s cubic-bezier(.32, .72, 0, 1); }
 body > [data-off]:is(.foot, .toast) { visibility: hidden; }
@@ -659,6 +662,13 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 .views { position: absolute; z-index: 1; inset-inline-start: var(--e); top: var(--e); display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--over); }
 .views button { position: relative; display: grid; place-items: center; width: 36px; height: calc(var(--c) - 6px); padding: 0; border: 0; border-radius: 999px; background: none; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .15s, color .15s; }
 .views [aria-pressed=true] { background: #cfe0d2; color: var(--green-900); }
+/* Açık zemin tek parçadır, seçilen düğmeye tutunur (anchor) ve ona kayar. Desteklemeyen tarayıcıda zemini düğmenin kendisi boyar */
+@supports (anchor-name: --view) and (anchor-scope: --view) {
+  .views { anchor-scope: --view; }
+  .views [aria-pressed=true] { anchor-name: --view; background: none; }
+  .views::before { content: ''; position: absolute; position-anchor: --view; top: anchor(top); bottom: anchor(bottom); left: anchor(left); width: anchor-size(width); border-radius: 999px; background: #cfe0d2; transition: left .32s cubic-bezier(.3, .2, .1, 1), width .32s cubic-bezier(.3, .2, .1, 1); }
+  @media (prefers-reduced-motion: reduce) { .views::before { transition: none; } }
+}
 @media (hover: hover) { .views [aria-pressed=false]:hover { background: rgb(255 255 255 / .14); } }
 /* Çizimlerin boyu farklıdır (kamera kısa, insan uzun): gözde eşit dursunlar diye kutuları ters oranda */
 .views .i { width: 21px; height: 21px; }

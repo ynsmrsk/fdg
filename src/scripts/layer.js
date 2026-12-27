@@ -35,6 +35,9 @@ async function make(href) {
   const doc = new DOMParser().parseFromString(text, 'text/html'), from = $('.page', doc);
   if (!from) return null;
   scan(doc);
+  // Galerinin fotoğraf görüntüleyicisi büyük bir koddur: tam ilan yerine otururken değil, hareket bittikten sonra başlar
+  $('astro-island[client=idle]', from)?.setAttribute('opts', '{"value":{"timeout":1000}}');
+  dress(doc);
   const page = document.importNode(from, true), bg = document.createElement('i');
   bg.className = 'sheet-bg';
   page.append(bg);
@@ -42,12 +45,25 @@ async function make(href) {
   page.inert = true; // görünmese de dokunuşu etkiler: hızlı ikinci dokunuş kayboluyordu
   page.dataset.off = '';
   return { href, page, bg, title: doc.title,
-    styles: [...doc.head.querySelectorAll('style')].map(s => document.importNode(s, true)),
+    doc: { head: doc.head },
     rest: [...doc.body.children].filter(el => el !== from && el.localName !== 'script').map(el => document.importNode(el, true)),
     scripts: [...doc.body.querySelectorAll('script:not([src], [type])')].map(s => s.textContent) };
 }
+// Galerinin birkaç satırlık biçimi yalnız ilan sayfasının başındadır. Dokunmadan önce eklenir: biçim eklemek bütün sayfayı yeniden hesaplatır
+const dress = doc => {
+  const have = new Set([...document.head.querySelectorAll('style')].map(s => s.textContent));
+  document.head.append(...[...doc.head.querySelectorAll('style')].filter(s => !have.has(s.textContent)).map(s => document.importNode(s, true)));
+};
+// Görüntüleyicinin kodu da liste dururken alınır
+let viewer = false;
+const fetchViewer = page => {
+  const el = $('astro-island[client=idle]', page);
+  if (viewer || !el || navigator.connection?.saveData) return;
+  viewer = true;
+  setTimeout(() => ['component-url', 'renderer-url'].forEach(a => import(/* @vite-ignore */ el.getAttribute(a)).catch(() => {})), 1200);
+};
 let spare;
-function stock(wait = 260) {
+function stock(wait = 120) {
   clearTimeout(spare);
   spare = setTimeout(async () => {
     if (open || ready || desktop() || reduced() || document.hidden || document.body.dataset.page === 'ilan') return;
@@ -56,7 +72,9 @@ function stock(wait = 260) {
     const next = seen.find(href => !made.has(href) && hasPage(href));
     if (!next) return;
     made.set(next, make(next));
-    if (!await made.get(next)) return made.delete(next);
+    const l = await made.get(next);
+    if (!l) return made.delete(next);
+    fetchViewer(l.page);
     stock(40);
   }, wait);
 }
@@ -66,9 +84,7 @@ async function build(card, href) {
   const l = await (made.get(href) ?? make(href));
   made.delete(href);
   if (!l) return null;
-  // Galerinin birkaç satırlık biçimi yalnız ilan sayfasının başındadır
-  const have = new Set([...document.head.querySelectorAll('style')].map(s => s.textContent));
-  document.head.append(...l.styles.filter(s => !have.has(s.textContent)));
+  dress(l.doc); // arada sayfa değiştiyse eklenen biçim gitmiştir
   syncFavs(l.page);
   l.page.style.top = scrollY + 'px';
   pair(true);
@@ -98,6 +114,8 @@ document.addEventListener('touchstart', e => {
   clearTimeout(timer);
   // Geri düğmesine basılırken altta bekleyen liste açılır; hareket parmak kalkınca hemen başlar
   if (open?.set && e.target.closest?.('[data-back]')) return void (timer = setTimeout(() => { if (open?.set && !open.closing) unclip(open); }));
+  // Safari'nin kenardan geri kaydırması: liste, altta beklerken baştan çizilsin, dönünce boş kutular görünmesin
+  if (open?.set && Math.min(e.touches[0].clientX, innerWidth - e.touches[0].clientX) < 32) return void (timer = setTimeout(() => { if (open?.set && !open.closing) unclip(open); }));
   if (!card || performance.now() - moved < 120 || !linkOf(card) || e.target.closest('.fav, .step') || !fits(card)) return;
   [x0, y0] = [e.touches[0].clientX, e.touches[0].clientY];
   timer = setTimeout(() => { if (!open) prepare(card); });
@@ -120,10 +138,11 @@ function pairs(l) {
   // Yazı ilanda ekranın dışına kaydırılmışsa uçmaz
   return all.filter(p => !p.i || (p.ra.width && p.rb.width && p.rb.bottom > 64));
 }
-function shift({ i, ra, rb }) {
-  const s = i === 0 ? [ra.width / rb.width, ra.height / rb.height] : i === 1 ? [ra.height / rb.height, ra.height / rb.height] : [1, 1];
+// k: sayfanın kendisi o an ne kadar küçükse (aşağı çekilip bırakılınca)
+function shift({ i, ra, rb }, k = 1) {
+  const s = i === 0 ? [ra.width / rb.width, ra.height / rb.height] : i === 1 ? [ra.height / rb.height, ra.height / rb.height] : [1 / k, 1 / k];
   const dx = document.dir === 'rtl' ? ra.right - rb.left - rb.width * s[0] : ra.left - rb.left;
-  return `translate(${dx}px, ${ra.top - rb.top}px) scale(${s})`;
+  return `translate(${dx / k}px, ${(ra.top - rb.top) / k}px) scale(${s})`;
 }
 const soft = l => [l.bg, ...$$('.veil, .top, .d-top > :not(.price), .d-side > :not(.d-top), .d-main > :not(h1, .loc), .d-bar, .bottom-actions .btn, .sell-end', l.page)];
 const fade = (els, to, opt) => els.map(el => el.animate({ opacity: to ? [0, 1] : [1, 0] }, { duration: 200, easing: 'ease-out', fill: 'both', ...opt }));
@@ -151,6 +170,7 @@ async function show(card, el) {
   history.pushState({ ...history.state, index: l.was.index + .5, scrollX: 0, scrollY: 0, back: l.was.page === 'liste' }, '', href);
   document.title = l.title;
   document.body.dataset.page = 'ilan';
+  l.away = root.classList.contains('away');
   l.list.find(x => x.matches('.page')).dataset.name = root.classList.contains('away') ? 'short' : 'full';
   l.page.dataset.name = 'full';
   root.classList.remove('away', 'turned', 'arriving');
@@ -184,19 +204,34 @@ async function settle(l) {
   const at = Math.max(0, scrollY - l.y);
   gone(l);
   l.page.classList.remove('layer', 'brief');
+  l.page.classList.add('lands');
   l.page.style.top = '';
   l.bg.remove();
   l.page.after(...l.rest);
-  delete l.page.dataset.name;
+  delete l.page.dataset.name; // listeninki kalır: altta beklerken logosu açılıp kapanmaz
   l.set = true;
   park(l, at);
   scrollTo({ top: at, behavior: 'instant' });
   root.classList.remove('flying');
+  steady(l);
+  // Kodlar, yerine oturmuş ilan ekrana geldikten sonra başlar
+  await frame();
+  await frame();
+  if (open !== l || l.closing) return;
   for (const s of l.scripts) if (!ran.has(s)) { ran.add(s); const el = document.createElement('script'); el.textContent = s; document.body.append(el); el.remove(); }
   tell('astro:page-load');
   tell('fdg:landed');
 }
 const ran = new Set();
+// Liste kaydırılmışken açılan ilan en başa gelince Safari'nin çubuğu geri büyür. Alttaki düğmeler baştan büyük çubuğa göre durur (.lands), yukarı sıçramaz
+async function steady(l) {
+  for (let i = 0, tall = innerHeight, still = 0; i < 90 && still < 30 && !touching; i++) {
+    await frame();
+    still = innerHeight === tall ? still + 1 : 0;
+    tall = innerHeight;
+  }
+  l.page.classList.remove('lands');
+}
 // Liste ilanın arkasında tam bir ekranlık yer tutar; sayfayı uzatmaz
 const BAR = 160;
 // Üst tül (.veil) kırpılan kutuda görünmez
@@ -228,17 +263,33 @@ addEventListener('scroll', () => {
 
 // Aşağı çekerken (pull.js): arkada listenin kendisi görünür, açık ilanın kartı boş durur
 const unpull = l => { root.classList.remove('pulling', 'let-go'); if (l.card) l.card.style.visibility = ''; };
+// Ekranın dibine yapışan düğmeler sayfayla birlikte iner: yapışık kalıp dibe değerlerse Safari alt çubuğunun arkasını düz renge boyuyor
+function loosen(page) {
+  const bar = $('.bottom-actions', page), at = bar && rect(bar).top;
+  page.classList.add('brief'); // ekranın altında kalanlar parmağı izlerken çizilmez
+  if (!bar?.offsetHeight) return;
+  bar.style.cssText = 'position: relative; bottom: auto';
+  bar.style.top = at - rect(bar).top + 'px';
+}
+function tighten(page) {
+  page.classList.remove('brief');
+  const bar = $('.bottom-actions', page);
+  if (bar) bar.style.cssText = '';
+}
 export const canPull = () => !!open?.set && !open.closing && open.card.isConnected;
 export function lift() {
   clearTimeout(still);
   park(open, 0);
   unclip(open);
   open.card.style.visibility = 'hidden';
+  open.page.classList.remove('lands');
+  loosen(open.page);
   root.classList.add('pulling');
 }
 export function sink() {
   if (!open || open.closing) return;
   unpull(open);
+  tighten(open.page);
   park(open, 0);
 }
 
@@ -262,25 +313,32 @@ async function close(fast) {
   // Liste yerine, ilan onun üstüne: ekranda hiçbir şey kıpırdamaz. Biçimi son âna kadar değişmez; yeniden yerleştirmek ilk kareyi geciktirirdi (end)
   unclip(l).style.top = 0;
   for (const x of [...document.body.children]) if (x !== l.page && !l.list.includes(x) && x.localName !== 'script') x.remove();
-  l.page.style.cssText = `top: ${l.y - at}px${T ? '; transform-origin: ' + T.origin : ''}`;
+  l.page.style.cssText = `top: ${l.y - at}px${T ? `; transform-origin: ${T.origin}; transform: ${T.now}` : ''}`;
   if (T) l.bg.style.cssText = 'inset: 0; border-radius: calc(40px * var(--k))';
   unpull(l);
   l.page.classList.add('layer', 'flies');
   l.page.append(l.bg);
+  if (fast) root.classList.add('held');
   scrollTo({ top: l.y, behavior: 'instant' }); // önce: alt bilgi ve üst çubuk listenin yerine göre kurulur
   back(l);
   const box = $('.ph', l.card);
   if (l.card.isConnected && box) cover(box, photo);
   const flies = !fast && l.card.isConnected && pairs(l);
-  if (fast) return end(l);
+  if (fast) {
+    root.classList.toggle('away', l.away);
+    end(l);
+    return hold(l);
+  }
   l.anims = fade(soft(l), false, { duration: 180 });
-  if (T) l.anims.push(l.page.animate({ transform: [T.now, 'none'] }, MOVE), l.list.find(x => x.matches('.page')).animate({ opacity: [.5, 1] }, { duration: 250, easing: 'ease-out', fill: 'both' }));
+  // Bırakılan sayfa olduğu yerde solar; fotoğraf ve yazılar parmağın bıraktığı yerden kartlarına uçar
+  const k = T ? new DOMMatrixReadOnly(getComputedStyle(l.page).transform).a : 1, move = T ? { ...MOVE, easing: 'cubic-bezier(.2, .7, .1, 1)' } : MOVE;
+  if (T) l.anims.push(l.list.find(x => x.matches('.page')).animate({ opacity: [.5, 1] }, { duration: 250, easing: 'ease-out', fill: 'both' }));
   if (flies) {
     [l.photo, l.price] = [box, $('.meta .price', l.card)];
     l.price.style.visibility = 'hidden';
     for (const p of flies) {
-      l.anims.push(p.b.animate({ transform: ['none', shift(p)] }, MOVE));
-      if (p.i > 1) l.anims.push(...fade([p.b], false, { duration: 120 }), ...fade([p.a], true, { delay: 100 }));
+      l.anims.push(p.b.animate({ transform: ['none', shift(p, k)] }, move));
+      if (p.i > 1) l.anims.push(...fade([p.b], false, { duration: 120 }), ...fade([p.a], true, { delay: T ? 220 : 100 }));
     }
     // Yerine varan fotoğraf kartınkine karışır: kalbi, rozetleri birden belirmez
     const only = flies.map(p => p.i);
@@ -290,10 +348,21 @@ async function close(fast) {
   } else l.anims.push(...fade([l.page], false));
   // Hareket ilk kare ekrana gelince başlar
   l.anims.forEach(a => a.pause());
-  await drawn();
+  await (T ? frame() : drawn()); // çekerken her şey zaten çizilmiştir, parmak kalkınca beklemez
   l.anims.forEach(a => a.playState === 'paused' && a.play());
   await done(l.anims);
   end(l);
+}
+// Kenardan geri kaydırınca Safari bir an ilanın kaydırma yerini bildirir; üst çubuk ona uyup açılıp kapanmasın (.held: head.js, list.js)
+async function hold(l) {
+  root.classList.add('flying');
+  for (let i = 0, ok = 0; i < 60 && ok < 6 && !open && !touching; i++) {
+    await frame();
+    ok = Math.abs(scrollY - l.y) < 2 ? ok + 1 : 0;
+    if (!ok && i % 10 === 9) scrollTo({ top: l.y, behavior: 'instant' });
+  }
+  root.classList.remove('held');
+  if (!open) root.classList.remove('flying');
 }
 // Sayfanın adı, kodların gördüğü öğeler ve üst çubuk yeniden listenin olur
 function back(l) {

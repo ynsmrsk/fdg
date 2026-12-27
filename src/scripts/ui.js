@@ -315,10 +315,10 @@ function grabToClose(d) {
    Dokununca hemen başlasın diye: sayfa önceden alınır (warm) ve büyük fotoğraf beklenmez, yerine karttaki konur (cover) */
 const pages = new Map(), FRESH = 3e5;
 const pathOf = href => { const url = new URL(href, location.href); return url.origin === location.origin ? url.pathname : null; };
-export function warm(href) {
+export function warm(href, priority = 'auto') {
   const path = href && pathOf(href), had = pages.get(path);
   if (!path || path === location.pathname || (had && Date.now() - had.at < FRESH)) return;
-  const text = fetch(path).then(r => r.ok && !r.redirected && /html/.test(r.headers.get('content-type')) ? r.text() : null).catch(() => null);
+  const text = fetch(path, { priority }).then(r => r.ok && !r.redirected && /html/.test(r.headers.get('content-type')) ? r.text() : null).catch(() => null);
   pages.set(path, { at: Date.now(), text });
   text.then(x => { x ? document.dispatchEvent(new Event('fdg:page')) : pages.delete(path); });
 }
@@ -338,14 +338,21 @@ const second = card => {
 };
 const resting = new Map(), seen = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
   clearTimeout(resting.get(target));
-  if (isIntersecting) resting.set(target, setTimeout(() => { if (slow()) return; warm($('a.meta', target)?.href); second(target); }, 500));
+  if (isIntersecting) resting.set(target, setTimeout(() => { if (!slow()) second(target); }, 500));
   else resting.delete(target);
 }), { threshold: .8 });
+// Sayfası daha erken: ekrana giren ve hemen altta bekleyen kartınki de. Dokununca hazır olsun, bağlantı beklenmesin
+const coming = new Map(), near = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+  clearTimeout(coming.get(target));
+  if (isIntersecting) coming.set(target, setTimeout(() => { if (!slow()) warm($('a.meta', target)?.href, 'low'); }, 150));
+  else coming.delete(target);
+}), { rootMargin: '0px 0px 50% 0px' });
 const watch = () => {
   seen.disconnect();
+  near.disconnect();
   nearing.disconnect();
   ready($$('.card'));
-  $$('.card').forEach(c => seen.observe(c));
+  $$('.card').forEach(c => { seen.observe(c); near.observe(c); });
   const back = $('.round.tb');
   if (back && !slow()) setTimeout(() => warm(back.href), 900);
 };

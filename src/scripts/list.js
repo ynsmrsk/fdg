@@ -447,6 +447,7 @@ function drawer() {
 }
 function slid() {
   if (!$('#map') || desktop()) return;
+  if (root.matches('.held')) { turn = last = scrollY; return; } // Safari'nin kendi geri hareketi bitiyor (layer.js)
   $('#tomap').classList.toggle('on', scrollY > stops().full + 40);
   $('#dhead').setAttribute('aria-expanded', scrollY > REST + 8);
   // Kart açıkken yukarı itmek listeyi geri getirir
