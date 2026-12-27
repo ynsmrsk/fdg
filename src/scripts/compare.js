@@ -98,9 +98,10 @@ async function open(from, back) {
   adding = false;
   draw(d);
   d.classList.toggle('still', !!back);
-  openSheet(d);
-  $('.scroll-x', d).scrollLeft = back?.x || 0;
-  $('.scroll-y', d).scrollTop = back?.y || 0;
+  openSheet(d, () => {
+    $('.scroll-x', d).scrollLeft = back?.x || 0;
+    $('.scroll-y', d).scrollTop = back?.y || 0;
+  }, back ? 0 : undefined);
 }
 // Liste ile tablo arasında geçerken başa dönülür; seçerken liste yerinde kalır
 function set(next, more = adding) {

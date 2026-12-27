@@ -605,15 +605,22 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
 
 /* İlan sayfası: telefonda kayan galeri, masaüstünde fotoğraf mozaiği ve yanda fiyat */
 /* --e: köşelerde duran her şeyin kenara payı */
-.gal { --e: 12px; position: relative; margin: 8px var(--gutter) 0; aspect-ratio: 4 / 3; border-radius: calc(22px * var(--k)); overflow: hidden; background: var(--surface-soft); }
+.gal { --e: 12px; position: relative; margin: 8px var(--gutter) 0; border-radius: calc(22px * var(--k)); overflow: hidden; background: var(--surface-soft); }
 .gal .shot { cursor: zoom-in; scroll-margin-top: 66px; } /* tam ekrandan dönen fotoğraf üstteki düğmelerin altında kalmaz */
 .count { position: absolute; right: var(--e); bottom: var(--e); padding: 4px 10px; border-radius: 999px; background: var(--over); color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
 [dir=rtl] .gal .count { right: auto; left: var(--e); }
 .d-badges { position: absolute; inset-inline-start: var(--e); bottom: var(--e); z-index: 1; display: flex; gap: 6px; pointer-events: none; }
 .d-badges b { padding: 4px 10px; border-radius: 999px; background: var(--green-900); color: var(--yellow); font-size: 13px; font-weight: 600; }
 .d-badges b.down { background: var(--accent); color: var(--on-accent); }
-/* Harita ve sokak görünümü fotoğrafların yerinde, aynı ölçüde açılır; sayfa kıpırdamaz (place.js) */
-:is(.g-map, .g-street) { position: absolute; inset: 0; z-index: 1; isolation: isolate; opacity: 0; visibility: hidden; transition: opacity .25s ease-out, visibility 0s .25s; }
+/* Harita ve sokak görünümü fotoğrafların yerinde açılır, galeri aşağı doğru uzar (place.js). İçleri baştan uzun boydadır:
+   galeri uzarken harita ve Google her karede yeniden ölçülmez. Boy telefonda ene, yan tutulan ya da geniş ekranda pencereye göredir */
+.gal { --short: calc(75vw - 1.5 * var(--gutter)); --tall: min(125vw - 2.5 * var(--gutter), max(72svh, var(--short))); height: var(--short); }
+.gal:is(.on-map, .on-street) { height: var(--tall); }
+.gal .shots { height: var(--short); }
+@media (prefers-reduced-motion: no-preference) { .gal { transition: height .3s var(--ease); } }
+/* Uzayan galeri yüzünden tarayıcı sayfayı kaydırmasın */
+html:has(.gal) { overflow-anchor: none; }
+:is(.g-map, .g-street) { position: absolute; inset: 0 0 auto; height: var(--tall); z-index: 1; isolation: isolate; opacity: 0; visibility: hidden; transition: opacity .25s ease-out, visibility 0s .25s; }
 :is(.on-map .g-map, .on-street .g-street) { opacity: 1; visibility: visible; transition-delay: 0s; }
 .g-map path { fill: var(--green-900); fill-opacity: .16; stroke: var(--green-900); }
 /* Fotoğraf, harita ve sokak görünümünün tek anahtarı: hep aynı yerde ve sırada, açık olan yumuşak açık yeşil. Sol üstte durur: orası çoğu fotoğrafta gök ya da tavandır, Google'ın düğmeleri de altta ve yandadır. Telefonda yalnız simge, masaüstünde yazı da */
@@ -704,7 +711,7 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
   .d-bar > .btn { margin-inline-start: -12px; }
   .d-top > div { display: none; }
   /* Fotoğraflar, yazılar ve benzer ilanlar aynı kenardan başlar */
-  .gal.gal { --e: 16px; aspect-ratio: auto; height: min(64vh, 600px); margin: 0 max(var(--gutter), (100% - var(--max)) / 2); }
+  .gal.gal { --e: 16px; --short: min(64vh, 600px); --tall: min(78vh, 760px); margin: 0 max(var(--gutter), (100% - var(--max)) / 2); }
   .gal .dots, .gal .count { display: none; }
   .gal .all { display: inline-flex; position: absolute; inset-inline-end: var(--e); bottom: var(--e); min-height: var(--c); padding: 0 14px; font-size: 14px; }
   .gal .step .i { width: 42px; height: 42px; stroke-width: 1.5; }

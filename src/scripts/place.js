@@ -50,7 +50,8 @@ document.addEventListener('astro:before-preparation', () => {
   map?.remove();
   map = null;
   view = '';
-  $('.gal')?.classList.remove('on-map', 'on-street');
+  const gal = $('.gal');
+  if (gal) { gal.style.transition = 'none'; gal.classList.remove('on-map', 'on-street'); } // kısalması beklenmez
   $('.g-map')?.remove();
   $('.g-street')?.remove();
 });

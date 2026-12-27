@@ -83,7 +83,7 @@ function apply() {
 // Değişiklik aynı sayfadaysa adres yerinde güncellenir, değilse o sayfaya gidilir
 let want;
 // Başka bir bağlantıya gidilirse bekleyen seçim unutulur
-document.addEventListener('astro:before-preparation', e => { if (e.to.pathname + e.to.search !== want) want = null; });
+document.addEventListener('astro:before-preparation', e => { if (e.to.pathname + e.to.search !== want) want = waiting = null; });
 // Filtreyle açılan listenin görünecek ilk fotoğrafları sayfa değişmeden indirilir (en çok 0,4 sn beklenir); yoksa kart bir an boş görünür
 document.addEventListener('astro:before-preparation', e => {
   const load = e.loader;
@@ -146,6 +146,13 @@ function fillForm() {
   $('#fnone').hidden = $('#fwant').hidden = n > 0;
   $('#fgo').textContent = T.show.replace('{n}', num(n)).replace('{w}', noun(T.n, T.lang, n));
   paintWant();
+}
+// Hızlı filtre başka sayfa açıyorsa panel orada açılır; burada açılsaydı sayfayla birlikte silinirdi
+let waiting;
+function panel(id) {
+  if (want) return void (waiting = id);
+  if (id === '#filters') fillForm(); else $$('#sform input').forEach(i => { i.checked = i.value === S.sira; });
+  openSheet($(id));
 }
 let typing;
 // Sayfadan ayrılınca yarım kalan fiyat uygulanmaz
@@ -599,6 +606,7 @@ onPage(() => {
   }
   apply();
   settled().then(() => requestAnimationFrame(() => { if ($('#map')) renderMap(); }));
+  if (waiting && !next) { const id = waiting; waiting = null; panel(id); }
 });
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#map')) closeCard(); });
@@ -608,8 +616,7 @@ document.addEventListener('click', e => {
   if (on('[data-mclose]')) return closeCard();
   if (on('[data-chip]')) return toggleChip(on('[data-chip]'));
   if (on('#fbtn') && $('.mbar').classList.contains('mini')) return fold(false);
-  if (on('#fbtn')) { fillForm(); return openSheet($('#filters')); }
-  if (on('#sbtn')) { $$('#sform input').forEach(i => { i.checked = i.value === S.sira; }); return openSheet($('#sorts')); }
+  if (on('#fbtn, #sbtn')) return panel(on('#sbtn') ? '#sorts' : '#filters');
   if (on('[data-reset]')) {
     Object.assign(S, { bolge: [], tur: [], oda: [], min: 0, max: 0 });
     return $('#filters').open ? fillForm() : commit();

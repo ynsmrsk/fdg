@@ -155,8 +155,18 @@ document.addEventListener('pointerover', e => {
 });
 
 /* ---------- Alttan açılan paneller ---------- */
-let opener, at = 0;
-export function openSheet(d) {
+let opener, at = 0, stuck = false, slidAt = -1e3, queued;
+addEventListener('scroll', () => { slidAt = performance.now(); }, { passive: true });
+/* Sayfa kendi kayıyorsa (haritaya dönerken, liste yukarı çıkarken) panel onun durmasını bekler, en çok 0,6 saniye.
+   Safari başlamış kaymayı durdurtmuyor; yolda açılan panel ve perdesi geride, ekranın yarısında kalıyordu */
+export function openSheet(d, then, tries = 12) {
+  clearTimeout(queued);
+  if (!d.isConnected) return;
+  if (!d.open && tries && performance.now() - slidAt < 100 && underBar()) return void (queued = setTimeout(openSheet, 50, d, then, tries - 1));
+  show(d);
+  then?.();
+}
+function show(d) {
   $$('dialog[open]').forEach(o => o !== d && o.close());
   keep(d);
   if (d.open) return;
@@ -169,8 +179,8 @@ export function openSheet(d) {
   s.className = 'scrim';
   s.addEventListener('click', () => closeSheet(d));
   d.after(s);
-  at = scrollY;
-  for (const x of [d, s]) x.style.setProperty('--y', at + 'px');
+  pin(d);
+  stuck = true;
   // Pahalı iş kayma bitince yapılır, panel gecikmeden yola çıkar; o ana dek arkayı perde örter
   setTimeout(() => { if (d.open) behind(true); }, 520);
   // show() odağı kendi verir ve Safari bunun için kaymayan sayfayı da kaydırır; odak burada kaydırmadan verilir
@@ -178,6 +188,14 @@ export function openSheet(d) {
   d.setAttribute('open', '');
   ($('[autofocus]', d) || d).focus({ preventScroll: true });
 }
+// Panel ve perde sayfanın o anki yerine oturur
+function pin(d) {
+  at = scrollY;
+  for (const x of [d, d.nextElementSibling]) x.style.setProperty('--y', at + 'px');
+}
+// Sayfa buna rağmen oynarsa panel de onunla gider. Yazı yazılırken değil: orada sayfayı klavye iter, settle geri koyar
+addEventListener('scroll', () => { const d = stuck && scrollY !== at && $('.under[open]'); if (d) pin(d); }, { passive: true });
+document.addEventListener('focusin', e => { if (e.target.matches('.under input:not([type=checkbox], [type=radio])')) stuck = false; });
 // Klavye alanı göstermek için sayfayı yukarı iter, kapanınca Safari yerine koymaz
 const settle = () => { if ($('.under[open]') && !document.activeElement?.matches('input:not([type=checkbox], [type=radio])')) scrollTo({ top: at, behavior: reduced() ? 'auto' : 'smooth' }); };
 document.addEventListener('focusout', () => setTimeout(settle, 80));
@@ -213,13 +231,14 @@ export function closeSheet(d, speed = 0) {
   if (!d.open || d.classList.contains('closing')) return;
   const done = () => {
     const under = d.classList.contains('under');
+    stuck = false;
     d.classList.remove('closing');
     if (under) {
       behind(false);
       if (d.nextElementSibling?.matches('.scrim')) d.nextElementSibling.remove();
     }
     d.close();
-    if (under) { opener?.focus?.({ preventScroll: true }); scrollTo({ top: at, behavior: 'instant' }); repin(); }
+    if (under) { opener?.focus?.({ preventScroll: true }); scrollTo({ top: at, behavior: 'instant' }); repin(); dispatchEvent(new Event('scroll')); } // yarıda durdurulan liste yerini bulsun (list.js, rest)
   };
   const flung = speed > .4, ms = flung ? clamp((d.offsetHeight - yOf(d)) / speed, 90, 220) : 220;
   d.style.setProperty('--out', `${Math.round(ms)}ms ${flung ? 'ease-out' : 'cubic-bezier(.4, 0, .8, .4)'}`);
