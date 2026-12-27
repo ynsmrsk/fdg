@@ -130,3 +130,4 @@ function mount() {
 matchMedia('(min-width: 900px)').addEventListener('change', () => { if (deck) reset(); });
 document.addEventListener('astro:after-swap', mount);
 document.addEventListener('astro:page-load', mount);
+document.addEventListener('fdg:landed', mount);

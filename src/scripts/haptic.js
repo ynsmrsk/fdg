@@ -30,20 +30,23 @@ const spot = el => {
 };
 const place = (el, x) => el.querySelector(':scope > .hap')?.style.setProperty('--x', x + 'px');
 
+// Katmanda açılacak ilanın anahtarları da sayfaya konmadan eklenir (layer.js)
+export let scan = () => {};
 if (navigator.userAgent.includes('iPhone')) {
   // Önce hepsi eklenir, sonra kaydırılmış fotoğraflar bir kerede ölçülür: kart kart ölçmek listeyi 0,1 saniye donduruyordu
-  const scan = (root = document) => {
+  scan = (root = document) => {
     const rows = [...root.querySelectorAll(TAPS)].filter(add).filter(el => root === document && el.matches('.shots') && el.scrollLeft);
     rows.map(el => [el, spot(el)]).forEach(p => place(...p));
   };
   let raf = 0, busy = null;
-  const soon = () => { raf ||= requestAnimationFrame(() => { raf = 0; if (!busy) scan(); }); };
+  const soon = () => { raf ||= requestAnimationFrame(() => { raf = 0; if (!busy && !document.documentElement.classList.contains('flying')) scan(); }); };
   // Yeni sayfanınkiler sayfa yerine konmadan eklenir; geçiş oynarken beklenir
   document.addEventListener('astro:before-swap', e => {
     scan(e.newDocument);
     const mine = busy = e.viewTransition, done = () => { if (busy === mine) { busy = null; soon(); } };
     mine.finished.then(done, done);
   });
+  document.addEventListener('fdg:landed', soon);
   document.addEventListener('astro:hydrate', () => setTimeout(soon, 100), { capture: true });
   new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true });
   scan();

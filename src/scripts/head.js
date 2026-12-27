@@ -1,12 +1,14 @@
+import { $, $$ } from './dom.js';
+
 const root = document.documentElement;
 // Telefonda liste sayfasında logoyu filtrelerle birlikte list.js toplar
-const byList = () => innerWidth < 900 && document.querySelector('.mbar');
+const byList = () => innerWidth < 900 && $('.mbar');
 
 // Sayfanın başından ayrılınca logo FDG'ye toplanır
 const away = () => root.classList.toggle('away', byList() ? byList().classList.contains('mini') : scrollY > (root.classList.contains('away') ? 8 : 32));
 // Kısa adda her harfin duracağı yeri bir kez ölçer; em olduğu için yazı boyu değişse de geçerli kalır
 function measure() {
-  const lg = document.querySelector('.top .lg');
+  const lg = $('.top .lg');
   if (!lg) return;
   const em = parseFloat(getComputedStyle(lg).fontSize), dir = document.dir === 'rtl' ? -1 : 1, wide = el => el.getBoundingClientRect().width / em;
   let full = 0, short = 0;
@@ -27,6 +29,7 @@ for (const type of ['astro:after-swap', 'astro:page-load']) document.addEventLis
 document.addEventListener('scroll', away, { capture: true, passive: true });
 document.addEventListener('astro:after-swap', away);
 document.addEventListener('astro:page-load', away);
+document.addEventListener('fdg:return', away);
 // Farede üstüne gelince tam ad açılır; kısa bir gecikme yoldan geçen fareyi saymaz
 let over;
 document.addEventListener('pointerover', e => {
@@ -34,13 +37,13 @@ document.addEventListener('pointerover', e => {
   const l = e.target.closest?.('.top .logo');
   clearTimeout(over);
   if (l) over = setTimeout(() => l.classList.add('open'), 60);
-  else document.querySelector('.top .logo.open')?.classList.remove('open');
+  else $('.top .logo.open')?.classList.remove('open');
 });
 // Telefondaki menü bütün ekranı kaplar; açıkken arkadaki sayfaya klavyeyle de geçilmez
 document.addEventListener('toggle', e => {
-  if (e.target.matches('.mnu')) document.querySelectorAll('main, .foot, .sell-end').forEach(x => { x.inert = e.target.open; });
+  if (e.target.matches('.mnu')) $$('main, .foot, .sell-end').forEach(x => { x.inert = e.target.open; });
 }, { capture: true });
-matchMedia('(min-width: 900px)').addEventListener('change', () => { const m = document.querySelector('.mnu[open]'); if (m) { m.classList.remove('show'); m.open = false; cap.remove(); } });
+matchMedia('(min-width: 900px)').addEventListener('change', () => { const m = $('.mnu[open]'); if (m) { m.classList.remove('show'); m.open = false; cap.remove(); } });
 // <details> kapanınca içeriği hemen gizlenir; kapanış canlandırması bitsin diye open sonra kalkar. Yarıda yeniden basılırsa olduğu yerden döner
 let shut;
 const cap = Object.assign(document.createElement('div'), { className: 'cap' }); // menünün zemini (site.css)
@@ -52,7 +55,7 @@ export function menu(m, on) {
     m.open = true;
     if (!cap.isConnected) {
       seat();
-      document.querySelector('.page').append(cap);
+      $('.page').append(cap);
     }
     m.offsetWidth; // başlangıç durumu çizilsin
     m.classList.add('show');
@@ -60,7 +63,7 @@ export function menu(m, on) {
   }
   m.classList.remove('show');
   shut = setTimeout(() => {
-    const page = document.querySelector('.page'), at = page.style.transform;
+    const page = $('.page'), at = page.style.transform;
     m.open = false;
     cap.remove();
     // Alt bilgide küçülmüş sayfa eski boyuna sıçramadan döner

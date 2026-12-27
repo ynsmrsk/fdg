@@ -1,6 +1,8 @@
 // Alt bilgi ekrana girdikçe sayfa bir kart gibi küçülür: iki yanda aynı boşluk açılır.
 // Safari'nin sondaki esnemesinde küçülme de sürer ve onunla geri gelir. Safari hızlı kaydırmada yeri saniyede
 // yaklaşık 10 kez bildirir; kısa bir yay aradaki kareleri doldurur. Fare tekerleği basamaklı olduğundan yay orada daha yumuşaktır.
+import { $ } from './dom.js';
+
 const touch = matchMedia('(pointer: coarse)').matches, W = touch ? 24 : 14;
 // Hareketi azalt açıksa kart küçülmez
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,8 +45,8 @@ const watch = new ResizeObserver(() => { size(); update(); });
 function set() {
   cancelAnimationFrame(raf); raf = 0;
   watch.disconnect();
-  page = document.querySelector('.page');
-  foot = document.querySelector('.foot');
+  page = $('.page');
+  foot = $('.foot');
   if (!foot) return void document.documentElement.classList.remove('at-foot');
   size();
   x = target(); v = 0;
@@ -53,4 +55,6 @@ function set() {
 }
 addEventListener('scroll', update, { passive: true });
 addEventListener('resize', () => { size(); update(); });
-document.addEventListener('astro:page-load', set);
+for (const type of ['astro:page-load', 'fdg:landed']) document.addEventListener(type, set);
+// İlan kartına dönerken (layer.js) altbilgi yoktur; liste yerine oturunca yeniden kurulur
+document.addEventListener('fdg:return', () => { cancelAnimationFrame(raf); raf = x = v = 0; watch.disconnect(); page = foot = null; document.documentElement.classList.remove('at-foot'); });

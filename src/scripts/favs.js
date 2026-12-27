@@ -8,4 +8,5 @@ function show() {
   $('.sum [data-cmp]').hidden = !favs.size;
 }
 onPage(show);
+document.addEventListener('fdg:return', show);
 document.addEventListener('astro:after-swap', show, { capture: true }); // kartlar, geri uçan fotoğraf yerini ararken (ui.js) hazır olsun

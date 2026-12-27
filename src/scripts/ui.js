@@ -1,8 +1,8 @@
+import { $, $$ } from './dom.js';
 import { menu } from './head.js';
 import { navigate } from 'astro:transitions/client';
 
-export const $ = (s, el = document) => el.querySelector(s);
-export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+export { $, $$ };
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const desktop = () => matchMedia('(min-width: 900px)').matches;
@@ -34,9 +34,10 @@ export function toast(text, { btn, saved } = {}) {
 /* ---------- Favoriler ---------- */
 export const favs = new Set(store('fdg-fav') || []);
 export const onFavs = new Set();
-function syncFavs() {
-  for (const b of $$('[data-fav]')) { const on = String(favs.has(b.dataset.fav)); if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on); }
-  onFavs.forEach(fn => fn());
+// Katmandaki ilanda basılan kalp, altta bekleyen karta da işlenir (document yerine body: dom.js yalnız ekrandakini verir)
+export function syncFavs(el) {
+  for (const b of $$('[data-fav]', el ?? document.body)) { const on = String(favs.has(b.dataset.fav)); if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on); }
+  if (!el) onFavs.forEach(fn => fn());
 }
 
 /* ---------- Kart fotoğrafları ---------- */
@@ -319,8 +320,9 @@ export function warm(href) {
   if (!path || path === location.pathname || (had && Date.now() - had.at < FRESH)) return;
   const text = fetch(path).then(r => r.ok && !r.redirected && /html/.test(r.headers.get('content-type')) ? r.text() : null).catch(() => null);
   pages.set(path, { at: Date.now(), text });
-  text.then(x => { if (!x) pages.delete(path); });
+  text.then(x => { x ? document.dispatchEvent(new Event('fdg:page')) : pages.delete(path); });
 }
+export const hasPage = href => Date.now() - pages.get(pathOf(href))?.at < FRESH;
 export const pageText = href => { warm(href); return pages.get(pathOf(href))?.text; };
 // Parmak değdiği an (tıklama daha sonra gelir), farede üstüne gelince
 for (const type of ['touchstart', 'pointerdown', 'pointerover', 'focusin']) document.addEventListener(type, e => {
@@ -339,21 +341,23 @@ const resting = new Map(), seen = new IntersectionObserver(list => list.forEach(
   if (isIntersecting) resting.set(target, setTimeout(() => { if (slow()) return; warm($('a.meta', target)?.href); second(target); }, 500));
   else resting.delete(target);
 }), { threshold: .8 });
-onPage(() => {
+const watch = () => {
   seen.disconnect();
   nearing.disconnect();
   ready($$('.card'));
   $$('.card').forEach(c => seen.observe(c));
   const back = $('.round.tb');
   if (back && !slow()) setTimeout(() => warm(back.href), 900);
-});
+};
+onPage(watch);
+document.addEventListener('fdg:landed', watch);
 
 let fromId = null, vt = null, photo = null, texts = [], opened = false; // photo: açık olan fotoğrafın sırası ve ekrandaki dosyası
 // Fotoğraf uçarken ağır iş yapılmaz (harita kurmak gibi); geçiş yoksa hemen çözülür
 export const settled = () => photo && vt ? vt.finished.catch(() => {}) : Promise.resolve();
 const cardOf = id => $$(`.card[data-id="${id}"] .ph`).find(el => el.getClientRects().length);
 const shotsIn = box => $$('.shots img', box);
-const atShot = box => { const el = $('.shots', box), i = desktop() && box.matches('.gal') ? 0 : shotIndex(el); return { i, src: shotsIn(box)[i]?.currentSrc }; };
+export const atShot = box => { const el = $('.shots', box), i = desktop() && box.matches('.gal') ? 0 : shotIndex(el); return { i, src: shotsIn(box)[i]?.currentSrc }; };
 // Telefonda galerinin kendisi büyür: köşeleri ve etiketleri de onunla gelir. Masaüstünde galeri birkaç fotoğraftır, ilki büyür
 const galBox = () => innerWidth < 900 ? $('.gal') : $('.gal img');
 // Ekranda görünmeyen fotoğraf uçup gelmesin, sayfa yalnızca solarak geçer
@@ -377,7 +381,7 @@ function carry(box, page, only = Object.keys(TEXTS)) {
   });
 }
 // Aynı fotoğraf açılır; büyüğü çözülene kadar ekrandaki küçüğü arkasında durur, boş kutu görünmez
-function cover(box) {
+export function cover(box, photo) {
   if (!photo || !box) return;
   const el = $('.shots', box);
   if (photo.i) load(el);
@@ -413,7 +417,7 @@ document.addEventListener('astro:after-swap', () => {
   const page = document.body.dataset.page === 'ilan', box = page ? $('.gal') : fromId && cardOf(fromId);
   document.documentElement.classList.toggle('arriving', page && !!photo);
   document.documentElement.classList.toggle('turned', !box || !photo);
-  cover(box);
+  cover(box, photo);
   // Ekrandaki fotoğraflar beklemeden çizilir; yoksa geri dönünce bir an boş kutu görünür
   for (const i of document.images) {
     if (i.style.background) continue;

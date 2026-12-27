@@ -46,7 +46,7 @@ document.addEventListener('click', e => {
   if (b && b.dataset.view !== view) show(b.closest('.gal'), b.dataset.view);
 });
 // Sayfadan çıkarken fotoğraf görünür, karta o uçar
-document.addEventListener('astro:before-preparation', () => {
+for (const type of ['astro:before-preparation', 'fdg:leave']) document.addEventListener(type, () => {
   map?.remove();
   map = null;
   view = '';
