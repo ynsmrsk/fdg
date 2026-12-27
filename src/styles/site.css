@@ -622,7 +622,10 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
 /* Yol tarifi yalnız haritada durur: telefonda sokak görünümünün altında yuvarlak, masaüstünde yazılı düğme */
 .gal:not(.on-map) .route { display: none; }
 .gal .fav.route { top: calc(20px + var(--c)); }
-.g-street iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* Google'ın sol üstteki adres kutusu çerçevenin dışında kalır. Alttaki Google yazısı ve hakları kesilmez, kuralı böyle.
+   Telefonda sayfa biraz küçültülür: Google'ın düğmeleri az yer tutar, bizimkinin altına girmez */
+.g-street { overflow: hidden; --s: .8; }
+.g-street iframe { position: absolute; left: 0; bottom: 0; width: calc(100% / var(--s)); height: calc(100% / var(--s) + 68px); border: 0; transform: scale(var(--s)); transform-origin: 0 100%; }
 :is(.on-map, .on-street) :is(.g-btn, .street) { box-shadow: 0 1px 6px rgb(0 0 0 / .25); }
 .gal .g-map .leaflet-control-attribution { margin: 0 18px 5px; border-radius: 6px; }
 .g-tools { display: contents; }
@@ -701,6 +704,7 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
   .gal .step .i { width: 42px; height: 42px; stroke-width: 1.5; }
   .gal .step.prev { inset-inline-start: 10px; }
   .gal .step.next { inset-inline-end: 10px; }
+  .g-street { --s: 1; }
   .g-tools { position: absolute; z-index: 1; inset-inline-start: 16px; bottom: 16px; display: flex; gap: 8px; }
   .gal .street { position: static; display: inline-flex; align-items: center; gap: 8px; width: auto; height: var(--c); padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 14px; font-weight: 600; }
   .street span { display: inline; }
