@@ -43,6 +43,7 @@ export function farklar(l, k, { fiyat, baslik, metin, a }) {
     if (a[alan] === undefined) delete l[alan]; else l[alan] = a[alan];
     degisen.push(alan);
   }
+  if (['il', 'ilce', 'mahalle'].some(x => degisen.includes(x))) delete l.konum; // başka mahallenin noktası kalmasın; yenisi sonraki dosyayla gelir
   if (k.baslik && ad(k.baslik) !== ad(baslik)) { l.baslik = basliklar({ baslik }, l); degisen.push('başlık'); }
   if (k.metin && k.metin !== ozet(metin)) {
     const m = maddeler(metin);
@@ -226,7 +227,10 @@ async function kayit(v, o, arac, notlar, an) {
 
 export const dolanlar = (v, simdi) => FDGD.dolanlar(FDGD.gorunum(v.ilanlar, v.kaynak), simdi).map(s => v.ilanlar.find(l => l.id === s.id));
 
-// Dosyadaki ilanlar: { disa, baslik, metin, kategori, adres, fiyat, yer, alanlar, foto: [özet] }
+// İlanın Sahibinden'deki haritada görünen yeri: [enlem, boylam]. Türkiye dışındaki ya da bozuk nokta alınmaz
+const nokta = k => Array.isArray(k) && k.length === 2 && k.every(Number.isFinite) && k[0] > 35 && k[0] < 43 && k[1] > 25 && k[1] < 46 ? k.map(n => Math.round(n * 1e5) / 1e5) : undefined;
+
+// Dosyadaki ilanlar: { disa, baslik, metin, kategori, adres, fiyat, konum, alanlar, foto: [özet] }
 async function dosyadan(v, o, { dosya }, notlar, atlanan) {
   const metinMi = x => typeof x === 'string' && x, liste = o.ilanlar;
   if (!Array.isArray(liste) || !liste.length || liste.length > 500 || !Number.isSafeInteger(o.zaman)) throw new Error('İlan dosyası geçersiz.');
@@ -250,14 +254,13 @@ async function dosyadan(v, o, { dosya }, notlar, atlanan) {
       }
       if (!foto.includes(k)) foto.push(k); // aynı fotoğraf iki kez yüklenmiş olabilir
     }
-    // İğne mahallenin yaklaşık yerinde durur, ilanın tam yeri siteye yazılmaz
-    if (Array.isArray(x.yer) && x.yer.length === 2 && x.yer.every(Number.isFinite)) v.yerler[a.mahalle] ??= x.yer.map(n => Math.round(n * 100) / 100);
+    const konum = nokta(x.konum);
     l ||= geriAl(v, '', notlar, o.zaman, y => y.l.disa === x.disa) || geriAl(v, '', notlar, o.zaman, adsizi(v, baslik, fiyat));
     const yeniKaynak = { baslik, metin: ozet(metin), a, zaman: o.zaman };
     if (!l) {
       if (!foto.length) { notlar.push(`Fotoğrafı yok, atlandı: ${baslik}`); atlanan.push([baslik, 'Fotoğrafı yok.']); continue; }
       const id = String(Math.max(v.sayac.son, ...v.ilanlar.map(y => +y.id)) + 1), m = maddeler(metin);
-      l = { id, kaynak: { site: 'sahibinden', no: x.disa }, disa: x.disa, sira: Math.max(0, ...v.ilanlar.map(y => y.sira || 0)) + 1, guncel: bugun(), ...a, fiyat, foto, ...m.tr.length && { aciklama: m } };
+      l = { id, kaynak: { site: 'sahibinden', no: x.disa }, disa: x.disa, sira: Math.max(0, ...v.ilanlar.map(y => y.sira || 0)) + 1, guncel: bugun(), ...a, fiyat, ...konum && { konum }, foto, ...m.tr.length && { aciklama: m } };
       l.baslik = basliklar({ baslik }, l);
       v.sayac.son = +id;
       v.ilanlar.push(l);
@@ -267,6 +270,7 @@ async function dosyadan(v, o, { dosya }, notlar, atlanan) {
       continue;
     }
     const k = v.kaynak[l.id] ||= {}, degisen = farklar(l, k, { fiyat, baslik, metin, a });
+    if (konum && !ayni(konum, l.konum)) { l.konum = konum; degisen.push('konum'); }
     if (!eksik && foto.length) {
       // Dosyadaki fotoğraf sırası karışıktır; sitedeki sıra korunur, yeni fotoğraf sona eklenir.
       // Eklentiden gelen küçültülmüş ya da damgalı kopyanın yerine dosyadaki aslı geçer.

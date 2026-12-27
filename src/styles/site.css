@@ -616,6 +616,12 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
 :is(.on-map .g-map, .on-street .g-street) { opacity: 1; visibility: visible; transition-delay: 0s; }
 .g-map path { fill: var(--green-900); fill-opacity: .16; stroke: var(--green-900); }
 .g-btn { position: absolute; z-index: 1; inset-inline-start: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px; height: var(--c); padding: 0 14px 0 12px; border: 0; border-radius: 999px; background: rgb(255 255 255 / .92); color: #161513; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: scale .5s var(--spring); }
+.spot-pin path { fill: var(--green-900); fill-opacity: 1; stroke: #fff; stroke-width: 2; }
+.spot-pin circle { fill: var(--yellow); }
+.spot-pin svg { display: block; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .35)); }
+/* Yol tarifi yalnız haritada durur: telefonda sokak görünümünün altında yuvarlak, masaüstünde yazılı düğme */
+.gal:not(.on-map) .route { display: none; }
+.gal .fav.route { top: calc(20px + var(--c)); }
 .g-street iframe { display: block; width: 100%; height: 100%; border: 0; }
 :is(.on-map, .on-street) :is(.g-btn, .street) { box-shadow: 0 1px 6px rgb(0 0 0 / .25); }
 .gal .g-map .leaflet-control-attribution { margin: 0 18px 5px; border-radius: 6px; }
@@ -833,6 +839,7 @@ dialog.sheet.still[open]:not(.closing) { transition: none; }
 .cmp b { display: block; font-weight: 600; line-height: 1.3; }
 .cmp .best { color: var(--link); font-weight: 600; }
 .cmp-this { width: 100%; margin-top: 20px; }
+.to-there { margin-top: 14px; }
 [data-cmp] > .i:first-child { width: 18px; height: 18px; stroke-width: 1.8; }
 .recent { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 28px; padding: 12px; border: 1px solid var(--line); border-radius: calc(18px * var(--k)); corner-shape: squircle; background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 .recent[hidden] { display: none; }

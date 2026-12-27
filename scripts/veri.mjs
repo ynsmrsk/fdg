@@ -1,5 +1,6 @@
 // Site verisini okur ve yazar. FDG_VERI ile başka bir klasörde denenebilir.
 import { readFile, rename, writeFile } from 'node:fs/promises';
+import { sokakAd } from '../src/lib/sokak.js';
 import { kapakYaz, temizle } from './foto.mjs';
 
 const KOK = process.env.FDG_VERI ? new URL(`file://${process.env.FDG_VERI}/`) : new URL('../src/data/', import.meta.url);
@@ -11,6 +12,8 @@ export const veriOku = async () => Object.fromEntries(await Promise.all(Object.e
 export async function veriYaz(v) {
   const kullanilan = new Set([...v.ilanlar, ...v.arsiv.map(a => a.l)].flatMap(l => l.foto)); // kalkan ilan geri gelebilir, fotoğrafı bir süre durur
   for (const k of Object.keys(v.bilgi)) if (!kullanilan.has(k)) delete v.bilgi[k];
+  const noktalar = new Set([...v.ilanlar, ...v.arsiv.map(a => a.l)].map(sokakAd));
+  for (const k of Object.keys(v.sokak)) if (k.includes(',') && !noktalar.has(k)) delete v.sokak[k]; // kalkan ilanın yeri tutulmaz
   for (const l of v.ilanlar) await kapakYaz(l.foto[0]);
   for (const [k, [ad, bosluk]] of Object.entries(ADLAR)) { // yarım kalan yazma eski dosyayı bozmasın
     await writeFile(dosya(`${ad}.json.yeni`), JSON.stringify(v[k], null, bosluk) + '\n');

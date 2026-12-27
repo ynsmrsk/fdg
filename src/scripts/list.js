@@ -167,8 +167,8 @@ function onFilter(e) {
 }
 
 /* ---------- Harita: fiyat iğneleri, kart şeridi ve aşağıdan çekilen liste ---------- */
-let leaflet, map, pins = {}, groups = {}, places = {}, picked = null, fitted;
-const GROUP_UNTIL = 15, TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+let leaflet, map, pins = {}, groups = {}, picked = null, fitted;
+const FIT = 15, ALONE = 18, TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 // Mac'te Safari iki parmakla yakınlaştırmayı kendi olayıyla bildirir; Leaflet bunu tanımaz ve harita yerine sayfa büyürdü
 export function pinch(map) {
   if (navigator.maxTouchPoints || !('GestureEvent' in window)) return;
@@ -187,13 +187,15 @@ export function pinch(map) {
 export const loadLeaflet = () => leaflet ||= new Promise((ok, fail) => {
   document.head.append(Object.assign(document.createElement('script'), { src: '/vendor/leaflet/leaflet.js', onload: () => ok(window.L), onerror: fail }));
 });
-// Aynı mahalledeki ilanlar iğnede biraz açılır. Mahallelerin kuzeyi denizdir: oraya düşen yer atlanır, iğneler güneye yayılır
+// Tam yeri bilinmeyen ilanlar mahallenin merkezinde biraz açılır. Mahallelerin kuzeyi denizdir: oraya düşen yer atlanır, iğneler güneye yayılır.
+// Aynı binadaki ilanlar yalnız en yakından bakınca ayrılacak kadar (yaklaşık 20 m) açılır
 function spots(list) {
   const seen = {};
   return list.map(l => {
-    let k = seen[l.mahalle] ?? -1, y, x;
-    do { k++; y = 0.0022 * Math.sqrt(k) * Math.sin(k * 2.4); x = 0.0029 * Math.sqrt(k) * Math.cos(k * 2.4); } while (y > 0.003);
-    seen[l.mahalle] = k;
+    const key = l.tam ? l.ll.map(n => n.toFixed(4)).join() : l.mahalle, far = l.tam ? 0.0002 : 0.0022;
+    let k = seen[key] ?? -1, y, x;
+    do { k++; y = far * Math.sqrt(k) * Math.sin(k * 2.4); x = far * 1.32 * Math.sqrt(k) * Math.cos(k * 2.4); } while (y > 0.003);
+    seen[key] = k;
     return l.ll && [l.ll[0] + y, l.ll[1] + x];
   });
 }
@@ -245,13 +247,7 @@ function fitView() {
   const at = spots(list).filter(Boolean);
   if (!at.length) return;
   const box = L.latLngBounds(at).pad(0.05);
-  let { center, zoom } = map._getBoundsCenterZoom(box, { paddingTopLeft: [40, covered().over + 40], paddingBottomRight: [40, desktop() ? 40 : map.getSize().y - 62 - $('#drawer').offsetTop + stops().half + 16], maxZoom: GROUP_UNTIL });
-  // Tek mahallelik bölgede fiyatlar görünsün
-  if (S.bolge.length && zoom < GROUP_UNTIL && new Set(list.map(l => l.mahalle)).size === 1) {
-    const mid = box.getCenter(), off = map.project(mid, zoom).subtract(map.project(center, zoom));
-    zoom = GROUP_UNTIL;
-    center = map.unproject(map.project(mid, zoom).subtract(off), zoom);
-  }
+  const { center, zoom } = map._getBoundsCenterZoom(box, { paddingTopLeft: [40, covered().over + 40], paddingBottomRight: [40, desktop() ? 40 : map.getSize().y - 62 - $('#drawer').offsetTop + stops().half + 16], maxZoom: FIT });
   if (!map._loaded) { map.setView(center, zoom); view = seen(); return; }
   // Harita yeni yerine kayarak gider: birden atlarsa Leaflet bütün karoları siler, yenileri gelene kadar harita boş kalır.
   // Yeni yerin karoları önce indirilir (en çok 0,6 sn beklenir), o arada eski görünüm durur
@@ -292,24 +288,23 @@ function show(m, z = goal ?? map.getZoom()) {
   if (z === map.getZoom()) map.panTo(to, how);
   else { goal = z; map.flyTo(to, z, { ...how, duration: .6 }); }
 }
-// Uzaktan bakınca aynı mahalledeki ilanlar tek iğnede toplanır, yakınlaşınca fiyatlar görünür
+// Uzaktan bakınca yakın ilanlar tek iğnede toplanır, yakınlaşınca fiyatlar görünür
 function drawPins(list) {
   for (const m of [...Object.values(pins), ...Object.values(groups)]) m.remove();
   pins = {}; groups = {};
   const short = new Intl.NumberFormat(T.lang === 'ar' ? 'ar-u-nu-latn' : T.lang, { notation: 'compact', maximumFractionDigits: 2 });
   const at = spots(list);
-  places = {};
   list.forEach((l, i) => {
     if (!at[i]) return;
-    (places[l.mahalle] ||= []).push(l.id);
     pins[l.id] = L.marker(at[i], { icon: icon(l.durum, short.format(l.fiyat)), title: l.title, riseOnHover: true }).on('click', () => pick(l.id, true));
   });
   layout();
 }
 const icon = (cls, text) => L.divIcon({ className: 'pin-box', html: `<span class="pin ${cls}">${text}</span>`, iconSize: null });
-// Uzaktan bakınca aynı mahalledekiler, iğneleri üst üste binen komşu mahalleler de, tek iğnede toplanır: [ilanlar, yer]
+// O yakınlıkta iğneleri üst üste binen ilanlar tek iğnede toplanır: [ilanlar, yer]. En yakında hepsi ayrıdır
 function clusters(z) {
-  const all = Object.values(places).map(ids => ({ ids, p: map.project(ids.length > 1 ? byId[ids[0]].ll : pins[ids[0]].getLatLng(), z) }));
+  if (z >= ALONE) return [];
+  const all = Object.entries(pins).map(([id, m]) => ({ ids: [byId[id].id], p: map.project(m.getLatLng(), z) }));
   for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
     const a = all[i], b = all[j], n = a.ids.length, k = b.ids.length;
     if (Math.abs(a.p.x - b.p.x) > 60 || Math.abs(a.p.y - b.p.y) > 30) continue;
@@ -321,7 +316,7 @@ function clusters(z) {
 }
 function layout() {
   // Harita yoldaysa varacağı yakınlığa göre toplanır; iğneler varınca bir daha değişmez
-  const z = goal ?? map.getZoom(), now = z < GROUP_UNTIL ? clusters(z) : [], keys = now.map(c => c.ids.join());
+  const z = goal ?? map.getZoom(), now = clusters(z), keys = now.map(c => c.ids.join());
   for (const k in groups) if (!keys.includes(k)) { groups[k].remove(); delete groups[k]; }
   now.forEach(({ ids, p }, i) => {
     if (groups[keys[i]]) return void groups[keys[i]].setLatLng(map.unproject(p, z));
@@ -330,19 +325,21 @@ function layout() {
       closeCard();
       const { over, under } = covered(), bounds = L.latLngBounds(ids.map(id => pins[id].getLatLng()));
       const fit = map.getBoundsZoom(bounds.pad(0.3), false, L.point(0, over + under));
-      const z = clamp(fit, names.length > 1 ? map.getZoom() + 1 : GROUP_UNTIL, GROUP_UNTIL + 1);
-      map.flyTo(centre(bounds.getCenter(), z), z, { animate: smooth() === 'smooth', duration: .5 }); // süre verilmezse Leaflet uzaklığa göre 1-3 saniye seçer
+      // Bir dokunuş kalabalığı gerçekten böler: içinden yarısından büyük bir küme çıktıkça daha yakına, kalabalığın ortasına gidilir
+      let z = clamp(fit, map.getZoom() + 1, ALONE), to = bounds.getCenter();
+      for (let c; z < ALONE && (c = clusters(z).find(c => c.ids.length > ids.length / 2 && c.ids.every(id => ids.includes(id)))); z++) to = map.unproject(c.p, z);
+      map.flyTo(centre(to, z), z, { animate: smooth() === 'smooth', duration: .5 }); // süre verilmezse Leaflet uzaklığa göre 1-3 saniye seçer
     });
     g.ids = ids;
     g.addTo(map);
   });
   const grouped = new Set(now.flatMap(c => c.ids));
   for (const [id, m] of Object.entries(pins)) grouped.has(id) || grouped.has(+id) ? m.remove() : m.addTo(map);
-  // Uzaklaşınca iğnesi mahalle iğnesine karışan kart kapanır
+  // Uzaklaşınca iğnesi toplu iğneye karışan kart kapanır
   if (picked && pop && !map.hasLayer(pins[picked] ?? pop)) closeCard();
   if (picked) mark(picked);
 }
-// Seçilen ilanın iğnesi, ya da toplandığı mahalle iğnesi, öne çıkar
+// Seçilen ilanın iğnesi, ya da toplandığı iğne, öne çıkar
 function mark(id) {
   for (const m of [...Object.values(pins), ...Object.values(groups)]) {
     m.getElement()?.firstChild.classList.remove('on');
@@ -361,10 +358,11 @@ function pick(id, fromPin) {
   // Harita yeni seçime göre yenilenmeden eski bir iğneye dokunulduysa
   if (fromPin && !results().some(l => l.id === id)) return;
   picked = id;
-  // Kart kaydırılınca ilanın kendi yeri görünür: mahalle iğnesinin içindeyse oraya yakınlaşılır, fiyatı hemen ortaya çıkar
+  // Kart kaydırılınca ilanın kendi yeri görünür: toplu iğnenin içindeyse oraya yakınlaşılır, fiyatı hemen ortaya çıkar
   if (!fromPin && pins[id]) {
-    const inside = !map.hasLayer(pins[id]);
-    return show((pins[id].addTo(map), mark(id)), inside ? Math.max(goal ?? map.getZoom(), GROUP_UNTIL) : undefined);
+    let z = goal ?? map.getZoom();
+    if (!map.hasLayer(pins[id])) for (z = Math.max(z, FIT); clusters(z).some(c => c.ids.includes(id)); z++);
+    return show((pins[id].addTo(map), mark(id)), z);
   }
   const m = mark(id);
   if (!fromPin) return;

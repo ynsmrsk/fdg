@@ -7,7 +7,7 @@ import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Sell from '../components/Sell.astro';
 import { readFilters, filtered, arrange, noun } from '../scripts/filter.js';
-import { WA, UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, MAHALLE, count, fmt, listName } from '../i18n.js';
+import { WA, UI, TURLER, href, turKey, BOLGELER, bolgeName, bolgeOf, yer, count, fmt, listName } from '../i18n.js';
 import { related, crumbs } from '../lib/liste.js';
 
 const { lang, all, page, list } = Astro.props;
@@ -25,7 +25,7 @@ for (const d of ['', 'satilik', 'kiralik']) for (const k of ['', ...Object.keys(
 // Bölge sayfasındayken bölge adreste kalır; başka seçimde ?bolge= olur
 const key = [page.durum, page.tur, page.bolge].map(x => x || '').join('/');
 if (page.bolge) paths[key] = href(lang, page);
-const data = all.map(l => ({ id: l.id, durum: l.durum, tur: turKey(l.tur), fiyat: l.fiyat, oda: parseInt(l.oda) || 0, bolge: bolgeOf(l), mahalle: l.mahalle, sira: l.sira, title: l.baslik[lang], ll: MAHALLE[l.mahalle] }));
+const data = all.map(l => ({ id: l.id, durum: l.durum, tur: turKey(l.tur), fiyat: l.fiyat, oda: parseInt(l.oda) || 0, bolge: bolgeOf(l), mahalle: l.mahalle, sira: l.sira, title: l.baslik[lang], ll: yer(l), tam: l.konum ? 1 : undefined }));
 // Filtreli adreste kartlar ilk çizimden önce ayıklanır
 const ask = `${WA[0]}?text=${encodeURIComponent(t.wantAny)}`;
 const early = `(() => { ${[readFilters, filtered, noun, arrange].join('\n')}

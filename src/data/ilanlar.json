@@ -117,7 +117,11 @@
         "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي",
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
-    }
+    },
+    "konum": [
+      40.68717,
+      29.61222
+    ]
   },
   {
     "id": "1002",
@@ -211,7 +215,11 @@
         "تمر الحافلات المحلية أمام المبنى"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kalici-konutlar-da-3-plus1-satilik-daire-1357323611/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kalici-konutlar-da-3-plus1-satilik-daire-1357323611/detay/",
+    "konum": [
+      40.68288,
+      29.58803
+    ]
   },
   {
     "id": "1003",
@@ -295,7 +303,11 @@
         "مناسب لمتجر أو صالة عرض أو كشك أو وجبات سريعة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-is-yeri-kiralik-furkan-demir-den-karamursel-kayacik-islek-konum-kiralik-dukkan-1357328357/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-is-yeri-kiralik-furkan-demir-den-karamursel-kayacik-islek-konum-kiralik-dukkan-1357328357/detay/",
+    "konum": [
+      40.69101,
+      29.60432
+    ]
   },
   {
     "id": "1004",
@@ -412,7 +424,11 @@
         "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-manzarali-3-plus1-kiralik-daire-1357189996/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-manzarali-3-plus1-kiralik-daire-1357189996/detay/",
+    "konum": [
+      40.68817,
+      29.60545
+    ]
   },
   {
     "id": "1005",
@@ -489,7 +505,11 @@
         "مناسبة للزراعة وتربية المواشي"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-avcikoy-de-24.426-m2-satilik-tarla-1356693675/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-avcikoy-de-24.426-m2-satilik-tarla-1356693675/detay/",
+    "konum": [
+      40.61462,
+      29.57238
+    ]
   },
   {
     "id": "1006",
@@ -585,7 +605,11 @@
         "قريب من السوق الشعبي والسوبرماركت والمخبز"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-yalova-ciftlikkoy-de-2-plus1-satilik-daire-1356634323/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-yalova-ciftlikkoy-de-2-plus1-satilik-daire-1356634323/detay/",
+    "konum": [
+      40.66394,
+      29.31299
+    ]
   },
   {
     "id": "1007",
@@ -700,7 +724,11 @@
         "مفروشة بالكامل وجاهزة للسكن"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-da-5-plus1-esyali-kiralik-villa-1356614250/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-da-5-plus1-esyali-kiralik-villa-1356614250/detay/",
+    "konum": [
+      40.68252,
+      29.58014
+    ]
   },
   {
     "id": "1008",
@@ -799,7 +827,11 @@
         "في منطقة هادئة قرب المسبح"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-2-plus1-firsat-satilik-daire-1356365113/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-2-plus1-firsat-satilik-daire-1356365113/detay/",
+    "konum": [
+      40.68689,
+      29.58875
+    ]
   },
   {
     "id": "1009",
@@ -879,7 +911,11 @@
         "على مسافة مشي من البحر وطريق D-100"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-4-temmuz-imarli-1912-m2-satilik-arsa-1356225313/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-4-temmuz-imarli-1912-m2-satilik-arsa-1356225313/detay/",
+    "konum": [
+      40.68987,
+      29.62748
+    ]
   },
   {
     "id": "1010",
@@ -965,7 +1001,11 @@
         "شرفة مغلقة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-golcuk-donanma-isiklar-2-plus1-esyali-kiralik-daire-1356091824/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-golcuk-donanma-isiklar-2-plus1-esyali-kiralik-daire-1356091824/detay/",
+    "konum": [
+      40.71692,
+      29.8141
+    ]
   },
   {
     "id": "1011",
@@ -1078,7 +1118,11 @@
         "جاهز للسكن"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-2-plus1-satilik-cati-dubleks-1355035232/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-2-plus1-satilik-cati-dubleks-1355035232/detay/",
+    "konum": [
+      40.69054,
+      29.60207
+    ]
   },
   {
     "id": "1013",
@@ -1199,7 +1243,11 @@
         "8–10 دقائق إلى مركز كارامورسيل ونحو 10 دقائق إلى جسر عثمان غازي"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-de-leb-i-derya-4.5-plus1-kiralik-dubleks-1354292724/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-de-leb-i-derya-4.5-plus1-kiralik-dubleks-1354292724/detay/",
+    "konum": [
+      40.67578,
+      29.56487
+    ]
   },
   {
     "id": "1015",
@@ -1314,7 +1362,11 @@
         "على مسافة مشي من مركز صحي وسوبرماركت ومخبز"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacikda-3-plus1-ara-kat-satilik-daire-1347451491/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacikda-3-plus1-ara-kat-satilik-daire-1347451491/detay/",
+    "konum": [
+      40.68843,
+      29.60685
+    ]
   },
   {
     "id": "1016",
@@ -1429,7 +1481,11 @@
         "في حي هادئ على طريق إزنيق"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-2-plus1-satilik-cati-dubleks-1309130776/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-2-plus1-satilik-cati-dubleks-1309130776/detay/",
+    "konum": [
+      40.68473,
+      29.5998
+    ]
   },
   {
     "id": "1017",
@@ -1537,7 +1593,11 @@
         "قريب من السوق الشعبي والسوبرماركت والمخبز"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-sali-pazari-3-plus1-satilik-cati-dubleks-1291536144/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-sali-pazari-3-plus1-satilik-cati-dubleks-1291536144/detay/",
+    "konum": [
+      40.69367,
+      29.62148
+    ]
   },
   {
     "id": "1018",
@@ -1637,7 +1697,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-2-plus1-bahceli-satilik-daire-1354673588/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-2-plus1-bahceli-satilik-daire-1354673588/detay/",
+    "konum": [
+      40.68999,
+      29.61848
+    ]
   },
   {
     "id": "1020",
@@ -1737,7 +1801,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-da-firsat-3-plus1-satilik-daire-1355041874/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-da-firsat-3-plus1-satilik-daire-1355041874/detay/",
+    "konum": [
+      40.69153,
+      29.61386
+    ]
   },
   {
     "id": "1021",
@@ -1851,7 +1919,11 @@
         "في منطقة هادئة قرب المسبح"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-3-plus1-ara-kat-satilik-daire-1285131151/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-3-plus1-ara-kat-satilik-daire-1285131151/detay/",
+    "konum": [
+      40.68959,
+      29.59289
+    ]
   },
   {
     "id": "1022",
@@ -1955,7 +2027,11 @@
         "قريب من مواقف الحافلات"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-ta-2-plus1-esyali-kiralik-daire-1221642727/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-ta-2-plus1-esyali-kiralik-daire-1221642727/detay/",
+    "konum": [
+      40.68846,
+      29.58029
+    ]
   },
   {
     "id": "1023",
@@ -2060,7 +2136,11 @@
         "قريب من السوق الشعبي والسوبرماركت والمخبز"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-merkez-de-1-plus1-ara-kat-kiralik-daire-1354900678/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-merkez-de-1-plus1-ara-kat-kiralik-daire-1354900678/detay/",
+    "konum": [
+      40.69309,
+      29.61787
+    ]
   },
   {
     "id": "1024",
@@ -2165,7 +2245,11 @@
         "قريب من المواصلات العامة ومراكز التسوق والمدارس"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-deniz-istanbul-da-deniz-manzarali-genis-3-plus1-satilik-daire-1347931974/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-deniz-istanbul-da-deniz-manzarali-genis-3-plus1-satilik-daire-1347931974/detay/",
+    "konum": [
+      40.9735,
+      28.65793
+    ]
   },
   {
     "id": "1025",
@@ -2272,7 +2356,11 @@
         "في منطقة هادئة قرب المسبح"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-2-plus1-ferah-satilik-daire-1341850079/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-2-plus1-ferah-satilik-daire-1341850079/detay/",
+    "konum": [
+      40.68693,
+      29.58871
+    ]
   },
   {
     "id": "1026",
@@ -2372,7 +2460,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demirden-karamursel-4-temmuz-da-2-plus1-kiralik-daire-1349748600/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demirden-karamursel-4-temmuz-da-2-plus1-kiralik-daire-1349748600/detay/",
+    "konum": [
+      40.68871,
+      29.6165
+    ]
   },
   {
     "id": "1028",
@@ -2476,7 +2568,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-4-temmuz-3-plus1-ara-kat-kiralik-daire-1355844179/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-4-temmuz-3-plus1-ara-kat-kiralik-daire-1355844179/detay/",
+    "konum": [
+      40.69338,
+      29.62103
+    ]
   },
   {
     "id": "1029",
@@ -2588,7 +2684,11 @@
       ]
     },
     "cins": "Müstakil ev",
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-oluklu-satilik-mustakil-ev-ve-arsasi-1252517171/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-oluklu-satilik-mustakil-ev-ve-arsasi-1252517171/detay/",
+    "konum": [
+      40.66805,
+      29.57169
+    ]
   },
   {
     "id": "1030",
@@ -2716,7 +2816,11 @@
         "قريب من المواصلات العامة ومراكز التسوق والمدارس"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-beylikduzu-mercan-konaklari-3-plus1-kiralik-daire-1349551783/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-beylikduzu-mercan-konaklari-3-plus1-kiralik-daire-1349551783/detay/",
+    "konum": [
+      40.97259,
+      28.65342
+    ]
   },
   {
     "id": "1031",
@@ -2822,7 +2926,11 @@
         "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-da-2-plus1-satilik-daire-1340152119/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-da-2-plus1-satilik-daire-1340152119/detay/",
+    "konum": [
+      40.69136,
+      29.613
+    ]
   },
   {
     "id": "1032",
@@ -2929,7 +3037,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-da-3-plus1-yapili-satilik-daire-1356606949/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-da-3-plus1-yapili-satilik-daire-1356606949/detay/",
+    "konum": [
+      40.68976,
+      29.61205
+    ]
   },
   {
     "id": "1033",
@@ -3047,7 +3159,11 @@
         "قريب من مواقف الحافلات"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-merkez-de-5-plus1-satilik-cati-dubleks-1319718441/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-merkez-de-5-plus1-satilik-cati-dubleks-1319718441/detay/",
+    "konum": [
+      40.68969,
+      29.61793
+    ]
   },
   {
     "id": "1035",
@@ -3133,7 +3249,11 @@
         "قريب من مواقف الحافلات"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-4-temmuz-da-3-plus1-esyali-kiralik-daire-1207967954/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-4-temmuz-da-3-plus1-esyali-kiralik-daire-1207967954/detay/",
+    "konum": [
+      40.68902,
+      29.61273
+    ]
   },
   {
     "id": "1036",
@@ -3239,7 +3359,11 @@
         "قريب من السوق الشعبي والسوبرماركت والمخبز"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-yalova-ciftlikkoy-de-2-plus1-kiralik-daire-1355708131/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-yalova-ciftlikkoy-de-2-plus1-kiralik-daire-1355708131/detay/",
+    "konum": [
+      40.66397,
+      29.31299
+    ]
   },
   {
     "id": "1037",
@@ -3323,7 +3447,11 @@
         "يمر جدول ماء عند طرفها السفلي"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-kizderbent-net-702-m2-satilik-arsa-1239667235/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-kizderbent-net-702-m2-satilik-arsa-1239667235/detay/",
+    "konum": [
+      40.54105,
+      29.53841
+    ]
   },
   {
     "id": "1038",
@@ -3404,7 +3532,11 @@
         "15 كم إلى مركز كارامورسيل"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-avcikoy-de-3056-m2-5-satilik-tarla-1307916719/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-avcikoy-de-3056-m2-5-satilik-tarla-1307916719/detay/",
+    "konum": [
+      40.59514,
+      29.57033
+    ]
   },
   {
     "id": "1039",
@@ -3533,7 +3665,11 @@
         "حمام خاص وستائر معدنية كهربائية"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-3-plus1-satilik-bahce-dubleks-1351027313/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-3-plus1-satilik-bahce-dubleks-1351027313/detay/",
+    "konum": [
+      40.68689,
+      29.60686
+    ]
   },
   {
     "id": "1040",
@@ -3640,7 +3776,11 @@
         "على مسافة مشي من السوق والبازار"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-karamursel-4-temmuz-da-2-plus1-esyali-satilik-daire-1306371439/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-karamursel-4-temmuz-da-2-plus1-esyali-satilik-daire-1306371439/detay/",
+    "konum": [
+      40.69255,
+      29.61943
+    ]
   },
   {
     "id": "1041",
@@ -3719,7 +3859,11 @@
         "على مسافة مشي من مركز القرية"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-kizderbent-886-m2-satilik-konut-arsa-1356086624/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-kizderbent-886-m2-satilik-konut-arsa-1356086624/detay/",
+    "konum": [
+      40.5667,
+      29.51729
+    ]
   },
   {
     "id": "1042",
@@ -3833,7 +3977,11 @@
         "على مسافة مشي من المستشفى الحكومي والسوبرماركت"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-firsat-leb-i-derya-3-plus1-satilik-daire-1333945729/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-firsat-leb-i-derya-3-plus1-satilik-daire-1333945729/detay/",
+    "konum": [
+      40.68974,
+      29.59271
+    ]
   },
   {
     "id": "1043",
@@ -3915,7 +4063,11 @@
         "على مسافة مشي من البحر وطريق D-100"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-derekoy-585-m2-satilik-ticari-arsa-1337921189/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-derekoy-585-m2-satilik-ticari-arsa-1337921189/detay/",
+    "konum": [
+      40.68418,
+      29.55803
+    ]
   },
   {
     "id": "1044",
@@ -4032,7 +4184,11 @@
         "في مجمع دوغاكنت ومناسبة للسكن طوال السنة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-camcukur-dogakent-5-plus2-satilik-villa-1326064044/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-camcukur-dogakent-5-plus2-satilik-villa-1326064044/detay/",
+    "konum": [
+      40.67768,
+      29.64289
+    ]
   },
   {
     "id": "1046",
@@ -4133,7 +4289,11 @@
         "على مسافة مشي من المستشفى الحكومي والسوبرماركت"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-da-1-plus1-kiralik-cati-dubleks-1350923297/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-da-1-plus1-kiralik-cati-dubleks-1350923297/detay/",
+    "konum": [
+      40.68133,
+      29.58792
+    ]
   },
   {
     "id": "1047",
@@ -4221,7 +4381,11 @@
         "مناسب لمتجر أو صالة عرض أو كشك أو وجبات سريعة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-is-yeri-kiralik-furkan-demir-den-kayacik-da-okullar-bolgesinde-kiralik-dukkan-1197841614/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-is-yeri-kiralik-furkan-demir-den-kayacik-da-okullar-bolgesinde-kiralik-dukkan-1197841614/detay/",
+    "konum": [
+      40.69054,
+      29.59653
+    ]
   },
   {
     "id": "1048",
@@ -4326,7 +4490,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-4-temmuz-ara-kat-3-plus1-kiralik-daire-1346016815/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-4-temmuz-ara-kat-3-plus1-kiralik-daire-1346016815/detay/",
+    "konum": [
+      40.69395,
+      29.62047
+    ]
   },
   {
     "id": "1049",
@@ -4437,7 +4605,11 @@
         "قريب من السوق الشعبي والسوبرماركت والمخبز"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-merkez-de-2-plus1-satilik-cati-dubleks-1316343743/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-merkez-de-2-plus1-satilik-cati-dubleks-1316343743/detay/",
+    "konum": [
+      40.69169,
+      29.61545
+    ]
   },
   {
     "id": "1050",
@@ -4513,7 +4685,11 @@
         "يمكن الوصول إليها طوال السنة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-ihsaniye-de-16822-m2-satilik-tarla-1339666061/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-ihsaniye-de-16822-m2-satilik-tarla-1339666061/detay/",
+    "konum": [
+      40.62903,
+      29.57933
+    ]
   },
   {
     "id": "1051",
@@ -4590,7 +4766,11 @@
         "إطلالة مفتوحة على الطبيعة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-kizderbent-firsat-hobi-bahcesi-1345720412/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-kizderbent-firsat-hobi-bahcesi-1345720412/detay/",
+    "konum": [
+      40.54292,
+      29.536
+    ]
   },
   {
     "id": "1052",
@@ -4684,7 +4864,11 @@
         "قريبة من السوبرماركت والمدارس"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-eregli-de-2-plus1-sobali-kiralik-daire-1337486034/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-eregli-de-2-plus1-sobali-kiralik-daire-1337486034/detay/",
+    "konum": [
+      40.70105,
+      29.66398
+    ]
   },
   {
     "id": "1053",
@@ -4790,7 +4974,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-deniz-manzarali-2-plus1-satilik-sifir-daire-1351606728/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-deniz-manzarali-2-plus1-satilik-sifir-daire-1351606728/detay/",
+    "konum": [
+      40.68818,
+      29.60461
+    ]
   },
   {
     "id": "1054",
@@ -4888,7 +5076,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-merkez-de-3-plus1-ara-kat-kiralik-daire-1325579706/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-merkez-de-3-plus1-ara-kat-kiralik-daire-1325579706/detay/",
+    "konum": [
+      40.69328,
+      29.61636
+    ]
   },
   {
     "id": "1055",
@@ -4999,7 +5191,11 @@
         "تمر الحافلات المتجهة إلى السوق أمام المجمع"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-altinova-subasi-konutlar-da-3-plus1-kiralik-daire-1351300992/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-altinova-subasi-konutlar-da-3-plus1-kiralik-daire-1351300992/detay/",
+    "konum": [
+      40.67891,
+      29.48069
+    ]
   },
   {
     "id": "1056",
@@ -5078,7 +5274,11 @@
         "2.5 كم إلى مركز كارامورسيل"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-tepekoy-de-2879-m2-satilik-tarla-1321737406/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-tepekoy-de-2879-m2-satilik-tarla-1321737406/detay/",
+    "konum": [
+      40.68629,
+      29.64331
+    ]
   },
   {
     "id": "1057",
@@ -5181,7 +5381,11 @@
         "على مسافة مشي من مركز المدينة والساحل والطريق الرئيسي"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-3-plus1-terasli-satilik-daire-1313022511/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-3-plus1-terasli-satilik-daire-1313022511/detay/",
+    "konum": [
+      40.69518,
+      29.62059
+    ]
   },
   {
     "id": "1058",
@@ -5290,7 +5494,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-merkez-de-2-plus1-yapili-satilik-daire-1346637544/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-merkez-de-2-plus1-yapili-satilik-daire-1346637544/detay/",
+    "konum": [
+      40.69488,
+      29.6203
+    ]
   },
   {
     "id": "1059",
@@ -5394,7 +5602,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-4-temmuz-da-3-plus1-genis-kiralik-daire-1327939653/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-4-temmuz-da-3-plus1-genis-kiralik-daire-1327939653/detay/",
+    "konum": [
+      40.69477,
+      29.62966
+    ]
   },
   {
     "id": "1060",
@@ -5501,7 +5713,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kalici-konutlar-da-3-plus1-kiralik-daire-1351838342/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kalici-konutlar-da-3-plus1-kiralik-daire-1351838342/detay/",
+    "konum": [
+      40.68282,
+      29.58892
+    ]
   },
   {
     "id": "1061",
@@ -5610,7 +5826,11 @@
         "قريب من المواصلات العامة ومراكز التسوق والمدارس"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-deniz-istanbul-da-deniz-manzarali-genis-3-plus1-satilik-daire-1339915198/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-deniz-istanbul-da-deniz-manzarali-genis-3-plus1-satilik-daire-1339915198/detay/",
+    "konum": [
+      40.9736,
+      28.65799
+    ]
   },
   {
     "id": "1062",
@@ -5682,7 +5902,11 @@
         "قرب المستشفى الحكومي ومقابل المسبح"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-is-yeri-satilik-furkan-demir-den-karamursel-kayacik-da-satilik-kiracili-2-dukkan-1331041852/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-is-yeri-satilik-furkan-demir-den-karamursel-kayacik-da-satilik-kiracili-2-dukkan-1331041852/detay/",
+    "konum": [
+      40.68743,
+      29.59185
+    ]
   },
   {
     "id": "1063",
@@ -5785,7 +6009,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demirden-karamursel-4-temmuz-iznik-yolu-2-plus1-satilik-daire-1339642463/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demirden-karamursel-4-temmuz-iznik-yolu-2-plus1-satilik-daire-1339642463/detay/",
+    "konum": [
+      40.68962,
+      29.60839
+    ]
   },
   {
     "id": "1064",
@@ -5913,7 +6141,11 @@
         "للمبنى موقف سيارات خاص"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-de-leb-i-derya-4-plus1-satilik-dubleks-1343229191/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-de-leb-i-derya-4-plus1-satilik-dubleks-1343229191/detay/",
+    "konum": [
+      40.68929,
+      29.5919
+    ]
   },
   {
     "id": "1065",
@@ -5980,7 +6212,11 @@
         "قريب من متجر أدوات وسوبرماركت"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-is-yeri-satilik-furkan-demir-den-karamursel-4-temmuz-da-duz-giris-satilik-depo-1333742433/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-is-yeri-satilik-furkan-demir-den-karamursel-4-temmuz-da-duz-giris-satilik-depo-1333742433/detay/",
+    "konum": [
+      40.6929,
+      29.62207
+    ]
   },
   {
     "id": "1066",
@@ -6059,7 +6295,11 @@
         "على مسافة مشي من القرية"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-camdibi-imarli-335-m2-satilik-arsa-1304588446/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-camdibi-imarli-335-m2-satilik-arsa-1304588446/detay/",
+    "konum": [
+      40.56315,
+      29.56171
+    ]
   },
   {
     "id": "1067",
@@ -6175,7 +6415,11 @@
       ]
     },
     "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-karamursel-kayacik-manzarali-3-plus1-kiralik-daire-1352042486/detay/",
-    "eskiFiyat": 25000
+    "eskiFiyat": 25000,
+    "konum": [
+      40.683,
+      29.58677
+    ]
   },
   {
     "id": "1068",
@@ -6278,7 +6522,11 @@
         "على مسافة مشي من مركز ألتين أوفا والبازار"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-altinova-merkez-de-2-plus1-ara-kat-kiralik-daire-1357491545/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-kiralik-furkan-demir-den-altinova-merkez-de-2-plus1-ara-kat-kiralik-daire-1357491545/detay/",
+    "konum": [
+      40.69633,
+      29.50745
+    ]
   },
   {
     "id": "1069",
@@ -6383,7 +6631,11 @@
         "قريب من مدرسة ثانوية وإعدادية وحضانة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-da-3-plus1-satilik-daire-1352187020/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-4-temmuz-da-3-plus1-satilik-daire-1352187020/detay/",
+    "konum": [
+      40.6919,
+      29.62007
+    ]
   },
   {
     "id": "1070",
@@ -6486,7 +6738,11 @@
         "مسيّجة بالكامل ببوابة منزلقة"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-akcat-da-satilik-ev-ve-8311-m2-bahce-1335004596/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-akcat-da-satilik-ev-ve-8311-m2-bahce-1335004596/detay/",
+    "konum": [
+      40.61886,
+      29.61143
+    ]
   },
   {
     "id": "1071",
@@ -6600,7 +6856,11 @@
         "حصة مرتفعة من الأرض"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-3-plus1-ara-kat-satilik-daire-1345724978/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-konut-satilik-furkan-demir-den-karamursel-kayacik-da-3-plus1-ara-kat-satilik-daire-1345724978/detay/",
+    "konum": [
+      40.68491,
+      29.56308
+    ]
   },
   {
     "id": "1072",
@@ -6678,7 +6938,11 @@
       ]
     },
     "eskiFiyat": 1600000,
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-avcikoy-834-m2-satilik-hobi-bahcesi-1310441806/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-avcikoy-834-m2-satilik-hobi-bahcesi-1310441806/detay/",
+    "konum": [
+      40.60793,
+      29.58159
+    ]
   },
   {
     "id": "1073",
@@ -6750,7 +7014,11 @@
         "يوجد مصدر مياه طبيعي"
       ]
     },
-    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-camdibi-3271-m2-satilik-firsat-tarla-1358347690/detay/"
+    "sahibinden": "https://www.sahibinden.com/ilan/emlak-arsa-satilik-furkan-demir-den-karamursel-camdibi-3271-m2-satilik-firsat-tarla-1358347690/detay/",
+    "konum": [
+      40.59094,
+      29.54834
+    ]
   },
   {
     "id": "1074",

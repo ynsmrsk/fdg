@@ -1,5 +1,5 @@
 // İlan sayfası: "Harita" ve "Sokak görünümü" fotoğrafların yerinde açılır, aynı düğme fotoğraflara döner. İkisi de ilk dokunuşta yüklenir.
-// Tam adres verilmez, o yüzden haritada iğne değil daire çizilir; sokak görünümü de mahallenin merkezindedir
+// Yeri bilinen ilanda iğne, bilinmeyende mahallenin merkezinde daire çizilir
 import { $, desktop, rtl } from './ui.js';
 import { loadLeaflet, pinch } from './list.js';
 
@@ -8,13 +8,14 @@ async function draw(el) {
   const [L, css] = await Promise.all([loadLeaflet(), import('../styles/leaflet.css?raw')]);
   if (map || !el.isConnected) return;
   if (!$('#leaflet-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'leaflet-css', textContent: css.default }));
-  const at = el.dataset.at.split(',').map(Number);
-  map = L.map(el, { zoomControl: false }).setView(at, 14);
+  const at = el.dataset.at.split(',').map(Number), tam = 'tam' in el.dataset;
+  map = L.map(el, { zoomControl: false }).setView(at, tam ? 16 : 14);
   pinch(map);
   map.attributionControl.setPrefix(false).setPosition(rtl() < 0 ? 'bottomleft' : 'bottomright');
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   if (desktop()) L.control.zoom({ position: 'topright' }).addTo(map);
-  L.circle(at, { radius: 450, weight: 2, interactive: false }).addTo(map);
+  if (tam) L.marker(at, { interactive: false, keyboard: false, icon: L.divIcon({ className: 'spot-pin', iconSize: [30, 38], iconAnchor: [15, 37], html: '<svg viewBox="0 0 30 38"><path d="M15 1.5a13 13 0 0 0-13 13c0 9.2 13 22 13 22s13-12.8 13-22a13 13 0 0 0-13-13z"/><circle cx="15" cy="14.5" r="4.5"/></svg>' }) }).addTo(map);
+  else L.circle(at, { radius: 450, weight: 2, interactive: false }).addTo(map);
 }
 // Google'ın sayfası gelene kadar fotoğraflar (ya da harita) durur
 function look(el) {

@@ -1,6 +1,6 @@
 ---
 import { foto } from '../lib/foto.js';
-import { sokakAdres } from '../lib/sokak.js';
+import { sokakAd, sokakAdres } from '../lib/sokak.js';
 import SOKAK from '../data/sokak.json';
 import { lists, same, crumbs } from '../lib/liste.js';
 import Base from '../layouts/Base.astro';
@@ -8,7 +8,7 @@ import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Sah from '../components/Sah.astro';
 import Gallery from '../components/Gallery.jsx';
-import { UI, FIELDS, LOCALE, href, val, turu, m2, texts, fmt, MAHALLE, PHONE, WA, YETKI, turKey, bolgeOf, listName } from '../i18n.js';
+import { UI, FIELDS, LOCALE, href, val, turu, m2, texts, fmt, yer, PHONE, WA, YETKI, turKey, bolgeOf, listName } from '../i18n.js';
 
 const { lang, all, page: l } = Astro.props;
 const kind = { durum: l.durum, tur: turKey(l.tur) }, inArea = { ...kind, bolge: bolgeOf(l) };
@@ -26,13 +26,14 @@ const value = k => {
 const rows = FIELDS.map(f => [f[col], value(f[0])]).filter(r => r[1] != null);
 rows.push([t.licenceNo, YETKI]);
 // Benzer: aynı satılık/kiralık, önce aynı tür, sonra en yakın mahalle, sonra en yakın fiyat. Dört ilan; telefonda üst üste durur (deck.js).
-const near = (a, b = MAHALLE[l.mahalle]) => a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 1;
-const score = y => (y.tur === l.tur ? 0 : 10) + near(MAHALLE[y.mahalle]) * 20 + Math.abs(Math.log(y.fiyat / l.fiyat)) + (y.kapandi ? 5 : 0);
+const near = (a, b = yer(l)) => a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 1;
+const score = y => (y.tur === l.tur ? 0 : 10) + near(yer(y)) * 20 + Math.abs(Math.log(y.fiyat / l.fiyat)) + (y.kapandi ? 5 : 0);
 const similar = all.filter(y => y.id !== l.id && y.durum === l.durum).sort((a, b) => score(a) - score(b)).slice(0, 4);
-const at = MAHALLE[l.mahalle];
-// Sokak görünümü galeride açılır. Görüntüsü olmayan mahallede (null) düğme çıkmaz; henüz bakılmamışsa Google Haritalar'a gider
-const sokak = SOKAK[l.mahalle];
-const streetTip = `${t.street}: ${l.mahalle} ${t.streetTip}`;
+const at = yer(l);
+// Sokak görünümü galeride açılır. Görüntüsü olmayan yerde (null) düğme çıkmaz; henüz bakılmamışsa Google Haritalar'a gider
+const sokak = SOKAK[sokakAd(l)];
+const streetTip = l.konum ? t.street : `${t.street}: ${l.mahalle} ${t.streetTip}`;
+const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(l.konum?.join() ?? `${l.mahalle} Mahallesi, ${l.ilce}, ${l.il}`)}`;
 const points = l.aciklama?.[lang] || [];
 // Bu ilana en yakın liste: varsa bölgesinin sayfası
 const home = lists(all).some(x => same(x.page, inArea)) ? inArea : kind;
@@ -78,12 +79,13 @@ const jsonld = [crumbs(lang, Astro.site, all, { ...l, ...home }, x.title), {
       <button class="step next" type="button" data-step="1" aria-label={t.next}><Icon name="chevron" /></button>
     </>}
     {at && <>
-      <div class="g-map" data-at={at.join()} role="region" aria-label={t.location} inert></div>
+      <div class="g-map" data-at={at.join()} data-tam={l.konum && ''} role="region" aria-label={t.location} inert></div>
       {sokak && <div class="g-street" data-src={sokakAdres(sokak)} role="region" aria-label={streetTip} inert></div>}
       <div class="g-tools">
         {sokak && <button class="fav street" type="button" aria-pressed="false" aria-label={t.street} title={streetTip}><Icon name="street" /><span>{t.street}</span><Icon name="grid" /><span>{t.photosLabel}</span></button>}
         {sokak === undefined && <a class="fav street" href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}`} target="_blank" rel="noopener" aria-label={t.street} title={streetTip}><Icon name="street" /><span>{t.street}</span></a>}
         <button class="g-btn" type="button" aria-pressed="false" aria-label={t.map}><Icon name="map" /><span>{t.map}</span><Icon name="grid" /><span>{t.photosLabel}</span></button>
+        <a class="fav street route" href={route} target="_blank" rel="noopener" aria-label={t.route}><Icon name="route" /><span>{t.route}</span></a>
       </div>
     </>}
   </div>
@@ -111,7 +113,8 @@ const jsonld = [crumbs(lang, Astro.site, all, { ...l, ...home }, x.title), {
         <dl class="oz">{Object.entries(l.ozellikler[lang]).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </>}
       <h2>{t.location}</h2>
-      <p>{t.locText(l.mahalle, l.ilce, l.il)}</p>
+      <p>{t.locText(l.mahalle, l.ilce, l.il, l.konum)}</p>
+      <a class="btn to-there" href={route} target="_blank" rel="noopener"><Icon name="route" />{t.route}</a>
     </div>
   </div>
   {similar.length > 0 && <section class="similar">

@@ -38,7 +38,7 @@ export const UI = {
     prev: 'Önceki fotoğraf', next: 'Sonraki fotoğraf', addFav: 'Favorilere ekle', save: 'Kaydet', saved: 'Kaydedildi', share: 'Paylaş',
     copied: 'Bağlantı kopyalandı', noShare: 'Paylaşım kapalı', street: 'Sokak görünümü', streetTip: 'çevresi, tam adres değil',
     perM2: 'm² başına', features: 'Özellikler', location: 'Konum', similar: 'Benzer ilanlar', photosLabel: 'Fotoğraflar', carousel: 'fotoğraf dizisi',
-    locText: (m, i, il) => `${m} Mahallesi, ${i} / ${il}. Tam adres görüşmede paylaşılır.`, mah: 'Mah.',
+    locText: (m, i, il, tam) => `${m} Mahallesi, ${i} / ${il}${tam ? '' : '. Tam adres görüşmede paylaşılır.'}`, route: 'Yol tarifi', mah: 'Mah.',
     wa: (t, no, url) => `İlan ${no} hakkında bilgi almak istiyorum: ${url}`,
     compare: 'Karşılaştır', cmpThis: 'Başka ilanla karşılaştır', onSah: 'Sahibinden’de gör', cmpHow: ['İki ilan seçin', 'Bir ilan daha seçin', 'Başka ilan ekleyin', '4 ilan seçildi'], cmpAdd: 'Ekle', cmpDrop: 'Çıkar', cmpSeenTab: 'Son baktıklarınız', cmpKinds: { 'satilik-ev': 'Satılık ev', 'kiralik-ev': 'Kiralık ev', 'satilik-arsa': 'Satılık arsa', 'kiralik-arsa': 'Kiralık arsa', 'satilik-isyeri': 'Satılık işyeri', 'kiralik-isyeri': 'Kiralık işyeri' }, want: ['Aradığınızı bulamadınız mı?', 'Uygun ilan gelince WhatsApp’tan haber verelim.', 'Gelince haber ver'], wantMsg: 'Merhaba, şöyle bir ilan arıyorum: {s}. Uygun bir ilan gelince haber verir misiniz?', wantAny: 'Merhaba, ilan arıyorum. Yeni ilan gelince haber verir misiniz?', favAdded: 'Favorilere eklendi', cmpSeen: 'Son baktığınız {n} ilanı karşılaştırın', cmpSub: 'Hepsi yan yana', noFavs: 'Henüz favori yok. Bir ilanın kalbine basınca burada görünür.', seeListings: 'İlanlara bak',
     floor: k => /^\d+$/.test(k) ? `${k}. kat` : k.toLocaleLowerCase('tr'),
@@ -66,7 +66,7 @@ export const UI = {
     prev: 'Previous photo', next: 'Next photo', addFav: 'Add to favourites', save: 'Save', saved: 'Saved', share: 'Share',
     copied: 'Link copied', noShare: 'Sharing is unavailable', street: 'Street View', streetTip: 'area, not the exact address',
     perM2: 'per m²', features: 'Features', location: 'Location', similar: 'Similar listings', photosLabel: 'Photos', carousel: 'carousel',
-    locText: (m, i, il) => `${m}, ${i} / ${il}. The exact address is shared when you get in touch.`, mah: '',
+    locText: (m, i, il, tam) => `${m}, ${i} / ${il}${tam ? '' : '. The exact address is shared when you get in touch.'}`, route: 'Directions', mah: '',
     wa: (t, no, url) => `I’d like more information about listing ${no}: ${url}`,
     compare: 'Compare', cmpThis: 'Compare with another listing', onSah: 'View on Sahibinden', cmpHow: ['Choose two listings', 'Choose one more listing', 'Add more listings', '4 listings chosen'], cmpAdd: 'Add', cmpDrop: 'Remove', cmpSeenTab: 'Recently viewed', cmpKinds: { 'satilik-ev': 'Homes for sale', 'kiralik-ev': 'Homes for rent', 'satilik-arsa': 'Land for sale', 'kiralik-arsa': 'Land for rent', 'satilik-isyeri': 'Shops for sale', 'kiralik-isyeri': 'Shops for rent' }, want: ['Not what you’re looking for?', 'We’ll message you on WhatsApp when one comes in.', 'Notify me'], wantMsg: 'Hello, I’m looking for: {s}. Could you let me know when a match comes in?', wantAny: 'Hello, I’m looking for a property. Could you let me know about new listings?', favAdded: 'Saved to favourites', cmpSeen: 'Compare the last {n} listings you viewed', cmpSub: 'All side by side', noFavs: 'No favourites yet. Tap the heart on a listing to save it here.', seeListings: 'Browse listings',
     floor: k => /^\d+$/.test(k) ? `floor ${k}` : ({ Zemin: 'ground floor', 'Yüksek giriş': 'raised ground floor', 'Bahçe katı': 'garden floor', 'Çatı katı': 'top floor', 'Müstakil': 'detached' }[k] || k),
@@ -94,7 +94,7 @@ export const UI = {
     prev: 'الصورة السابقة', next: 'الصورة التالية', addFav: 'أضف إلى المفضلة', save: 'حفظ', saved: 'محفوظ', share: 'مشاركة',
     copied: 'تم نسخ الرابط', noShare: 'المشاركة غير متاحة', street: 'التجوّل الافتراضي', streetTip: 'المنطقة وليس العنوان الدقيق',
     perM2: 'للمتر²', features: 'المزايا', location: 'الموقع', similar: 'إعلانات مشابهة', photosLabel: 'الصور', carousel: 'عرض الصور',
-    locText: (m, i, il) => `${m}، ${i} / ${il}. نشارك العنوان الدقيق عند التواصل.`, mah: '',
+    locText: (m, i, il, tam) => `${m}، ${i} / ${il}${tam ? '' : '. نشارك العنوان الدقيق عند التواصل.'}`, route: 'الاتجاهات', mah: '',
     wa: (t, no, url) => `أريد معلومات عن الإعلان ${no}: ${url}`,
     compare: 'مقارنة', cmpThis: 'قارن مع إعلان آخر', onSah: 'عرض على Sahibinden', cmpHow: ['اختر إعلانين', 'اختر إعلانًا آخر', 'أضف إعلانات أخرى', 'تم اختيار 4 إعلانات'], cmpAdd: 'إضافة', cmpDrop: 'إزالة', cmpSeenTab: 'شاهدتها مؤخرًا', cmpKinds: { 'satilik-ev': 'منازل للبيع', 'kiralik-ev': 'منازل للإيجار', 'satilik-arsa': 'أراضٍ للبيع', 'kiralik-arsa': 'أراضٍ للإيجار', 'satilik-isyeri': 'محلات للبيع', 'kiralik-isyeri': 'محلات للإيجار' }, want: ['لم تجد ما تبحث عنه؟', 'سنخبرك عبر واتساب عند توفر إعلان مناسب.', 'أخبرني'], wantMsg: 'مرحبًا، أبحث عن: {s}. هل يمكنكم إخباري عند توفر إعلان مناسب؟', wantAny: 'مرحبًا، أبحث عن عقار. هل يمكنكم إخباري بالإعلانات الجديدة؟', favAdded: 'أُضيف إلى المفضلة', cmpSeen: 'قارن آخر {n} إعلانات شاهدتها', cmpSub: 'جنبًا إلى جنب', noFavs: 'لا توجد مفضلة بعد. اضغط على القلب في أي إعلان لحفظه هنا.', seeListings: 'تصفح الإعلانات',
     floor: k => /^\d+$/.test(k) ? `الطابق ${k}` : ({ Zemin: 'الطابق الأرضي', 'Yüksek giriş': 'طابق أرضي مرتفع', 'Bahçe katı': 'طابق الحديقة', 'Çatı katı': 'الطابق الأخير', 'Müstakil': 'مستقل' }[k] || k),
@@ -182,8 +182,9 @@ export function listName(lang, { durum, tur, bolge }, long) {
   return [k === 'Commercial' ? 'Commercial property' : k || (lang === 'ar' ? 'عقارات' : 'Property'), lang === 'en' ? d?.toLowerCase() : d, at && (lang === 'ar' ? 'في ' : bolge === 'koyler' ? 'in the ' : 'in ') + at].filter(Boolean).join(' ');
 }
 
-// Tam adres paylaşılmadığı için iğne mahallenin ortasına konur
 export { MAHALLE };
+// İlanın Sahibinden'deki haritada görünen yeri; bilinmiyorsa mahallesinin merkezi
+export const yer = l => l.konum || MAHALLE[l.mahalle];
 
 export const PHONE = ['+905306206406', '0530 620 64 06'];
 export const WA = ['https://wa.me/905394280683', '0539 428 06 83'];

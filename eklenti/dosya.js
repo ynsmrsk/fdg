@@ -41,12 +41,12 @@ globalThis.FDGD = (() => {
   const duzMetin = h => String(h).replace(/\r?\n/g, ' ').replace(/<(br|\/p|\/div|\/li|\/h\d)[^>]*>/gi, '\n').replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&');
 
-  // Yalnız sitede kullanılan bilgiler kalır; konum yaklaşık 1 km'ye yuvarlanır
+  // Yalnız sitede kullanılan bilgiler kalır. Konum, ilanın Sahibinden'deki haritada görünen yeridir
   const sadelestir = liste => liste.map(x => {
     const yer = String(x.Konum || '').split(',').map(Number);
     return {
       disa: String(x['İlan no']), baslik: String(x['Başlık'] || '').trim(), metin: duzMetin(x['Açıklama'] || ''), kategori: x.Kategoriler, adres: x.Adres, fiyat: x.Fiyat,
-      yer: yer.length === 2 && yer.every(n => Number.isFinite(n) && n) ? yer.map(n => Math.round(n * 100) / 100) : undefined,
+      konum: yer.length === 2 && yer.every(n => Number.isFinite(n) && n) ? yer.map(n => Math.round(n * 1e5) / 1e5) : undefined,
       alanlar: Object.fromEntries(Object.entries(x['Özellikler'] || {}).filter(([k, v]) => v !== null && v !== '' && !GIZLI.test(k))),
       gorseller: x['Aktif Görsel Listesi'] || []
     };
@@ -64,7 +64,7 @@ globalThis.FDGD = (() => {
   const ozet = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
 
   // Karşılaştırma için sitenin bilinen hâli (site/eklenti/site.json). zaman: son değişikliğin anı; onceki: incelemedeki düzenlemeden önceki hâl
-  const gorunum = (ilanlar, kaynak) => ilanlar.map(l => { const k = kaynak[l.id] || {}; return { id: l.id, no: k.no, disa: l.disa, ad: l.baslik.tr, baslik: k.baslik, fiyat: l.fiyat, onceki: k.onceki, bitis: k.bitis, link: !!l.sahibinden, zaman: k.zaman, guncel: l.guncel, foto: l.foto }; });
+  const gorunum = (ilanlar, kaynak) => ilanlar.map(l => { const k = kaynak[l.id] || {}; return { id: l.id, no: k.no, disa: l.disa, ad: l.baslik.tr, baslik: k.baslik, fiyat: l.fiyat, konum: l.konum, onceki: k.onceki, bitis: k.bitis, link: !!l.sahibinden, zaman: k.zaman, guncel: l.guncel, foto: l.foto }; });
 
   const ad = s => String(s ?? '').replace(/[<>]/g, '').slice(0, 140).replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr'), sayi = s => Number(String(s ?? '').replace(/\D/g, ''));
   const gun = zaman => new Date(zaman + 3 * 36e5).toISOString().slice(0, 10); // Türkiye'deki gün
@@ -94,7 +94,7 @@ globalThis.FDGD = (() => {
     bul(x => { const b = [...bos].filter(s => ad(s.baslik) === ad(x.baslik) && s.fiyat === sayi(x.fiyat)); return b.length === 1 && b[0]; });
     const degisen = ilanlar.filter((x, i) => {
       const s = esler[i], f = x.foto.map(y => y.slice(0, 10));
-      return s && !sonra(s, zaman) && !eskiHali(s, sayi(x.fiyat), x.baslik, zaman) && (s.fiyat !== sayi(x.fiyat) || ad(s.baslik) !== ad(x.baslik) || f.some(y => !s.foto.includes(y)) || s.foto.some(y => !f.includes(y)));
+      return s && !sonra(s, zaman) && !eskiHali(s, sayi(x.fiyat), x.baslik, zaman) && (s.fiyat !== sayi(x.fiyat) || ad(s.baslik) !== ad(x.baslik) || x.konum && String(x.konum) !== String(s.konum) || f.some(y => !s.foto.includes(y)) || s.foto.some(y => !f.includes(y)));
     });
     // Dosya hazırlandıktan sonra eklenen ya da düzenlenen ilan dosyada yok diye kalkmaz
     return { esler, yeni: ilanlar.filter((_, i) => !esler[i]), degisen, kalkan: [...bos].filter(s => !sonra(s, zaman) && (s.zaman || s.disa || s.guncel < gun(zaman))) };
