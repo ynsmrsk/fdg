@@ -30,7 +30,7 @@ const near = (a, b = yer(l)) => a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 
 const score = y => (y.tur === l.tur ? 0 : 10) + near(yer(y)) * 20 + Math.abs(Math.log(y.fiyat / l.fiyat)) + (y.kapandi ? 5 : 0);
 const similar = all.filter(y => y.id !== l.id && y.durum === l.durum).sort((a, b) => score(a) - score(b)).slice(0, 4);
 const at = yer(l);
-// Sokak görünümü galeride açılır. Görüntüsü olmayan yerde (null) düğme çıkmaz; henüz bakılmamışsa Google Haritalar'a gider
+// Sokak görünümü galeride açılır. Görüntüsü olmayan ya da henüz bakılmamış yerde seçeneği çıkmaz
 const sokak = SOKAK[sokakAd(l)];
 const streetTip = l.konum ? t.street : `${t.street}: ${l.mahalle} ${t.streetTip}`;
 const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(l.konum?.join() ?? `${l.mahalle} Mahallesi, ${l.ilce}, ${l.il}`)}`;
@@ -82,10 +82,12 @@ const jsonld = [crumbs(lang, Astro.site, all, { ...l, ...home }, x.title), {
       <div class="g-map" data-at={at.join()} data-tam={l.konum && ''} role="region" aria-label={t.location} inert></div>
       {sokak && <div class="g-street" data-src={sokakAdres(sokak)} role="region" aria-label={streetTip} inert></div>}
       <div class="g-tools">
-        {sokak && <button class="fav street" type="button" aria-pressed="false" aria-label={t.street} title={streetTip}><Icon name="street" /><span>{t.street}</span><Icon name="camera" /><span>{t.photosLabel}</span></button>}
-        {sokak === undefined && <a class="fav street" href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${at[0]},${at[1]}`} target="_blank" rel="noopener" aria-label={t.street} title={streetTip}><Icon name="street" /><span>{t.street}</span></a>}
-        <button class="g-btn" type="button" aria-pressed="false" aria-label={t.map}><Icon name="map" /><span>{t.map}</span><Icon name="camera" /><span>{t.photosLabel}</span></button>
-        <a class="fav street route" href={route} target="_blank" rel="noopener" aria-label={t.route}><Icon name="route" /><span>{t.route}</span></a>
+        <div class="seg views" role="group" aria-label={`${t.photosLabel}, ${t.map}${sokak ? ', ' + t.street : ''}`}>
+          <button type="button" data-view="" aria-pressed="true" aria-label={t.photosLabel}><Icon name="camera" /><span>{t.photosLabel}</span></button>
+          <button type="button" data-view="map" aria-pressed="false" aria-label={t.map}><Icon name="map" /><span>{t.map}</span></button>
+          {sokak && <button type="button" data-view="street" aria-pressed="false" aria-label={t.street} title={streetTip}><Icon name="street" /><span>{t.street}</span></button>}
+        </div>
+        <a class="fav route" href={route} target="_blank" rel="noopener" aria-label={t.route}><Icon name="route" /><span>{t.route}</span></a>
       </div>
     </>}
   </div>

@@ -1,4 +1,5 @@
-// İlan sayfası: "Harita" ve "Sokak görünümü" fotoğrafların yerinde açılır, aynı düğme fotoğraflara döner. İkisi de ilk dokunuşta yüklenir.
+// İlan sayfası: harita ve sokak görünümü fotoğrafların yerinde açılır. Üç görünümün tek anahtarı vardır (.views): yeri, sırası ve
+// simgeleri değişmez, açık olan seçili durur. Harita ve sokak görünümü ilk dokunuşta yüklenir.
 // Yeri bilinen ilanda iğne, bilinmeyende mahallenin merkezinde daire çizilir
 import { $, desktop, rtl } from './ui.js';
 import { loadLeaflet, pinch } from './list.js';
@@ -24,19 +25,15 @@ function look(el) {
     el.append(f);
   });
 }
-const VIEWS = { map: ['.g-btn', '.g-map', draw], street: ['.street[aria-pressed]', '.g-street', look] };
-let view = null;
+const VIEWS = { map: ['.g-map', draw], street: ['.g-street', look] };
+let view = '';
 async function show(gal, next) {
   view = next;
-  for (const [name, [b]] of Object.entries(VIEWS)) {
-    const btn = $(b, gal), on = name === next;
-    btn?.setAttribute('aria-pressed', on);
-    btn?.setAttribute('aria-label', btn.querySelectorAll('span')[on ? 1 : 0].textContent);
-  }
-  if (next) try { await VIEWS[next][2]($(VIEWS[next][1], gal)); } catch { return view === next && show(gal, null); }
+  for (const b of gal.querySelectorAll('[data-view]')) b.ariaPressed = b.dataset.view === next;
+  if (next) try { await VIEWS[next][1]($(VIEWS[next][0], gal)); } catch { return view === next && show(gal, ''); }
   // Yüklenirken vazgeçilmiş ya da ötekine geçilmiş olabilir
   if (view !== next) return;
-  for (const [name, [, p]] of Object.entries(VIEWS)) {
+  for (const [name, [p]] of Object.entries(VIEWS)) {
     gal.classList.toggle('on-' + name, name === next);
     const pane = $(p, gal);
     if (pane) pane.inert = name !== next;
@@ -47,13 +44,14 @@ async function show(gal, next) {
   for (const c of gal.children) if (!c.matches('.g-map, .g-street, .g-tools')) c.inert = !!next;
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest?.('.g-btn, .street[aria-pressed]');
-  if (b) show(b.closest('.gal'), b.ariaPressed === 'true' ? null : b.matches('.g-btn') ? 'map' : 'street');
+  const b = e.target.closest?.('[data-view]');
+  if (b && b.dataset.view !== view) show(b.closest('.gal'), b.dataset.view);
 });
 // Sayfadan çıkarken fotoğraf görünür, karta o uçar
 document.addEventListener('astro:before-preparation', () => {
   map?.remove();
-  map = view = null;
+  map = null;
+  view = '';
   $('.gal')?.classList.remove('on-map', 'on-street');
   $('.g-map')?.remove();
   $('.g-street')?.remove();
