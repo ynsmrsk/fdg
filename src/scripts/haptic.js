@@ -11,6 +11,7 @@ const TAPS = [
 ].join();
 const QUIET = '.seg [aria-pressed=true], .langs [aria-current]';
 
+// Eklediyse true
 function add(el) {
   // React'ın kurmadığı galeriye dokunulmaz: fazladan öğe görürse bütün galeriyi baştan çizer
   if (el.querySelector(':scope > .hap') || el.closest('astro-island[ssr]')) return;
@@ -20,27 +21,33 @@ function add(el) {
   l.setAttribute('aria-hidden', 'true');
   l.append(i);
   el.append(l);
-  if (el.matches('.shots')) follow(el);
+  return true;
 }
 // Etiket son fotoğrafı geçmez: uçta esnerken peşinden giderse satırı uzatır, Safari de kartı boşlukta bırakır
-const follow = el => {
+const spot = el => {
   const end = [...el.querySelectorAll(':scope > img')].at(-1)?.offsetLeft || 0;
-  el.querySelector(':scope > .hap')?.style.setProperty('--x', Math.max(Math.min(0, end), Math.min(Math.max(0, end), el.scrollLeft)) + 'px');
+  return Math.max(Math.min(0, end), Math.min(Math.max(0, end), el.scrollLeft));
 };
+const place = (el, x) => el.querySelector(':scope > .hap')?.style.setProperty('--x', x + 'px');
 
 if (navigator.userAgent.includes('iPhone')) {
-  const scan = () => document.querySelectorAll(TAPS).forEach(add);
+  // Önce hepsi eklenir, sonra kaydırılmış fotoğraflar bir kerede ölçülür: kart kart ölçmek listeyi 0,1 saniye donduruyordu
+  const scan = (root = document) => {
+    const rows = [...root.querySelectorAll(TAPS)].filter(add).filter(el => root === document && el.matches('.shots') && el.scrollLeft);
+    rows.map(el => [el, spot(el)]).forEach(p => place(...p));
+  };
   let raf = 0, busy = null;
   const soon = () => { raf ||= requestAnimationFrame(() => { raf = 0; if (!busy) scan(); }); };
-  // Sayfa geçişi oynarken beklenir
+  // Yeni sayfanınkiler sayfa yerine konmadan eklenir; geçiş oynarken beklenir
   document.addEventListener('astro:before-swap', e => {
+    scan(e.newDocument);
     const mine = busy = e.viewTransition, done = () => { if (busy === mine) { busy = null; soon(); } };
     mine.finished.then(done, done);
   });
   document.addEventListener('astro:hydrate', () => setTimeout(soon, 100), { capture: true });
   new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true });
   scan();
-  addEventListener('scroll', e => { if (e.target.matches?.('.ph .shots')) follow(e.target); }, { capture: true, passive: true });
+  addEventListener('scroll', e => { if (e.target.matches?.('.ph .shots')) place(e.target, spot(e.target)); }, { capture: true, passive: true });
   // Öbür dinleyicilerden önce yakalanır; sayfa yalnız asıl öğenin tıklamasını görür
   for (const type of ['click', 'input', 'change']) addEventListener(type, e => {
     const hap = e.target.closest?.('.hap');

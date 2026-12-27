@@ -35,7 +35,7 @@ export function toast(text, { btn, saved } = {}) {
 export const favs = new Set(store('fdg-fav') || []);
 export const onFavs = new Set();
 function syncFavs() {
-  $$('[data-fav]').forEach(b => b.setAttribute('aria-pressed', favs.has(b.dataset.fav)));
+  for (const b of $$('[data-fav]')) { const on = String(favs.has(b.dataset.fav)); if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on); }
   onFavs.forEach(fn => fn());
 }
 
@@ -66,7 +66,6 @@ function fill(shots) {
   $$('img', shots).slice(1).forEach((img, k) => { img.dataset.ad = more[k]; });
   const row = $('.dots > div', shots.parentElement);
   while (row && row.children.length <= more.length) row.append(document.createElement('i'));
-  sync(shots);
 }
 // Boş yerlerin dosyaları istenir: kart ekranda durunca ikincisi, dokununca hepsi
 function load(shots, upTo = Infinity) {
@@ -83,11 +82,11 @@ function load(shots, upTo = Infinity) {
     img.alt = first.alt.replace(/\d+$/, i + 1);
   });
 }
-const nearing = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
-  if (!isIntersecting) return;
-  nearing.unobserve(target);
-  fill($('.shots', target));
-}), { rootMargin: '100%' });
+const nearing = new IntersectionObserver(list => {
+  const near = list.filter(e => e.isIntersecting).map(e => e.target);
+  near.forEach(c => nearing.unobserve(c));
+  if (near.length) settled().then(() => near.forEach(c => fill($('.shots', c))));
+}, { rootMargin: '100%' });
 export const ready = cards => cards.forEach(c => nearing.observe(c));
 // Fotoğraf kaydıkça noktalar, sayaç ve oklar güncellenir
 function sync(el) {
@@ -349,7 +348,7 @@ onPage(() => {
   if (back && !slow()) setTimeout(() => warm(back.href), 900);
 });
 
-let fromId = null, vt = null, photo = null; // photo: açık olan fotoğrafın sırası ve ekrandaki dosyası
+let fromId = null, vt = null, photo = null, texts = [], opened = false; // photo: açık olan fotoğrafın sırası ve ekrandaki dosyası
 // Fotoğraf uçarken ağır iş yapılmaz (harita kurmak gibi); geçiş yoksa hemen çözülür
 export const settled = () => photo && vt ? vt.finished.catch(() => {}) : Promise.resolve();
 const cardOf = id => $$(`.card[data-id="${id}"] .ph`).find(el => el.getClientRects().length);
@@ -360,8 +359,23 @@ const galBox = () => innerWidth < 900 ? $('.gal') : $('.gal img');
 // Ekranda görünmeyen fotoğraf uçup gelmesin, sayfa yalnızca solarak geçer
 const hero = el => {
   const r = el?.getBoundingClientRect();
-  if (r && r.bottom > 80 && r.top < innerHeight - 40 && r.right > 40 && r.left < innerWidth - 40) el.style.viewTransitionName = 'hero';
+  if (!r || r.bottom <= 80 || r.top >= innerHeight - 40 || r.right <= 40 || r.left >= innerWidth - 40) return false;
+  el.style.viewTransitionName = 'hero';
+  return true;
 };
+// Fiyat, başlık ve yer kartta da ilanda da vardır: fotoğrafla birlikte yerlerine uçarlar. Ekranda görünmeyen uçmaz, fotoğraf uçmuyorsa yazı da uçmaz
+const TEXTS = { price: ['.meta .price', '.d-top .price'], title: ['.meta .facts', '.d-main > h1'], place: ['.meta .loc', '.d-main > .loc'] };
+function carry(box, page, only = Object.keys(TEXTS)) {
+  return only.filter(name => {
+    if (name === 'price' && desktop()) return; // masaüstünde fiyat sağdaki kutudadır, bütün ekranı aşardı
+    const el = $(TEXTS[name][+page], page ? document : box.parentElement), r = el?.getBoundingClientRect();
+    if (!r?.width || r.top < 64 || r.bottom > innerHeight) return;
+    el.style.viewTransitionName = name;
+    el.style.viewTransitionClass = 'text';
+    el.dataset.flies = '';
+    return true;
+  });
+}
 // Aynı fotoğraf açılır; büyüğü çözülene kadar ekrandaki küçüğü arkasında durur, boş kutu görünmez
 function cover(box) {
   if (!photo || !box) return;
@@ -379,10 +393,11 @@ function cover(box) {
 document.addEventListener('astro:before-preparation', e => {
   const card = e.sourceElement?.closest('.card, .mslide');
   fromId = document.body.dataset.page === 'ilan' ? $('.gal').dataset.id : null;
-  $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; });
+  $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = el.style.viewTransitionClass = ''; });
+  opened = !!card;
   const box = card ? $('.ph', card) : fromId && $('.gal');
   photo = box ? atShot(box) : null;
-  if (box) hero(card ? box : galBox());
+  texts = box && hero(card ? box : galBox()) ? carry(box, !card) : [];
   const load = e.loader, had = !e.formData && pages.get(e.to.pathname);
   if (had && Date.now() - had.at < FRESH) e.loader = async () => {
     const text = await had.text;
@@ -405,7 +420,8 @@ document.addEventListener('astro:after-swap', () => {
     const r = i.getBoundingClientRect();
     if (r.width && r.bottom > -100 && r.top < innerHeight + 200 && r.right > 0 && r.left < innerWidth) { i.loading = 'eager'; i.decoding = 'sync'; }
   }
-  if (box) hero(page ? galBox() : box);
+  // Bir ilandan önceki ilana dönülünce yazılar uçmaz, başka ilanındır
+  if (box && hero(page ? galBox() : box) && (opened || !page)) carry(box, page, texts);
   if (box && !page) tail(box);
 });
 // iPhone uçan fotoğrafı Safari'nin alt çubuğunun üstünde keser: çubuğun altında kalan parçayı sayfa kendisi çizer, sonda birden belirmez
@@ -417,13 +433,37 @@ function tail(box) {
   el.style.cssText = `inset: ${box.offsetTop}px auto auto ${box.offsetLeft}px; width: ${r.width}px; height: ${r.height}px; clip-path: inset(${cut}px 0 0); background: url("${photo.src}") center / cover`;
   box.after(el);
 }
-// Tarayıcı büyüyen kutunun enini ve boyunu değiştirir, her karede yeniden yerleşim ister.
-// En boy oranı aynıysa kutu baştan son boyunda durur, yalnız ölçeklenip kayar: işi ekran kartı yapar
+// Tarayıcı uçan kutunun enini ve boyunu değiştirir, her karede yeniden yerleşim ister. Kutu baştan son boyunda durur,
+// yalnız ölçeklenip kayar: işi ekran kartı yapar. Fotoğrafın en boy oranı değişiyorsa (benzer ilanlar) tarayıcınınki kalır
 function scaleOnly() {
-  const el = $('[style*="view-transition-name"]'), a = el && document.getAnimations().find(a => a.effect?.pseudoElement === '::view-transition-group(hero)');
-  const k = a?.effect.getKeyframes()[0], w = parseFloat(k?.width), h = parseFloat(k?.height), to = [el?.offsetWidth, el?.offsetHeight];
-  if (!w || !h || !k.transform || Math.abs(w / h / (to[0] / to[1]) - 1) > .03) return;
-  a.effect.setKeyframes([{ offset: 0, easing: k.easing, transform: `${k.transform === 'none' ? '' : k.transform} scale(${w / to[0]}, ${h / to[1]})` }]);
+  for (const a of document.getAnimations()) {
+    const name = a.effect?.pseudoElement?.match(/^::view-transition-group\((hero|price|title|place)\)$/)?.[1];
+    const el = name && $$('[style*="view-transition-name"]').find(el => el.style.viewTransitionName === name);
+    if (!el) continue;
+    const k = a.effect.getKeyframes()[0], w = parseFloat(k?.width), h = parseFloat(k?.height), to = [el.offsetWidth, el.offsetHeight];
+    if (!w || !h || !k.transform) continue;
+    let fit;
+    if (name === 'hero') {
+      if (Math.abs(w / h / (to[0] / to[1]) - 1) > .03) continue;
+      fit = `scale(${w / to[0]}, ${h / to[1]})`;
+    } else {
+      // Fiyat harf boyuyla büyür, ötekiler yalnız kayar. Sağdan sola dilde sağ kenar tutulur
+      const z = name === 'price' ? h / to[1] : 1;
+      fit = `translateX(${rtl() < 0 ? w - to[0] * z : 0}px) scale(${z})`;
+    }
+    a.effect.setKeyframes([{ offset: 0, easing: k.easing, transform: `${k.transform === 'none' ? '' : k.transform} ${fit}` }]);
+  }
+}
+
+// Yeni sayfanın ilk karesi ağırdır, iPhone'da 0,1 saniyeyi bulur; hareketin saati o sırada işlerse yolun çoğu görünmeden geçer.
+// Hareket o kare ekrana gelince başlar
+function hold() {
+  const all = document.getAnimations().filter(a => a.timeline === document.timeline && a.playState === 'running');
+  all.forEach(a => a.pause());
+  let gone = false;
+  const go = () => { if (!gone) { gone = true; all.forEach(a => { if (a.playState === 'paused') a.play(); }); } };
+  requestAnimationFrame(() => requestAnimationFrame(go));
+  setTimeout(go, 400);
 }
 
 /* ---------- Tıklamalar ---------- */
@@ -496,16 +536,19 @@ export function readySheet(d) {
 }
 onPage(() => {
   T = JSON.parse($('#t').textContent);
+  // Kart ilk fotoğrafında hazır gelir; yalnız kaydırılmış olan ve ilanın galerisi güncellenir. Önce hepsi okunur, sonra yazılır:
+  // kart kart okuyup yazmak 130 ilanlık listeye dönerken geçişi donduruyordu
+  const moved = $$('.shots').filter(s => s.scrollLeft || s.closest('.gal'));
   syncFavs();
-  $$('.shots').forEach(s => s.dispatchEvent(new Event('scroll')));
+  moved.forEach(s => s.dispatchEvent(new Event('scroll')));
   $$('[data-new]').forEach(t => { t.hidden = (Date.now() - new Date(t.dataset.new + 'T00:00')) / 864e5 > 3; });
   $$('dialog').forEach(readySheet);
 });
 // Ad geçiş bitince kalkar; Safari ad erken kalkarsa fotoğrafı geçişin ortasında siler
 document.addEventListener('astro:before-swap', e => {
-  const clear = () => { if (vt === e.viewTransition) $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = ''; }), $('.tail')?.remove(); };
+  const clear = () => { if (vt === e.viewTransition) $$('[style*="view-transition-name"]').forEach(el => { el.style.viewTransitionName = el.style.viewTransitionClass = ''; }), $('.tail')?.remove(); };
   vt = e.viewTransition;
-  vt.ready?.then(scaleOnly).catch(() => {});
+  vt.ready?.then(() => { scaleOnly(); hold(); }).catch(() => {});
   vt.finished.then(clear, clear);
 });
 
