@@ -136,12 +136,15 @@ button, a, summary, label { touch-action: manipulation; }
 .lg .r i { transition: translate var(--move), opacity .3s .12s ease-out; }
 .lg .s { width: 0; opacity: 0; transition: translate var(--move), opacity .1s ease-out; }
 .lg .s i { width: max-content; letter-spacing: .03em; }
-.away .logo:not(:focus-visible, .open) { pointer-events: none; }
-.away .logo:not(:focus-visible, .open)::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--w, 3em) + 8px); pointer-events: auto; }
-.away .logo:not(:focus-visible, .open) .lg > *, .away .logo:not(:focus-visible, .open) .lg::after { translate: var(--x) 0; }
-.away .logo:not(:focus-visible, .open) .r i { translate: 100% 0; opacity: 0; transition: translate var(--move), opacity .24s ease-out; }
-[dir=rtl].away .logo:not(:focus-visible, .open) .r i { translate: -100% 0; }
-.away .logo:not(:focus-visible, .open) .s { opacity: 1; transition: translate var(--move), opacity .3s .14s ease-out; }
+:is(.away .page:not([data-name=full]), .page[data-name=short]) .logo:not(:focus-visible, .open) { pointer-events: none; }
+:is(.away .page:not([data-name=full]), .page[data-name=short]) .logo:not(:focus-visible, .open)::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--w, 3em) + 8px); pointer-events: auto; }
+:is(.away .page:not([data-name=full]), .page[data-name=short]) .logo:not(:focus-visible, .open) .lg > *, :is(.away .page:not([data-name=full]), .page[data-name=short]) .logo:not(:focus-visible, .open) .lg::after { translate: var(--x) 0; }
+:is(.away .page:not([data-name=full]), .page[data-name=short]) .logo:not(:focus-visible, .open) .r i { translate: 100% 0; opacity: 0; transition: translate var(--move), opacity .24s ease-out; }
+[dir=rtl] :is(.page[data-name=short]) .logo:not(:focus-visible, .open) .r i, [dir=rtl].away .page:not([data-name=full]) .logo:not(:focus-visible, .open) .r i { translate: -100% 0; }
+:is(.away .page:not([data-name=full]), .page[data-name=short]) .logo:not(:focus-visible, .open) .s { opacity: 1; transition: translate var(--move), opacity .3s .14s ease-out; }
+/* İlan açılıp kapanırken iki sayfanın adı da olduğu gibi durur (layer.js: data-name); biri silinirken harfleri açılıp kapanmaz */
+.flying .top .logo .lg :is(*, i), .flying .top .logo .lg::after { transition: none !important; }
+.flying .page[data-off][data-name] .top .logo { opacity: 0; transition: opacity .06s; } /* gidenin adı gelenin üstüne binmesin */
 nav { display: flex; gap: 4px; }
 nav a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--c); padding: 0 9px; border-radius: 999px; font-size: 14px; }
 @media (hover: hover) { nav a:hover { background: var(--hover); } }
@@ -285,6 +288,10 @@ html.at-foot .page { will-change: transform; }
 .page.parked { will-change: opacity; }
 html.at-foot .page.parked { opacity: 0; } /* küçülen ilanın yanlarından görünmesin */
 .page.parked { position: absolute; inset-inline: 0; z-index: 0; overflow: clip; }
+/* Aşağı çekilen ilan (pull.js): parmağın altında küçülür, arkasında liste soluk durur */
+.pulling .page:not(.parked) { will-change: transform; border-radius: calc(40px * var(--k)); }
+.pulling .page.parked { opacity: .5; transition: opacity .25s ease-out; }
+.let-go .page:not(.parked) { transition: transform .4s cubic-bezier(.32, .72, 0, 1); }
 body > [data-off]:is(.foot, .toast) { visibility: hidden; }
 body:has(> .parked) > [data-off]:not(.page) { display: none; }
 .foot { color: var(--on-under); text-align: center; padding: clamp(60px, 48px + 2.6vw, 96px) 0 calc(44px + env(safe-area-inset-bottom)); }
@@ -414,6 +421,12 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 /* İlan açılırken yazılar buradan uçar (ui.js: TEXTS): kutuları yazı kadardır, fiyatın satırı ilandakiyle aynı orandadır */
 .meta > * { justify-self: start; }
 .meta .price { line-height: 1.1; margin-block: .2em; }
+/* Telefonda yer, fiyatın karşısında durur; yan yana sığmazsa alta iner */
+@media (max-width: 899px) {
+  .card:not(.similar *) .meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; }
+  .card:not(.similar *) .meta .loc { order: 1; }
+  .card:not(.similar *) .meta .facts { order: 2; flex-basis: 100%; }
+}
 .price small { white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--text-muted); }
 .facts { font-size: 15px; }
 .loc { font-size: 14px; color: var(--text-muted); }

@@ -11,6 +11,14 @@ const MOVE = { duration: 420, easing: 'cubic-bezier(.3, .2, .1, 1)', fill: 'both
 let ready = null, open = null; // ready: dokununca hazırlanan, daha görünmeyen ilan; open: açık olan
 let timer, x0, y0;
 const frame = () => new Promise(requestAnimationFrame);
+// Hareket, telefon ilk kareyi çizip yetişince başlar. Hemen başlatılınca iPhone'da çizim sürerken (0,1 sn) yolun yarısı görünmeden bitiyor, sıçrıyordu
+async function drawn() {
+  for (let i = 0, last = await frame(); i < 4; i++) {
+    const now = await frame();
+    if (now - last < 25) return;
+    last = now;
+  }
+}
 const tell = name => document.dispatchEvent(new Event(name));
 
 // Yalnız telefonda ve başka bir şey açık değilken; olmazsa Astro'nun geçişi çalışır
@@ -143,6 +151,8 @@ async function show(card, el) {
   history.pushState({ ...history.state, index: l.was.index + .5, scrollX: 0, scrollY: 0, back: l.was.page === 'liste' }, '', href);
   document.title = l.title;
   document.body.dataset.page = 'ilan';
+  l.list.find(x => x.matches('.page')).dataset.name = root.classList.contains('away') ? 'short' : 'full';
+  l.page.dataset.name = 'full';
   root.classList.remove('away', 'turned', 'arriving');
   root.classList.add('flying');
   l.list.forEach(x => { x.dataset.off = ''; });
@@ -161,6 +171,11 @@ async function show(card, el) {
       if (p.i > 1) l.anims.push(...fade([p.b], true, { delay: 60 }), ...fade([p.a], false, { duration: 100 }));
     }
   } else l.anims.push(...fade([$('.gal', l.page), ...$$('.price, h1, .loc', l.page)], true));
+  l.anims.forEach(a => a.pause());
+  await drawn();
+  if (l.closing) return;
+  l.moves = true;
+  l.anims.forEach(a => a.play());
   if (await done(l.anims) && open === l && !l.closing) settle(l);
 }
 // Hareket bitince ilan sayfanın kendisi olur: baştan başlar, kendi boyundadır; liste ekranda durduğu yerde, altta bekler
@@ -172,6 +187,7 @@ async function settle(l) {
   l.page.style.top = '';
   l.bg.remove();
   l.page.after(...l.rest);
+  delete l.page.dataset.name;
   l.set = true;
   park(l, at);
   scrollTo({ top: at, behavior: 'instant' });
@@ -210,15 +226,33 @@ addEventListener('scroll', () => {
   still = setTimeout(() => { if (open?.set && !open.closing) park(open, Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight))); }, 250);
 }, { passive: true });
 
+// Aşağı çekerken (pull.js): arkada listenin kendisi görünür, açık ilanın kartı boş durur
+const unpull = l => { root.classList.remove('pulling', 'let-go'); if (l.card) l.card.style.visibility = ''; };
+export const canPull = () => !!open?.set && !open.closing && open.card.isConnected;
+export function lift() {
+  clearTimeout(still);
+  park(open, 0);
+  unclip(open);
+  open.card.style.visibility = 'hidden';
+  root.classList.add('pulling');
+}
+export function sink() {
+  if (!open || open.closing) return;
+  unpull(open);
+  park(open, 0);
+}
+
 /* ---------- Dönüş ---------- */
 async function close(fast) {
-  const l = open;
+  const l = open, T = l.pull;
   l.closing = true;
+  delete l.list.find(x => x.matches('.page')).dataset.name;
+  if (l.set) l.page.dataset.name = root.classList.contains('away') ? 'short' : 'full';
   clearTimeout(still);
   tell('fdg:leave');
   if (!l.set) { // daha açılırken vazgeçildi: aynı yoldan geri döner
     back(l);
-    if (fast) return end(l);
+    if (fast || !l.moves) return end(l);
     l.anims.forEach(a => a.reverse());
     await done(l.anims);
     return end(l);
@@ -228,7 +262,9 @@ async function close(fast) {
   // Liste yerine, ilan onun üstüne: ekranda hiçbir şey kıpırdamaz. Biçimi son âna kadar değişmez; yeniden yerleştirmek ilk kareyi geciktirirdi (end)
   unclip(l).style.top = 0;
   for (const x of [...document.body.children]) if (x !== l.page && !l.list.includes(x) && x.localName !== 'script') x.remove();
-  l.page.style.cssText = `top: ${l.y - at}px`;
+  l.page.style.cssText = `top: ${l.y - at}px${T ? '; transform-origin: ' + T.origin : ''}`;
+  if (T) l.bg.style.cssText = 'inset: 0; border-radius: calc(40px * var(--k))';
+  unpull(l);
   l.page.classList.add('layer', 'flies');
   l.page.append(l.bg);
   scrollTo({ top: l.y, behavior: 'instant' }); // önce: alt bilgi ve üst çubuk listenin yerine göre kurulur
@@ -238,6 +274,7 @@ async function close(fast) {
   const flies = !fast && l.card.isConnected && pairs(l);
   if (fast) return end(l);
   l.anims = fade(soft(l), false, { duration: 180 });
+  if (T) l.anims.push(l.page.animate({ transform: [T.now, 'none'] }, MOVE), l.list.find(x => x.matches('.page')).animate({ opacity: [.5, 1] }, { duration: 250, easing: 'ease-out', fill: 'both' }));
   if (flies) {
     [l.photo, l.price] = [box, $('.meta .price', l.card)];
     l.price.style.visibility = 'hidden';
@@ -253,8 +290,7 @@ async function close(fast) {
   } else l.anims.push(...fade([l.page], false));
   // Hareket ilk kare ekrana gelince başlar
   l.anims.forEach(a => a.pause());
-  await frame();
-  await frame();
+  await drawn();
   l.anims.forEach(a => a.playState === 'paused' && a.play());
   await done(l.anims);
   end(l);
@@ -309,8 +345,9 @@ document.addEventListener('click', e => {
   if (!ready?.used) show(card, el);
 }, { capture: true });
 // Sayfadaki geri düğmesi tarayıcının haberini beklemez: hareket hemen başlar, adres arkadan gelir
-export function leave() {
+export function leave(pull) {
   if (!open || open.closing) return;
+  open.pull = pull;
   history.back();
   close();
 }
