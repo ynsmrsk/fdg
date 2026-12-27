@@ -51,7 +51,8 @@ const photos = l.foto.map(foto).map((f, i) => {
 const gt = { open: t.photo, all: t.photos(N), photos: t.photosLabel, close: t.close, prev: t.prev, next: t.next, carousel: t.carousel, slide: t.photo };
 // Yayından kalkan ilanın Sahibinden sayfası da kapanır, düğme boşa çıkmasın
 const sah = !l.kapandi && l.sahibinden;
-const badges = [l.kapandi ? t.closed[l.durum] : t[l.durum], !l.kapandi && l.eskiFiyat && t.down].filter(Boolean);
+// Yalnız başka yerde yazmayan bilgi: satılık mı kiralık mı, fiyattan ve ayrıntılardan belli
+const badge = l.kapandi ? t.closed[l.durum] : l.eskiFiyat && t.down;
 const wa = `${WA[0]}?text=${encodeURIComponent(t.wa(x.title, l.id, url))}`;
 const jsonld = [crumbs(lang, Astro.site, all, { ...l, ...home }, x.title), {
   '@context': 'https://schema.org', '@type': 'Offer', url, price: l.fiyat, priceCurrency: 'TRY', availability: 'https://schema.org/' + (l.kapandi ? 'SoldOut' : 'InStock'),
@@ -70,7 +71,7 @@ const jsonld = [crumbs(lang, Astro.site, all, { ...l, ...home }, x.title), {
     </div>
   </div>
   <div class="gal" data-id={l.id} data-n={Math.min(N, 5)}>
-    <p class="d-badges">{badges.map(b => <b class:list={{ down: b === t.down }}>{b}</b>)}{l.tarih && <b data-new={l.tarih} hidden>{t.isNew}</b>}</p>
+    <p class="d-badges">{badge ? <b class:list={{ down: !l.kapandi }}>{badge}</b> : l.tarih && <b data-new={l.tarih} hidden>{t.isNew}</b>}</p>
     <Gallery client:idle={{ timeout: 700 }} {photos} dir={lang === 'ar' ? 'rtl' : 'ltr'} t={gt} />
     {N > 1 && <>
       <span class="count" dir="ltr">1 / {N}</span>

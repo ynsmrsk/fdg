@@ -38,8 +38,6 @@ async function show(gal, next) {
     const pane = $(p, gal);
     if (pane) pane.inert = name !== next;
   }
-  // Google kendi düğmelerini tarayıcının diline göre dizer; bizimkiler karşı kenarda kalır
-  $('.g-tools', gal).dir = next === 'street' ? /^(ar|fa|he|ur)/.test(navigator.language) ? 'rtl' : 'ltr' : '';
   // Altta kalan fotoğraflara klavyeyle girilmez
   for (const c of gal.children) if (!c.matches('.g-map, .g-street, .g-tools')) c.inert = !!next;
 }
