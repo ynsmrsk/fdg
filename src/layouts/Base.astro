@@ -22,6 +22,9 @@ const menu = [
   ['tel:' + PHONE[0], t.callUs],
   [WA[0], 'WhatsApp']
 ];
+// Geri dönülen ya da yenilenen sayfa saklanmadıysa baştan yüklenir; Safari yerini ancak sonra koyar, o ana dek sayfanın başı görünür.
+// Yer, ayrılırken yazılandan (dom.js) ilk çizimden önce konur
+const kept = `if (/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type)) try { const y = +sessionStorage['fdg-y:' + location.pathname + location.search]; if (y) scrollTo({ top: y, behavior: 'instant' }); } catch {}`;
 // İstemcideki küçük yazılar
 const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noShare: t.noShare, prev: t.prev, next: t.next, closeCard: t.closeCard, compare: t.compare, favAdded: t.favAdded, wantMsg: t.wantMsg, wantAny: t.wantAny, min: t.min, max: t.max };
 ---
@@ -102,6 +105,7 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
       </div>
     </footer>
   )}
+  <script is:inline set:html={kept} />
   <p class="toast" id="toast" role="status" data-favs={href(lang, 'favoriler')}><Icon name="heart" /><span></span></p>
   <script>import '../scripts/app.js';</script>
 </body>

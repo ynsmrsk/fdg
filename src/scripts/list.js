@@ -491,7 +491,7 @@ let touching = false, before = 0, idle, rising = false;
 let touched = false;
 for (const t of ['touchstart', 'pointerdown', 'wheel', 'keydown']) addEventListener(t, () => { touched = true; }, { once: true, passive: true, capture: true });
 const halfway = () => {
-  if (touched || desktop() || !('half' in ($('#map')?.dataset ?? {}))) return false;
+  if (landing || touched || desktop() || !('half' in ($('#map')?.dataset ?? {}))) return false;
   if (scrollY < stops().half - 8) setDrawer('half', 'instant');
   return true;
 };
