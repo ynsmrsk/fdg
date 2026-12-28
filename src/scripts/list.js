@@ -211,9 +211,7 @@ function spots(list) {
     return l.ll && [l.ll[0] + y, l.ll[1] + x];
   });
 }
-const topH = () => $('#map').style.setProperty('--top-h', $('.top').offsetHeight + (desktop() ? 0 : 8) + 'px');
 async function renderMap() {
-  topH();
   if (map && map.getContainer() !== $('#mapview')) { map.remove(); map = null; }
   if (map) { map.invalidateSize(); return apply(); }
   const L = await loadLeaflet();

@@ -3,12 +3,12 @@
 // Telefonda ilanın kendi fotoğrafı, fiyatı ve yeri karttaki yerinden kayar. Yalnız transform ve opacity oynar.
 // Masaüstünde fotoğraflar ızgarada durduğu için büyümeyi tarayıcı çizer (startViewTransition)
 import { $, $$, under, repin, save, placeKey } from './dom.js';
-import { away, measure } from './head.js';
+import { away } from './head.js';
 import { desktop, reduced, rtl, opened, returned, pageText, shut, shotIndex, goToShot, showShot } from './ui.js';
 import { mount } from './deck.js';
 import { set as foot } from './foot.js';
 
-// Her şey dokunuşla başlar ve birlikte biter. Logo, kaydırırken nasıl toplanıp açılıyorsa öyle kayar (site.css, .lg --move)
+// Her şey dokunuşla başlar ve birlikte biter. Logo, kaydırırkenki gibi toplanıp açılır (site.css, .lg --move)
 const T = 500, MOVE = { duration: T, easing: 'cubic-bezier(.35, 0, .2, 1)', fill: 'both' }, LOGO = { ...MOVE, easing: 'cubic-bezier(.4, 0, .1, 1)' };
 // Beliren ve sönen: hareketin from. ve to. anları arasında (0-1)
 const fadeIn = (el, from, to, length = T) => el.animate([{ opacity: 0 }, { opacity: 0, offset: from }, { opacity: 1, offset: to }, { opacity: 1 }], { duration: length, fill: 'both' });
@@ -18,9 +18,9 @@ const root = document.documentElement;
 const isAd = url => url.origin === location.origin && /\/(ilan|listing)\/\d/.test(url.pathname);
 
 /* ---------- Üst üste duran sayfalar ---------- */
-const read = doc => ({ page: doc.querySelector('.page'), foot: doc.querySelector('.foot'), head: [...doc.head.querySelectorAll(HEAD)], type: doc.body.dataset.page });
+const read = doc => ({ top: doc.querySelector('.top'), page: doc.querySelector('.page'), foot: doc.querySelector('.foot'), head: [...doc.head.querySelectorAll(HEAD)], type: doc.body.dataset.page });
 // n: geçmişteki adımın sırası; adresle değil onunla bulunur
-const stack = [{ ...read(document), n: history.state?.n ?? 0 }];
+const stack = [{ ...read(document), top: $('.top').cloneNode(true), n: history.state?.n ?? 0 }];
 const parts = l => [l.page, l.foot].filter(Boolean);
 // Başlık ve arama bilgileri görünen sayfanınkidir
 function dress(l) {
@@ -61,8 +61,26 @@ function photoAt(at, own) {
   const k = at.w / own.w, cut = Math.max(0, (own.h - at.h / k) / 2), flat = cut > 1;
   return [{ transform: `translate(${at.x - own.x}px, ${at.y - own.y - cut * k}px) scale(${k})`, ...(flat && { clipPath: `inset(${cut}px 0px)` }) }, { transform: REST, ...(flat && { clipPath: 'inset(0px 0px)' }) }];
 }
-// Logo: geri düğmesi yokken durduğu yer ve boy
+// Logo: önceki yeri ve boyu
 const logoAt = (at, own) => [{ transform: `translate(${rtl() < 0 ? at.r - own.r : at.x - own.x}px, 0px) scale(${at.size / own.size})` }, { transform: REST }];
+// Üst çubuk bütün sayfalarda aynı öğedir, yerinden kalkmaz; sayfa değişince bağlantıları ve geri düğmesi değişir. top: o sayfanın çubuğu.
+// m varsa logo eski yerinden kayar, geri düğmesi belirir ya da söner; hareket bitince m'siz bir kez daha çağrılır, sönen düğme kalkar
+function bar(top, m) {
+  const own = $('.top'), logo = $('.logo', own), was = m && box(logo), links = el => [...el.querySelectorAll('a:not(.tb)')], next = links(top);
+  const same = (a, b) => { for (const n of ['href', 'aria-current']) b.hasAttribute(n) ? a.setAttribute(n, b.getAttribute(n)) : a.removeAttribute(n); };
+  links(own).forEach((a, i) => same(a, next[i]));
+  const to = $('.tb', top);
+  let tb = $('.tb', own);
+  const had = !!tb;
+  if (to) {
+    if (tb) same(tb, to);
+    else $('.row', own).prepend(tb = to.cloneNode(true));
+  }
+  if (tb) tb.classList.toggle('out', tb.inert = !to);
+  if (!m) return void (to || tb?.remove());
+  m.all.push(logo.animate(logoAt(was, box(logo)), LOGO));
+  if (tb && had !== !!to) m.all.push(to ? fadeIn(tb, .1, .8) : fadeOut(tb, 220));
+}
 // Fotoğrafın üstünde duran noktalar ve sayaç onunla gider ama büyüyüp küçülmez, alt kenara uzaklığı değişmez. side: 0 sol, .5 orta, 1 sağ
 function ride(el, at, own, side) {
   const k = at.w / own.w, cut = Math.max(0, (own.h - at.h / k) / 2), b = box(el);
@@ -128,7 +146,6 @@ function marks(tile, pressed) {
 // Dokununca kayan eş: ilanın galerisi, fiyatı ve yeri, ilandaki yerlerinde. İlan arkada kurulurken bu yoldadır
 function twin(m, doc, l, tile, img) {
   const el = Object.assign(document.createElement('div'), { className: 'copy', inert: true });
-  el.style.paddingTop = $('.top').offsetHeight + 'px';
   if (l.photo) {
     const gal = Object.assign(document.createElement('div'), { className: 'gal' });
     gal.append(Object.assign(new Image(), { src: img.currentSrc, alt: '', decoding: 'sync' }), ...[...$('.ph', tile).querySelectorAll('.dots, .count')].map(x => x.cloneNode(true)), marks(tile));
@@ -146,12 +163,8 @@ function twin(m, doc, l, tile, img) {
   if (l.photo) m.all.push(...carry(el, l), fadeOut($('.marks', el), 160));
   return el;
 }
-// Eşin kartta olmayanları: üst çubukta logo açılır, geri düğmesi ve fotoğrafın üstündeki düğmeler belirir
-function dressUp(m, doc, last, copy, tile) {
-  const top = $('.top', doc).cloneNode(true), logo = $('.logo', top);
-  copy.prepend(top);
-  measure($('.lg', logo));
-  m.all.push(logo.animate(logoAt(last.logo, box(logo)), LOGO), fadeIn($('.round.tb', top), .1, .8));
+// Eşin kartta olmayanları: fotoğrafın üstündeki düğmeler belirir
+function dressUp(m, doc, copy, tile) {
   const gal = $('.gal', copy), tag = gal && $('.tag[data-new]', tile);
   if (gal) for (const x of $('.gal', doc).querySelectorAll('.d-badges, .views')) {
     const own = x.cloneNode(true);
@@ -213,12 +226,13 @@ async function open(href, tile, push = true, plain = false) {
   // Benzer ilanlar destesindeki kartlar eğik durur, oradan fotoğraf kaymaz
   if (tile?.closest('.similar')) tile = null;
   const ph = tile && $('.ph', tile), shots = tile && $('.shots', tile), i = shotIndex(shots), img = tile && $$('img', shots)[i], l = { n: history.state.n, path: url.pathname };
-  Object.assign(last, { y: scrollY, side: $('#drawer')?.scrollTop, wide: innerWidth, away: root.classList.contains('away'), logo: box($('.top .logo')), to: l.path, tile });
+  Object.assign(last, { y: scrollY, side: $('#drawer')?.scrollTop, wide: innerWidth, away: root.classList.contains('away'), to: l.path, tile });
   l.photo = last.photo = img?.currentSrc && seen(ph) ? box(ph) : null;
   l.words = last.words = l.photo && tile.matches('.card:not(.similar *)') ? WORDS.map(([s]) => wordsOf($(s, tile))) : null; // haritadaki ve benzer ilanlardaki yazı başka renktedir, kaymaz
   stack.push(l);
   // İlan kurulur ve yerine konur; altta kalan sayfa hemen susar
   const doc = new DOMParser().parseFromString(text, 'text/html');
+  l.top = $('.top', doc);
   const add = over => {
     Object.assign(l, read(doc));
     if (over) { l.page.classList.add('over'); l.page.style.top = scrollY + 'px'; l.foot?.classList.add('waiting'); }
@@ -226,7 +240,6 @@ async function open(href, tile, push = true, plain = false) {
     last.page.before(...parts(l));
     dress(l);
     opened();
-    measure();
     mount();
     const gal = $('.gal'), row = $('.shots', gal), big = $$('img', row)[i];
     goToShot(row, i);
@@ -240,8 +253,8 @@ async function open(href, tile, push = true, plain = false) {
   };
   const land = () => { hide(last); go(0); away(); foot(); };
   const ready = () => { wake(l); l.page.tabIndex = -1; l.page.focus({ preventScroll: true }); };
-  if (plain || reduced()) { add(); land(); return ready(); }
-  if (desktop()) return morph(l.photo && ph, () => { if (stack.includes(l)) { add(); land(); ready(); } }, () => $('.gal .shot'));
+  if (plain || reduced()) { bar(l.top); add(); land(); return ready(); }
+  if (desktop()) return morph(l.photo && ph, () => { if (stack.includes(l)) { bar(l.top); add(); land(); ready(); } }, () => $('.gal .shot'));
 
   // Kart dokunulan karede yola çıkar. Zemin, logo ve düğmeler iki kare sonra katılır, hepsi birlikte biter: aynı karede hepsi dokunuşu geciktiriyordu
   const m = motion = { all: [] }, copy = twin(m, doc, l, tile, img);
@@ -252,8 +265,11 @@ async function open(href, tile, push = true, plain = false) {
   l.undo = () => {
     last.page.classList.remove('dim');
     root.classList.toggle('away', last.away);
+    const tb = $('.top .tb');
+    if (tb) tb.inert = true; // sönerken basılmaz
     motion = { all: m.all, end: () => {
       clear();
+      bar(last.top);
       if (!l.page) return;
       drop(l);
       parts(last).forEach(x => under.delete(x));
@@ -274,17 +290,17 @@ async function open(href, tile, push = true, plain = false) {
   }
   const first = m.all.length;
   back = cover(m, l.photo ? 300 : 460); // kayan fotoğraf yoksa yeni sayfa gelene dek ekran boş kalmasın
-  dressUp(m, doc, last, copy, tile);
+  dressUp(m, doc, copy, tile);
   last.page.classList.add('below', 'dim');
+  bar(l.top, m);
+  root.classList.remove('away');
   await begin(m, m.all.slice(first));
   if (motion !== m) return;
-  root.classList.remove('away'); // logo, alttakinin durumundan başlayıp açılır
   await frame();
   await frame();
   if (motion !== m) return;
   // Alttaki sayfa kıpırdamaz; ilan önce onun o anki yerinde, üstünde durur. Hareket bitince (ya da parmak değince) sayfanın kendisi olur
   const big = add(true);
-  l.page.classList.add('opening');
   if (l.photo) l.page.classList.add('carried');
   hush(l, true);
   l.land = () => {
@@ -302,7 +318,7 @@ async function open(href, tile, push = true, plain = false) {
     land();
   };
   // Eşin yerini ilanın kendisi alır
-  const settle = () => { l.land?.(); l.page.classList.remove('opening', 'carried'); hush(l); copy.classList.add('done'); };
+  const settle = () => { l.land?.(); l.page.classList.remove('carried'); hush(l); copy.classList.add('done'); };
   m.end = () => { settle(); clear(); ready(); };
   addEventListener('touchstart', l.land, { passive: true });
   const from = m.all.length, late = m.all[0].currentTime ?? 0, length = Math.max(200, T - late), at = t => Math.max(0, Math.min(.9, (t * T - late) / length)), { under: slow, rest } = others(l);
@@ -313,7 +329,7 @@ async function open(href, tile, push = true, plain = false) {
   if (l.photo) {
     await Promise.race([big?.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 600))]);
     if (motion !== m) return;
-    m.all = [copy.animate({ opacity: [1, 0] }, { duration: 140, fill: 'both' })];
+    m.all.push(copy.animate({ opacity: [1, 0] }, { duration: 140, fill: 'both' }));
     if (!await ended(m)) return;
   }
   stop();
@@ -341,7 +357,7 @@ async function close(to, plain) {
     dress(at);
     go(at.y);
     if (at.side) $('#drawer').scrollTop = at.side;
-    for (const a of at.page.getAnimations({ subtree: true })) if (a.transitionProperty) a.finish(); // logosu beklerken değişti, şimdi oynamasın
+    for (const a of at.page.getAnimations({ subtree: true })) if (a.transitionProperty) a.finish(); // beklerken değişenler şimdi oynamasın
     repin();
     returned();
     away();
@@ -349,19 +365,20 @@ async function close(to, plain) {
     foot();
     if (tile) showShot($('.shots', tile), i);
   };
-  if (plain || reduced() || history.state?.cmp) { whole(at); show(); return drop(l); }
-  if (desktop()) return morph($('.gal .shot'), () => { whole(at); show(); drop(l); }, () => tile && $('.ph', tile));
+  if (plain || reduced() || history.state?.cmp) { whole(at); bar(at.top); show(); return drop(l); }
+  if (desktop()) return morph($('.gal .shot'), () => { whole(at); bar(at.top); show(); drop(l); }, () => tile && $('.ph', tile));
 
   l.photo = tile && at.photo;
   l.words = tile && at.words;
-  const m = motion = { all: [], end: () => { whole(at); show(); drop(l); } }, { under: quick, rest, tools } = others(l), logo = $('.top .logo', l.page);
+  const m = motion = { all: [], end: () => { whole(at); bar(at.top); show(); drop(l); } }, { under: quick, rest, tools } = others(l);
   l.page.classList.add('leaving');
   if (tile) {
     const own = marks(tile, $('[data-fav]', l.page)?.getAttribute('aria-pressed'));
     gal.append(own);
     m.all.push(...carry(l.page, l, true), fadeIn(own, .3, .9), ...tools.map(x => fadeOut(x, 180)));
   }
-  m.all.push(logo.animate(logoAt(at.logo, box(logo)).toReversed(), LOGO), ...quick.map(x => fadeOut(x, l.words ? 130 : 220)), ...[...rest, $('.round.tb', l.page)].map(x => fadeOut(x, 220)));
+  m.all.push(...quick.map(x => fadeOut(x, l.words ? 130 : 220)), ...rest.map(x => fadeOut(x, 220)));
+  bar(at.top, m);
   root.classList.toggle('away', at.away);
   await frame();
   await frame();
@@ -372,7 +389,7 @@ async function close(to, plain) {
   at.page.classList.add('below', 'dim');
   tile?.classList.add('gone', ...(l.words ? ['sent'] : []));
   const from = m.all.length, back = cover(m, 260, true);
-  m.end = () => { tile?.classList.remove('gone', 'sent'); at.page.classList.remove('below', 'dim'); back.remove(); whole(at); drop(l); };
+  m.end = () => { tile?.classList.remove('gone', 'sent'); at.page.classList.remove('below', 'dim'); back.remove(); whole(at); bar(at.top); drop(l); };
   await begin(m, m.all.slice(from));
   at.page.classList.remove('dim');
   if (!await ended(m)) return;

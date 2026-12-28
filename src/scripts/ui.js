@@ -217,7 +217,7 @@ document.addEventListener('focusout', () => setTimeout(settle, 80));
 window.visualViewport?.addEventListener('resize', settle);
 // Panel açıkken arkadaki sayfaya dokunulmaz, klavyeyle geçilmez
 // Liste sayfasında paneller sayfanın içindedir, öbürlerinde yanında (compare.js)
-const behind = on => $$($('#map') ? '.top, #map, #dform' : '.page, .foot').forEach(x => { x.inert = on; });
+const behind = on => $$($('#map') ? '.top, #map, #dform' : '.top, .page, .foot').forEach(x => { x.inert = on; });
 // iPhone Safari 26+ altta yüzen çubukla mı çalışıyor?
 // Chrome, Firefox ve Edge'in iPhone sürümleri çubuğun altına çizmez; onlarda panel görünen alanda kalır
 function underBar() {

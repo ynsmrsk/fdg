@@ -61,33 +61,34 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
   <script type="application/json" id="t" set:html={gom(client)} />
 </head>
 <body data-page={typeof page === 'string' ? page : page.id ? 'ilan' : 'liste'}>
+  {/* Üst çubuk sayfanın yanındadır: ilan açılırken sayfa değişir, çubuk yerinde kalır (gecis.js, bar) */}
+  <header class="top">
+    <div class="wrap row">
+      {page.id && <a class="round tb" href={href(lang, { durum: page.durum })} data-back aria-label={t.listings}><Icon name="back" class="flip" /></a>}
+      <a class="logo" href={href(lang)}><Logo {lang} /></a>
+      <nav aria-label={t.menu}>
+        <a href={href(lang, {})} class="wide" aria-current={typeof page === 'object' && !page.id ? 'page' : undefined}>{t.listings}</a>
+        <a href={href(lang, 'favoriler')} class="wide" aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><Icon name="heart" /><span class="hide-s">{t.favs}</span></a>
+        <a class="wide" href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
+        <details class="lang">
+          <summary aria-label={`${t.lang}: ${LANGS[lang]}`}><Icon name="globe" />{lang.toUpperCase()}</summary>
+          <div>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined}>{name}</a>)}</div>
+        </details>
+      </nav>
+      <details class="mnu">
+        <summary aria-label={t.menu}><span aria-hidden="true"></span></summary>
+        <div>
+          <nav aria-label={t.menu}>
+            {menu.map(([to, text, on]) => <a href={to} aria-current={on ? 'page' : undefined}>{text}</a>)}
+          </nav>
+          <p>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined}>{name}</a>)}</p>
+        </div>
+      </details>
+    </div>
+  </header>
   <div class="page">
     <i class="track" aria-hidden="true"></i>
     {(typeof page === 'string' || page.id) && <i class="veil" aria-hidden="true"><b></b></i>}
-    <header class="top">
-      <div class="wrap row">
-        {page.id && <a class="round tb" href={href(lang, { durum: page.durum })} data-back aria-label={t.listings}><Icon name="back" class="flip" /></a>}
-        <a class="logo" href={href(lang)}><Logo {lang} /></a>
-        <nav aria-label={t.menu}>
-          <a href={href(lang, {})} class="wide" aria-current={typeof page === 'object' && !page.id ? 'page' : undefined}>{t.listings}</a>
-          <a href={href(lang, 'favoriler')} class="wide" aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><Icon name="heart" /><span class="hide-s">{t.favs}</span></a>
-          <a class="wide" href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
-          <details class="lang">
-            <summary aria-label={`${t.lang}: ${LANGS[lang]}`}><Icon name="globe" />{lang.toUpperCase()}</summary>
-            <div>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined}>{name}</a>)}</div>
-          </details>
-        </nav>
-        <details class="mnu">
-          <summary aria-label={t.menu}><span aria-hidden="true"></span></summary>
-          <div>
-            <nav aria-label={t.menu}>
-              {menu.map(([to, text, on]) => <a href={to} aria-current={on ? 'page' : undefined}>{text}</a>)}
-            </nav>
-            <p>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined}>{name}</a>)}</p>
-          </div>
-        </details>
-      </div>
-    </header>
     <main><slot /></main>
     {footer && page !== 'home' && <div class="wrap sell-end"><Sell {lang} /></div>}
   </div>

@@ -1,14 +1,15 @@
 import { $, $$, landing } from './dom.js';
 
 const root = document.documentElement;
-// Sayfanın başından ayrılınca logo FDG'ye toplanır. Masaüstünde liste kendi kutusunda kayar; telefonda liste sayfasında logoyu filtrelerle birlikte list.js, sayfa geçişinde (.over) gecis.js yönetir
+// Sayfanın başından ayrılınca logo FDG'ye toplanır. Masaüstünde liste kendi kutusunda kayar; telefonda liste sayfasında logoyu filtrelerle birlikte list.js, sayfa geçişi sürerken (.below) gecis.js yönetir
 export const away = () => {
   const list = $('#drawer');
-  if (landing || document.querySelector('.over') || (list && innerWidth < 900)) return;
+  if (landing || document.querySelector('.below') || (list && innerWidth < 900)) return;
   root.classList.toggle('away', (list ? list.scrollTop : scrollY) > (root.classList.contains('away') ? 8 : 32));
 };
 // Kısa adda her harfin duracağı yeri bir kez ölçer; em olduğu için yazı boyu değişse de geçerli kalır
-export function measure(lg = $('.top .lg')) {
+function measure() {
+  const lg = $('.top .lg');
   if (!lg) return;
   const em = parseFloat(getComputedStyle(lg).fontSize), dir = document.dir === 'rtl' ? -1 : 1, wide = el => el.getBoundingClientRect().width / em;
   let full = 0, short = 0;
@@ -20,14 +21,14 @@ export function measure(lg = $('.top .lg')) {
     return at;
   });
   const all = [...lg.children].reduce((n, el) => n + (el.localName === 'b' ? wide(el) : 0), short);
-  lg.classList.add('still'); // yer değişince harfler kaymasın: yeni açılan ilanın logosu dağılıp toplanıyordu
+  lg.classList.add('still'); // yer değişince harfler kaymasın
   for (const [el, x] of spot) el.style.setProperty('--x', x * dir + 'em');
   lg.style.setProperty('--x', (short - full) * dir + 'em');
   lg.closest('.logo').style.setProperty('--w', all + 'em');
   lg.offsetWidth;
   lg.classList.remove('still');
 }
-document.fonts.addEventListener('loadingdone', () => measure());
+document.fonts.addEventListener('loadingdone', measure);
 measure();
 document.addEventListener('scroll', away, { capture: true, passive: true });
 away();
@@ -56,7 +57,7 @@ export function menu(m, on) {
     m.open = true;
     if (!cap.isConnected) {
       seat();
-      $('.page').append(cap);
+      document.body.append(cap);
     }
     m.offsetWidth; // başlangıç durumu çizilsin
     m.classList.add('show');
@@ -64,11 +65,8 @@ export function menu(m, on) {
   }
   m.classList.remove('show');
   shut = setTimeout(() => {
-    const page = $('.page'), at = page.style.transform;
     m.open = false;
     cap.remove();
-    // Alt bilgide küçülmüş sayfa eski boyuna sıçramadan döner
-    if (at) page.animate([{ transform: 'none' }, { transform: at }], { duration: 220, easing: 'ease-out' });
   }, 520);
 }
 document.addEventListener('click', e => {
