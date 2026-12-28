@@ -123,9 +123,20 @@ function sync(el) {
 }
 document.addEventListener('scroll', e => { if (e.target.classList?.contains('shots')) sync(e.target); }, { capture: true, passive: true });
 
+// Perde etkisi (site.css, drift) yalnız dokunulan satırda açıktır; önceki satır hâlâ kayıyorsa durunca kapanır
+let live;
+function wake(shots) {
+  if (live === shots) return;
+  const was = live, end = () => { if (was !== live) was.classList.remove('drifts'); };
+  live = shots;
+  live?.classList.add('drifts');
+  if (was && Math.abs(was.scrollLeft) % was.clientWidth > 1) was.addEventListener('scrollend', end, { once: true });
+  else if (was) end();
+}
 for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(type, e => {
   const shots = $('.shots', e.target.closest?.('.ph') || document.createElement('i'));
   load(shots);
+  wake(shots);
 }, { passive: true });
 
 // Masaüstünde kart fotoğrafları fareyle sürüklenir
