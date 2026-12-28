@@ -392,9 +392,9 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .fav { position: absolute; inset-inline-end: 8px; top: 8px; width: var(--c); height: var(--c); border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #161513; display: grid; place-items: center; }
 .fav[aria-pressed=true] .i { fill: #e0484f; stroke: #e0484f; }
 /* Fotoğrafın üstündeki kalp dairesizdir: beyaz çizgisi koyu, içindeki yarı saydam koyuluk açık fotoğrafta seçilir. Basma alanı 44px */
-:is(.card, .mslide) .fav { inset-inline-end: 4px; top: 4px; width: 44px; height: 44px; background: none; color: #fff; }
-:is(.card, .mslide) .fav .i { width: 28px; height: 28px; stroke-width: 1.8; fill: rgb(0 0 0 / .18); filter: drop-shadow(0 1px 3px rgb(0 0 0 / .45)); }
-:is(.card, .mslide) .fav[aria-pressed=true] .i { fill: #e0484f; stroke: #fff; }
+:is(.card, .mslide, :where(.copy > .gal)) .fav { inset-inline-end: 4px; top: 4px; width: 44px; height: 44px; background: none; color: #fff; }
+:is(.card, .mslide, :where(.copy > .gal)) .fav .i { width: 28px; height: 28px; stroke-width: 1.8; fill: rgb(0 0 0 / .18); filter: drop-shadow(0 1px 3px rgb(0 0 0 / .45)); }
+:is(.card, .mslide, :where(.copy > .gal)) .fav[aria-pressed=true] .i { fill: #e0484f; stroke: #fff; }
 .meta { display: grid; gap: 2px; padding: 12px 0 0; }
 .price { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
 /* İlan açılırken yazılar buradan uçar (ui.js: TEXTS): kutuları yazı kadardır, fiyatın satırı ilandakiyle aynı orandadır */
@@ -619,7 +619,8 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
 .gal { --e: 12px; position: relative; margin: 8px var(--gutter) 0; border-radius: calc(22px * var(--k)); overflow: hidden; background: var(--surface-soft); }
 .gal .shot { cursor: zoom-in; scroll-margin-top: 66px; } /* tam ekrandan dönen fotoğraf üstteki düğmelerin altında kalmaz */
 .count { position: absolute; right: var(--e); bottom: var(--e); padding: 4px 10px; border-radius: 999px; background: var(--over); color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
-[dir=rtl] .gal .count { right: auto; left: var(--e); }
+.ph { --e: 12px; }
+[dir=rtl] :is(.gal, .ph) .count { right: auto; left: var(--e); }
 .d-badges { position: absolute; inset-inline-start: var(--e); bottom: var(--e); z-index: 1; display: flex; gap: 6px; pointer-events: none; }
 .d-badges b { padding: 4px 10px; border-radius: 999px; background: var(--green-900); color: var(--yellow); font-size: 13px; font-weight: 600; }
 .d-badges b.down { background: var(--accent); color: var(--on-accent); }
@@ -723,7 +724,7 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
   /* Kalp yalnız üstteki kartta: arkadakilerin kenardan görünen parçası leke gibi durur */
   .similar .deck .fav { transition: scale .5s var(--spring), opacity .2s; }
   .similar .deck:not(.live) .card:nth-child(n+2) .fav, .similar .deck.live .card:not(.front) .fav { opacity: 0; pointer-events: none; }
-  .similar .deck .shots img:nth-of-type(n+2), .similar .deck .shots::after, .similar .deck :is(.dots, .step), .similar .deck .card::before { display: none; }
+  .similar .deck .shots img:nth-of-type(n+2), .similar .deck .shots::after, .similar .deck :is(.dots, .count, .step), .similar .deck .card::before { display: none; }
 }
 /* Telefonda tek sütun */
 @media (max-width: 899px) { .kv { grid-template-columns: minmax(0, 1fr); } .kv div { gap: 16px; } }
@@ -740,7 +741,7 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
   .d-top > div { display: none; }
   /* Fotoğraflar, yazılar ve benzer ilanlar aynı kenardan başlar */
   .gal.gal { --e: 16px; --short: min(64vh, 600px); --tall: min(78vh, 760px); margin: 0 max(var(--gutter), (100% - var(--max)) / 2); }
-  .gal .dots, .gal .count { display: none; }
+  .gal .dots, :is(.gal, .ph) .count { display: none; }
   .gal .all { display: inline-flex; position: absolute; inset-inline-end: var(--e); bottom: var(--e); min-height: var(--c); padding: 0 14px; font-size: 14px; }
   .gal .step .i { width: 42px; height: 42px; stroke-width: 1.5; }
   .gal .step.prev { inset-inline-start: 10px; }
@@ -811,7 +812,7 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 /* Sayfa geçişi (gecis.js). Üstünde ilan açılan sayfa bekler: yer tutmaz, çizilmez, ama yerleşimi ve kaydırılmış yerleri durur */
 .waiting.waiting { position: absolute; inset: 0 0 auto; height: 0; min-height: 0; overflow: hidden; content-visibility: hidden; }
 /* Hareket sürerken ilan alttaki sayfanın üstünde durur; zemini ayrı katmandır (.cover), saatin ve alt çubuğun arkasına da uzanır.
-   Sıra: alttaki sayfa, zemin, ilanın yazıları, kayan fotoğraf (.copy), logo satırı */
+   Sıra: alttaki sayfa, zemin, ilanın yazıları, karttan kayanlar (.copy), logo satırı. .w: tek başına kayan sözcük */
 .page.over { position: absolute; inset-inline: 0; z-index: auto; background: none; }
 .cover { position: absolute; inset-inline: 0; z-index: 2; height: calc(100lvh + 200px); background: var(--bg); pointer-events: none; }
 .over > main, .over > .sell-end { position: relative; z-index: 3; }
@@ -819,11 +820,15 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 .over > .top { z-index: 6; }
 .opening .gal { visibility: hidden; }
 .leaving .gal { z-index: 2; transform-origin: 0 0; }
-.copy { position: absolute; z-index: 5; border-radius: calc(22px * var(--k)); corner-shape: squircle; overflow: hidden; transform-origin: 0 0; pointer-events: none; }
-.copy img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.copy { position: absolute; inset-inline: 0; z-index: 5; pointer-events: none; }
+.copy .gal { transform-origin: 0 0; }
+.copy .d, .copy .d * { visibility: hidden; }
+.copy .d :is(.price, .loc), .copy .d :is(.price, .loc) * { visibility: visible; }
+.w { display: inline-block; position: relative; transform-origin: 0 50%; }
+.w i { position: absolute; inset-inline-start: 100%; font-style: normal; }
+.copy .gal > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .over .top .logo, .leaving .top .logo { transform-origin: 0 50%; }
 [dir=rtl] :is(.over, .leaving) .top .logo { transform-origin: 100% 50%; }
-:is(.over, .leaving) :is(.d-top .price, .d-main > .loc) { transform-origin: 0 0; }
 .below > .top, .gone .ph, .sent .meta :is(.price, .loc) { visibility: hidden; }
 .below .mbar { transition: opacity .16s; }
 .dim .mbar { opacity: 0; }
@@ -1187,7 +1192,7 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
   @container sell (min-width: 700px) { .bento { --out: 66px; --in: 21px; } .bento > .cell { padding: 28px 34px; } }
   .fav { inset-inline-end: 10px; top: 10px; }
   .tag { inset-inline-start: 12px; top: 12px; }
-  .gal { --e: 14px; }
+  :is(.gal, .ph) { --e: 14px; }
   @media (max-width: 699px) { .spot { padding: 14px 16px; } }
   .mslide .meta { padding: 10px 13px 10px; }
   @media (min-width: 900px) { .mapview .leaflet-right { right: 8px; } .mapview .leaflet-top { top: 8px; } }
