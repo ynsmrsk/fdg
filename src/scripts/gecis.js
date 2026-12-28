@@ -32,6 +32,8 @@ const drop = l => { parts(l).forEach(p => { under.delete(p); p.remove(); }); doc
 const hide = l => parts(l).forEach(x => { under.add(x); x.classList.add('waiting'); });
 const reveal = l => parts(l).forEach(x => { under.delete(x); x.classList.remove('waiting'); });
 const go = y => scrollTo({ top: y, behavior: 'instant' });
+// Telefonda ilan sayfanın başından bir piksel aşağıda açılır: iPhone Safari küçülmüş alt çubuğunu sayfa tam başa (0) gelince büyütür, alttaki düğmeler de onunla yukarı sıçrardı
+const TOP = 1;
 // Alınan sayfanın içindeki betikler kendiliğinden çalışmaz; galeriyi canlandıranlar yeniden konur
 const wake = l => l.page.querySelectorAll('.gal script').forEach(s => s.replaceWith(Object.assign(document.createElement('script'), { textContent: s.textContent })));
 
@@ -157,7 +159,7 @@ function twin(m, doc, l, tile, img) {
       el.append(d);
     }
   }
-  el.style.top = scrollY + 'px';
+  el.style.top = scrollY - TOP + 'px';
   under.add(el);
   document.body.append(el);
   if (l.photo) m.all.push(...carry(el, l), fadeOut($('.marks', el), 160));
@@ -235,7 +237,7 @@ async function open(href, tile, push = true, plain = false) {
   l.top = $('.top', doc);
   const add = over => {
     Object.assign(l, read(doc));
-    if (over) { l.page.classList.add('over'); l.page.style.top = scrollY + 'px'; l.foot?.classList.add('waiting'); }
+    if (over) { l.page.classList.add('over'); l.page.style.top = scrollY - TOP + 'px'; l.foot?.classList.add('waiting'); }
     parts(last).forEach(x => under.add(x));
     last.page.before(...parts(l));
     dress(l);
@@ -251,7 +253,7 @@ async function open(href, tile, push = true, plain = false) {
     }
     return big;
   };
-  const land = () => { hide(last); go(0); away(); foot(); };
+  const land = () => { hide(last); go(desktop() ? 0 : TOP); away(); foot(); };
   const ready = () => { wake(l); l.page.tabIndex = -1; l.page.focus({ preventScroll: true }); };
   if (plain || reduced()) { bar(l.top); add(); land(); return ready(); }
   if (desktop()) return morph(l.photo && ph, () => { if (stack.includes(l)) { bar(l.top); add(); land(); ready(); } }, () => $('.gal .shot'));
@@ -314,7 +316,7 @@ async function open(href, tile, push = true, plain = false) {
     l.foot?.classList.remove('waiting');
     last.page.classList.remove('below', 'dim');
     tile?.classList.remove('gone', 'sent');
-    copy.style.top = parseFloat(copy.style.top) - scrollY + 'px';
+    copy.style.top = parseFloat(copy.style.top) - scrollY + TOP + 'px';
     land();
   };
   // Eşin yerini ilanın kendisi alır
