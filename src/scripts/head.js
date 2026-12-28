@@ -1,15 +1,14 @@
 import { $, $$, landing } from './dom.js';
 
 const root = document.documentElement;
-// Sayfanın başından ayrılınca logo FDG'ye toplanır. Masaüstünde liste kendi kutusunda kayar; telefonda liste sayfasında logoyu filtrelerle birlikte list.js toplar
+// Sayfanın başından ayrılınca logo FDG'ye toplanır. Masaüstünde liste kendi kutusunda kayar; telefonda liste sayfasında logoyu filtrelerle birlikte list.js, sayfa geçişinde (.over) gecis.js yönetir
 export const away = () => {
   const list = $('#drawer');
-  if (landing || (list && innerWidth < 900)) return;
+  if (landing || document.querySelector('.over') || (list && innerWidth < 900)) return;
   root.classList.toggle('away', (list ? list.scrollTop : scrollY) > (root.classList.contains('away') ? 8 : 32));
 };
 // Kısa adda her harfin duracağı yeri bir kez ölçer; em olduğu için yazı boyu değişse de geçerli kalır
-export function measure() {
-  const lg = $('.top .lg');
+export function measure(lg = $('.top .lg')) {
   if (!lg) return;
   const em = parseFloat(getComputedStyle(lg).fontSize), dir = document.dir === 'rtl' ? -1 : 1, wide = el => el.getBoundingClientRect().width / em;
   let full = 0, short = 0;
@@ -28,7 +27,7 @@ export function measure() {
   lg.offsetWidth;
   lg.classList.remove('still');
 }
-document.fonts.addEventListener('loadingdone', measure);
+document.fonts.addEventListener('loadingdone', () => measure());
 measure();
 document.addEventListener('scroll', away, { capture: true, passive: true });
 away();
