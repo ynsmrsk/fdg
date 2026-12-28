@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 ---
 <Base lang="tr" page="home" title="Eklenti gizlilik açıklaması" noindex>
-  <div class="wrap gizlilik">
+  <div class="wrap prose">
     <h1>Eklenti gizlilik açıklaması</h1>
     <p>Bu eklenti yalnız Furkan Demir Gayrimenkul ofisinin kendi ilanlarını kendi web sitesine aktarmak için kullanılır.</p>
     <h2>Neleri okur</h2>
@@ -17,8 +17,3 @@ import Base from '../../layouts/Base.astro';
     <p>Eklenti tarayıcıdan kaldırılınca bilgisayardaki bütün kayıtları silinir ve aktarma durur.</p>
   </div>
 </Base>
-<style is:global>
-  .gizlilik { max-width: 680px; padding-block: 32px 64px; display: grid; gap: 12px; }
-  .gizlilik h1 { font-size: 30px; letter-spacing: -.02em; } .gizlilik h2 { font-size: 18px; margin-top: 12px; }
-  .gizlilik p { color: var(--text-muted); line-height: 1.6; }
-</style>

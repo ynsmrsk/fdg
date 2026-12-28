@@ -5,17 +5,17 @@ export const LANGS = { tr: 'Türkçe', en: 'English', ar: 'العربية' };
 export const LOCALE = { tr: 'tr-TR', en: 'en-GB', ar: 'ar-u-nu-latn' };
 
 // Adres parçaları: Türkçe adresler Türkçe, diğer diller İngilizce
-const SLUG_EN = { ilanlar: 'listings', satilik: 'for-sale', kiralik: 'for-rent', daire: 'apartments', villa: 'villas', arsa: 'land', isyeri: 'commercial', ilan: 'listing', favoriler: 'favourites', kayacik: 'kayacik', '4temmuz': '4-temmuz', koyler: 'villages', yalova: 'altinova-yalova', basiskele: 'basiskele' };
+const SLUG_EN = { ilanlar: 'listings', satilik: 'for-sale', kiralik: 'for-rent', daire: 'apartments', villa: 'villas', arsa: 'land', isyeri: 'commercial', ilan: 'listing', favoriler: 'favourites', gizlilik: 'privacy', kayacik: 'kayacik', '4temmuz': '4-temmuz', koyler: 'villages', yalova: 'altinova-yalova', basiskele: 'basiskele' };
 const SLUG = { tr: { ...Object.fromEntries(Object.keys(SLUG_EN).map(k => [k, k])), '4temmuz': '4-temmuz', yalova: 'altinova-yalova' }, en: SLUG_EN, ar: SLUG_EN };
 export const TURLER = { daire: 'Daire', villa: 'Villa', arsa: 'Arsa', isyeri: 'İşyeri' };
 export const turKey = tur => Object.keys(TURLER).find(k => TURLER[k] === tur);
 
-// Sayfa anahtarından adres: { durum, tur, bolge } ilan listesi, { id } ilan, 'favoriler', 'home'
+// Sayfa anahtarından adres: { durum, tur, bolge } ilan listesi, { id } ilan, 'favoriler', 'gizlilik', 'home'
 export function href(lang, page = 'home') {
   const s = SLUG[lang], parts = [lang === 'tr' ? '' : lang];
-  if (page === 'favoriler') parts.push(s.favoriler);
-  else if (page.id) parts.push(s.ilan, page.id);
-  else if (page !== 'home') parts.push(page.durum ? s[page.durum] : s.ilanlar, page.tur && s[page.tur], page.bolge && s[page.bolge]);
+  if (page.id) parts.push(s.ilan, page.id);
+  else if (typeof page === 'string') parts.push(s[page]); // ana sayfanın parçası yoktur
+  else parts.push(page.durum ? s[page.durum] : s.ilanlar, page.tur && s[page.tur], page.bolge && s[page.bolge]);
   return parts.filter(Boolean).map(p => '/' + p).join('') + '/';
 }
 
@@ -46,7 +46,8 @@ export const UI = {
     areasText: 'Karamürsel (Kayacık, 4 Temmuz ve köyler), Altınova, Çiftlikköy, Başiskele, Gölcük ve İzmit',
     sell: 'Mülkünüzü satmak veya kiralamak mı istiyorsunuz?', sellWa: 'Merhaba, mülkümü satmak/kiralamak istiyorum.',
     docs: 'Belgeler', openDoc: 'Belgeyi büyüt', licence: 'Taşınmaz Ticareti Yetki Belgesi', licenceNo: 'Yetki belgesi no', store: 'Sahibinden Kurumsal Mağaza', storeNote: 'Kurumsal mağaza', hepsi: 'Hepsiemlak Kurumsal Üyelik',
-    sellMenu: 'Mülkünüzü ilana koyun', callUs: 'Telefonla ara', notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil'
+    sellMenu: 'Mülkünüzü ilana koyun', callUs: 'Telefonla ara', notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil',
+    privacy: 'Gizlilik', privacyTitle: 'Gizlilik ve KVKK aydınlatma metni', formNote: 'Yazdıklarınız sitede kaydedilmez.'
   },
   en: {
     brand: 'Furkan Demir', brand2: 'Real Estate',
@@ -74,7 +75,8 @@ export const UI = {
     areasText: 'Karamürsel (Kayacık, 4 Temmuz and the villages), Altınova, Çiftlikköy, Başiskele, Gölcük and İzmit',
     sell: 'Want to sell or rent out your property?', sellWa: 'Hello, I’d like to sell/rent out my property.',
     docs: 'Licence and membership', openDoc: 'Enlarge document', licence: 'Real estate trade licence', licenceNo: 'Licence no.', store: 'Sahibinden corporate member', storeNote: 'Corporate member', hepsi: 'Hepsiemlak corporate member',
-    sellMenu: 'List your property', callUs: 'Call us', notFound: 'Page not found', home: 'Home', lang: 'Language'
+    sellMenu: 'List your property', callUs: 'Call us', notFound: 'Page not found', home: 'Home', lang: 'Language',
+    privacy: 'Privacy', privacyTitle: 'Privacy notice', formNote: 'What you type is not stored on the site.'
   },
   ar: {
     brand: 'فرقان دمير', brand2: 'للعقارات',
@@ -102,7 +104,8 @@ export const UI = {
     areasText: 'كارامورسيل (كاياجيك و4 تموز والقرى)، ألتين أوفا، جيفتليك كوي، باشيسكله، غولجوك وإزميت',
     sell: 'هل تريد بيع عقارك أو تأجيره؟', sellWa: 'مرحباً، أريد بيع/تأجير عقاري.',
     docs: 'الرخصة والعضوية', openDoc: 'تكبير الوثيقة', licence: 'رخصة تجارة العقارات', licenceNo: 'رقم الرخصة', store: 'عضو مؤسسي في Sahibinden', storeNote: 'عضو مؤسسي', hepsi: 'عضو مؤسسي في Hepsiemlak',
-    sellMenu: 'اعرض عقارك معنا', callUs: 'اتصل بنا', notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة'
+    sellMenu: 'اعرض عقارك معنا', callUs: 'اتصل بنا', notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة',
+    privacy: 'الخصوصية', privacyTitle: 'إشعار الخصوصية', formNote: 'ما تكتبه لا يُحفظ في الموقع.'
   }
 };
 

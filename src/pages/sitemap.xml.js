@@ -5,7 +5,7 @@ import { LANGS, href } from '../i18n.js';
 export async function GET({ site }) {
   const pages = (await getStaticPaths()).filter(p => p.props.lang === 'tr' && p.props.page !== 'favoriler');
   const url = (l, page) => new URL(href(l, page), site).href;
-  const last = ({ page, list, all }) => page.guncel || (list?.length ? list : all).map(l => l.guncel || '').sort().at(-1);
+  const last = ({ page, guncel, list, all }) => guncel || page.guncel || (list?.length ? list : all).map(l => l.guncel || '').sort().at(-1);
   const body = pages.map(({ props }) => ({ page: props.page, day: last(props) })).map(({ page, day }) => Object.keys(LANGS).map(l => `<url><loc>${url(l, page)}</loc>${day ? `<lastmod>${day}</lastmod>` : ''}${
     Object.keys(LANGS).map(a => `<xhtml:link rel="alternate" hreflang="${a}" href="${url(a, page)}"/>`).join('')}</url>`).join('')).join('\n');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>

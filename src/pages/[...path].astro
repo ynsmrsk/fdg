@@ -6,14 +6,16 @@ import Home from '../views/Home.astro';
 import List from '../views/List.astro';
 import Detail from '../views/Detail.astro';
 import Favs from '../views/Favs.astro';
+import Privacy from '../views/Privacy.astro';
 
-// Bütün sayfalar burada üretilir: ana sayfa, ilan listeleri, ilanlar ve favoriler, her dilde
+// Bütün sayfalar burada üretilir: ana sayfa, ilan listeleri, ilanlar, favoriler ve gizlilik, her dilde
 export async function getStaticPaths() {
   const all = (await getCollection('ilanlar')).map(e => ({ ...e.data, id: e.id }))
     .sort((a, b) => b.sira - a.sira);
   return Object.keys(LANGS).flatMap(lang => [
     { view: Home, page: 'home' },
     { view: Favs, page: 'favoriler' },
+    { view: Privacy, page: 'gizlilik', guncel: '2026-12-28' },
     ...lists(all).map(x => ({ view: List, ...x })),
     ...all.map(l => ({ view: Detail, page: l }))
   ].map(p => ({ params: { path: href(lang, p.page).slice(1, -1) || undefined }, props: { ...p, lang, all } })));
