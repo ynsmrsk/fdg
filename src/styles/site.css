@@ -57,6 +57,9 @@
 * { box-sizing: border-box; min-width: 0; }
 /* Kart ve panellerin köşeleri yumuşak kare (squircle); destekleyen tarayıcıda biraz daha büyük. Daire ve haplar yuvarlak kalır */
 :is(.page, .card, .spot, .ph, .gal, .d-side, .sheet, .drawer, .mslide, .bento > *, .field, .thumbs button, .cmp img, .map iframe, .mapview), .card::before { corner-shape: squircle; }
+/* Sayfanın katmanları, alttan üste: içerik (en çok 2), ekranın dibinde duran düğmeler, üst tül, üst çubuk.
+   Sıra yalnız buradan verilir; eşit kalan iki katmanda sayfada sonra gelen öne geçer ve düğmeler tülün üstünden geçiyordu */
+:root { --z-float: 3; --z-veil: 4; --z-top: 6; }
 :root { --k: 1; --lip: 34px; } /* --lip: liste ve bütün panellerin köşesi. Köşedeki 32px düğmeyle eş merkezlidir: çevresinde her yönde aynı boşluk (15-17px) kalır */
 @supports (corner-shape: squircle) { :root { --k: 2.25; --lip: 64px; } }
 body { margin: 0; color: var(--text); font-size: 16px; line-height: 1.5; overflow-x: clip; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -80,7 +83,7 @@ button, a, summary, label { touch-action: manipulation; }
 /* Üst tül: içerik yukarı çıktıkça bulanıklaşmadan, yumuşakça zemin rengine karışır; logo ile bağlantılar düz yazı olarak okunur.
    Tarayıcılarda yapışık (sticky) durur. iPhone'da duramaz: Safari yapışık öğeyi saatin altında keser ya da oraya düz renk boyar;
    orada kaydırma kadar aşağı itilir. --o: saatin payı. Geçiş --a'dan --z'ye yumuşak bir eğriyle (smoothstep) açılır */
-.veil { --o: 0px; --h: calc(var(--o) + 128px); position: sticky; top: 0; display: block; height: var(--h); margin-bottom: calc(-1 * var(--h)); z-index: 4; pointer-events: none; overflow-anchor: none; }
+.veil { --o: 0px; --h: calc(var(--o) + 128px); position: sticky; top: 0; display: block; height: var(--h); margin-bottom: calc(-1 * var(--h)); z-index: var(--z-veil); pointer-events: none; overflow-anchor: none; }
 .veil b::before, .drawer, .shead::before, .sheet .actions.sticky::before { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
 .veil b { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
 .veil b::before { --m: linear-gradient(var(--s)); content: ''; position: absolute; inset: 0; -webkit-mask: var(--m); mask: var(--m); }
@@ -111,7 +114,7 @@ button, a, summary, label { touch-action: manipulation; }
 body { display: grid; grid-template-columns: minmax(0, 1fr); }
 .top, .page { grid-area: 1 / 1; }
 main { padding-top: var(--bar); }
-.top { position: relative; z-index: 6; pointer-events: none; }
+.top { position: relative; z-index: var(--z-top); pointer-events: none; }
 .top .row { position: sticky; top: 0; min-height: var(--bar); padding-top: env(safe-area-inset-top); }
 .top .row > * { position: relative; pointer-events: auto; border-radius: 999px; transition: scale .6s var(--spring); }
 /* Cam ayrı bir katmandadır; üstündeki dil menüsü de kendi camını kullanabilsin */
@@ -751,7 +754,7 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 }
 /* Telefonda tek sütun */
 @media (max-width: 899px) { .kv { grid-template-columns: minmax(0, 1fr); } .kv div { gap: 16px; } }
-.actions.bottom-actions { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 4; padding-block: 0; margin-bottom: 12px; pointer-events: none; } /* kenara değmez, yoksa Safari alt çubuğunu boyar */
+.actions.bottom-actions { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: var(--z-float); padding-block: 0; margin-bottom: 12px; pointer-events: none; } /* kenara değmez, yoksa Safari alt çubuğunu boyar */
 /* iPhone Safari ekranın dibinde duran öğeyi adres çubuğunun üstünde düz bir çizgiyle keser: gölge, düğmenin altındaki 12px'te bitmeli */
 .bottom-actions .btn { pointer-events: auto; box-shadow: 0 2px 10px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .4)); transition: scale .5s var(--spring); }
 .bottom-actions .btn:not(.dark, .wa) { background: var(--glass); border-color: var(--glass-line); backdrop-filter: var(--glass-blur); }
@@ -839,7 +842,6 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 .page.over { position: absolute; inset-inline: 0; z-index: auto; background: none; }
 .cover { position: absolute; inset-inline: 0; z-index: 2; height: calc(100lvh + 200px); background: var(--bg); pointer-events: none; }
 .over > main, .over > .sell-end { position: relative; z-index: 3; }
-.over > .veil { z-index: 4; }
 .carried .gal { visibility: hidden; }
 .leaving .gal { z-index: 2; transform-origin: 0 0; }
 /* Kayan fotoğrafın iki çerçevesi (gecis.js, photoAt): alt köşeler dıştakinin, üst köşeler içtekinindir; ikisinin kesişimi görünür, dıştakinin zemini olmaz */
