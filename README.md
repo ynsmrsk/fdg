@@ -54,6 +54,14 @@ Bilgisayarda denemek için: `npm run al`, sonra `chrome://extensions` → Geliş
 
 Eklenti dosya inince eşitlemeyi kendisi sorar. Elle aktarmak için dosya açılır, sonra: `node scripts/sahibinden.mjs <klasör>`. Aynı kurallarla yeni ve değişen ilanları işler, damgalı ya da küçültülmüş fotoğrafların yerine aslını koyar; dosyada artık olmayan ilanlar yalnız bildirilir. İlanın tam yeri, ada ve parseli yazılmaz.
 
+## Düğme sayacı
+
+Ara, WhatsApp ve mülk formu basışları sayılır: `src/scripts/say.js` gönderir, `sayac/` sayar (ayrı bir Cloudflare Worker, `say.furkandemirgayrimenkul.com`). Yalnız gün, ilan numarası, düğme ve sayı saklanır. Basış sayılır, tamamlanan arama ya da gönderilen mesaj bilinmez.
+
+- Döküm: `npm run rapor` (bu ay) ya da `npm run rapor 2026-12`. Sayıların açık adresi yoktur, Cloudflare girişi ister.
+- Sayacı yayınlamak: `npx wrangler deploy -c sayac/wrangler.json`. Site push edilince kendiliğinden yayınlanmaz.
+- Saklanan bilgi değişirse gizlilik sayfası da değişir (`src/views/Privacy.astro`).
+
 ## Yerelde
 
 ```sh

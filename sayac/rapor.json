@@ -1,0 +1,6 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "fdg-rapor",
+  "compatibility_date": "2026-12-01",
+  "services": [{ "binding": "SAYAC", "service": "fdg-say", "entrypoint": "Rapor", "remote": true }]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "fdg-say",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "say.furkandemirgayrimenkul.com", "custom_domain": true }],
+  "durable_objects": { "bindings": [{ "name": "KUTU", "class_name": "Sayac" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sayac"] }],
+  "ratelimits": [{ "name": "HIZ", "namespace_id": "4101", "simple": { "limit": 10, "period": 60 } }],
+  "vars": { "SITE": "https://furkandemirgayrimenkul.com" },
+  "observability": { "enabled": false }
+}
