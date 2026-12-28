@@ -961,7 +961,7 @@ dialog.sheet.still[open]:not(.closing) { transition: none; }
 body:has(.toast.on) .tomap { translate: -50% 28px; opacity: 0; visibility: hidden; }
 body:has(.bottom-actions) .toast { bottom: calc(68px + env(safe-area-inset-bottom)); }
 /* Haritadaki kart alttayken ileti filtrelerin altında durur */
-body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h) + 58px); }
+body:has(#map.carded) .toast { bottom: auto; top: calc(var(--top-h) + 58px); }
 @media (min-width: 900px) { body .toast { bottom: 24px !important; top: auto !important; } }
 @media (prefers-reduced-motion: reduce) { .toast { transition: opacity .2s; } }
 
@@ -987,8 +987,14 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h) + 
   #map > .mfloat { position: sticky; inset: auto; top: 16px; height: calc(100svh - 32px); margin-bottom: calc(32px - 100svh); display: grid; align-items: end; grid-template-columns: minmax(0, 1fr); pointer-events: none; }
   #map > .mfloat > * { pointer-events: auto; }
   /* Kart açıkken liste çekilir, kartlar Safari'nin çubuğuna yaklaşır ama kenara değmez, yoksa çubuk yeşile boyanır */
-  .drawer { transition: opacity .2s, visibility .2s; } /* yalnız solar: kaydırılsa Safari 45 kartlık listeyi baştan çizip duruyor */
-  #map:has(> .mfloat:not([hidden])) .drawer { opacity: 0; visibility: hidden; }
+  /* İkisi ekranın altında yer değiştirir (list.js, swap). --up: liste en aşağıdan ne kadar yukarıda duruyordu */
+  .drawer, .mfloat > div { transition: transform .5s cubic-bezier(.35, 0, .2, 1); }
+  #map:has(> .mfloat:not([hidden])) .drawer, .mfloat > div { will-change: transform; } /* katmanlar yola çıkmadan hazırlanır, hareketin başı atlanmaz */
+  .carded > .drawer { transform: translateY(calc(100lvh - 100svh + 190px + var(--up))); }
+  #map:not(.carded) > .mfloat > div { transform: translateY(calc(100% + 100lvh - 100svh + 100px)); }
+  @media (prefers-reduced-motion: reduce) { .drawer, .mfloat > div { transition: none; } }
+  /* Kayan listenin ekrana giremeyecek kadar aşağıdaki kartları çizilmez: Safari yoksa hepsini baştan çizer, hareketin başı donar */
+  #map:has(> .mfloat:not([hidden])) .card:nth-child(n + 10 of :not([hidden])) { visibility: hidden; }
   html:has(.sheet[open]) { overflow: hidden; }
   /* Sayfanın başında 200px görünmez pay vardır (list.js, REST): Safari saatin arkasına ancak yukarıda sayfa varsa haritayı çizer.
      Liste en aşağıdayken sayfa bu payın sonunda durur; daha aşağı kaçarsa list.js geri getirir.
@@ -1034,9 +1040,8 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h) + 
 .pin:is(.satilik, .group).on { background: var(--cream); color: var(--green-900); outline: 2px solid var(--green-900); }
 .pin.kiralik.on { background: var(--green-950); color: var(--yellow); outline: 2px solid var(--yellow); }
 /* İğneye dokununca açılan kart */
-.mfloat { position: absolute; inset: auto 0 18px; z-index: 1001; animation: rise .2s ease-out; }
+.mfloat { position: absolute; inset: auto 0 18px; z-index: 1001; }
 @keyframes stay { from { translate: 0 0; } to { translate: 0 calc(200px + 100svh); } } /* liste haritayı tam burada örter; daha uzarsa kısa listede sayfanın dibini aşar */
-@keyframes rise { from { opacity: 0; translate: 0 12px; } }
 blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll-padding-inline: 24px; scroll-snap-type: x mandatory; }
 .mslide { position: relative; flex: 0 0 min(calc(100% - 48px), 360px); scroll-snap-align: center; padding: var(--pad); border-radius: var(--r); background: var(--green-800); color: var(--cream); --text-muted: #b9c8b6; box-shadow: 0 2px 7px rgb(0 0 0 / .28); }
 /* İç köşe = dış köşe - aradaki boşluk; böylece iki eğri birbirine koşut gider. Zemin saydam: yoksa fotoğrafın altında ince bir çizgi görünür */
@@ -1045,7 +1050,8 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 .mslide .meta { padding: 10px 10px 8px; font-size: 14px; }
 .mslide .price { font-size: 17px; }
 .mslide .tag { display: none; }
-.drawer { position: relative; z-index: 1002; margin-top: calc(100svh - 70px); min-height: calc(100lvh - var(--top-h) - 54px); border-radius: calc(34px * var(--k)) calc(34px * var(--k)) 0 0; background: var(--bg); box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .08)), 0 -6px 24px rgb(0 0 0 / .1), 0 60vh 0 var(--bg); } /* son gölge: sayfa dibinde esneyince altından harita görünmez */
+.mslide:empty { visibility: hidden; } /* henüz dolmamış kartın gölgesi ve köşeleri boşuna çizilmesin */
+.drawer { position: relative; z-index: 1002; margin-top: calc(100svh - 70px); min-height: calc(100lvh - var(--top-h) - 54px); border-radius: calc(56px * var(--k)) calc(56px * var(--k)) 0 0; background: var(--bg); box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .08)), 0 -6px 24px rgb(0 0 0 / .1), 0 60vh 0 var(--bg); } /* son gölge: sayfa dibinde esneyince altından harita görünmez */
 /* Satır iri köşelerin eğrisinden içeride başlar: iki yanda 6px, altta 18px boşluk */
 .dhead { position: relative; display: block; width: 100%; height: 70px; padding: 10px calc(var(--gutter) + 6px) 0; border: 0; background: none; text-align: start; font-size: 20px; line-height: 28px; letter-spacing: -.015em; }
 .dhead .bar { position: absolute; top: 8px; left: 50%; translate: -50% 0; width: 36px; height: 4px; border-radius: 2px; background: var(--line); }

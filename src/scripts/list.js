@@ -280,11 +280,12 @@ function fitView() {
 }
 // Haritanın üstünü filtre satırı, altını açık kart ya da telefonda liste kapatır; iğneler arada görünen kısmın ortasına gelir
 function covered() {
-  const el = map.getContainer(), card = $('#mfloat');
+  const el = map.getContainer();
   // Telefonda harita ekranın 62px üstünden başlar; ölçmek yerine bilinir, sayfa kayarken ölçü şaşabilir
   const box = desktop() ? el.getBoundingClientRect() : { top: -62, bottom: el.offsetHeight - 62 };
-  const low = !card.hidden ? $('#mrail') : desktop() ? null : $('#drawer');
-  return { over: Math.max(0, (desktop() ? $('.mbar').getBoundingClientRect().bottom : 104) - box.top), under: low ? Math.max(0, box.bottom - low.getBoundingClientRect().top) : 0 };
+  // Kart ya da liste yoldaysa varacağı yer sayılır
+  const low = desktop() ? Infinity : picked ? $('#mfloat').getBoundingClientRect().bottom - $('#mrail').offsetHeight : $('#map').getBoundingClientRect().top + $('#drawer').offsetTop;
+  return { over: Math.max(0, (desktop() ? $('.mbar').getBoundingClientRect().bottom : 104) - box.top), under: Math.max(0, box.bottom - low) };
 }
 function centre(at, z = map.getZoom()) {
   const { over, under } = covered();
@@ -367,6 +368,13 @@ const slide = id => { const s = document.createElement('div'); s.className = 'ms
 function fill(s) {
   if (s.firstChild) return;
   s.innerHTML = $(`#mlist .card[data-id="${s.dataset.id}"]`).innerHTML;
+  // Fotoğraf kart yoldayken iner ve belirir, sonradan birden çıkmaz
+  const img = $('img', s);
+  img.loading = 'eager';
+  if (!img.complete) {
+    img.style.opacity = 0;
+    img.decode().catch(() => {}).then(() => { img.style.opacity = ''; img.animate({ opacity: [0, 1] }, 200); });
+  }
   ready([s]);
   resync(s);
 }
@@ -386,8 +394,9 @@ function pick(id, fromPin) {
   const m = mark(id);
   if (!fromPin) return;
   if (desktop()) return popup(id, m);
-  const rail = $('#mrail');
-  if (!rail.children.length) rail.replaceChildren(...$$('#mlist .card:not([hidden])').map(c => slide(c.dataset.id)));
+  const rail = $('#mrail'), ids = $$('#mlist .card:not([hidden])').map(c => c.dataset.id);
+  // Kapanırken yeniden açılan kart yerinde durur; o arada filtre değiştiyse baştan dizilir
+  if (ids.join() !== [...rail.children].map(s => s.dataset.id).join()) rail.replaceChildren(...ids.map(slide));
   const c = $(`.mslide[data-id="${id}"]`, rail);
   for (const s of [c, c.previousSibling, c.nextSibling]) if (s) fill(s);
   $('#mfloat').hidden = false;
@@ -396,7 +405,17 @@ function pick(id, fromPin) {
   // Dokunulan iğne açılan kartın altında kalıyorsa yukarı alınır
   const y = m && map.latLngToContainerPoint(m.getLatLng()).y, { over, under } = covered();
   if (m && (y < over + 40 || y > map.getSize().y - under - 8)) show(m);
-  setDrawer('peek');
+  // Kart önce ekranın altında çizilir, sonra yola çıkar; aynı karede olunca hareketin başı görünmez
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (picked && $('#map')) swap(true); }));
+}
+// Telefonda kart ile liste yer değiştirir: liste aşağı inerken kart onun ardından çıkar, kapanınca tersi olur (site.css, .carded).
+// Yarıda vazgeçilirse ikisi de olduğu yerden döner. Sayfa kaymaz: kapanınca liste bırakıldığı yere gelir
+let base = 0; // kart açıkken sayfanın durduğu yer
+function swap(on) {
+  const list = $('#drawer');
+  if (on) list.style.setProperty('--up', Math.max(0, (base = scrollY) - REST) + 'px');
+  list.inert = on;
+  $('#map').classList.toggle('carded', on);
 }
 // Masaüstünde tek kart iğnenin üstünde açılır; haritaya, iğnesine ya da Esc'ye basınca kapanır
 let pop = null;
@@ -415,13 +434,17 @@ function popup(id, m) {
 }
 function closeCard() {
   if (pop) { pop.remove(); return true; }
+  if (!picked || !$('#map')) return false;
   const f = $('#mfloat');
-  if (!f || f.hidden) return false;
-  f.hidden = true;
-  near.disconnect();
-  $('#mrail').replaceChildren();
   picked = null;
   mark(null);
+  swap(false);
+  Promise.allSettled(f.firstElementChild.getAnimations().map(a => a.finished)).then(() => {
+    if (picked) return; // yarıda yeniden açıldı
+    f.hidden = true;
+    near.disconnect();
+    $('.mrail', f).replaceChildren();
+  });
   return true;
 }
 
@@ -457,15 +480,14 @@ function slid() {
   $('#tomap').classList.toggle('on', scrollY > stops().full + 40);
   $('#dhead').setAttribute('aria-expanded', scrollY > REST + 8);
   // Kart açıkken yukarı itmek listeyi geri getirir
-  if (scrollY > last && scrollY > REST + 24 && !$('#mfloat').hidden) closeCard();
-  last = scrollY;
+  base = Math.min(base, scrollY);
+  if ($('#map.carded') && scrollY > base + 24) closeCard();
   // Listenin yarım açık durduğu yer sayfanın başıdır; ayrılınca satır toplanır, ancak oraya dönülünce açılır
   const mini = $('.mbar').classList.contains('mini');
   if (mini !== scrollY > stops().half + (mini ? 8 : 32)) fold(!mini);
 }
 // Filtre ve sıralama düğmeleri logonun hizasına, üstün ortasına çıkar; hızlı filtreler onlara doğru küçülüp solar
 const root = document.documentElement;
-let last = 0;
 function fold(on) {
   const bar = $('.mbar'), pair = [$('#fbtn'), $('#sbtn')];
   if (on) {
@@ -534,6 +556,9 @@ function place(p) {
   p.style.left = end ? 'auto' : r.left + 'px';
   p.style.right = end ? document.documentElement.clientWidth - r.right + 'px' : 'auto';
 }
+// Alttaki kart telefonun, iğne üstündeki kart masaüstünün işidir; ekran ötekine geçince (telefon yan dönünce) açık olan kapanır
+const fits = () => { if (desktop() ? $('#map.carded') : pop) closeCard(); };
+matchMedia('(min-width: 900px)').addEventListener('change', fits);
 const follow = () => { const p = $('.pop:popover-open'); if (p) desktop() ? place(p) : p.hidePopover(); };
 addEventListener('scroll', follow, { passive: true });
 addEventListener('resize', follow);
@@ -562,7 +587,7 @@ onPage(() => {
       if (!e.target.children.length || !$('#map')) return; // o arada ilan açılmış olabilir
       const rail = e.target, mid = rail.scrollLeft + rail.clientWidth / 2;
       const c = [...rail.children].reduce((x, y) => Math.abs(y.offsetLeft + y.offsetWidth / 2 - mid) < Math.abs(x.offsetLeft + x.offsetWidth / 2 - mid) ? y : x);
-      if (c.dataset.id !== picked && !$('#mfloat').hidden) pick(c.dataset.id);
+      if (picked && c.dataset.id !== picked) pick(c.dataset.id);
     }, 120);
   }, { passive: true });
   // Masaüstünde listedeki karta gelince iğnesi belirginleşir
@@ -592,6 +617,7 @@ onPage(() => {
 onReturn(() => {
   if (!$('#map')) return;
   if (!desktop()) root.classList.toggle('away', $('.mbar').classList.contains('mini'));
+  fits();
   slid();
   map ? map.invalidateSize(false) : renderMap();
 });

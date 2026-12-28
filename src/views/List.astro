@@ -81,7 +81,7 @@ const chips = [
       <button type="button" class="desk drop end" popovertarget="p-sira" data-menu="sira" aria-label={t.sort}><Icon name="sort" /><span id="dsort">{t.sorts.yeni}</span></button>
     </div>
     <div class="mapview" id="mapview"></div>
-    <div class="mfloat" id="mfloat" hidden><button class="vh" type="button" data-mclose>{t.closeCard}</button><blossom-carousel class="mrail" id="mrail"></blossom-carousel></div>
+    <div class="mfloat" id="mfloat" hidden><div><button class="vh" type="button" data-mclose>{t.closeCard}</button><blossom-carousel class="mrail" id="mrail"></blossom-carousel></div></div>
     <div class="drawer" id="drawer">
       <button class="dhead" id="dhead" type="button" aria-expanded="false" aria-controls="mlist"><span class="bar" aria-hidden="true"></span><b id="mcount" data-n={JSON.stringify(t.n)}>{count(lang, list.length)}</b></button>
       <button class="btn dcmp" type="button" data-cmp="seen"><Icon name="compare" />{t.compare}</button>
