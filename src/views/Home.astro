@@ -32,8 +32,8 @@ const areas = BOLGELER.map(b => {
 }).filter(Boolean);
 // Belgelerdeki kimlik numarası ve doğrulama kodu dosyada kapatılmıştır; asılları depoya konmaz
 const docs = [['yetki', t.licence, t.licence, `No ${YETKI}`, 1792, 1168, 1668, 1040], ['sahibinden', t.store, 'Sahibinden', t.storeNote, 1476, 2098, 1274, 1812],
-  // Süresi dolmuştur; tarihi yazıda da durur ki güncel sanılmasın
-  ['hepsiemlak', t.hepsi, 'Hepsiemlak', t.hepsiTil, 1368, 1932, 1274, 1812]].map(([ad, alt, title, note, w, h, iw, ih]) => ({ src: `/belge/${ad}-ic-640.avif`, iw, ih, thumb: `/belge/${ad}-640.avif`, big: `/belge/${ad}.avif`, alt, title, note, w, h }));
+  // Belgenin süresi 20.08.2025'te dolmuştur
+  ['hepsiemlak', t.hepsi, 'Hepsiemlak', t.storeNote, 1368, 1932, 1274, 1812]].map(([ad, alt, title, note, w, h, iw, ih]) => ({ src: `/belge/${ad}-ic-640.avif`, iw, ih, thumb: `/belge/${ad}-640.avif`, big: `/belge/${ad}.avif`, alt, title, note, w, h }));
 const dt = { open: t.openDoc, photos: t.docs, close: t.close, prev: t.prev, next: t.next, carousel: t.docs, slide: t.docs };
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href }, {
   '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href,
