@@ -389,7 +389,10 @@ async function close(to, plain) {
     gal.append(own);
     m.all.push(...carry(l.page, l, true), fadeIn(own, .3, .9), ...tools.map(x => fadeOut(x, 180)));
   }
-  m.all.push(...quick.map(x => fadeOut(x, l.words ? 130 : 220)), ...rest.map(x => fadeOut(x, 220)));
+  // İlanın yazıları alttaki sayfa hazır olunca, onunla aynı anda çözülür: dokununca sönseydi yavaş telefonda arada boş ekran kalırdı.
+  // Kayan fiyat ve yerin üstünden geçtiği yazılar beklemez, üst üste okunmasınlar
+  const melt = l.words ? rest : [...quick, ...rest];
+  if (l.words) m.all.push(...quick.map(x => fadeOut(x, 130)));
   bar(at.top, m);
   root.classList.toggle('away', at.away);
   await frame();
@@ -401,6 +404,7 @@ async function close(to, plain) {
   at.page.classList.add('below', 'dim');
   tile?.classList.add('gone', ...(l.words ? ['sent'] : []));
   const from = m.all.length, back = cover(m, 260, true);
+  m.all.push(...melt.map(x => fadeOut(x, 180)));
   m.end = () => { tile?.classList.remove('gone', 'sent'); at.page.classList.remove('below', 'dim'); back.remove(); whole(at); bar(at.top); drop(l); };
   await begin(m, m.all.slice(from));
   at.page.classList.remove('dim');
