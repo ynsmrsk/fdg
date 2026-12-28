@@ -7,3 +7,4 @@ import './deck.js';
 import './compare.js';
 import './foot.js';
 import './head.js';
+import './gecis.js';

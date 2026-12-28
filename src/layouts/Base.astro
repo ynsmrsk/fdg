@@ -7,7 +7,6 @@ import Logo from '../components/Logo.astro';
 import Sell from '../components/Sell.astro';
 import '../styles/blossom-carousel.css';
 import '../styles/site.css';
-import gecis from '../scripts/gecis.js?raw';
 
 const { lang, page, title, description, image, noindex, footer = true, jsonld } = Astro.props;
 const t = UI[lang];
@@ -54,10 +53,8 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
   <Font cssVariable="--font" preload />
-  {/* Kart ile ilan arasındaki geçiş (gecis.js): ilk çizimden önce hazır olmalı. Geri dönülen sayfa da bütünü okununca çizilir */}
-  {page.id && <link rel="expect" href="#yer" blocking="render">}
+  {/* Geri dönülen sayfa bütünü okununca çizilir */}
   <script is:inline>if (/reload|back/.test(performance.getEntriesByType('navigation')[0]?.type)) document.head.append(Object.assign(document.createElement('link'), { rel: 'expect', href: '#son', blocking: 'render' }));</script>
-  <script is:inline set:html={gecis} />
   <slot name="head" />
   {jsonld && <script type="application/ld+json" set:html={gom(jsonld)} />}
   <script is:inline type="module" src="/vendor/blossom-carousel.js"></script>

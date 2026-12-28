@@ -1,6 +1,6 @@
 import { readFilters, filtered, arrange, noun } from './filter.js';
-import { landing } from './dom.js';
-import { $, $$, clamp, desktop, reduced, smooth, onPage, repin, ready, T, openSheet, closeSheet, sliding, pageText, syncFavs, watch } from './ui.js';
+import { landing, repin } from './dom.js';
+import { $, $$, clamp, desktop, reduced, smooth, onPage, onReturn, ready, T, openSheet, closeSheet, sliding, pageText, syncFavs, watch } from './ui.js';
 
 /* ---------- Filtreler adreste durur: /kiralik/daire/?oda=2,3&max=30000&sira=artan ---------- */
 let D, S, byId;
@@ -85,13 +85,14 @@ function apply() {
 // kartları buraya konur; harita, filtre satırı ve açık menü yerinde kalır
 let going;
 async function commit() {
+  if (!$('#map')) return; // fiyat yazılıp beklemeden ilan açıldı
   S = swapped(S);
   const url = going = toUrl(S), path = url.split('?')[0];
   if (path !== location.pathname) {
     paintBar();
     const text = await pageText(path), doc = text && new DOMParser().parseFromString(text, 'text/html');
     if (doc) await firstShots(doc, url);
-    if (going !== url) return; // o arada başka seçim yapıldı
+    if (going !== url || !$('#map')) return; // o arada başka seçim yapıldı ya da ilan açıldı
     if (!doc) return void (location.href = url);
     toStart();
     take(doc, url);
@@ -363,6 +364,15 @@ function mark(id) {
 // İğneye dokununca altta o ilanın kartı açılır; yana kaydırınca sıradaki ilana geçer
 // Listede kaydırılmış kartın kopyası ilk fotoğraftan başlar; noktaları ve okları da oradan başlasın
 const resync = box => $$('.shots', box).forEach(s => s.dispatchEvent(new Event('scroll')));
+// Haritadaki kartlar boş dizilir, yaklaşan dolar: hepsini birden kurmak haritayı yarım saniye donduruyordu
+const slide = id => { const s = document.createElement('div'); s.className = 'mslide'; s.dataset.id = id; return s; };
+function fill(s) {
+  if (s.firstChild) return;
+  s.innerHTML = $(`#mlist .card[data-id="${s.dataset.id}"]`).innerHTML;
+  ready([s]);
+  resync(s);
+}
+const near = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { near.unobserve(e.target); fill(e.target); } }, { root: $('#mrail'), rootMargin: '0px 500px' });
 function pick(id, fromPin) {
   // Seçili iğneye yeniden dokunmak kartı kapatır
   if (fromPin && id === picked) return closeCard();
@@ -379,16 +389,11 @@ function pick(id, fromPin) {
   if (!fromPin) return;
   if (desktop()) return popup(id, m);
   const rail = $('#mrail');
-  if (!rail.children.length) rail.replaceChildren(...$$('#mlist .card:not([hidden])').map(c => {
-    const s = Object.assign(document.createElement('div'), { className: 'mslide' });
-    s.dataset.id = c.dataset.id;
-    s.innerHTML = c.innerHTML;
-    return s;
-  }));
-  $('#mfloat').hidden = false;
-  ready($$('.mslide', rail));
-  resync(rail);
+  if (!rail.children.length) rail.replaceChildren(...$$('#mlist .card:not([hidden])').map(c => slide(c.dataset.id)));
   const c = $(`.mslide[data-id="${id}"]`, rail);
+  for (const s of [c, c.previousSibling, c.nextSibling]) if (s) fill(s);
+  $('#mfloat').hidden = false;
+  for (const s of rail.children) near.observe(s);
   rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: 'instant' });
   // Dokunulan iğne açılan kartın altında kalıyorsa yukarı alınır
   const y = m && map.latLngToContainerPoint(m.getLatLng()).y, { over, under } = covered();
@@ -398,13 +403,11 @@ function pick(id, fromPin) {
 // Masaüstünde tek kart iğnenin üstünde açılır; haritaya, iğnesine ya da Esc'ye basınca kapanır
 let pop = null;
 function popup(id, m) {
-  const c = $(`#mlist .card[data-id="${id}"]`), s = Object.assign(document.createElement('div'), { className: 'mslide' });
-  s.dataset.id = id;
-  s.innerHTML = c.innerHTML;
+  const c = $(`#mlist .card[data-id="${id}"]`), s = slide(id);
   pop = null;
+  fill(s); // harita, kartın sığması için ne kadar kayacağını dolu boyundan bulur
   const p = L.popup({ closeButton: false, closeOnClick: false, className: 'mpop', minWidth: 290, maxWidth: 290, offset: [0, -22], autoPanPadding: [16, 16] })
     .setLatLng(m.getLatLng()).setContent(s).openOn(map);
-  ready([s]);
   resync(s);
   picked = id;
   mark(id);
@@ -417,6 +420,7 @@ function closeCard() {
   const f = $('#mfloat');
   if (!f || f.hidden) return false;
   f.hidden = true;
+  near.disconnect();
   $('#mrail').replaceChildren();
   picked = null;
   mark(null);
@@ -446,13 +450,9 @@ function drawer() {
     setDrawer(scrollY < half - 8 || scrollY > full - 8 ? 'half' : 'full');
   });
   $('#tomap').addEventListener('click', () => setDrawer('peek'));
-  turn = scrollY;
   slid();
-  // Yenilenen sayfada logo ve filtreler toplu bırakıldıysa (dom.js) oynamadan toplu gelir
-  if (!('half' in $('#map').dataset) && !desktop() && scrollY > stops().half + 24 && sessionStorage['fdg-y:' + location.pathname + location.search]?.endsWith('mini')) {
-    fold(true);
-    for (const a of document.getAnimations()) if (a.transitionProperty) a.finish();
-  }
+  // Kaydırılmış yerinde yenilenen sayfada logo ve filtreler oynamadan toplu gelir
+  if ($('.mbar.mini')) for (const a of document.getAnimations()) if (a.transitionProperty) a.finish();
 }
 function slid() {
   if (!$('#map') || desktop() || landing) return;
@@ -461,34 +461,38 @@ function slid() {
   // Kart açıkken yukarı itmek listeyi geri getirir
   if (scrollY > last && scrollY > REST + 24 && !$('#mfloat').hidden) closeCard();
   last = scrollY;
-  // Dipte esneyip geri gelmek yukarı kaydırma sayılmaz
-  const y = Math.min(scrollY, root.scrollHeight - innerHeight), bar = $('.mbar'), mini = bar.classList.contains('mini');
-  if (y <= stops().half + 24) { turn = y; return mini && fold(false); }
-  turn = mini ? Math.max(turn, y) : Math.min(turn, y);
-  if (!mini && y - turn > 12) fold(true);
-  else if (mini && turn - y > 40) fold(false);
+  // Listenin yarım açık durduğu yer sayfanın başıdır; ayrılınca satır toplanır, ancak oraya dönülünce açılır
+  const mini = $('.mbar').classList.contains('mini');
+  if (mini !== scrollY > stops().half + (mini ? 8 : 32)) fold(!mini);
 }
-// Filtre satırı menünün yanında tek simgeye toplanır; satırın başında logo durur
-const root = document.documentElement, rtl = () => document.dir === 'rtl' ? -1 : 1;
-let turn = 0, last = 0;
+// Filtre ve sıralama düğmeleri logonun hizasına, üstün ortasına çıkar; hızlı filtreler onlara doğru küçülüp solar
+const root = document.documentElement;
+let last = 0;
 function fold(on) {
-  const bar = $('.mbar'), box = el => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
+  const bar = $('.mbar'), pair = [$('#fbtn'), $('#sbtn')];
   if (on) {
-    const [m, y] = box($('.mnu summary')), x = m - 54 * rtl();
-    for (const el of bar.children) {
-      const [a, b] = box(el);
-      el.style.setProperty('--dx', x - a + 'px');
-      el.style.setProperty('--dy', y - b + 'px');
+    // Yoldaki düğme değil durduğu yer ölçülür; yarıda geri dönülürse de ortaya oturur
+    const m = $('.mnu summary').getBoundingClientRect(), row = bar.getBoundingClientRect(), gap = 6;
+    let x = (innerWidth - pair[0].offsetWidth - gap - pair[1].offsetWidth) / 2;
+    for (const el of document.dir === 'rtl' ? pair.toReversed() : pair) {
+      el.style.setProperty('--dx', x - row.left + bar.scrollLeft - el.offsetLeft + 'px');
+      el.style.setProperty('--dy', m.top + m.height / 2 - row.top - el.offsetTop - el.offsetHeight / 2 + 'px');
+      x += el.offsetWidth + gap;
+    }
+    // Ekranda görünen ötekiler ikisinin ortasına doğru toplanır; satırın ekrandan taşanları yerinde kalır, yoksa açılırken önden geçerlerdi
+    for (const el of bar.children) if (!pair.includes(el)) {
+      const mid = row.left - bar.scrollLeft + el.offsetLeft + el.offsetWidth / 2, near = mid > 0 && mid < innerWidth;
+      el.style.setProperty('--dx', near ? innerWidth / 2 - mid + 'px' : '0px');
+      el.style.setProperty('--dy', near ? pair[0].style.getPropertyValue('--dy') : '0px');
     }
   }
   bar.classList.toggle('mini', on);
   root.classList.toggle('away', on); // logo da aynı anda toplanır
-  for (const el of bar.children) if (el.id !== 'fbtn') el.inert = on;
-  turn = scrollY;
+  for (const el of bar.children) if (!pair.includes(el)) el.inert = on;
 }
 addEventListener('scroll', slid, { passive: true });
 // Hızla aşağı atılan liste durduğu yeri biraz geçer, sonra yaylanır gibi geri gelir. Parmak ekrandayken karışılmaz; üst tarafta kayma bütünüyle telefonundur
-let touching = false, before = 0, idle, rising = false;
+let touching = false, before = 0, moved = 0, idle, rising = false;
 // Doğrudan açılan ve daha dokunulmamış sayfa yarım açık durur (List.astro, place)
 let touched = false;
 for (const t of ['touchstart', 'pointerdown', 'wheel', 'keydown']) addEventListener(t, () => { touched = true; }, { once: true, passive: true, capture: true });
@@ -508,17 +512,21 @@ addEventListener('scroll', () => {
   clearTimeout(idle);
   if (scrollY < before) rest();
   before = scrollY;
+  moved = performance.now();
   idle = setTimeout(rest, 120);
 }, { passive: true });
 addEventListener('touchstart', () => { touching = true; rising = false; }, { passive: true });
 for (const t of ['touchend', 'touchcancel']) addEventListener(t, e => { touching = e.touches.length > 0; clearTimeout(idle); idle = setTimeout(rest, 120); }, { passive: true });
 // Sayfa doğrudan açılınca Safari baştaki kaydırmayı bazen unutuyor, bazen de haritayı kaydırılmamış gibi eski yerinde çiziyor
-// (iğneler ekranın üstünde kalıyor). Yükleme bitince ikisi de düzeltilir; o arada dokunulduysa liste oynatılmaz
+// (iğneler ekranın üstünde kalıyor), üst tülü de: yüklenirken kaydırılırsa gölge kayboluyordu. İlk karelerde ve yükleme bitince düzeltilir;
+// dokunulduysa liste oynatılmaz, kayma sürüyorsa durması beklenir
+const pin = () => { touching || performance.now() - moved < 150 ? setTimeout(pin, 150) : repin(); };
 const opened = () => [400, 1500].forEach(ms => setTimeout(() => {
-  if (!$('#map') || desktop()) return;
-  halfway();
-  if (!touching && !(touched && scrollY > stops().half + 24)) repin(); // kaydırılmış listede gerek yok; o an ilana geçiliyorsa harita bir an öne çıkardı
+  if (desktop()) return;
+  if ($('#map')) halfway();
+  pin();
 }, ms));
+if (!desktop()) requestAnimationFrame(() => requestAnimationFrame(repin));
 document.readyState === 'complete' ? opened() : addEventListener('load', opened, { once: true });
 
 // Menü kendi düğmesinin altında açılır, sayfa kayınca da onunla gider
@@ -534,6 +542,7 @@ addEventListener('resize', follow);
 // Pencere boyu değişince iğneler kenarda kalmasın; haritayı elle oynatanın görünümü bozulmaz
 let sizing;
 addEventListener('resize', () => {
+  if (!desktop() && $('.mbar.mini')) fold(true);
   clearTimeout(sizing);
   sizing = setTimeout(() => { if (map && $('#mapview') === map.getContainer() && desktop() && view === seen()) fitView(); }, 200);
 });
@@ -552,7 +561,7 @@ onPage(() => {
   $('#mrail').addEventListener('scroll', e => {
     clearTimeout(wait);
     wait = setTimeout(() => {
-      if (!e.target.children.length) return;
+      if (!e.target.children.length || !$('#map')) return; // o arada ilan açılmış olabilir
       const rail = e.target, mid = rail.scrollLeft + rail.clientWidth / 2;
       const c = [...rail.children].reduce((x, y) => Math.abs(y.offsetLeft + y.offsetWidth / 2 - mid) < Math.abs(x.offsetLeft + x.offsetWidth / 2 - mid) ? y : x);
       if (c.dataset.id !== picked && !$('#mfloat').hidden) pick(c.dataset.id);
@@ -581,13 +590,19 @@ onPage(() => {
   requestAnimationFrame(renderMap);
 });
 
+// Üstünde açılan ilandan dönülünce: logo satırla aynı durumda olur, o arada ekran döndüyse harita da yeni boyunu alır
+onReturn(() => {
+  if (!$('#map')) return;
+  if (!desktop()) root.classList.toggle('away', $('.mbar').classList.contains('mini'));
+  slid();
+  map ? map.invalidateSize(false) : renderMap();
+});
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#map')) closeCard(); });
 document.addEventListener('click', e => {
   const on = s => e.target.closest(s);
   if (!$('#map')) return;
   if (on('[data-mclose]')) return closeCard();
   if (on('[data-chip]')) return toggleChip(on('[data-chip]'));
-  if (on('#fbtn') && $('.mbar').classList.contains('mini')) return fold(false);
   if (on('#fbtn')) { fillForm(); return openSheet($('#filters')); }
   if (on('[data-reset]')) {
     Object.assign(S, { bolge: [], tur: [], oda: [], min: 0, max: 0 });

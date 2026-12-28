@@ -1,13 +1,14 @@
 import { $, $$, landing } from './dom.js';
 
 const root = document.documentElement;
-// Telefonda liste sayfasında logoyu filtrelerle birlikte list.js toplar
-const byList = () => innerWidth < 900 && $('.mbar');
-
-// Sayfanın başından ayrılınca logo FDG'ye toplanır
-const away = () => landing || root.classList.toggle('away', byList() ? byList().classList.contains('mini') : scrollY > (root.classList.contains('away') ? 8 : 32));
+// Sayfanın başından ayrılınca logo FDG'ye toplanır. Masaüstünde liste kendi kutusunda kayar; telefonda liste sayfasında logoyu filtrelerle birlikte list.js toplar
+export const away = () => {
+  const list = $('#drawer');
+  if (landing || (list && innerWidth < 900)) return;
+  root.classList.toggle('away', (list ? list.scrollTop : scrollY) > (root.classList.contains('away') ? 8 : 32));
+};
 // Kısa adda her harfin duracağı yeri bir kez ölçer; em olduğu için yazı boyu değişse de geçerli kalır
-function measure() {
+export function measure() {
   const lg = $('.top .lg');
   if (!lg) return;
   const em = parseFloat(getComputedStyle(lg).fontSize), dir = document.dir === 'rtl' ? -1 : 1, wide = el => el.getBoundingClientRect().width / em;

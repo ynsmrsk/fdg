@@ -80,19 +80,19 @@ button, a, summary, label { touch-action: manipulation; }
    Tarayıcılarda yapışık (sticky) durur. iPhone'da duramaz: Safari yapışık öğeyi saatin altında keser ya da oraya düz renk boyar;
    orada kaydırma kadar aşağı itilir. --o: saatin payı. Geçiş --a'dan --z'ye yumuşak bir eğriyle (smoothstep) açılır */
 .veil { --o: 0px; --h: calc(var(--o) + 128px); position: sticky; top: 0; display: block; height: var(--h); margin-bottom: calc(-1 * var(--h)); z-index: 4; pointer-events: none; overflow-anchor: none; }
-.veil b, .drawer, .shead::before, .sheet .actions.sticky::before { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
-.veil b { --m: linear-gradient(var(--s)); position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; -webkit-mask: var(--m); mask: var(--m); }
+.veil b::before, .drawer, .shead::before, .sheet .actions.sticky::before { --s: #000 var(--a), rgb(0 0 0 / 0.96) calc(var(--a) + (var(--z) - var(--a)) * 0.12), rgb(0 0 0 / 0.844) calc(var(--a) + (var(--z) - var(--a)) * 0.25), rgb(0 0 0 / 0.677) calc(var(--a) + (var(--z) - var(--a)) * 0.38), rgb(0 0 0 / 0.5) calc(var(--a) + (var(--z) - var(--a)) * 0.5), rgb(0 0 0 / 0.323) calc(var(--a) + (var(--z) - var(--a)) * 0.62), rgb(0 0 0 / 0.156) calc(var(--a) + (var(--z) - var(--a)) * 0.75), rgb(0 0 0 / 0.04) calc(var(--a) + (var(--z) - var(--a)) * 0.88), transparent var(--z); }
+.veil b { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+.veil b::before { --m: linear-gradient(var(--s)); content: ''; position: absolute; inset: 0; -webkit-mask: var(--m); mask: var(--m); }
 :is(.away .veil, #map > .veil) b { opacity: 1; }
-.veil b { --a: calc(var(--o) - 24px); --z: calc(var(--o) + 124px); background: color-mix(in srgb, var(--bg) 94%, transparent); }
+.veil b::before { --a: calc(var(--o) - 24px); --z: calc(var(--o) + 124px); background: color-mix(in srgb, var(--bg) 94%, transparent); }
 /* Masaüstünde bağlantılar da düz yazıdır; fotoğrafların üstünde okunsunlar diye geçiş biraz daha dolu başlar */
-@media (min-width: 900px) { .veil b { --a: 10px; --z: 116px; } }
+@media (min-width: 900px) { .veil b::before { --a: 10px; --z: 116px; } }
 /* Harita açıkken geçiş filtre satırının altına kadar iner: satırın uçları açık renkli haritaya değil, üst çubukla aynı tona solar.
-   Satır toplanınca eski boyuna yumuşakça döner (--a ve --z uzunluk olarak tanımlı olduğu için canlanır) */
-@property --a { syntax: '<length>'; inherits: false; initial-value: 0px; }
-@property --z { syntax: '<length>'; inherits: false; initial-value: 0px; }
+   Satır toplanınca 60px yukarı kayar; yalnız transform ve opacity oynar, her karede yeniden boyanmaz */
 #map > .veil { --h: calc(var(--o) + 184px); }
-#map > .veil b { transition: --a .5s ease, --z .5s ease, background .5s ease; }
-:root:not(.away) #map > .veil b { --a: calc(var(--o) + 36px); --z: calc(var(--o) + 184px); background: color-mix(in srgb, var(--bg) 84%, transparent); }
+#map > .veil b::before { --a: calc(var(--o) + 36px); --z: calc(var(--o) + 184px); transition: transform .5s ease, opacity .5s ease; }
+:root:not(.away) #map > .veil b::before { opacity: .9; }
+.away #map > .veil b::before { transform: translateY(-60px); }
 /* Kaydırmayı izleyen görünmez şerit. Doğrudan scroll(root) kullanılmaz: Safari çubuğu küçülünce sayfanın kaydırma boyunu
    ekranla aynı anda güncellemez ve izleyen öğe yaklaşık 28px sıçrar. Sapma şeridin boyuna bölünür; 300000px'te 1px'in altındadır */
 .track { position: absolute; top: -300000px; bottom: 0; inset-inline-start: 0; width: 1px; visibility: hidden; pointer-events: none; overflow-anchor: none; view-timeline: --page block; }
@@ -807,8 +807,25 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 @media (hover: hover) and (pointer: fine) and (min-width: 700px) { .lb-slide { padding: 64px 88px 104px; } }
 @keyframes fade { from { opacity: 0; } }
 
-/* Sayfa geçişi tarayıcınındır (gecis.js): masaüstünde fotoğraf büyür, eski sayfa canlı yenisinin üstünde söner; telefonda yeni sayfanın kendi öğeleri kayar */
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+/* Sayfa geçişi (gecis.js). Üstünde ilan açılan sayfa bekler: yer tutmaz, çizilmez, ama yerleşimi ve kaydırılmış yerleri durur */
+.waiting.waiting { position: absolute; inset: 0 0 auto; height: 0; min-height: 0; overflow: hidden; content-visibility: hidden; }
+/* Hareket sürerken ilan alttaki sayfanın üstünde durur; zemini ayrı katmandır (.cover), saatin ve alt çubuğun arkasına da uzanır.
+   Sıra: alttaki sayfa, zemin, ilanın yazıları, kayan fotoğraf (.copy), logo satırı */
+.page.over { position: absolute; inset-inline: 0; z-index: auto; background: none; }
+.cover { position: absolute; inset-inline: 0; z-index: 2; height: calc(100lvh + 200px); background: var(--bg); pointer-events: none; }
+.over > main, .over > .sell-end { position: relative; z-index: 3; }
+.over > .veil { z-index: 4; }
+.over > .top { z-index: 6; }
+.opening .gal { visibility: hidden; }
+.leaving .gal { z-index: 2; transform-origin: 0 0; }
+.copy { position: absolute; z-index: 5; border-radius: calc(22px * var(--k)); corner-shape: squircle; overflow: hidden; transform-origin: 0 0; pointer-events: none; }
+.copy img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.over .top .logo, .leaving .top .logo { transform-origin: 0 50%; }
+[dir=rtl] :is(.over, .leaving) .top .logo { transform-origin: 100% 50%; }
+.below > .top, .gone .ph { visibility: hidden; }
+.below .mbar { transition: opacity .1s; }
+.dim .mbar { opacity: 0; }
+/* Masaüstünde fotoğraf büyür, eski sayfa yenisinin üstünde söner */
 ::view-transition-group(shot) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .2, .1, 1); }
 ::view-transition-old(shot), ::view-transition-new(shot) { height: 100%; object-fit: cover; overflow: clip; }
 ::view-transition-old(shot) { animation: none; mix-blend-mode: normal; }
@@ -883,7 +900,7 @@ dialog.sheet.still[open]:not(.closing) { transition: none; }
 .stack { display: flex; flex: none; }
 .stack img { width: 46px; height: 46px; object-fit: cover; border-radius: calc(11px * var(--k)); corner-shape: squircle; border: 2px solid var(--surface); }
 .stack img:not([style*="order: 0"]) { margin-inline-start: -20px; }
-.dcmp { position: absolute; top: 24px; inset-inline-end: var(--gutter); min-height: var(--c); padding: 0 14px; font-size: 14px; }
+.dcmp { position: absolute; top: 24px; inset-inline-end: calc(var(--gutter) + 6px); min-height: var(--c); padding: 0 14px; font-size: 14px; }
 .empty .recent { max-width: 420px; margin-top: 8px; }
 @media (min-width: 700px) {
   .cmp { width: 100%; }
@@ -955,13 +972,13 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h, 58
   #map > .mfloat { position: sticky; inset: auto; top: 16px; height: calc(100svh - 32px); margin-bottom: calc(32px - 100svh); display: grid; align-items: end; grid-template-columns: minmax(0, 1fr); pointer-events: none; }
   #map > .mfloat > * { pointer-events: auto; }
   /* Kart açıkken liste çekilir, kartlar Safari'nin çubuğuna yaklaşır ama kenara değmez, yoksa çubuk yeşile boyanır */
-  .drawer { transition: translate .3s var(--ease), opacity .2s, visibility .3s; }
-  #map:has(> .mfloat:not([hidden])) .drawer { translate: 0 90px; opacity: 0; visibility: hidden; }
+  .drawer { transition: opacity .2s, visibility .2s; } /* yalnız solar: kaydırılsa Safari 45 kartlık listeyi baştan çizip duruyor */
+  #map:has(> .mfloat:not([hidden])) .drawer { opacity: 0; visibility: hidden; }
   html:has(.sheet[open]) { overflow: hidden; }
   /* Sayfanın başında 200px görünmez pay vardır (list.js, REST): Safari saatin arkasına ancak yukarıda sayfa varsa haritayı çizer.
      Liste en aşağıdayken sayfa bu payın sonunda durur; daha aşağı kaçarsa list.js geri getirir.
      scroll-snap kullanılmaz: Safari onunla bütün sayfanın kaymasını erken yavaşlatır */
-  #map > .drawer { margin-top: calc(100svh - 64px + 200px); }
+  #map > .drawer { margin-top: calc(100svh - 70px + 200px); }
   /* Tarayıcı kaydırmayla birlikte yürüyen haritayı yer tutucu sanıp sayfayı aşağı atmasın */
   html:has(#map), #map > .mapview { overflow-anchor: none; }
 }
@@ -1004,7 +1021,7 @@ body:has(.mfloat:not([hidden])) .toast { bottom: auto; top: calc(var(--top-h, 58
 .pin.kiralik.on { background: var(--green-950); color: var(--yellow); outline: 2px solid var(--yellow); }
 /* İğneye dokununca açılan kart */
 .mfloat { position: absolute; inset: auto 0 18px; z-index: 1001; animation: rise .2s ease-out; }
-@keyframes stay { to { translate: 0 calc(200px + 100svh); } } /* liste haritayı tam burada örter; daha uzarsa kısa listede sayfanın dibini aşar */
+@keyframes stay { from { translate: 0 0; } to { translate: 0 calc(200px + 100svh); } } /* liste haritayı tam burada örter; daha uzarsa kısa listede sayfanın dibini aşar */
 @keyframes rise { from { opacity: 0; translate: 0 12px; } }
 blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll-padding-inline: 24px; scroll-snap-type: x mandatory; }
 .mslide { position: relative; flex: 0 0 min(calc(100% - 48px), 360px); scroll-snap-align: center; padding: var(--pad); border-radius: var(--r); background: var(--green-800); color: var(--cream); --text-muted: #b9c8b6; box-shadow: 0 2px 7px rgb(0 0 0 / .28); }
@@ -1014,8 +1031,9 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 .mslide .meta { padding: 10px 10px 8px; font-size: 14px; }
 .mslide .price { font-size: 17px; }
 .mslide .tag { display: none; }
-.drawer { position: relative; z-index: 1002; margin-top: calc(100svh - 64px); min-height: calc(100lvh - var(--top-h, 58px) - 54px); border-radius: calc(24px * var(--k)) calc(24px * var(--k)) 0 0; background: var(--bg); box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .08)), 0 -6px 24px rgb(0 0 0 / .1), 0 60vh 0 var(--bg); } /* son gölge: sayfa dibinde esneyince altından harita görünmez */
-.dhead { position: relative; display: block; width: 100%; height: 64px; padding: 16px var(--gutter) 0; border: 0; background: none; text-align: start; font-size: 20px; line-height: 28px; letter-spacing: -.015em; }
+.drawer { position: relative; z-index: 1002; margin-top: calc(100svh - 70px); min-height: calc(100lvh - var(--top-h, 58px) - 54px); border-radius: calc(34px * var(--k)) calc(34px * var(--k)) 0 0; background: var(--bg); box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .08)), 0 -6px 24px rgb(0 0 0 / .1), 0 60vh 0 var(--bg); } /* son gölge: sayfa dibinde esneyince altından harita görünmez */
+/* Satır iri köşelerin eğrisinden içeride başlar: iki yanda 6px, altta 18px boşluk */
+.dhead { position: relative; display: block; width: 100%; height: 70px; padding: 10px calc(var(--gutter) + 6px) 0; border: 0; background: none; text-align: start; font-size: 20px; line-height: 28px; letter-spacing: -.015em; }
 .dhead .bar { position: absolute; top: 8px; left: 50%; translate: -50% 0; width: 36px; height: 4px; border-radius: 2px; background: var(--line); }
 .dbody { padding: 4px var(--gutter) calc(88px + env(safe-area-inset-bottom)); }
 /* Liste haritayı kapatınca haritaya dönen düğme */
@@ -1054,17 +1072,22 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
   .mbar .desk { display: none; }
   /* pointer-events: none olan satırı iPhone parmakla kaydırmaz */
   .mbar { pointer-events: auto; overscroll-behavior-x: contain; }
-  /* Aşağı kaydırınca düğmeler üstte, menünün yanında tek simgede toplanır, yukarı kaydırınca ya da ona dokununca açılır (list.js, .mini) */
-  .mbar > * { --move: .5s cubic-bezier(.4, 0, .1, 1); transition: translate var(--move), scale var(--move), opacity .24s; }
-  .mbar > #fbtn { width: 42px; padding: 0; transition: translate var(--move), scale var(--move), background-color .3s, box-shadow .3s; }
+  /* Kaydırınca filtre ve sıralama düğmeleri üstün ortasına çıkar, hızlı filtreler onlara doğru küçülüp solar; sayfanın başına dönünce açılır (list.js, .mini) */
+  #map > .mbar > * { --move: .5s cubic-bezier(.4, 0, .1, 1); transition: translate var(--move), scale var(--move), opacity .24s .14s; }
+  .mbar > #fbtn { width: 42px; padding: 0; }
+  .mbar > :is(#fbtn, #sbtn) { z-index: 1; isolation: isolate; background: none; backdrop-filter: none; box-shadow: none; }
+  .mbar > :is(#fbtn, #sbtn)::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .45)), inset 0 0 0 1px var(--glass-line); transition: opacity .3s; }
   #fbtn .hide-s { display: none; }
   .mbar.mini { overflow: hidden; pointer-events: none; }
-  .mbar.mini > * { translate: var(--dx) var(--dy); scale: .5; opacity: 0; pointer-events: none; }
-  /* Toplanınca camı kalkar; huni büyür, çizgisi yanındaki menü simgesininkiyle aynı kalınlığa (2.33px) gelir */
+  #map > .mbar.mini > * { translate: var(--dx) var(--dy); scale: .5; opacity: 0; pointer-events: none; transition-delay: 0s; }
+  /* Toplanınca zeminleri kalkar; huni büyür, çizgisi yanındaki menü simgesininkiyle aynı kalınlığa (2.33px) gelir */
   /* Huni aşağı doğru daralır, aynı kutuda oklardan küçük durur: kutusu büyük, çizgi kalınlığı aynı */
   #fbtn .i { width: 23px; height: 23px; stroke-width: 1.74; transition: scale var(--move), stroke-width var(--move); }
   .mbar.mini #fbtn .i { scale: 1.217; stroke-width: 2; }
-  .mbar.mini > #fbtn { scale: 1; opacity: 1; pointer-events: auto; z-index: 1; background: transparent; backdrop-filter: none; box-shadow: none; }
+  .mbar.mini #sbtn .i { scale: 1.12; }
+  #sbtn .i { transition: scale var(--move); }
+  #map > .mbar.mini > :is(#fbtn, #sbtn) { scale: 1; opacity: 1; pointer-events: auto; }
+  .mbar.mini > :is(#fbtn, #sbtn)::after { opacity: 0; }
   .mbar.mini #fbtn .badge { top: -1px; inset-inline-end: 1px; min-width: 16px; height: 16px; padding: 0 4px; } /* huninin köşesine oturur */
   /* Kaydırılacak yer kaldıkça satırın o ucundaki düğmeler yumuşakça solar, harita temiz kalır; uca gelince solma kalkar.
      --e0 / --e1: baştaki ve sondaki solmanın genişliği. Toplanmış düğme (.mini) maskelenmez */
@@ -1149,7 +1172,8 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
 @media (hover: hover) { .sbtn:has(select:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; } } /* telefonda dokununca da çıkardı */
 
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
+  /* Haritayla üst tül hareket etmez, kaydırılırken yerinde durmak için canlandırılır (stay, veil) */
+  *:not(.mapview, .veil b), ::before, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
 }
 
 /* Squircle köşe aynı yarıçapta daha köşeli durur; bu yüzden yalnız onu çizen tarayıcılarda köşeler bir buçuk kat büyüktür

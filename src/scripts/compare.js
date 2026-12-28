@@ -150,8 +150,9 @@ const kept = () => {
   if (cmp) history.replaceState(rest, '');
   return cmp;
 };
-onPage(() => { const cmp = kept(); if (cmp) requestAnimationFrame(() => open('', cmp)); });
-onReturn(kept); // sayfa bıraktığı gibi döndüyse tablo zaten açıktır
+const resume = () => { const cmp = kept(); if (cmp && !$('#compare[open]')) requestAnimationFrame(() => open('', cmp)); }; // sayfa bıraktığı gibi döndüyse tablo zaten açıktır
+onPage(resume);
+onReturn(resume);
 for (const type of ['pointerover', 'touchstart']) document.addEventListener(type, e => { if (e.target.closest?.('[data-cmp]') && !$('#compare')) warm(home()); }, { passive: true });
 // Kalbe basınca karşılaştırma da öğrenilir
 document.addEventListener('fdg:fav', () => {

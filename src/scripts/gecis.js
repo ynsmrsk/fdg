@@ -1,91 +1,303 @@
-(() => {
-  const $ = (s, el = document) => el.querySelector(s), path = u => u && new URL(u).pathname;
-  let tapped, named = [], at = 0, turn = 0;
-  const root = document.documentElement, phone = () => innerWidth < 900;
-  const clear = () => { for (const el of named) el.style.viewTransitionName = ''; named = []; };
-  const inView = el => { const b = el.getBoundingClientRect(); return b.width && b.bottom > 90 && b.top < innerHeight - 90 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }); };
-  // Öbür sayfaya giden kart; ilanın kendi sayfasındaysa galerisi. Ekranda değilse geçiş yapılmaz
-  const parts = url => {
-    if (!url || $('dialog[open]')) return;
-    const c = [tapped, ...document.querySelectorAll('.card')].find(c => c?.isConnected && !c.closest('.similar') && path($('a.meta', c).href) === url && inView($('.ph', c)));
-    const own = !c && !/\/(ilan|listing)\//.test(url) && $(phone() ? '.gal' : '.gal .shot');
-    const all = c ? ['.ph', '.price', '.loc'].map(s => $(s, c)) : own && inView(own) ? [own, $('.d-top .price'), $('.d-main > .loc')] : null;
-    return all?.every(Boolean) && all;
-  };
-  const tag = (el, n) => { el.style.viewTransitionName = n; named.push(el); };
-  // Telefonda sayfanın resmi çekilmez: Safari o katmanı kendi çubuklarında kesiyor, renkler sıçrıyor, tam ekran solma da ağır geliyordu.
-  // Tarayıcı yeni sayfayı tek karede gösterir, onun kendi fotoğrafı, fiyatı ve yeri eski yerlerinden kayar. Yalnız transform ve opacity oynar
-  const fly = (all, box, y) => {
-    const how = { duration: 420, easing: 'cubic-bezier(.3, .2, .1, 1)', fill: 'backwards' }, rtl = document.dir === 'rtl';
-    const mine = ++turn, held = [], play = (el, frames, timing) => { const a = el.animate(frames, timing); a.pause(); held.push(a); return a; };
-    const card = all[0].closest('.card'), tops = card ? [card] : [all[0], all[1]];
-    for (const el of tops) { el.style.zIndex = 2; if (!card && el !== all[0]) el.style.position = 'relative'; }
-    // İlanın yazıları, fotoğraf ve fiyat üstlerinden geçtikten sonra belirir
-    const show = el => el && play(el, { opacity: [0, 1] }, { duration: 180, delay: 230, easing: 'ease-out', fill: 'backwards' });
-    if (card) show($('.facts', card));
-    // Yana kayan satır (ana sayfa) taşanı keser; hareket boyunca üstten ve alttan yer açılır, kartlar kıpırdamaz
-    const rail = card?.closest('.rail');
-    if (rail) Object.assign(rail.style, { paddingBlock: '100vh', marginBlock: '-100vh', pointerEvents: 'none' });
-    if (!card) for (const s of ['.d-top > div', '.d-main > h1', '.d-main > h1 ~ ul']) show($(s));
-    if (!card && box[0][1] < 66) play($('.veil b'), { opacity: [1, 0] }, how); // kart üst tülün altındaysa gölge birden kalkmaz
-    const runs = all.map((el, i) => {
-      for (const a of el.getAnimations()) a.cancel();
-      const b = el.getBoundingClientRect(), [x, top, w, h, font] = box[i], size = parseFloat(getComputedStyle(el).fontSize);
-      const k = i ? font / size : w / b.width, dx = rtl && i ? x + w - b.right : x - b.x, dy = top - (b.top + scrollY - y); // Safari dönülen sayfada kaydırmayı bir an 0 bildirir
-      el.style.transformOrigin = rtl && i ? '100% 0' : '0 0';
-      if (i === 2) show(el);
-      return play(el, { transform: [`translate(${dx}px, ${dy}px) scale(${i === 2 ? 1 : k}, ${i ? i === 2 ? 1 : k : h / b.height})`, 'none'] }, how);
-    });
-    // Sayfanın ilk karesi ekrana geldikten sonra başlar: Safari dönülen sayfayı çizene dek süre işliyor, yolun yarısı tek karede atlanıyordu
-    let frames = 0;
-    const go = () => { if (++frames < 3) return requestAnimationFrame(go); for (const a of held) a.play(); };
-    requestAnimationFrame(go);
-    Promise.allSettled(runs.map(a => a.finished)).then(() => {
-      if (mine !== turn) return; // yarıda kesilen hareket, yenisinin yerini silmesin
-      for (const el of [...tops, ...all]) el.style.zIndex = el.style.position = el.style.transformOrigin = '';
-      if (rail) rail.style.paddingBlock = rail.style.marginBlock = rail.style.pointerEvents = '';
-    });
-  };
-  addEventListener('click', e => { tapped = e.target.closest?.('.card'); }, true);
+// Sayfa geçişi: ilan, açık sayfanın üstünde açılır. Alttaki sayfa olduğu gibi bekler; geri dönünce yeniden yüklenmez, kaldığı yerde durur.
+// Her ilanın kendi adresi ve kendi sayfası vardır (arama motorları, paylaşılan bağlantı, yenileme); burada o sayfa alınıp yerine konur.
+// Telefonda ilanın kendi fotoğrafı ve fiyatı karttaki yerinden kayar. Yalnız transform ve opacity oynar.
+// Masaüstünde fotoğraflar ızgarada durduğu için büyümeyi tarayıcı çizer (startViewTransition)
+import { $, $$, under, repin, save, placeKey } from './dom.js';
+import { away, measure } from './head.js';
+import { desktop, reduced, rtl, opened, returned, pageText, shut, shotIndex, showShot } from './ui.js';
+import { mount } from './deck.js';
+import { set as foot } from './foot.js';
 
-  const skip = vt => { vt.ready.catch(() => {}); vt.finished.catch(() => {}); vt.skipTransition(); };
-  addEventListener('pageswap', e => {
-    if (!e.viewTransition) return;
-    const all = parts(path(e.activation?.entry?.url));
-    at = scrollY;
-    tag(phone() || !all ? root : all[0], phone() || !all ? 'none' : 'shot');
-    try {
-      sessionStorage['fdg-shot'] = all ? JSON.stringify({ from: location.pathname, src: $('img', all[0])?.currentSrc,
-        box: all.map(el => { const b = el.getBoundingClientRect(); return [b.x, b.y, b.width, b.height, parseFloat(getComputedStyle(el).fontSize)]; }) }) : '';
-    } catch {}
-    if (!all) skip(e.viewTransition);
+const MOVE = { duration: 300, easing: 'cubic-bezier(.45, 0, .15, 1)' };
+const HEAD = 'title, meta[name=description], meta[name=robots], meta[property], link[rel=canonical], link[rel=alternate], script[type="application/ld+json"]';
+const root = document.documentElement;
+const isAd = url => url.origin === location.origin && /\/(ilan|listing)\/\d/.test(url.pathname);
+
+/* ---------- Üst üste duran sayfalar ---------- */
+const read = doc => ({ page: doc.querySelector('.page'), foot: doc.querySelector('.foot'), head: [...doc.head.querySelectorAll(HEAD)], type: doc.body.dataset.page });
+// n: geçmişteki adımın sırası; adresle değil onunla bulunur
+const stack = [{ ...read(document), n: history.state?.n ?? 0 }];
+const parts = l => [l.page, l.foot].filter(Boolean);
+// Başlık ve arama bilgileri görünen sayfanınkidir
+function dress(l) {
+  document.head.querySelectorAll(HEAD).forEach(x => x.remove());
+  document.head.append(...l.head);
+  document.body.dataset.page = l.type;
+}
+const drop = l => { parts(l).forEach(p => { under.delete(p); p.remove(); }); document.dispatchEvent(new Event('astro:after-swap')); }; // galerinin React'ı da kapanır
+const hide = l => parts(l).forEach(x => { under.add(x); x.classList.add('waiting'); });
+const reveal = l => parts(l).forEach(x => { under.delete(x); x.classList.remove('waiting'); });
+const go = y => scrollTo({ top: y, behavior: 'instant' });
+// Alınan sayfanın içindeki betikler kendiliğinden çalışmaz; galeriyi canlandıranlar yeniden konur
+const wake = l => l.page.querySelectorAll('.gal script').forEach(s => s.replaceWith(Object.assign(document.createElement('script'), { textContent: s.textContent })));
+
+/* ---------- Hareket ---------- */
+/* Dokununca önce yalnız fotoğraf yola çıkar; ağır iş (ilanı kurmak ya da listeyi yeniden göstermek) o yoldayken yapılır.
+   transform ve opacity'yi tarayıcı ayrı yürüttüğü için bu iş hareketi durdurmaz, dokunuş da beklemez */
+let motion = null; // süren hareket. all: canlandırmalar, end: bitince ya da yarıda kesilince yapılacak iş
+function stop() {
+  const m = motion;
+  motion = null;
+  m?.end();
+  m?.all.forEach(a => a.cancel());
+}
+const ended = m => Promise.allSettled(m.all.map(a => a.finished)).then(() => motion === m);
+const frame = () => new Promise(ok => { requestAnimationFrame(ok); setTimeout(ok, 100); }); // arkada kalan sekmede kare gelmez
+// Sayfanın yeni hâli bir kez çizildikten sonra başlar; yoksa ağır kare sürerken hareketin başı atlanır
+async function begin(m, all) {
+  all.forEach(a => a.pause());
+  await frame();
+  if (motion === m) all.forEach(a => a.play());
+}
+const box = el => { const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, r: b.right, size: parseFloat(getComputedStyle(el).fontSize) }; };
+const seen = el => { const b = el?.getBoundingClientRect(); return !!b?.width && b.bottom > 0 && b.top < innerHeight; };
+const REST = 'translate(0px, 0px) scale(1)';
+// Fotoğrafın başka kutudaki görünüşü. O kutu daha basıksa (haritadaki kart) üstü ve altı kırpılır, görüntü ezilmez
+function photoAt(at, own) {
+  const k = at.w / own.w, cut = Math.max(0, (own.h - at.h / k) / 2), flat = cut > 1;
+  return [{ transform: `translate(${at.x - own.x}px, ${at.y - own.y - cut * k}px) scale(${k})`, ...(flat && { clipPath: `inset(${cut}px 0px)` }) }, { transform: REST, ...(flat && { clipPath: 'inset(0px 0px)' }) }];
+}
+// Logo: geri düğmesi yokken durduğu yer ve boy
+const logoAt = (at, own) => [{ transform: `translate(${rtl() < 0 ? at.r - own.r : at.x - own.x}px, 0px) scale(${at.size / own.size})` }, { transform: REST }];
+// İlanın kendisi (l), alttaki sayfanın üstünde belirir ya da söner. out: geri dönülüyor
+function blend(m, l, logo, out) {
+  const { page } = l, play = (el, frames, how) => { if (el) m.all.push(el.animate(out ? frames.toReversed() : frames, { fill: 'both', ...how })); };
+  const name = $('.top .logo', page), text = { duration: out ? 130 : 180, easing: 'ease-out' };
+  if (logo) play(name, logoAt(logo, box(name)), MOVE);
+  for (const s of ['.round.tb', '.d-top', '.sub', '.d-main', '.similar', '.bottom-actions', '.sell-end', '.veil', ...(!l.photo ? ['.gal'] : out ? ['.d-badges', '.count', '.gal .dots', '.views'] : [])]) if (seen($(s, page))) play($(s, page), [{ opacity: 0 }, { opacity: 1 }], text);
+}
+function cover(m, l, out) {
+  const el = Object.assign(document.createElement('i'), { className: 'cover' });
+  el.style.top = scrollY - parseFloat(l.page.style.top) - 100 + 'px';
+  l.page.prepend(el);
+  m.all.push(el.animate({ opacity: out ? [1, 0] : [0, 1] }, { duration: out ? 180 : 130, easing: 'ease-out', fill: 'both' }));
+}
+// Masaüstü: fotoğraf büyür, sayfanın kalanı solarak değişir
+function morph(from, swap, to) {
+  if (from) from.style.viewTransitionName = 'shot';
+  const vt = document.startViewTransition(() => {
+    if (from) from.style.viewTransitionName = '';
+    swap();
+    root.style.viewTransitionName = 'none';
+    from &&= to();
+    if (from) from.style.viewTransitionName = 'shot';
   });
+  const m = motion = { all: [], end: () => vt.skipTransition() };
+  vt.ready.catch(() => {});
+  vt.finished.catch(() => {}).then(() => { if (from) from.style.viewTransitionName = ''; root.style.viewTransitionName = ''; if (motion === m) motion = null; });
+}
 
-  let back = false;
-  addEventListener('pageshow', e => { back = e.persisted; });
-  addEventListener('pagereveal', e => {
-    clear();
-    const vt = e.viewTransition;
-    if (!vt) return;
-    // Nereden gelindiğini ayrılan sayfa yazar: telefonun kapatıp geri açtığı sekmede Safari (navigation.activation.from) boş veriyor
-    let was = {};
-    try { was = JSON.parse(sessionStorage['fdg-shot']); } catch {}
-    const all = parts(was.from);
-    if (!all) return skip(vt);
-    if (phone()) {
-      skip(vt); // vt yine de gerekli: parmakla geri kaydırınca (Safari sayfayı kendi oynatır) gelmez, ikinci bir hareket olmaz
-      fly(all, was.box, back ? at : scrollY);
-    } else {
-      tag(all[0], 'shot'); // masaüstünde fiyat öbür fotoğrafların üstünden uçardı; yalnız fotoğraf büyür
-      tag(root, 'none'); // eskisi canlı sayfanın üstünde söner
-      vt.finished.catch(() => {}).then(clear);
-    }
+/* ---------- Açmak ---------- */
+let turn = 0;
+// push: yeni adım; tarayıcının ileri düğmesinde adım zaten vardır. plain: close'daki gibi
+async function open(href, tile, push = true, plain = false) {
+  const mine = ++turn, url = new URL(href, location.href), fail = () => { push ? location.href = href : location.reload(); };
+  const text = await Promise.race([pageText(href), new Promise(ok => setTimeout(ok, 5000))]);
+  if (mine !== turn) return;
+  if (!text) return fail();
+  stop();
+  const sheets = $$('dialog[open]'), last = stack.at(-1);
+  sheets.forEach(shut);
+  if (push) {
+    save();
+    history.replaceState({ ...history.state, n: last.n }, '');
+    history.scrollRestoration = 'manual';
+    history.pushState({ n: last.n + 1, back: last.type === 'liste' || sheets.length > 0 }, '', href);
+    history.scrollRestoration = 'manual';
+  }
+  // Benzer ilanlar destesindeki kartlar eğik durur, oradan fotoğraf kaymaz
+  if (tile?.closest('.similar')) tile = null;
+  const ph = tile && $('.ph', tile), shots = tile && $('.shots', tile), i = shotIndex(shots), img = tile && $$('img', shots)[i], l = { n: history.state.n, path: url.pathname };
+  Object.assign(last, { y: scrollY, side: $('#drawer')?.scrollTop, wide: innerWidth, away: root.classList.contains('away'), logo: box($('.top .logo')), to: l.path, tile });
+  l.photo = last.photo = img?.currentSrc && seen(ph) ? box(ph) : null;
+  stack.push(l);
+  // İlan kurulur ve yerine konur; altta kalan sayfa hemen susar
+  const add = over => {
+    Object.assign(l, read(new DOMParser().parseFromString(text, 'text/html')));
+    if (over) { l.page.classList.add('over'); l.page.style.top = scrollY + 'px'; l.foot?.classList.add('waiting'); }
+    parts(last).forEach(x => under.add(x));
+    last.page.before(...parts(l));
+    dress(l);
+    opened();
+    measure();
+    mount();
+    const gal = $('.gal'), row = $('.shots', gal), big = $$('img', row)[i];
+    if (i) row.scrollLeft = rtl() * i * row.clientWidth;
     // Büyük fotoğraf inene dek karttaki görünür
-    const box = all[0], img = $('img', box);
-    if (img) img.decoding = 'sync';
-    if (was.src && img && !img.complete && !box.matches('.ph')) {
-      box.style.background = `center / cover url("${was.src}")`;
-      img.addEventListener('load', () => { box.style.background = ''; }, { once: true });
+    if (l.photo && big && !big.complete) {
+      gal.style.background = `center / cover url("${img.currentSrc}")`;
+      big.loading = 'eager';
+      big.addEventListener('load', () => { gal.style.background = ''; }, { once: true });
     }
-  });
-})();
+    return big;
+  };
+  const land = () => { hide(last); go(0); away(); foot(); };
+  const ready = () => { wake(l); l.page.tabIndex = -1; l.page.focus({ preventScroll: true }); };
+  if (plain || reduced()) { add(); land(); return ready(); }
+  if (desktop()) return morph(l.photo && ph, () => { if (stack.includes(l)) { add(); land(); ready(); } }, () => $('.gal .shot'));
+
+  // Telefonda karttaki fotoğrafın eşi, galerinin duracağı yere kayar
+  let copy;
+  const clear = () => { removeEventListener('touchstart', l.land); copy?.remove(); tile?.classList.remove('gone'); last.page.classList.remove('below', 'dim'); };
+  const m = motion = { all: [], end: clear };
+  // Yarıda geri dönülürse aynı hareket geriye oynar; alttaki sayfa hiç gizlenmediği için kaldığı yerdedir
+  l.undo = () => {
+    last.page.classList.remove('dim');
+    root.classList.toggle('away', last.away);
+    motion = { all: m.all, end: () => {
+      clear();
+      if (!l.page) return;
+      drop(l);
+      parts(last).forEach(x => under.delete(x));
+      dress(last);
+      returned();
+      mount();
+      foot();
+    } };
+    m.all.forEach(a => a.reverse());
+    return motion;
+  };
+  if (l.photo) {
+    const { x, w } = l.photo, side = parseFloat(getComputedStyle($('.top .wrap')).paddingInlineStart), own = { x: side, y: $('.top').offsetHeight + 16, w: innerWidth - 2 * side };
+    own.h = own.w * .75;
+    copy = Object.assign(document.createElement('div'), { className: 'copy' });
+    copy.append(Object.assign(new Image(), { src: img.currentSrc, alt: '', decoding: 'sync' }));
+    Object.assign(copy.style, { left: own.x + 'px', top: scrollY + own.y + 'px', width: own.w + 'px', height: own.h + 'px' });
+    document.body.append(copy);
+    tile.classList.add('gone');
+    const a = copy.animate(photoAt(l.photo, own), { ...MOVE, fill: 'both' });
+    m.all.push(a);
+    await begin(m, [a]);
+    await frame();
+    await frame();
+    if (motion !== m) return;
+  }
+  // Alttaki sayfa kıpırdamaz; ilan önce onun o anki yerinde, üstünde durur. Hareket bitince (ya da parmak değince) sayfanın kendisi olur
+  const big = add(true);
+  l.page.classList.add('opening');
+  last.page.classList.add('below', 'dim');
+  l.land = () => {
+    removeEventListener('touchstart', l.land);
+    delete l.land;
+    delete l.undo;
+    l.page.classList.remove('over', 'opening');
+    $('.cover', l.page).remove();
+    l.page.style.top = '';
+    l.foot?.classList.remove('waiting');
+    last.page.classList.remove('below', 'dim');
+    tile?.classList.remove('gone');
+    if (copy) copy.style.top = parseFloat(copy.style.top) - scrollY + 'px';
+    land();
+  };
+  m.end = () => { l.land?.(); copy?.remove(); ready(); };
+  addEventListener('touchstart', l.land, { passive: true });
+  const from = m.all.length;
+  blend(m, l, last.logo);
+  cover(m, l);
+  await begin(m, m.all.slice(from));
+  if (motion !== m) return;
+  root.classList.remove('away'); // logo, alttakinin durumundan başlayıp açılır
+  if (!await ended(m)) return;
+  l.land?.();
+  if (copy) {
+    await Promise.race([big?.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 600))]);
+    if (motion !== m) return;
+    m.all = [copy.animate({ opacity: [1, 0] }, { duration: 100, fill: 'both' })];
+    if (!await ended(m)) return;
+  }
+  stop();
+}
+
+/* ---------- Geri dönmek ---------- */
+// plain: parmakla geri kaydırırken sayfayı Safari kendi oynatır; ikinci bir hareket olmaz
+async function close(to, plain) {
+  const { undo } = stack.at(-1);
+  if (undo && to === stack.length - 2) {
+    stack.pop();
+    const m = undo();
+    if (plain || await ended(m)) stop();
+    return;
+  }
+  stop(); // açılış yarıdaysa ilan yerine oturur
+  const l = stack.at(-1), at = stack[to], gal = $('.gal'), i = shotIndex($('.shots', gal)), s = scrollY;
+  $$('dialog[open]').forEach(shut);
+  for (const x of stack.splice(to + 1)) if (x !== l) drop(x);
+  const tile = at.to === l.path && at.photo && at.wide === innerWidth && at.tile.isConnected && seen(gal) && !gal.matches('.on-map, .on-street') ? at.tile : null;
+  const show = () => {
+    parts(l).forEach(p => under.add(p));
+    l.foot?.classList.add('waiting');
+    reveal(at);
+    dress(at);
+    go(at.y);
+    if (at.side) $('#drawer').scrollTop = at.side;
+    repin();
+    returned();
+    away();
+    mount();
+    foot();
+    if (tile) showShot($('.shots', tile), i);
+  };
+  if (plain || reduced() || history.state?.cmp) { show(); return drop(l); }
+  if (desktop()) return morph($('.gal .shot'), () => { show(); drop(l); }, () => tile && $('.ph', tile));
+
+  l.photo = tile && at.photo;
+  const m = motion = { all: [], end: () => { show(); drop(l); } };
+  l.page.inert = true;
+  l.page.classList.add('leaving');
+  if (tile) m.all.push(gal.animate(photoAt(at.photo, box(gal)).toReversed(), { ...MOVE, fill: 'both' }));
+  blend(m, l, at.logo, true);
+  root.classList.toggle('away', at.away);
+  await frame();
+  await frame();
+  if (motion !== m) return;
+  l.page.classList.add('over');
+  l.page.style.top = at.y - s + 'px';
+  show();
+  at.page.classList.add('below');
+  tile?.classList.add('gone');
+  m.end = () => { tile?.classList.remove('gone'); at.page.classList.remove('below'); drop(l); };
+  const from = m.all.length;
+  cover(m, l, true);
+  await begin(m, m.all.slice(from));
+  if (!await ended(m)) return;
+  // Fotoğraf yerine oturunca karttakiyle yumuşakça değişir
+  if (tile) {
+    tile.classList.remove('gone');
+    const fade = gal.animate({ opacity: [1, 0] }, { duration: 90, fill: 'both' });
+    m.all.push(fade);
+    if (!await ended(m)) return;
+  }
+  stop();
+}
+
+/* ---------- Tıklamalar ve geçmiş ---------- */
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const on = s => e.target.closest?.(s);
+  const a = on('a[href]'), href = a ? !a.target && !a.hasAttribute('data-lang') && a.href : !on('[data-fav], [data-step]') && on('[data-go]')?.dataset.go;
+  if (!href || !isAd(new URL(href, location.href)) || href.includes('#')) return;
+  e.preventDefault();
+  open(href, on('.card, .mslide'));
+});
+// Geri düğmesi, ilana listeden (ya da karşılaştırmadan) gelindiyse geri gider. Araya benzer ilanlar girdiyse altta bekleyen listeye döner.
+// Altta liste yoksa düğme sıradan bağlantıdır, listeyi açar. back geçmişteki adımda durur, sayfa yenilenince de unutulmaz
+document.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest?.('[data-back]')) return;
+  const last = stack.length - 1, to = history.state?.back ? last - 1 : stack.findLastIndex(l => l.type === 'liste');
+  if (!history.state?.back && (to < 0 || to === last)) return;
+  e.preventDefault();
+  history.go(Math.min(-1, to - last));
+}, { capture: true });
+addEventListener('popstate', e => {
+  const n = history.state?.n, top = stack.at(-1);
+  if (n === undefined || n === top.n) return; // sayfanın içindeki bir yere gidildi
+  turn++;
+  const to = stack.findLastIndex(l => l.n === n);
+  if (to >= 0) close(to, e.hasUAVisualTransition);
+  else if (n > top.n && isAd(location)) open(location.href, top.to === location.pathname ? top.tile : null, false, e.hasUAVisualTransition);
+  else { // yenilenmiş ilandan geri: liste kendi adresinden yüklenir. Kapanırken save ilanın yerini listeninkinin üstüne yazmasın
+    const key = placeKey(), y = sessionStorage[key];
+    addEventListener('pagehide', () => { if (y) sessionStorage[key] = y; });
+    location.reload();
+  }
+});

@@ -106,10 +106,18 @@ function reset() {
   if (desktop()) for (const c of cards) c.style.transform = c.style.zIndex = '';
 }
 
-function mount() {
-  deck = $('.deck');
+// Sayfanın üstünde yeni ilan açılınca onun destesine geçilir, geri dönünce eskisi kaldığı kartla sürer (gecis.js)
+export function mount() {
+  const next = $('.deck');
+  if (next === deck) return;
+  cancelAnimationFrame(raf);
+  if (deck) deck.at = top();
+  raf = 0; flights = []; press = null;
+  deck = next;
   if (!deck) return;
   cards = [...deck.querySelectorAll('.card')];
+  base = deck.at ?? 0;
+  if (deck.at !== undefined) return desktop() ? undefined : draw();
   deck.addEventListener('pointerdown', down);
   deck.addEventListener('pointermove', move);
   deck.addEventListener('pointerup', up);

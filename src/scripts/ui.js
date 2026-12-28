@@ -1,4 +1,4 @@
-import { $, $$, onLanded } from './dom.js';
+import { $, $$, onLanded, repin } from './dom.js';
 import { menu } from './head.js';
 
 export { $, $$ };
@@ -9,10 +9,15 @@ export const smooth = () => reduced() ? 'instant' : 'smooth';
 // Sağdan sola dilde yatay kaydırma ters yöndedir
 export const rtl = () => document.dir === 'rtl' ? -1 : 1;
 export let T = {};
-// Modüller sayfa okununca çalışır; DOMContentLoaded'da hepsi hazırdır
-export const onPage = fn => document.addEventListener('DOMContentLoaded', fn, { once: true });
-// Geri dönülünce tarayıcı sayfayı bıraktığı gibi gösterir, betikler yeniden çalışmaz; öbür sayfada değişen bilgi burada tazelenir
-export const onReturn = fn => addEventListener('pageshow', e => { if (e.persisted) fn(); });
+// Sayfa açılınca çalışanlar; ilan listenin üstünde açılınca da çalışır (gecis.js)
+const fresh = [], again = [];
+export const onPage = fn => { fresh.push(fn); };
+export const opened = () => fresh.forEach(fn => fn());
+document.addEventListener('DOMContentLoaded', opened, { once: true });
+// Geri dönülen sayfa bırakıldığı gibi durur, betikler yeniden çalışmaz; öbür sayfada değişen bilgi burada tazelenir
+export const onReturn = fn => { again.push(fn); };
+export const returned = () => again.forEach(fn => fn());
+addEventListener('pageshow', e => { if (e.persisted) returned(); });
 
 export function store(key, value) {
   try {
@@ -90,6 +95,12 @@ const nearing = new IntersectionObserver(list => {
   near.forEach(c => fill($('.shots', c)));
 }, { rootMargin: '100%' });
 export const ready = cards => cards.forEach(c => nearing.observe(c));
+// Kart ile ilanın galerisi aynı fotoğrafta durur (gecis.js)
+export function showShot(el, i) {
+  if (!el || shotIndex(el) === i) return;
+  load(el);
+  goToShot(el, i);
+}
 // Fotoğraf kaydıkça noktalar, sayaç ve oklar güncellenir
 function sync(el) {
   const box = el.closest('.gal, .ph') || el.parentElement, i = shotIndex(el);
@@ -220,14 +231,6 @@ function underBar() {
   p.remove();
   return clock >= 18 && clock <= 72;
 }
-/* iPhone Safari, sayfa birden kısalınca ya da başka yere atlayınca kaydırmayı izleyen katmanları (üst tül, harita)
-   eski yerinde bırakabiliyor: tül ekranın ortasına düşüyor. Canlandırma yeniden kurulunca yerini baştan ölçer */
-export function repin() {
-  const all = $$('.veil b, .mapview').filter(x => getComputedStyle(x).animationName !== 'none');
-  for (const x of all) x.style.animationName = 'none';
-  if (all.length) all[0].offsetWidth;
-  for (const x of all) x.style.animationName = '';
-}
 // Geri dönülen sayfada Safari yapışık satırları (logo, filtreler) kaydırılmamış gibi ekranın üstünde bırakıyor; bir piksellik kaydırma yerine oturtur
 onLanded(y => {
   const go = top => scrollTo({ top, behavior: 'instant' });
@@ -241,23 +244,25 @@ onLanded(y => {
 const yOf = d => new DOMMatrixReadOnly(getComputedStyle(d).transform).m42;
 export function closeSheet(d, speed = 0) {
   if (!d.open || d.classList.contains('closing')) return;
-  const done = () => {
-    const under = d.classList.contains('under');
-    stuck = false;
-    d.classList.remove('closing');
-    if (under) {
-      behind(false);
-      if (d.nextElementSibling?.matches('.scrim')) d.nextElementSibling.remove();
-    }
-    d.close();
-    if (under) { opener?.focus?.({ preventScroll: true }); scrollTo({ top: at, behavior: 'instant' }); repin(); dispatchEvent(new Event('scroll')); } // yarıda durdurulan liste yerini bulsun (list.js, rest)
-  };
   const flung = speed > .4, ms = flung ? clamp((d.offsetHeight - yOf(d)) / speed, 90, 220) : 220;
   d.style.setProperty('--out', `${Math.round(ms)}ms ${flung ? 'ease-out' : 'cubic-bezier(.4, 0, .8, .4)'}`);
   d.classList.add('closing');
   d.style.transform = d.style.transition = '';
-  if (reduced()) return done();
-  d.timer = setTimeout(done, ms);
+  if (reduced()) return shut(d);
+  d.timer = setTimeout(shut, ms, d);
+}
+// Beklemeden kapatır
+export function shut(d) {
+  const under = d.classList.contains('under');
+  clearTimeout(d.timer);
+  stuck = false;
+  d.classList.remove('closing');
+  if (under) {
+    behind(false);
+    if (d.nextElementSibling?.matches('.scrim')) d.nextElementSibling.remove();
+  }
+  d.close();
+  if (under) { opener?.focus?.({ preventScroll: true }); scrollTo({ top: at, behavior: 'instant' }); repin(); dispatchEvent(new Event('scroll')); } // yarıda durdurulan liste yerini bulsun (list.js, rest)
 }
 // Kapanmakta olan panel vazgeçip geri gelir; eski kapanıştan iz kalmaz
 function keep(d) {
@@ -321,7 +326,7 @@ function grabToClose(d) {
 }
 
 /* ---------- Sayfaların önceden alınması ----------
-   Sayfa normal bağlantıyla açılır. Ekrandaki kartların sayfaları önceden istenir; tarayıcı onları kısa süre saklar (public/_headers), dokununca beklenmez */
+   Ekrandaki kartların sayfaları önceden istenir; dokununca beklenmeden açılır (gecis.js) */
 const pages = new Map(), FRESH = 5e4; // tarayıcının sakladığı süreden (60 sn) biraz kısa
 const pathOf = href => { const url = new URL(href, location.href); return url.origin === location.origin ? url.pathname : null; };
 export function warm(href, priority = 'auto') {
@@ -369,14 +374,6 @@ onPage(watch);
 /* ---------- Tıklamalar ---------- */
 // Dönülünce ekrandaki fotoğraflar beklemeden çizilsin, bir an boş kutu görünmesin
 addEventListener('pagehide', () => { for (const i of document.images) { const b = i.getBoundingClientRect(); if (b.width && b.bottom > 0 && b.top < innerHeight) i.decoding = 'sync'; } });
-// Geri düğmesi, ilana listeden (ya da karşılaştırmadan) gelindiyse geri gider: liste kaldığı yerde, hemen görünür. Yoksa listeyi açar.
-// Bilgi geçmişteki adımda durur; sayfa yenilenince de unutulmaz
-addEventListener('pagehide', () => { try { sessionStorage.setItem('fdg-from', document.body.dataset.page === 'liste' || $('#compare[open]') ? location.href.split('#')[0] : ''); } catch {} });
-onPage(() => {
-  let from;
-  try { from = sessionStorage.getItem('fdg-from'); } catch {}
-  if (from && from === document.referrer && performance.getEntriesByType('navigation')[0]?.type === 'navigate') history.replaceState({ ...history.state, back: true }, '');
-});
 document.addEventListener('click', e => {
   const on = s => e.target.closest(s);
   let el;
@@ -393,15 +390,9 @@ document.addEventListener('click', e => {
     const s = $('.shots', el.parentElement);
     return s.scrollBy({ left: rtl() * +el.dataset.step * s.clientWidth * (s.closest('.gal') && desktop() ? .5 : 1), behavior: smooth() });
   }
-  if ((el = on('[data-go]'))) return void (location.href = el.dataset.go);
   if ((el = on('[data-close]'))) return closeSheet(el.closest('dialog'));
   if (on('[data-share]')) return share();
 });
-document.addEventListener('click', e => {
-  if (!history.state?.back || e.metaKey || e.ctrlKey || e.shiftKey || !e.target.closest?.('[data-back]')) return;
-  e.preventDefault();
-  history.back();
-}, { capture: true });
 // Dil menüsü ve telefondaki menü dışarı basınca ya da Escape ile kapanır; dil değişince filtreler korunur
 document.addEventListener('click', e => {
   const a = e.target.closest?.('[data-lang]');
@@ -446,7 +437,7 @@ onPage(() => {
   syncFavs();
   moved.forEach(s => s.dispatchEvent(new Event('scroll')));
   $$('[data-new]').forEach(t => { t.hidden = (Date.now() - new Date(t.dataset.new + 'T00:00')) / 864e5 > 3; });
-  $$('dialog').forEach(readySheet);
+  $$('.page dialog').forEach(readySheet);
 });
 // Mülk sahibi formu: alanlardan mesajı yazıp WhatsApp'ı açar
 document.addEventListener('submit', e => {

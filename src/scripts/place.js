@@ -4,13 +4,12 @@
 import { $, desktop, rtl } from './ui.js';
 import { loadLeaflet, pinch } from './list.js';
 
-let map;
 async function draw(el) {
   const [L, css] = await Promise.all([loadLeaflet(), import('../styles/leaflet.css?raw')]);
-  if (map || !el.isConnected) return;
+  if (el.matches('.leaflet-container') || !el.isConnected) return;
   if (!$('#leaflet-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'leaflet-css', textContent: css.default }));
   const at = el.dataset.at.split(',').map(Number), tam = 'tam' in el.dataset;
-  map = L.map(el, { zoomControl: false }).setView(at, tam ? 16 : 14);
+  const map = L.map(el, { zoomControl: false }).setView(at, tam ? 16 : 14);
   pinch(map);
   map.attributionControl.setPrefix(false).setPosition(rtl() < 0 ? 'bottomleft' : 'bottomright');
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
@@ -26,13 +25,14 @@ function look(el) {
   });
 }
 const VIEWS = { map: ['.g-map', draw], street: ['.g-street', look] };
-let view = '';
+const open = new WeakMap(); // galeri: açık olan görünüm
 async function show(gal, next) {
-  view = next;
+  const gone = () => open.get(gal) !== next;
+  open.set(gal, next);
   for (const b of gal.querySelectorAll('[data-view]')) b.ariaPressed = b.dataset.view === next;
-  if (next) try { await VIEWS[next][1]($(VIEWS[next][0], gal)); } catch { return view === next && show(gal, ''); }
+  if (next) try { await VIEWS[next][1]($(VIEWS[next][0], gal)); } catch { return gone() || show(gal, ''); }
   // Yüklenirken vazgeçilmiş ya da ötekine geçilmiş olabilir
-  if (view !== next) return;
+  if (gone()) return;
   for (const [name, [p]] of Object.entries(VIEWS)) {
     gal.classList.toggle('on-' + name, name === next);
     const pane = $(p, gal);
@@ -43,5 +43,5 @@ async function show(gal, next) {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-view]');
-  if (b && b.dataset.view !== view) show(b.closest('.gal'), b.dataset.view);
+  if (b && b.ariaPressed !== 'true') show(b.closest('.gal'), b.dataset.view);
 });

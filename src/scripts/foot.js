@@ -43,7 +43,7 @@ function size() {
   h = page.offsetHeight;
 }
 const watch = new ResizeObserver(() => { size(); update(); });
-function set() {
+export function set() {
   cancelAnimationFrame(raf); raf = 0;
   watch.disconnect();
   page = $('.page');
