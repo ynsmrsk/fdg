@@ -48,7 +48,8 @@ if (navigator.userAgent.includes('iPhone')) {
     if (!hap) return;
     e.stopImmediatePropagation();
     if (type !== 'click') e.target.checked = false;
-    else if (e.target === hap) (hap.parentElement.control || hap.parentElement).click(); // seçenekte doğrudan kutusu
+    // Dokunuş bütün bilgisiyle geçer (seçenekte doğrudan kutusuna). .click() boş bir tıklama üretir, klavyeyle basılmış sayılıp odak çerçevesi çıkarırdı
+    else if (e.target === hap) (hap.parentElement.control || hap.parentElement).dispatchEvent(new PointerEvent('click', e));
   }, { capture: true });
 } else if (navigator.vibrate) {
   addEventListener('click', e => { if (e.isTrusted && e.pointerType !== 'mouse' && e.target.closest?.(TAPS) && !e.target.closest('.step, ' + QUIET)) navigator.vibrate(10); }, { capture: true });
