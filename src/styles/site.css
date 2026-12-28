@@ -102,7 +102,7 @@ button, a, summary, label { touch-action: manipulation; }
   .veil { --o: 62px; position: absolute; inset: -62px 0 0; height: auto; margin: 0; overflow: clip; }
   .veil b { --tl: --page; bottom: auto; height: var(--h); animation: veil 1s linear both; animation-timeline: var(--tl); animation-range: exit-crossing 300000px exit-crossing 340000px; }
 }
-@keyframes veil { to { translate: 0 40000px; } }
+@keyframes veil { from { translate: 0 0; } to { translate: 0 40000px; } }
 
 /* Üst: tam genişlikte çubuk yok; menü yüzen bir buzlu camdır, logo ise düğme gibi durmayan düz bir yazıdır */
 .top { position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); pointer-events: none; }
@@ -637,13 +637,23 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 .views { position: absolute; z-index: 1; inset-inline-start: var(--e); top: var(--e); display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--over); }
 .views button { position: relative; display: grid; place-items: center; width: 36px; height: calc(var(--c) - 6px); padding: 0; border: 0; border-radius: 999px; background: none; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .15s, color .15s; }
 .views [aria-pressed=true] { background: #cfe0d2; color: var(--green-900); }
-/* Açık zemin tek parçadır, seçilen düğmeye tutunur (anchor) ve ona kayar. Desteklemeyen tarayıcıda zemini düğmenin kendisi boyar */
-@supports (anchor-name: --view) and (anchor-scope: --view) {
+/* Açık zemin tek parçadır, seçilen düğmeye kayar. Telefonda düğmeler eşit endedir, yeri hesapla bulunur: içinde anchor olan bir şeyi Safari
+   ekran kartına vermiyor, sayfa geçişinde galeri takılıyordu. Masaüstünde yazılı düğmelerin eni değişir, zemin seçilene tutunur (anchor) */
+@media (max-width: 899px) {
+  .views [aria-pressed=true] { background: none; }
+  .views::before { content: ''; position: absolute; inset-block: 3px; inset-inline-start: 3px; width: 36px; border-radius: 999px; background: #cfe0d2; transition: translate .32s cubic-bezier(.3, .2, .1, 1); }
+  .views:has([data-view=map][aria-pressed=true])::before { translate: 38px; }
+  .views:has([data-view=street][aria-pressed=true])::before { translate: 76px; }
+  [dir=rtl] .views:has([data-view=map][aria-pressed=true])::before { translate: -38px; }
+  [dir=rtl] .views:has([data-view=street][aria-pressed=true])::before { translate: -76px; }
+  @media (prefers-reduced-motion: reduce) { .views::before { transition: none; } }
+}
+@media (min-width: 900px) { @supports (anchor-name: --view) and (anchor-scope: --view) {
   .views { anchor-scope: --view; }
   .views [aria-pressed=true] { anchor-name: --view; background: none; }
   .views::before { content: ''; position: absolute; position-anchor: --view; top: anchor(top); bottom: anchor(bottom); left: anchor(left); width: anchor-size(width); border-radius: 999px; background: #cfe0d2; transition: left .32s cubic-bezier(.3, .2, .1, 1), width .32s cubic-bezier(.3, .2, .1, 1); }
   @media (prefers-reduced-motion: reduce) { .views::before { transition: none; } }
-}
+} }
 @media (hover: hover) { .views [aria-pressed=false]:hover { background: rgb(255 255 255 / .14); } }
 /* Çizimlerin boyu farklıdır (kamera kısa, insan uzun): gözde eşit dursunlar diye kutuları ters oranda */
 .views .i { width: 21px; height: 21px; }
@@ -797,29 +807,17 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 @media (hover: hover) and (pointer: fine) and (min-width: 700px) { .lb-slide { padding: 64px 88px 104px; } }
 @keyframes fade { from { opacity: 0; } }
 
-/* Sayfa geçişi tarayıcınındır: karttaki fotoğraf, fiyat ve yer ilandaki yerlerine kayar (gecis.js adlarını verir), geri kalan solarak gelir.
-   Eskisi hep tam görünür durur, yenisi üstünde belirir: iki yarı saydam katmanı karıştırmaktan ucuzdur, arada solukluk da olmaz */
+/* Sayfa geçişi tarayıcınındır (gecis.js): masaüstünde fotoğraf büyür, eski sayfa canlı yenisinin üstünde söner; telefonda yeni sayfanın kendi öğeleri kayar */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
-::view-transition-group(shot), ::view-transition-group(price), ::view-transition-group(loc) { transform-origin: 0 0; animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .2, .1, 1); }
+::view-transition-group(shot) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .2, .1, 1); }
 ::view-transition-old(shot), ::view-transition-new(shot) { height: 100%; object-fit: cover; overflow: clip; }
-::view-transition-old(shot), ::view-transition-old(price) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(shot) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(shot) { animation: fade .2s ease-out both; mix-blend-mode: normal; }
-::view-transition-group(top), ::view-transition-group(mbar) { animation-duration: .2s; }
-/* Fiyat iki sayfada aynı yazıdır: yalnız yenisi görünür */
-::view-transition-old(price) { opacity: 0; }
-::view-transition-new(price) { animation: none; mix-blend-mode: normal; }
-/* Yerin yazısı uzayıp kısalır: esnetilmez. Yolda başlığın üstünden geçer; orada görünmesin diye eskisi hemen söner, yenisi yerine varırken belirir */
-::view-transition-old(loc), ::view-transition-new(loc) { width: auto; height: auto; inset-inline: 0 auto; mix-blend-mode: normal; }
-::view-transition-old(loc) { animation: fade .1s ease-out reverse both; }
-::view-transition-new(loc) { animation: fade .2s ease-out .18s both; }
 
 /* Fotoğraf tam ekrana büyürken (Ramka) arkadaki sayfa */
 ::view-transition-group(*) { animation-duration: .28s; }
 ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
-/* Sayfa geçişinde yenisinin resmi yoktur: eskisi canlı sayfanın üstünde söner. İlanın yazıları, fiyat üstlerinden geçtikten sonra belirir */
 ::view-transition-old(root):only-child { animation: fade .12s ease-out reverse both; }
-@media (max-width: 899px) { html.gelen :is(.d-main > :not(.loc), .d-top > div, .d-side > .sub) { animation: fade-in .2s ease-out .22s both; } }
-@keyframes fade-in { from { opacity: 0; } }
 ::view-transition-new(root) { animation: fade .2s ease-out both; mix-blend-mode: normal; }
 
 /* Karşılaştırma: satır adı değerlerin üstünde durur, telefonda iki ilan ekrana sığar */

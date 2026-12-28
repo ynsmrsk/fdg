@@ -9,6 +9,15 @@ let left = 0;
 addEventListener('pagehide', () => {
   left = scrollY;
   landing = true;
+  // iPhone'da üst tülü kaydırma taşır (site.css, .veil); geri dönülünce Safari onu kaydırılana dek yerine koymuyor ve gölge kayboluyordu.
+  // Sayfa saklanırken olduğu yere sabitlenir, ilk kaydırmada yeniden kaydırmaya bağlanır
+  const b = $('.veil b');
+  if (b && getComputedStyle(b).animationName === 'veil') {
+    b.style.animation = 'none'; b.style.translate = `0 ${left}px`;
+    let t;
+    const free = () => { if (landing || Math.abs(scrollY - left) < 3) return; b.style.translate = `0 ${scrollY}px`; b.style.animation = ''; if (performance.now() - (t ||= performance.now()) > 400) removeEventListener('scroll', free); }; // kaydırmaya bağlanana dek bir iki kare elle taşınır
+    addEventListener('scroll', free, { passive: true });
+  }
   try { sessionStorage['fdg-y:' + location.pathname + location.search] = left + ' ' + ($('#drawer')?.scrollTop || 0) + ($('.mbar.mini') ? ' mini' : ''); } catch {}
 });
 export const onLanded = fn => addEventListener('pageshow', e => {

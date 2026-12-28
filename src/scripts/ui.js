@@ -65,6 +65,7 @@ function fill(shots) {
   delete shots.dataset.more;
   shots.append(...more.map(ad => Object.assign(document.createElement('img'), { alt: '', decoding: 'async', loading: 'lazy' })));
   $$('img', shots).slice(1).forEach((img, k) => { img.dataset.ad = more[k]; });
+  if (rtl() < 0) shots.scrollLeft = 0; // sağdan sola dillerde iPhone uzayan sırayı öbür ucunda, boş fotoğrafta bırakıyordu
   const row = $('.dots > div', shots.parentElement);
   while (row && row.children.length <= more.length) row.append(document.createElement('i'));
 }
