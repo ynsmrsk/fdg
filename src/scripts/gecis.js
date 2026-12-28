@@ -70,15 +70,18 @@ async function begin(m, all) {
 const box = el => { const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, r: b.right, size: parseFloat(getComputedStyle(el).fontSize) }; };
 const seen = el => { const b = el?.getBoundingClientRect(); return !!b?.width && b.bottom > 0 && b.top < innerHeight; };
 const REST = 'translate(0px, 0px) scale(1)';
+const framed = el => ({ ...box(el), round: parseFloat(getComputedStyle(el).borderTopLeftRadius) }); // kutu ve köşesi
 // Fotoğrafın başka kutudaki görünüşü. O kutu daha basıksa (haritadaki kart) fotoğrafın üstü ve altı görünmez, görüntü ezilmez.
 // Bunu iki yuvarlak çerçeve yapar: dıştaki (.gal) yukarı kayar, alt köşeler onundur; içteki (.pane, .shots) aşağı kayar, üst köşeler onundur. Kesilen köşe olmaz
 const between = (x, y, k = 1) => [{ transform: `translate(${x}px, ${y}px) scale(${k})` }, { transform: REST }];
+// round: çerçeveler küçülürken köşeleri de küçülür; bu yüzden köşe, kartta kendi ölçüsünde duracak biçimde yol boyunca değişir. transform'dan
+// ayrı canlandırmadır, yoksa tarayıcı ikisini birden ana işe alır ve kayma sayfa kurulurken takılır
 // ratio: fotoğrafın kendi eni/boyu. Çerçeveden genişse her kutuda yanlarından başka türlü kırpılır; full (çerçevedeki kırpılmamış eni)
 // ile ölçek, yoldayken bir kırpılıştan ötekine geçirir. Yoksa yerine oturunca fotoğraf birden büyür ya da küçülür
 function photoAt(at, own, ratio) {
   const k = at.w / own.w, extra = Math.max(0, own.h - at.h / k), flat = extra > 1;
   const full = Math.max(own.w, own.h * ratio), there = Math.max(own.w, (own.h - extra) * ratio);
-  return { outer: between(at.x - own.x, at.y - own.y - extra * k, k), inner: flat && between(0, extra), photo: flat && between(0, -extra / 2, there / full), full };
+  return { outer: between(at.x - own.x, at.y - own.y - extra * k, k), inner: flat && between(0, extra), photo: flat && between(0, -extra / 2, there / full), full, round: [{ borderRadius: at.round / k + 'px' }, { borderRadius: own.round + 'px' }] };
 }
 // Logo: önceki yeri ve boyu
 const logoAt = (at, own) => [{ transform: `translate(${rtl() < 0 ? at.r - own.r : at.x - own.x}px, 0px) scale(${at.size / own.size})` }, { transform: REST }];
@@ -144,8 +147,8 @@ function slide(from, el) {
 }
 // İki sayfada da olanlar, kart ile ilan arasında. page: fotoğrafı ve yazıları gerçek yerinde duran sayfa ya da onun eşi
 function shared(page, l) {
-  const gal = $('.gal', page), own = box(gal), dots = $('.dots', gal), count = $('.count', gal), row = $('.shots', gal), img = $$('img', row || gal)[shotIndex(row)];
-  const { outer, inner, photo, full } = photoAt(l.photo, own, img.getAttribute('width') / img.getAttribute('height'));
+  const gal = $('.gal', page), own = framed(gal), dots = $('.dots', gal), count = $('.count', gal), row = $('.shots', gal), img = $$('img', row || gal)[shotIndex(row)];
+  const { outer, inner, photo, full, round } = photoAt(l.photo, own, img.getAttribute('width') / img.getAttribute('height'));
   if (inner && full > own.w) Object.assign(img.style, { width: full + 'px', maxWidth: 'none', margin: `0 ${(own.w - full) / 2}px` });
   // Üstte duranlar (kalp, düğmeler) içteki çerçeveyle gider; eşte zaten onun içindedirler
   const tops = row ? [row, ...$$('.marks, .views', gal)] : [$('.pane', gal)];
@@ -155,6 +158,8 @@ function shared(page, l) {
     ...$$('.marks > *', gal).map(x => [x, ride(x, l.photo, own, x.matches('.fav') === rtl() > 0 ? 1 : 0, 0)]),
     ...(l.words?.flatMap((from, i) => slide(from, $(WORDS[i][1], page))) ?? []),
     ...(inner ? [...tops.map(x => [x, inner]), [img, photo]] : []),
+    [gal, round],
+    [row || $('.pane', gal), round],
     [gal, outer]
   ];
 }
@@ -256,7 +261,7 @@ async function open(href, tile, push = true, plain = false) {
   if (tile?.closest('.similar')) tile = null;
   const ph = tile && $('.ph', tile), shots = tile && $('.shots', tile), i = shotIndex(shots), img = tile && $$('img', shots)[i], l = { n: history.state.n, path: url.pathname };
   Object.assign(last, { y: scrollY, side: $('#drawer')?.scrollTop, wide: innerWidth, away: root.classList.contains('away'), to: l.path, tile });
-  l.photo = last.photo = img?.currentSrc && seen(ph) ? box(ph) : null;
+  l.photo = last.photo = img?.currentSrc && seen(ph) ? framed(ph) : null;
   l.words = last.words = l.photo && tile.matches('.card:not(.similar *)') ? WORDS.map(([s]) => wordsOf($(s, tile))) : null; // haritadaki ve benzer ilanlardaki yazı başka renktedir, kaymaz
   stack.push(l);
   // İlan kurulur ve yerine konur; altta kalan sayfa hemen susar
