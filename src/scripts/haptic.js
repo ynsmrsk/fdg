@@ -25,7 +25,7 @@ function add(el) {
 }
 // Etiket son fotoğrafı geçmez: uçta esnerken peşinden giderse satırı uzatır, Safari de kartı boşlukta bırakır
 const spot = el => {
-  const end = [...el.querySelectorAll(':scope > .frame')].at(-1)?.offsetLeft || 0;
+  const end = [...el.querySelectorAll(':scope > img')].at(-1)?.offsetLeft || 0;
   return Math.max(Math.min(0, end), Math.min(Math.max(0, end), el.scrollLeft));
 };
 const place = (el, x) => el.querySelector(':scope > .hap')?.style.setProperty('--x', x + 'px');

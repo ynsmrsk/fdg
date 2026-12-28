@@ -376,17 +376,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
    Durak değildir: olsaydı satır fareyle tutulunca Chrome kenardaki kartları ikinci fotoğrafa atlatıyordu */
 .ph .shots[data-more]::after { content: ''; flex: 0 0 100%; }
 /* Basınca küçülen kart denenmişti: dokunuş sırasında değişen ölçek iPhone'da fotoğrafların parmakla kaymasını keser */
-.frame { flex: 0 0 100%; overflow: clip; scroll-snap-align: center; scroll-snap-stop: always; } /* hızlı kaydırış fotoğraf atlamasın */
-/* Fotoğraf çerçevesinin yarı hızında kayar: biri ötekini iterek değil, üstünden perde gibi geçerek açılır. Hareketi kaydırma yürütür, betik çalışmaz.
-   Yalnız dokunulan satırda çalışır (ui.js, wake): her fotoğraf ayrı katman olunca sayfa kayarken kare kaçıyordu. Duran fotoğrafta kayma sıfırdır, açılıp kapanması görünmez.
-   Zaman çizgisi --tl ile verilir: doğrudan yazılınca derleme onu animation içine katıyor, tarayıcı da bütün satırı yok sayıyor */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .drifts .frame img[src] { --far: 50%; --tl: view(inline); animation: drift linear both; animation-timeline: var(--tl); }
-    [dir=rtl] .drifts .frame img[src] { --far: -50%; }
-  }
-}
-@keyframes drift { from { transform: translateX(calc(-1 * var(--far))); } to { transform: translateX(var(--far)); } }
+.shots img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; scroll-snap-stop: always; display: block; } /* hızlı kaydırış fotoğraf atlamasın */
 /* Oklar masaüstünde fotoğrafın üzerine gelince görünür. Kalp gibi dairesiz beyaz çizgidir, kartta onunla aynı hizadadır. Açık uçlu şekil ince göründüğünden
    çizgisi kalbinkinden bir tık kalındır; koyu kenarı açık fotoğrafta seçilmesini sağlar */
 .step { display: none; position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; background: none; color: #fff; place-items: center; opacity: 0; transition: opacity .15s, scale .15s; }
@@ -756,7 +746,7 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
   /* Kalp yalnız üstteki kartta: arkadakilerin kenardan görünen parçası leke gibi durur */
   .similar .deck .fav { transition: scale .5s var(--spring), opacity .2s; }
   .similar .deck:not(.live) .card:nth-child(n+2) .fav, .similar .deck.live .card:not(.front) .fav { opacity: 0; pointer-events: none; }
-  .similar .deck .frame:nth-of-type(n+2), .similar .deck .shots::after, .similar .deck :is(.dots, .count, .step), .similar .deck .card::before { display: none; }
+  .similar .deck .shots img:nth-of-type(n+2), .similar .deck .shots::after, .similar .deck :is(.dots, .count, .step), .similar .deck .card::before { display: none; }
 }
 /* Telefonda tek sütun */
 @media (max-width: 899px) { .kv { grid-template-columns: minmax(0, 1fr); } .kv div { gap: 16px; } }
@@ -815,7 +805,7 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 
 /* Tam ekran fotoğraflar (Ramka) */
 .shot { flex: 0 0 100%; display: block; padding: 0; border: 0; background: none; scroll-snap-align: center; scroll-snap-stop: always; }
-.frame img, .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gal .shots img, .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gal astro-island { display: contents; }
 /* Uçan fotoğrafın köşesi de sayfadaki gibi squircle çizilir (Gallery.jsx: round) */
 .gal .shot img, ::view-transition-group(lightbox-morph) { corner-shape: squircle; }

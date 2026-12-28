@@ -68,12 +68,8 @@ function fill(shots) {
   const more = shots?.dataset.more?.split(' ');
   if (!more) return;
   delete shots.dataset.more;
-  shots.append(...more.map(ad => {
-    const frame = Object.assign(document.createElement('div'), { className: 'frame' }), img = Object.assign(new Image(), { alt: '', decoding: 'async', loading: 'lazy' });
-    img.dataset.ad = ad;
-    frame.append(img);
-    return frame;
-  }));
+  shots.append(...more.map(ad => Object.assign(document.createElement('img'), { alt: '', decoding: 'async', loading: 'lazy' })));
+  $$('img', shots).slice(1).forEach((img, k) => { img.dataset.ad = more[k]; });
   if (rtl() < 0) shots.scrollLeft = 0; // sağdan sola dillerde iPhone uzayan sırayı öbür ucunda, boş fotoğrafta bırakıyordu
   const row = $('.dots > div', shots.parentElement);
   while (row && row.children.length <= more.length) row.append(document.createElement('i'));
@@ -123,20 +119,9 @@ function sync(el) {
 }
 document.addEventListener('scroll', e => { if (e.target.classList?.contains('shots')) sync(e.target); }, { capture: true, passive: true });
 
-// Perde etkisi (site.css, drift) yalnız dokunulan satırda açıktır; önceki satır hâlâ kayıyorsa durunca kapanır
-let live;
-function wake(shots) {
-  if (live === shots) return;
-  const was = live, end = () => { if (was !== live) was.classList.remove('drifts'); };
-  live = shots;
-  live?.classList.add('drifts');
-  if (was && Math.abs(was.scrollLeft) % was.clientWidth > 1) was.addEventListener('scrollend', end, { once: true });
-  else if (was) end();
-}
 for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(type, e => {
   const shots = $('.shots', e.target.closest?.('.ph') || document.createElement('i'));
   load(shots);
-  wake(shots);
 }, { passive: true });
 
 // Masaüstünde kart fotoğrafları fareyle sürüklenir
