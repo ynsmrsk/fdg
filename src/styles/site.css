@@ -468,7 +468,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .cell:nth-child(2) { border-end-start-radius: var(--out); }
 .cell:nth-child(3) { border-end-end-radius: var(--out); }
 .sf label:not(.hap) { position: relative; cursor: pointer; }
-.sf label:not(.hap):has(:focus-visible), .sf input:focus-visible, .sf button:focus-visible { outline: 2px solid var(--green-950); outline-offset: 2px; }
+.sf label:not(.hap):has(:focus-visible), .sf button:focus-visible { outline: 2px solid var(--green-950); outline-offset: 2px; }
 /* Satmak / kiraya vermek: koyu tutamak seçilene kayar */
 .deal { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: rgb(0 0 0 / .13); }
 .deal::before { content: ''; position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--green-950); transition: translate .5s var(--spring); }
@@ -483,7 +483,9 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .kinds > label { display: flex; align-items: center; min-height: 48px; border-radius: 10px; font-size: min(34px, 9.9cqi); line-height: 1; letter-spacing: -.035em; color: rgb(23 42 27 / .62); font-weight: 500; transition: color .25s; }
 .kinds > label:has(> [type=radio]:checked) { color: var(--green-950); font-weight: 700; }
 @media (hover: hover) { .kinds > label:hover { color: var(--green-950); } }
-.sf > input { min-height: 48px; padding: 0; border: 0; border-bottom: 2px solid rgb(23 42 27 / .5); border-radius: 0; background: none; color: inherit; font: 500 18px/1.2 var(--font), system-ui, sans-serif; }
+.sf > input { min-height: 48px; padding: 0; border: 0; border-bottom: 2px solid rgb(23 42 27 / .5); border-radius: 0; background: none; color: inherit; font: 500 18px/1.2 var(--font), system-ui, sans-serif; transition: border-color .2s, box-shadow .2s; }
+/* Yazılırken çerçeve değil alanın kendi çizgisi koyulaşır ve kalınlaşır */
+.sf > input:focus { outline: none; border-color: currentColor; box-shadow: 0 1px 0 currentColor; }
 .sf > input::placeholder { color: rgb(23 42 27 / .75); opacity: 1; }
 .sf button { text-align: start; display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--green-950); color: var(--yellow); font-size: 16px; font-weight: 600; transition: scale .5s var(--spring); }
 .sf button:active { scale: .97; }
