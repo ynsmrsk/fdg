@@ -1121,17 +1121,15 @@ blossom-carousel.mrail { display: flex; gap: 10px; padding: 8px 24px 4px; scroll
   #map > .mbar > * { --move: .5s cubic-bezier(.4, 0, .1, 1); transition: translate var(--move), scale var(--move), opacity .24s .14s; }
   .mbar > #fbtn { width: 42px; padding: 0; }
   .mbar > :is(#fbtn, #sbtn) { z-index: 1; isolation: isolate; background: none; backdrop-filter: none; box-shadow: none; }
-  .mbar > :is(#fbtn, #sbtn)::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .45)), inset 0 0 0 1px var(--glass-line); transition: opacity .3s; }
+  .mbar > :is(#fbtn, #sbtn)::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .45)), inset 0 0 0 1px var(--glass-line); }
   #fbtn .hide-s { display: none; }
   .mbar.mini { overflow: hidden; pointer-events: none; }
   #map > .mbar.mini > * { translate: var(--dx) var(--dy); scale: .5; opacity: 0; pointer-events: none; transition-delay: 0s; }
-  /* Huni ve oklar satırda da üstte de aynı boydadır: 18px geniş, 2px çizgi. İki çizgilik menü simgesinden uzun oldukları için ondan dar ve ince çizilir, yan yana eş ağırlıkta dururlar */
-  #fbtn .i { width: 25px; height: 25px; stroke-width: 1.92; }
-  #sbtn .i { width: 21.5px; height: 21.5px; stroke-width: 2.23; }
-  /* Toplanınca zeminleri kalkar */
+  /* Huni ve oklar satırda da üstte de aynı boydadır: 16px geniş, 1,85px çizgi. İki çizgilik menü simgesinden uzun oldukları için ondan dar ve ince çizilir, yan yana eş ağırlıkta dururlar */
+  #fbtn .i { width: 22.5px; height: 22.5px; stroke-width: 1.97; }
+  #sbtn .i { width: 19px; height: 19px; stroke-width: 2.34; }
+  /* Toplanınca da düğme olarak dururlar: zemin ve rozet değişmez */
   #map > .mbar.mini > :is(#fbtn, #sbtn) { scale: 1; opacity: 1; pointer-events: auto; }
-  .mbar.mini > :is(#fbtn, #sbtn)::after { opacity: 0; }
-  .mbar.mini #fbtn .badge { top: -1px; inset-inline-end: 1px; min-width: 16px; height: 16px; padding: 0 4px; } /* huninin köşesine oturur */
   /* Kaydırılacak yer kaldıkça satırın o ucundaki düğmeler yumuşakça solar, harita temiz kalır; uca gelince solma kalkar.
      --e0 / --e1: baştaki ve sondaki solmanın genişliği. Toplanmış düğme (.mini) maskelenmez */
   @supports (scroll-timeline: --bar inline) {
