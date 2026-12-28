@@ -28,7 +28,19 @@ function dress(l) {
   document.head.append(...l.head);
   document.body.dataset.page = l.type;
 }
-const drop = l => { parts(l).forEach(p => { under.delete(p); p.remove(); }); document.dispatchEvent(new Event('astro:after-swap')); }; // galerinin React'ı da kapanır
+// Kalkan sayfanın galerisi (React) de kapanır. Daha kurulurken kapatılırsa React hata verir; o zaman kurulması beklenir (Gallery.jsx haber verir).
+// Haber bütün kalkmış galerileri birden kapattığı için hepsinin kurulmuş olması gerekir
+const starting = new Set();
+const shutDown = () => { if (!starting.size) document.dispatchEvent(new Event('astro:after-swap')); };
+function drop(l) {
+  parts(l).forEach(p => { under.delete(p); p.remove(); });
+  const gal = $('.gal', l.page);
+  if (gal && !gal.dataset.live && !$('astro-island[ssr]', gal)) { // ssr: kurulmaya hiç başlamamış, sayfada olmadığı için başlamayacak da
+    starting.add(gal);
+    gal.addEventListener('live', () => { starting.delete(gal); shutDown(); }, { once: true });
+  }
+  shutDown();
+}
 const hide = l => parts(l).forEach(x => { under.add(x); x.classList.add('waiting'); });
 const reveal = l => parts(l).forEach(x => { under.delete(x); x.classList.remove('waiting'); });
 const go = y => scrollTo({ top: y, behavior: 'instant' });

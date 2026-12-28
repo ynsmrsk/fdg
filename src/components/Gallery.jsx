@@ -94,9 +94,15 @@ export function Docs({ photos, dir, t }) {
 }
 
 export default function Gallery({ photos, dir, t }) {
+  const shots = useRef(null);
+  useEffect(() => { // kuruldu: gecis.js sayfayı kaldırırken buna bakar
+    const gal = shots.current.closest('.gal');
+    gal.dataset.live = 1;
+    gal.dispatchEvent(new Event('live'));
+  }, []);
   return (
     <Lightbox.Root dir={dir} scrollTriggerIntoView={FOLLOW}>
-      <blossom-carousel class="shots" suppressHydrationWarning
+      <blossom-carousel ref={shots} class="shots" suppressHydrationWarning
         onClickCapture={e => round(e.currentTarget)}
         onScroll={e => (document.querySelector('.lb') ? round : square)(e.currentTarget)}>
         {photos.map((p, i) => (
