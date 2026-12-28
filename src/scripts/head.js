@@ -21,9 +21,12 @@ export function measure() {
     return at;
   });
   const all = [...lg.children].reduce((n, el) => n + (el.localName === 'b' ? wide(el) : 0), short);
+  lg.classList.add('still'); // yer değişince harfler kaymasın: yeni açılan ilanın logosu dağılıp toplanıyordu
   for (const [el, x] of spot) el.style.setProperty('--x', x * dir + 'em');
   lg.style.setProperty('--x', (short - full) * dir + 'em');
   lg.closest('.logo').style.setProperty('--w', all + 'em');
+  lg.offsetWidth;
+  lg.classList.remove('still');
 }
 document.fonts.addEventListener('loadingdone', measure);
 measure();

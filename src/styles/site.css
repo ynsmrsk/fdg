@@ -131,6 +131,7 @@ button, a, summary, label { touch-action: manipulation; }
 .lg { display: flex; align-items: baseline; height: 28px; line-height: 28px; white-space: pre; --move: .5s cubic-bezier(.4, 0, .1, 1); }
 .lg > * { flex: none; font-weight: inherit; }
 .lg > *, .lg i, .top .logo .lg::after { transition: translate var(--move), opacity .22s ease-out; will-change: translate; }
+.top .lg.still *, .top .lg.still::after { transition: none !important; }
 .lg .r { overflow-x: clip; }
 .lg i { display: block; font-style: normal; }
 .lg .r i { transition: translate var(--move), opacity .3s .12s ease-out; }
@@ -822,11 +823,12 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 .copy img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .over .top .logo, .leaving .top .logo { transform-origin: 0 50%; }
 [dir=rtl] :is(.over, .leaving) .top .logo { transform-origin: 100% 50%; }
-.below > .top, .gone .ph { visibility: hidden; }
-.below .mbar { transition: opacity .1s; }
+:is(.over, .leaving) :is(.d-top .price, .d-main > .loc) { transform-origin: 0 0; }
+.below > .top, .gone .ph, .sent .meta :is(.price, .loc) { visibility: hidden; }
+.below .mbar { transition: opacity .16s; }
 .dim .mbar { opacity: 0; }
 /* Masaüstünde fotoğraf büyür, eski sayfa yenisinin üstünde söner */
-::view-transition-group(shot) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .2, .1, 1); }
+::view-transition-group(shot) { animation-duration: .5s; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
 ::view-transition-old(shot), ::view-transition-new(shot) { height: 100%; object-fit: cover; overflow: clip; }
 ::view-transition-old(shot) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(shot) { animation: fade .2s ease-out both; mix-blend-mode: normal; }
