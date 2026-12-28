@@ -58,10 +58,12 @@ async function begin(m, all) {
 const box = el => { const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, r: b.right, size: parseFloat(getComputedStyle(el).fontSize) }; };
 const seen = el => { const b = el?.getBoundingClientRect(); return !!b?.width && b.bottom > 0 && b.top < innerHeight; };
 const REST = 'translate(0px, 0px) scale(1)';
-// Fotoğrafın başka kutudaki görünüşü. O kutu daha basıksa (haritadaki kart) üstü ve altı kırpılır, görüntü ezilmez
+// Fotoğrafın başka kutudaki görünüşü. O kutu daha basıksa (haritadaki kart) fotoğrafın üstü ve altı görünmez, görüntü ezilmez.
+// Bunu iki yuvarlak çerçeve yapar: dıştaki (.gal) yukarı kayar, alt köşeler onundur; içteki (.pane, .shots) aşağı kayar, üst köşeler onundur. Kesilen köşe olmaz
+const between = (x, y, k = 1) => [{ transform: `translate(${x}px, ${y}px) scale(${k})` }, { transform: REST }];
 function photoAt(at, own) {
-  const k = at.w / own.w, cut = Math.max(0, (own.h - at.h / k) / 2), flat = cut > 1;
-  return [{ transform: `translate(${at.x - own.x}px, ${at.y - own.y - cut * k}px) scale(${k})`, ...(flat && { clipPath: `inset(${cut}px 0px)` }) }, { transform: REST, ...(flat && { clipPath: 'inset(0px 0px)' }) }];
+  const k = at.w / own.w, extra = Math.max(0, own.h - at.h / k), flat = extra > 1;
+  return { outer: between(at.x - own.x, at.y - own.y - extra * k, k), inner: flat && between(0, extra), photo: flat && between(0, -extra / 2) };
 }
 // Logo: önceki yeri ve boyu
 const logoAt = (at, own) => [{ transform: `translate(${rtl() < 0 ? at.r - own.r : at.x - own.x}px, 0px) scale(${at.size / own.size})` }, { transform: REST }];
@@ -83,11 +85,11 @@ function bar(top, m) {
   m.all.push(logo.animate(logoAt(was, box(logo)), LOGO));
   if (tb && had !== !!to) m.all.push(to ? fadeIn(tb, .1, .8) : fadeOut(tb, 220));
 }
-// Fotoğrafın üstünde duran noktalar ve sayaç onunla gider ama büyüyüp küçülmez, alt kenara uzaklığı değişmez. side: 0 sol, .5 orta, 1 sağ
-function ride(el, at, own, side) {
-  const k = at.w / own.w, cut = Math.max(0, (own.h - at.h / k) / 2), b = box(el);
-  el.style.transformOrigin = `${own.x + own.w * side - b.x}px ${own.y + own.h - b.y}px`;
-  return [{ transform: `translate(0px, ${-cut}px) scale(${1 / k})` }, { transform: REST }];
+// Fotoğrafın üstünde duran noktalar, sayaç, kalp ve etiket onunla gider ama büyüyüp küçülmez, kenara uzaklığı değişmez. side: 0 sol, .5 orta, 1 sağ; end: 0 üst, 1 alt
+function ride(el, at, own, side, end = 1) {
+  const b = box(el);
+  el.style.transformOrigin = `${own.x + own.w * side - b.x}px ${own.y + own.h * end - b.y}px`;
+  return between(0, 0, own.w / at.w);
 }
 // Kartta da ilanda da olan yazılar: fiyat ve yer. Sözcük sözcük kayar; ilanda yerin adı uzundur (Mah., il), fazla sözcükler yanlarında belirir
 const WORDS = [['.meta .price', '.d-top .price'], ['.meta .loc', '.d-main > .loc']];
@@ -127,12 +129,16 @@ function slide(from, el) {
 }
 // İki sayfada da olanlar, kart ile ilan arasında. page: fotoğrafı ve yazıları gerçek yerinde duran sayfa ya da onun eşi
 function shared(page, l) {
-  const gal = $('.gal', page), own = box(gal), dots = $('.dots', gal), count = $('.count', gal);
+  const gal = $('.gal', page), own = box(gal), dots = $('.dots', gal), count = $('.count', gal), { outer, inner, photo } = photoAt(l.photo, own), row = $('.shots', gal);
+  // Üstte duranlar (kalp, düğmeler) içteki çerçeveyle gider; eşte zaten onun içindedirler
+  const tops = row ? [row, ...$$('.marks, .views', gal)] : [$('.pane', gal)], img = $$('img', row || gal)[shotIndex(row)];
   return [
     ...(dots ? [[dots, ride(dots, l.photo, own, .5)]] : []),
     ...(count ? [[count, ride(count, l.photo, own, rtl() < 0 ? 0 : 1)]] : []),
+    ...$$('.marks > *', gal).map(x => [x, ride(x, l.photo, own, x.matches('.fav') === rtl() > 0 ? 1 : 0, 0)]),
     ...(l.words?.flatMap((from, i) => slide(from, $(WORDS[i][1], page))) ?? []),
-    [gal, photoAt(l.photo, own)]
+    ...(inner ? [...tops.map(x => [x, inner]), [img, photo]] : []),
+    [gal, outer]
   ];
 }
 const carry = (page, l, out) => shared(page, l).map(([el, frames]) => el.animate(out ? turned(frames) : frames, MOVE));
@@ -149,8 +155,9 @@ function marks(tile, pressed) {
 function twin(m, doc, l, tile, img) {
   const el = Object.assign(document.createElement('div'), { className: 'copy', inert: true });
   if (l.photo) {
-    const gal = Object.assign(document.createElement('div'), { className: 'gal' });
-    gal.append(Object.assign(new Image(), { src: img.currentSrc, alt: '', decoding: 'sync' }), ...[...$('.ph', tile).querySelectorAll('.dots, .count')].map(x => x.cloneNode(true)), marks(tile));
+    const gal = Object.assign(document.createElement('div'), { className: 'gal' }), pane = Object.assign(document.createElement('div'), { className: 'pane' });
+    pane.append(Object.assign(new Image(), { src: img.currentSrc, alt: '', decoding: 'sync' }), marks(tile));
+    gal.append(pane, ...[...$('.ph', tile).querySelectorAll('.dots, .count')].map(x => x.cloneNode(true)));
     el.append(gal);
     if (l.words) {
       const d = $('.d', doc).cloneNode(), main = $('.d-main', doc).cloneNode();
@@ -171,7 +178,7 @@ function dressUp(m, doc, copy, tile) {
   if (gal) for (const x of $('.gal', doc).querySelectorAll('.d-badges, .views')) {
     const own = x.cloneNode(true);
     own.querySelectorAll('[data-new]').forEach(b => { b.hidden = !tag || tag.hidden; });
-    gal.append(own);
+    (x.matches('.views') ? $('.pane', gal) : gal).append(own);
     m.all.push(fadeIn(own, .25, .9));
   }
 }
@@ -191,16 +198,19 @@ function cover(m, ms, out) {
 // Bekleyen sayfanın ekranda olmayan kartları: geri dönerken yalnız görünenler çizilir, kalanı hareket bitince
 const far = l => { for (const x of l.page.querySelectorAll('.card, .sell-end')) { const b = x.getBoundingClientRect(); x.classList.toggle('far', b.bottom < -40 || b.top > innerHeight + 40); } };
 const whole = l => l.page.querySelectorAll('.far').forEach(x => x.classList.remove('far'));
-// Masaüstü: fotoğraf büyür, sayfanın kalanı solarak değişir
+// Fotoğrafın dört köşesi: kartta çerçevenin, ilanda resmin kendisinindir
+const corners = el => { const s = getComputedStyle(el.matches('.shot') ? $('img', el) : el); return ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(c => s[`border${c}Radius`]).join(' '); };
+// Masaüstü: fotoğraf büyür, sayfanın kalanı solarak değişir. Yoldayken köşeler fotoğrafın çerçevesinindir (site.css, corners)
 function morph(from, swap, to) {
-  if (from) from.style.viewTransitionName = 'shot';
+  const mark = (el, side) => { el.style.viewTransitionName = 'shot'; root.style.setProperty(side, corners(el)); };
+  if (from) mark(from, '--from');
   root.classList.add('morph');
   const vt = document.startViewTransition(() => {
     if (from) from.style.viewTransitionName = '';
     swap();
     root.style.viewTransitionName = 'none';
     from &&= to();
-    if (from) from.style.viewTransitionName = 'shot';
+    if (from) mark(from, '--to');
   });
   const m = motion = { all: [], end: () => vt.skipTransition() };
   vt.ready.catch(() => {});
@@ -243,13 +253,13 @@ async function open(href, tile, push = true, plain = false) {
     dress(l);
     opened();
     mount();
-    const gal = $('.gal'), row = $('.shots', gal), big = $$('img', row)[i];
+    const row = $('.gal .shots'), big = $$('img', row)[i];
     goToShot(row, i);
     // Büyük fotoğraf inene dek karttaki görünür
     if (l.photo && big && !big.complete) {
-      gal.style.background = `center / cover url("${img.currentSrc}")`;
+      row.style.background = `center / cover url("${img.currentSrc}")`;
       big.loading = 'eager';
-      big.addEventListener('load', () => { gal.style.background = ''; }, { once: true });
+      big.addEventListener('load', () => { row.style.background = ''; }, { once: true });
     }
     return big;
   };

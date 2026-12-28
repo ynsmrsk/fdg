@@ -638,7 +638,7 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
 
 /* İlan sayfası: telefonda kayan galeri, masaüstünde fotoğraf mozaiği ve yanda fiyat */
 /* --e: köşelerde duran her şeyin kenara payı */
-.gal { --e: 12px; position: relative; margin: 8px var(--gutter) 0; border-radius: calc(22px * var(--k)); overflow: hidden; background: var(--surface-soft); }
+.gal { --e: 12px; position: relative; margin: 8px var(--gutter) 0; --round: calc(22px * var(--k)); border-radius: var(--round); overflow: hidden; background: var(--surface-soft); }
 .gal .shot { cursor: zoom-in; scroll-margin-top: 66px; } /* tam ekrandan dönen fotoğraf üstteki düğmelerin altında kalmaz */
 .count { position: absolute; right: var(--e); bottom: var(--e); padding: 4px 10px; border-radius: 999px; background: var(--over); color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
 .ph { --e: 12px; }
@@ -650,7 +650,7 @@ figcaption a { padding-block: 13px; } /* satırı yükseltmez, basma alanını b
    galeri uzarken harita ve Google her karede yeniden ölçülmez. Boy telefonda ene, yan tutulan ya da geniş ekranda pencereye göredir */
 .gal { --short: calc(75vw - 1.5 * var(--gutter)); --tall: min(125vw - 2.5 * var(--gutter), max(72svh, var(--short))); height: var(--short); }
 .gal:is(.on-map, .on-street) { height: var(--tall); }
-.gal .shots { height: var(--short); }
+.gal .shots { height: var(--short); background: var(--surface-soft); }
 @media (prefers-reduced-motion: no-preference) { .gal { transition: height .3s var(--ease); } }
 /* Uzayan galeri yüzünden tarayıcı sayfayı kaydırmasın */
 html:has(.gal, #favlist) { overflow-anchor: none; }
@@ -841,21 +841,27 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 .over > .veil { z-index: 4; }
 .carried .gal { visibility: hidden; }
 .leaving .gal { z-index: 2; transform-origin: 0 0; }
+/* Kayan fotoğrafın iki çerçevesi (gecis.js, photoAt): alt köşeler dıştakinin, üst köşeler içtekinindir; ikisinin kesişimi görünür, dıştakinin zemini olmaz */
+:is(.leaving, .copy) .gal { background: none; }
+.leaving .gal .shots, .pane { border-radius: var(--round); corner-shape: squircle; }
+.pane { position: relative; height: 100%; overflow: hidden; background: var(--surface-soft); }
 .copy { position: absolute; inset-inline: 0; z-index: 5; padding-top: var(--bar); pointer-events: none; }
 .copy .gal { margin-top: 16px; transform-origin: 0 0; }
-.marks { display: block; }
+.marks { position: absolute; inset: 0; pointer-events: none; }
 .copy .d, .copy .d * { visibility: hidden; }
 .done > :not(.gal), .done > .d :is(.price, .loc, .price *, .loc *) { visibility: hidden !important; }
 .copy .d :is(.price, .loc), .copy .d :is(.price, .loc) * { visibility: visible; }
 .w { display: inline-block; position: relative; transform-origin: 0 50%; }
 .w i { position: absolute; inset-inline-start: 100%; font-style: normal; }
-.copy .gal > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pane > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gone .ph, .sent .meta :is(.price, .loc) { visibility: hidden; }
 .below :is(.mbar, .tomap) { transition: opacity .3s; }
 .dim :is(.mbar, .tomap) { opacity: 0; transition-duration: .16s; }
 .far, .far * { visibility: hidden !important; }
 /* Masaüstünde fotoğraf büyür, eski sayfa yenisinin üstünde söner */
 ::view-transition-group(shot) { animation-duration: .5s; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+::view-transition-image-pair(shot) { overflow: clip; corner-shape: squircle; animation: corners .5s cubic-bezier(.35, 0, .2, 1) both; }
+@keyframes corners { from { border-radius: var(--from); } to { border-radius: var(--to); } }
 /* Sayfanın kalanı fotoğraf yoldayken değişir; hemen bitseydi fotoğraf boş kutunun üstünde büyürdü */
 .morph::view-transition-old(root):only-child, .morph::view-transition-new(root) { animation-duration: .38s; }
 ::view-transition-old(shot), ::view-transition-new(shot) { height: 100%; object-fit: cover; overflow: clip; }
