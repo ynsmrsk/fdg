@@ -54,10 +54,10 @@
 :lang(ar) { font-family: system-ui, "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
 
 * { box-sizing: border-box; min-width: 0; }
-/* Kart ve panellerin köşeleri yumuşak kare (squircle); destekleyen tarayıcıda biraz daha büyük. Daireler yuvarlak kalır; düğmelerin yarım daire uçları düz kenara yumuşakça bağlanır (.btn) */
+/* Kart ve panellerin köşeleri yumuşak kare (squircle); destekleyen tarayıcıda biraz daha büyük. Daire ve haplar yuvarlak kalır */
 :is(.page, .card, .spot, .ph, .gal, .d-side, .sheet, .drawer, .mslide, .bento > *, .field, .thumbs button, .cmp img, .map iframe, .mapview), .card::before { corner-shape: squircle; }
 :root { --k: 1; --lip: 40px; } /* --lip: listenin üst köşeleri. İki biçimde de Karşılaştır düğmesinin çevresinde eşit boşluk (20-22px) kalır, kart başlamadan kavis biter */
-@supports (corner-shape: squircle) { :root { --k: 2.25; --lip: 84px; } .btn:not(.sah) { border-radius: calc(var(--h) * .65) / 50%; corner-shape: superellipse(1.15); } }
+@supports (corner-shape: squircle) { :root { --k: 2.25; --lip: 84px; } }
 body { margin: 0; color: var(--text); font-size: 16px; line-height: 1.5; overflow-x: clip; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 h1, h2, h3, p, dl, dd, figure { margin: 0; }
 a { color: inherit; text-decoration: none; }
@@ -552,7 +552,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 
 /* Düğmeler */
 .actions { display: flex; gap: 10px; margin-top: 20px; }
-.btn { --h: var(--cl); min-height: var(--h); padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: scale .5s var(--spring), background .2s; }
+.btn { min-height: var(--cl); padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: scale .5s var(--spring), background .2s; }
 :is(.btn, .langs a):active { scale: .95; }
 :is(.fav, .close, .step):active { scale: .88; }
 .fav, .close { transition: scale .5s var(--spring); }
@@ -564,7 +564,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 @media (hover: hover) { .btn.dark:hover { background: #f8d06b; } }
 .btn.wa { --wa: light-dark(var(--green-800), #3f7350); background: var(--wa); border-color: var(--wa); color: #fff; }
 @media (hover: hover) { .btn.wa:hover { background: color-mix(in srgb, var(--wa) 88%, #fff); } }
-.btn.ghost { --h: var(--c); padding: 0 10px; font-size: 14px; background: transparent; border-color: transparent; font-weight: 500; }
+.btn.ghost { min-height: var(--c); padding: 0 10px; font-size: 14px; background: transparent; border-color: transparent; font-weight: 500; }
 @media (hover: hover) { .btn.ghost:hover { background: var(--hover); } }
 .btn.ghost[aria-pressed=true] .i { fill: #e0484f; stroke: #e0484f; }
 .grow { flex: 1; }
@@ -770,7 +770,7 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
   /* Fotoğraflar, yazılar ve benzer ilanlar aynı kenardan başlar */
   .gal.gal { --e: 16px; --short: min(64vh, 600px); --tall: min(78vh, 760px); margin: 0 max(var(--gutter), (100% - var(--max)) / 2); }
   .gal .dots, :is(.gal, .ph) .count { display: none; }
-  .gal .all { display: inline-flex; position: absolute; inset-inline-end: var(--e); bottom: var(--e); --h: var(--c); padding: 0 14px; font-size: 14px; }
+  .gal .all { display: inline-flex; position: absolute; inset-inline-end: var(--e); bottom: var(--e); min-height: var(--c); padding: 0 14px; font-size: 14px; }
   .gal .step .i { width: 42px; height: 42px; stroke-width: 1.5; }
   .gal .step.prev { inset-inline-start: 10px; }
   .gal .step.next { inset-inline-end: 10px; }
@@ -875,7 +875,7 @@ html:has(.gal, #favlist) { overflow-anchor: none; }
 ::view-transition-new(root) { animation: fade .2s ease-out both; mix-blend-mode: normal; }
 
 /* Karşılaştırma: satır adı değerlerin üstünde durur, telefonda iki ilan ekrana sığar */
-.cmp-add { --h: var(--c); margin-inline: auto 8px; padding: 0 14px; font-size: 14px; }
+.cmp-add { min-height: var(--c); margin-inline: auto 8px; padding: 0 14px; font-size: 14px; }
 .cmp-add[hidden], .adds[hidden] { display: none; }
 /* Seçme ekranı: üstte türler, ortada fotoğraflı ilanlar, altta seçilenlerin dört yeri. Sık kullanılan bir liste olduğu için üstüne gelince ya da seçince hiçbir şey solarak değişmez */
 .adds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px 12px; padding: 0 16px 16px; }
@@ -937,7 +937,7 @@ dialog.sheet.still[open]:not(.closing) { transition: none; }
 .stack { display: flex; flex: none; }
 .stack img { width: 46px; height: 46px; object-fit: cover; border-radius: calc(11px * var(--k)); corner-shape: squircle; border: 2px solid var(--surface); }
 .stack img:not([style*="order: 0"]) { margin-inline-start: -20px; }
-.dcmp { position: absolute; top: 24px; inset-inline-end: calc(var(--gutter) + 6px); --h: var(--c); padding: 0 14px; font-size: 14px; }
+.dcmp { position: absolute; top: 24px; inset-inline-end: calc(var(--gutter) + 6px); min-height: var(--c); padding: 0 14px; font-size: 14px; }
 .empty .recent { max-width: 420px; margin-top: 8px; }
 @media (min-width: 700px) {
   .cmp { width: 100%; }
