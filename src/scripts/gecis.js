@@ -73,9 +73,12 @@ const REST = 'translate(0px, 0px) scale(1)';
 // Fotoğrafın başka kutudaki görünüşü. O kutu daha basıksa (haritadaki kart) fotoğrafın üstü ve altı görünmez, görüntü ezilmez.
 // Bunu iki yuvarlak çerçeve yapar: dıştaki (.gal) yukarı kayar, alt köşeler onundur; içteki (.pane, .shots) aşağı kayar, üst köşeler onundur. Kesilen köşe olmaz
 const between = (x, y, k = 1) => [{ transform: `translate(${x}px, ${y}px) scale(${k})` }, { transform: REST }];
-function photoAt(at, own) {
+// ratio: fotoğrafın kendi eni/boyu. Çerçeveden genişse her kutuda yanlarından başka türlü kırpılır; full (çerçevedeki kırpılmamış eni)
+// ile ölçek, yoldayken bir kırpılıştan ötekine geçirir. Yoksa yerine oturunca fotoğraf birden büyür ya da küçülür
+function photoAt(at, own, ratio) {
   const k = at.w / own.w, extra = Math.max(0, own.h - at.h / k), flat = extra > 1;
-  return { outer: between(at.x - own.x, at.y - own.y - extra * k, k), inner: flat && between(0, extra), photo: flat && between(0, -extra / 2) };
+  const full = Math.max(own.w, own.h * ratio), there = Math.max(own.w, (own.h - extra) * ratio);
+  return { outer: between(at.x - own.x, at.y - own.y - extra * k, k), inner: flat && between(0, extra), photo: flat && between(0, -extra / 2, there / full), full };
 }
 // Logo: önceki yeri ve boyu
 const logoAt = (at, own) => [{ transform: `translate(${rtl() < 0 ? at.r - own.r : at.x - own.x}px, 0px) scale(${at.size / own.size})` }, { transform: REST }];
@@ -141,9 +144,11 @@ function slide(from, el) {
 }
 // İki sayfada da olanlar, kart ile ilan arasında. page: fotoğrafı ve yazıları gerçek yerinde duran sayfa ya da onun eşi
 function shared(page, l) {
-  const gal = $('.gal', page), own = box(gal), dots = $('.dots', gal), count = $('.count', gal), { outer, inner, photo } = photoAt(l.photo, own), row = $('.shots', gal);
+  const gal = $('.gal', page), own = box(gal), dots = $('.dots', gal), count = $('.count', gal), row = $('.shots', gal), img = $$('img', row || gal)[shotIndex(row)];
+  const { outer, inner, photo, full } = photoAt(l.photo, own, img.getAttribute('width') / img.getAttribute('height'));
+  if (inner && full > own.w) Object.assign(img.style, { width: full + 'px', maxWidth: 'none', margin: `0 ${(own.w - full) / 2}px` });
   // Üstte duranlar (kalp, düğmeler) içteki çerçeveyle gider; eşte zaten onun içindedirler
-  const tops = row ? [row, ...$$('.marks, .views', gal)] : [$('.pane', gal)], img = $$('img', row || gal)[shotIndex(row)];
+  const tops = row ? [row, ...$$('.marks, .views', gal)] : [$('.pane', gal)];
   return [
     ...(dots ? [[dots, ride(dots, l.photo, own, .5)]] : []),
     ...(count ? [[count, ride(count, l.photo, own, rtl() < 0 ? 0 : 1)]] : []),
@@ -168,7 +173,7 @@ function twin(m, doc, l, tile, img) {
   const el = Object.assign(document.createElement('div'), { className: 'copy', inert: true });
   if (l.photo) {
     const gal = Object.assign(document.createElement('div'), { className: 'gal' }), pane = Object.assign(document.createElement('div'), { className: 'pane' });
-    pane.append(Object.assign(new Image(), { src: img.currentSrc, alt: '', decoding: 'sync' }), marks(tile));
+    pane.append(Object.assign(new Image(), { src: img.currentSrc, alt: '', decoding: 'sync', width: img.naturalWidth, height: img.naturalHeight }), marks(tile));
     gal.append(pane, ...[...$('.ph', tile).querySelectorAll('.dots, .count')].map(x => x.cloneNode(true)));
     el.append(gal);
     if (l.words) {
