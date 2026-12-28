@@ -1,29 +1,31 @@
 ---
-// "Son baktığınız 3 ilanı karşılaştırın" kartı; en az iki ilana bakılmışsa görünür
+// "Son baktığınız 3 ilanı karşılaştırın" kartı; aynı türden en az iki ilana bakılmışsa görünür
 import Icon from './Icon.astro';
-import { UI } from '../i18n.js';
+import { UI, kind } from '../i18n.js';
 import { foto } from '../lib/foto.js';
 
 const { lang, all } = Astro.props;
 const t = UI[lang];
 ---
 <button class="recent" type="button" data-cmp="seen" hidden>
-  <span class="stack">{all.map(l => <img src={foto(l.foto[0]).src(120)} alt="" data-rid={l.id} loading="lazy" hidden />)}</span>
+  <span class="stack">{all.map(l => <img src={foto(l.foto[0]).src(120)} alt="" data-rid={l.id} data-of={kind(l)} loading="lazy" hidden />)}</span>
   <span><b data-text={t.cmpSeen}></b><small>{t.cmpSub}</small></span>
   <Icon name="chevron" class="flip" />
 </button>
 <script is:inline>
-  // İlk çizimden önce çalışır, sayfa sonradan kaymaz
+  // İlk çizimden önce çalışır, sayfa sonradan kaymaz. Döner: karttaki ilanlar; basınca bunlar açılır (compare.js)
   window.fdgRecent = () => {
     const box = document.querySelector('button.recent');
-    if (!box) return;
+    if (!box) return [];
     let ids = [];
     try { ids = JSON.parse(localStorage.getItem('fdg-seen')) || []; } catch {}
-    ids = ids.filter(id => box.querySelector(`[data-rid="${id}"]`)).slice(0, 3);
+    const of = id => box.querySelector(`[data-rid="${id}"]`)?.dataset.of, all = ids.filter(of), alike = id => all.filter(x => of(x) === of(id));
+    ids = alike(all.find(id => alike(id).length > 1)).slice(0, 3);
     for (const i of box.querySelectorAll('img')) { const k = ids.indexOf(i.dataset.rid); i.hidden = k < 0; i.style.order = k; }
     const text = box.querySelector('b');
     text.textContent = text.dataset.text.replace('{n}', ids.length);
     box.hidden = ids.length < 2;
+    return ids;
   };
   fdgRecent();
 </script>

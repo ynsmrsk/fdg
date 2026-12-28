@@ -1,14 +1,13 @@
 ---
 // Yan yana karşılaştırma paneli. Yalnız favoriler sayfasında durur; öteki sayfalar ilk açılışta oradan alır (compare.js)
 import Icon from './Icon.astro';
-import { UI, FIELDS, href, texts, val, fmt, m2, turu } from '../i18n.js';
+import { UI, FIELDS, href, texts, val, fmt, m2, turu, kind } from '../i18n.js';
 import { foto } from '../lib/foto.js';
 
 const { lang, all } = Astro.props;
 const t = UI[lang], n = fmt(lang);
 const imgs = all.map(l => foto(l.foto[0]));
-// Seçme ekranının sekmeleri: birbiriyle karşılaştırılabilecek ilanlar bir arada durur
-const kind = l => `${l.durum}-${l.tur === 'Arsa' ? 'arsa' : l.tur === 'İşyeri' ? 'isyeri' : 'ev'}`;
+// Seçme ekranının sekmeleri
 const tabs = [...Object.entries(t.cmpKinds).filter(([k]) => all.some(l => kind(l) === k)), ['favs', t.favs], ['seen', t.cmpSeenTab]];
 // Satır: başlık, gösterilen değer, karşılaştırılan sayı ve hangisi iyi
 const rows = [
@@ -27,7 +26,7 @@ const name = l => `${l.oda || turu(lang, l)} · ${l.mahalle}`;
   <div class="scroll-y" tabindex="-1" autofocus>
     <div class="adds" role="group" aria-labelledby="c-h">
       <div class="tabs"><div>{tabs.map(([k, x]) => <button type="button" data-tab={k} aria-pressed="false">{x}</button>)}</div></div>
-      {all.map((l, i) => <button class="add" type="button" data-pick={l.id} data-deal={l.durum} data-of={kind(l)} data-price={l.fiyat} aria-pressed="false"><img src={imgs[i].src(400)} srcset={imgs[i].kart} sizes="(min-width: 700px) 270px, 45vw" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i><b>{texts(lang, l).price} {texts(lang, l).month}</b><span>{texts(lang, l).facts}</span><small><bdi>{texts(lang, l).loc}</bdi></small></button>)}
+      {all.map((l, i) => <button class="add" type="button" data-pick={l.id} data-of={kind(l)} data-price={l.fiyat} aria-pressed="false"><img src={imgs[i].src(400)} srcset={imgs[i].kart} sizes="(min-width: 700px) 270px, 45vw" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i><b>{texts(lang, l).price} {texts(lang, l).month}</b><span>{texts(lang, l).facts}</span><small><bdi>{texts(lang, l).loc}</bdi></small></button>)}
     </div>
     <div class="scroll-x" hidden><div class="cmp" role="table" aria-labelledby="c-h">
       <div class="tr" role="row"><span class="rh" role="cell"></span>{all.map((l, i) => <div class="ch" role="columnheader" data-fid={l.id}><a href={href(lang, l)}><img src={imgs[i].src(400)} alt="" loading="lazy"><b>{name(l)}</b></a><button class="drop-it" type="button" data-drop={l.id} aria-label={t.cmpDrop + ': ' + name(l)}>×</button></div>)}</div>

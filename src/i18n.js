@@ -141,6 +141,8 @@ export const val = (lang, v) => lang === 'tr' || !VAL[v] ? v : VAL[v][lang === '
 
 // İlanın türü: süzgeçteki türden ayrıntılıysa o yazılır (Villa yerine Müstakil ev)
 export const turu = (lang, l) => val(lang, l.cins || l.tur);
+// Birbiriyle karşılaştırılabilecek ilanlar aynı kümededir
+export const kind = l => `${l.durum}-${l.tur === 'Arsa' ? 'arsa' : l.tur === 'İşyeri' ? 'isyeri' : 'ev'}`;
 // m² fiyatı yalnız satılık arsada gösterilir
 export const m2 = l => l.tur === 'Arsa' && l.durum === 'satilik' && l.brut ? Math.round(l.fiyat / l.brut) : null;
 

@@ -1,4 +1,4 @@
-// Karşılaştırma. Favori gerekmez: ilan sayfasında o ilan, listede son bakılanlar, favorilerde favoriler seçili açılır.
+// Karşılaştırma. Favori gerekmez
 // Panel ya tabloyu ya da seçme ekranını gösterir. Seçme ekranı sekmeli ilan listesidir; seçilenler altta dört yerde durur,
 // tabloya yalnız Karşılaştır düğmesiyle geçilir (en az 2, en çok 4 ilan)
 import { $, $$, T, onPage, onReturn, favs, store, toast, openSheet, closeSheet, readySheet, pageText, warm } from './ui.js';
@@ -20,15 +20,13 @@ async function sheet() {
   readySheet(d);
   return d;
 }
-// Nereden açıldığına göre hazır seçim; satılıkla kiralık karışmasın diye ilkiyle aynı türden olanlar öne alınır
+// Hazır seçim yalnız ziyaretçinin gösterdiğidir: ilan sayfasında o ilan, favorilerde favoriler, "Son baktığınız" kartında üstünde resmi duranlar.
+// Listedeki düğme boş seçme ekranını açar. Birbiriyle karşılaştırılamayan türler (ev, arsa, işyeri; satılık, kiralık) birlikte seçilmez
 function choose(from, d) {
-  const deal = id => $(`[data-pick="${id}"]`, d)?.dataset.deal, me = from === 'this' && $('.gal')?.dataset.id;
-  const known = ids => [...new Set(ids)].filter(deal);
-  if (from === 'favs' && favs.size > 1) return known([...favs]).slice(-MAX);
-  const near = $$('.similar .card').map(c => c.dataset.id), pool = known(me ? [me, ...seen, ...favs] : [...seen, ...favs]);
-  const same = pool.filter(id => deal(id) === deal(pool[0]));
-  if (me) return known([...same.slice(0, 3), ...(same.length < 2 ? near : [])]).slice(0, Math.max(2, Math.min(3, same.length)));
-  return (same.length > 1 ? same : pool).slice(0, 3);
+  const of = id => $(`[data-pick="${id}"]`, d)?.dataset.of;
+  const ids = { this: () => [$('.gal')?.dataset.id], favs: () => [...favs].reverse(), seen: () => window.fdgRecent() }[from]?.() || [];
+  const known = ids.filter(of), alike = id => known.filter(x => of(x) === of(id));
+  return alike(known.find(id => alike(id).length > 1) || known[0]).slice(0, MAX);
 }
 // Seçme ekranı açılırken bir kez kurulur; seçerken satırlar yer değiştirmez. Baştaki seçim zaten altta durduğu için listede yinelenmez
 function setup(d) {
