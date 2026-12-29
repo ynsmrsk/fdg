@@ -1,5 +1,5 @@
 ---
-import { UI, WA, PHONE, href } from '../i18n.js';
+import { UI, WA, PHONE } from '../i18n.js';
 import Icon from './Icon.astro';
 // Mülk sahiplerine kart düzeni: bir yanda arama, WhatsApp ve yorumlar, öbür yanda kısa form (yerleşim: allo.joshpuckett.me).
 // Form gönderilince mesaj hazır yazılmış WhatsApp açılır; sunucu yok.
@@ -23,5 +23,5 @@ const cards = [
       <button>{f.send}<Icon name="arrow" class="flip" /></button>
     </form>
   </div>
-  <p class="sell-note">{t.formNote} <a href={href(lang, 'gizlilik')}>{t.privacy}</a></p>
+  <p class="sell-note">{t.formNote}</p>
 </aside>
