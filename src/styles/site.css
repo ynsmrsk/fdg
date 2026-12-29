@@ -112,7 +112,7 @@ button, a, summary, label { touch-action: manipulation; }
 }
 @keyframes veil { from { translate: 0 0; } to { translate: 0 40000px; } }
 
-/* Üst: tam genişlikte çubuk yok; menü yüzen bir buzlu camdır, logo ise düğme gibi durmayan düz bir yazıdır */
+/* Üst: tam genişlikte çubuk yok; logo ve bağlantılar düz yazıdır */
 /* Çubuk sayfayla aynı ızgara gözündedir ve onun kadar uzundur; satırı içinde yapışık durur, alt bilgiye gelince sayfayla gider. Sayfa ona --bar kadar yer bırakır */
 :root { --top-h: calc(58px + env(safe-area-inset-top)); --bar: var(--top-h); } /* --top-h: çubuğun alt kenarı */
 body { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -121,8 +121,6 @@ main { padding-top: var(--bar); }
 .top { position: relative; z-index: var(--z-top); pointer-events: none; }
 .top .row { position: sticky; top: 0; min-height: var(--bar); padding-top: env(safe-area-inset-top); }
 .top .row > * { position: relative; pointer-events: auto; border-radius: 999px; transition: scale .6s var(--spring); }
-/* Cam ayrı bir katmandadır; üstündeki dil menüsü de kendi camını kullanabilsin */
-.top .row > :not(.logo)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow), inset 0 0 0 1px var(--edge); }
 /* Logo açık temada marka yeşili ve sarı bir noktadır (sarı yazı açık zeminde okunmuyordu), koyu temada marka sarısıdır */
 .top .logo .lg::after { content: ''; flex: none; align-self: end; width: .3em; height: .3em; margin: 0 0 calc(14px - .33em); margin-inline-start: .12em; border-radius: 50%; background: var(--dot); }
 .top .logo { color: light-dark(var(--green-800), var(--yellow)); transition: scale .6s var(--spring), opacity .25s; }
@@ -131,9 +129,12 @@ main { padding-top: var(--bar); }
 .top .row > .logo { z-index: 1; }
 [dir=rtl] .top .logo { transform-origin: 100% 50%; }
 .top .logo { display: grid; align-content: center; min-width: 0; transform-origin: 0 50%; height: 42px; border-radius: 6px; font-size: 24px; letter-spacing: -.025em; white-space: nowrap; }
-/* Masaüstünde bağlantılar ve dil satırın sonundadır */
+/* Masaüstünde logo başta, bağlantılar ekranın ortasında, dil ve satış düğmesi sondadır. İki yan sütun eşittir; yer daralınca önce onlar küçülür, hiçbir şey üst üste binmez */
+@media (min-width: 900px) { .top .row { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); } .top .logo { justify-self: start; } }
+@media (max-width: 1099px) { .top nav .hide-s { display: none; } }
+.acts { display: flex; justify-self: end; align-items: center; gap: 8px; }
+.acts .btn { min-height: var(--c); padding: 0 14px; font-size: 14px; }
 .top nav { padding: 2px 0; }
-.top .row > nav { margin-inline-start: auto; }
 .top :is(nav > a, summary) { transition: scale .5s var(--spring), background .2s; }
 .top :is(nav > a, summary):active, .top .logo:active, .mbar :is(button, :where(.sbtn)):active, .bottom-actions .btn:active { scale: .93; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
@@ -158,8 +159,8 @@ main { padding-top: var(--bar); }
 [dir=rtl].away .logo:not(:focus-visible, .open) .r i { translate: -100% 0; }
 .away .logo:not(:focus-visible, .open) .s { opacity: 1; transition: translate var(--move), opacity .3s .14s ease-out; }
 nav { display: flex; gap: 4px; }
-nav a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--c); padding: 0 9px; border-radius: 999px; font-size: 14px; }
-@media (hover: hover) { nav a:hover { background: var(--hover); } }
+:is(nav, .lang) a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--c); padding: 0 9px; border-radius: 999px; font-size: 14px; }
+@media (hover: hover) { :is(nav, .lang) a:hover { background: var(--hover); } }
 /* Masaüstünde menü düz bağlantılardır; arkalarını üst tül (.veil) okunur kılar. Dil ayrı bir düğmedir */
 .top nav { align-items: center; }
 .top .row > nav > a { padding: 0 12px; }
@@ -169,8 +170,7 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--c
 .top .row > nav > a[aria-current] { color: var(--text); }
 @media (hover: hover) { .top .row > nav > a:hover { color: var(--text); } }
 .top .row > nav > a[aria-current]::after { content: ''; position: absolute; inset-inline-end: 4px; top: calc(50% + 1.5px); width: 4.5px; height: 4.5px; border-radius: 50%; background: var(--dot); }
-.top .row > nav:not(.logo)::before { content: none; }
-.top .lang summary { padding: 0 12px; margin-inline-start: 6px; font-weight: 600; background: var(--fill); }
+.top .lang summary { padding: 0 12px; font-weight: 600; background: var(--fill); }
 .top .lang summary .i { width: 16px; height: 16px; }
 /* Dil: masaüstünde üst menüde, her yerde sayfanın altında */
 .top .lang a[aria-current] { color: var(--link); font-weight: 600; }
@@ -194,7 +194,7 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--c
   /* Logo ve düğmeler sayfayla aynı kenar boşluğunu kullanır: fotoğrafların kenarıyla aynı hizadadır */
   .top { --rb: 38px; }
   .top .row { top: 8px; align-items: start; }
-  .top nav { display: none; }
+  .top nav, .acts { display: none; }
   /* Geri ve menü yalın simgedir: çizgileri sayfanın kenarıyla hizalı, basma alanları görünmeden 50px */
   .top .row > .round { position: absolute; inset-inline-start: calc(var(--gutter) - 14px); display: grid; place-items: center; width: var(--rb); height: var(--rb); }
   .top .row > .round::after { content: ''; position: absolute; inset: -6px; pointer-events: auto; z-index: -1; }
@@ -205,7 +205,6 @@ nav a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--c
   /* Menü: apple.com'un telefondaki menüsü gibi bütün sayfayı kaplar, bütün satırlar aynı boydadır */
   .mnu { display: block; margin-inline: auto -8px; }
   /* .mnu küçültülmez: ölçeklenen öğe, içindeki tam ekran menüyü kendi boyuna sıkıştırır; yalnız düğmesi küçülür */
-  .top .row > :is(.mnu, .round)::before { display: none; }
   .mnu summary { position: relative; display: grid; place-items: center; width: var(--rb); height: var(--rb); border-radius: 50%; list-style: none; cursor: pointer; }
   .mnu summary::-webkit-details-marker { display: none; }
   .mnu summary::after { content: ''; position: absolute; inset: -6px; }

@@ -46,7 +46,7 @@ export const UI = {
     areasText: 'Karamürsel (Kayacık, 4 Temmuz ve köyler), Altınova, Çiftlikköy, Başiskele, Gölcük ve İzmit',
     sell: 'Mülkünüzü satmak veya kiralamak mı istiyorsunuz?', sellWa: 'Merhaba, mülkümü satmak/kiralamak istiyorum.',
     openDoc: 'Belgeyi büyüt', licence: 'Taşınmaz Ticareti Yetki Belgesi', licenceNo: 'Yetki belgesi no', store: 'Sahibinden Kurumsal Mağaza', storeNote: 'Kurumsal mağaza', hepsi: 'Hepsiemlak Kurumsal Üyelik',
-    sellMenu: 'Mülkünüzü ilana koyun', callUs: 'Telefonla ara', notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil',
+    sellMenu: 'Mülkünüzü ilana koyun', sellBtn: 'Mülkünü sat', callUs: 'Telefonla ara', notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil',
     privacy: 'Gizlilik', privacyTitle: 'Gizlilik ve KVKK aydınlatma metni', formNote: 'Yazdıklarınız sitede kaydedilmez.'
   },
   en: {
@@ -75,7 +75,7 @@ export const UI = {
     areasText: 'Karamürsel (Kayacık, 4 Temmuz and the villages), Altınova, Çiftlikköy, Başiskele, Gölcük and İzmit',
     sell: 'Want to sell or rent out your property?', sellWa: 'Hello, I’d like to sell/rent out my property.',
     openDoc: 'Enlarge document', licence: 'Real estate trade licence', licenceNo: 'Licence no.', store: 'Sahibinden corporate member', storeNote: 'Corporate member', hepsi: 'Hepsiemlak corporate member',
-    sellMenu: 'List your property', callUs: 'Call us', notFound: 'Page not found', home: 'Home', lang: 'Language',
+    sellMenu: 'List your property', sellBtn: 'Sell your property', callUs: 'Call us', notFound: 'Page not found', home: 'Home', lang: 'Language',
     privacy: 'Privacy', privacyTitle: 'Privacy notice', formNote: 'What you type is not stored on the site.'
   },
   ar: {
@@ -104,7 +104,7 @@ export const UI = {
     areasText: 'كارامورسيل (كاياجيك و4 تموز والقرى)، ألتين أوفا، جيفتليك كوي، باشيسكله، غولجوك وإزميت',
     sell: 'هل تريد بيع عقارك أو تأجيره؟', sellWa: 'مرحباً، أريد بيع/تأجير عقاري.',
     openDoc: 'تكبير الوثيقة', licence: 'رخصة تجارة العقارات', licenceNo: 'رقم الرخصة', store: 'عضو مؤسسي في Sahibinden', storeNote: 'عضو مؤسسي', hepsi: 'عضو مؤسسي في Hepsiemlak',
-    sellMenu: 'اعرض عقارك معنا', callUs: 'اتصل بنا', notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة',
+    sellMenu: 'اعرض عقارك معنا', sellBtn: 'بع عقارك', callUs: 'اتصل بنا', notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة',
     privacy: 'الخصوصية', privacyTitle: 'إشعار الخصوصية', formNote: 'ما تكتبه لا يُحفظ في الموقع.'
   }
 };

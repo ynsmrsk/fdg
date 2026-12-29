@@ -13,12 +13,14 @@ const t = UI[lang];
 const fullTitle = `${page === 'home' ? t.homeTitle : title} · ${t.brand} ${t.brand2}`;
 const desc = description || t.desc;
 const alt = l => new URL(href(l, page), Astro.site).href;
-// Telefondaki menü. Harita sayfasında form listenin içinde olduğu için ana sayfadakine gider
+// Mülk sahibinin formu. Harita sayfasında listenin içinde olduğu için ana sayfadakine gider
+const sat = footer ? '#sat' : href(lang) + '#sat';
+// Telefondaki menü
 const menu = [
   [href(lang), t.home, page === 'home'],
   [href(lang, {}), t.listings, typeof page === 'object' && !page.id],
   [href(lang, 'favoriler'), t.favs, page === 'favoriler'],
-  [footer ? '#sat' : href(lang) + '#sat', t.sellMenu],
+  [sat, t.sellMenu],
   ['tel:' + PHONE[0], t.callUs],
   [WA[0], 'WhatsApp']
 ];
@@ -67,14 +69,17 @@ const client = { lang, n: t.n, show: t.show, none: t.none, copied: t.copied, noS
       {page.id && <a class="round tb" href={href(lang, { durum: page.durum })} data-back aria-label={t.listings}><Icon name="back" class="flip" /></a>}
       <a class="logo" href={href(lang)}><Logo {lang} /></a>
       <nav aria-label={t.menu}>
-        <a href={href(lang, {})} class="wide" aria-current={typeof page === 'object' && !page.id ? 'page' : undefined}>{t.listings}</a>
-        <a href={href(lang, 'favoriler')} class="wide" aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><Icon name="heart" /><span class="hide-s">{t.favs}</span></a>
-        <a class="wide" href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
+        <a href={href(lang, {})} aria-current={typeof page === 'object' && !page.id ? 'page' : undefined}>{t.listings}</a>
+        <a href={href(lang, 'favoriler')} aria-label={t.favs} aria-current={page === 'favoriler' ? 'page' : undefined}><Icon name="heart" /><span class="hide-s">{t.favs}</span></a>
+        <a href={footer ? '#iletisim' : href(lang) + '#iletisim'}>{t.contact}</a>
+      </nav>
+      <div class="acts">
         <details class="lang">
           <summary aria-label={`${t.lang}: ${LANGS[lang]}`}><Icon name="globe" />{lang.toUpperCase()}</summary>
           <div>{Object.entries(LANGS).map(([l, name]) => <a href={href(l, page)} hreflang={l} lang={l} data-lang aria-current={l === lang ? 'true' : undefined}>{name}</a>)}</div>
         </details>
-      </nav>
+        <a class="btn dark" href={sat}>{t.sellBtn}</a>
+      </div>
       <details class="mnu">
         <summary aria-label={t.menu}><span aria-hidden="true"></span></summary>
         <div>
