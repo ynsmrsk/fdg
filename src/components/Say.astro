@@ -1,0 +1,26 @@
+---
+import { UI } from '../i18n.js';
+import Stars from './Stars.astro';
+
+// Bir müşteri yorumu. more verilirse uzun yorumun yalnız vurgulu yeri (y.kisa) görünür, düğme tamamını açar (About.astro)
+const { y, lang, more } = Astro.props;
+const t = UI[lang], a = t.abt;
+const dir = y.dil === 'ar' ? 'rtl' : 'ltr';
+// Vurgulanan parça yorumun kendi sözüdür; metinde yoksa derleme durur
+const cut = s => {
+  if (!y.vurgu) return [s];
+  const i = s.indexOf(y.vurgu);
+  if (i < 0) throw new Error(`Yorumda olmayan vurgu: ${y.ad}, ${y.vurgu}`);
+  return [s.slice(0, i), y.vurgu, s.slice(i + y.vurgu.length)];
+};
+const long = more && y.kisa;
+// kalem: yalnız en güçlü sözlerin üstü çizilir, sari ya da yesil
+const words = cut(long ? y.kisa : y.metin);
+---
+<figure class="say" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <figcaption>{y.foto && <img src={y.foto} width="36" height="36" alt="" loading="lazy" decoding="async" />}<span><bdi lang={y.dil}>{y.ad}</bdi>{y.is && <small>{a.did[y.is]}</small>}</span><Stars n={y.puan} /></figcaption>
+  <div class="said">
+    <blockquote lang={y.dil} dir={dir}>“{words[0]}{y.kalem ? <mark class={y.kalem}>{words[1]}</mark> : words[1]}{words[2]}”</blockquote>
+    {long && <button type="button" class="say-more" popovertarget={y.id}>{a.read}</button>}
+  </div>
+</figure>

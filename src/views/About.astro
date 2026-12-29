@@ -1,0 +1,61 @@
+---
+// Karamürsel turu, ofisin mektubu, müşterilerin yorumları, ekip, ofis
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Office from '../components/Office.astro';
+import Letter from '../components/Letter.astro';
+import Say from '../components/Say.astro';
+import Stars from '../components/Stars.astro';
+import Tour from '../components/Tour.astro';
+import { OFIS } from '../data/ofis.js';
+import { UI, LOCALE, WA } from '../i18n.js';
+
+const { lang, all } = Astro.props;
+const t = UI[lang], a = t.abt;
+const num = (n, o) => n.toLocaleString(LOCALE[lang], o);
+const open = all.filter(l => !l.kapandi), live = open.length, here = open.filter(l => l.ilce === 'Karamürsel').length;
+const GOOGLE = 'https://www.google.com/maps?cid=15783363844557285643';
+const LIMIT = 300;
+// Uzun yorum, vurgunun bulunduğu cümleden başlar ve sınıra kadar bütün cümleleri alır. Kısalmıyorsa boş döner: kartta bütünü durur
+const part = y => {
+  if (y.metin.length <= LIMIT) return;
+  const all = y.metin.split(/(?<=[.!?])\s+/), from = Math.max(0, all.findIndex(c => c.includes(y.vurgu)));
+  let to = from + 1;
+  while (to < all.length && all.slice(from, to + 1).join(' ').length <= LIMIT) to++;
+  if (to - from < all.length) return all.slice(from, to).join(' ') + (to < all.length ? ' …' : '');
+};
+// Mülkünü satan ve kiraya veren önce gelir: sayfa en çok onlara seslenir
+const seller = y => ['satti', 'kirayaverdi'].includes(y.is);
+const says = OFIS.yorumlar.toSorted((x, y) => seller(y) - seller(x)).map((y, i) => ({ ...y, kisa: part(y), id: `yorum-${i}` }));
+---
+<Base {lang} page="hakkimizda" title={t.aboutUs} description={a.lead}>
+  <Tour {lang} />
+  <div class="col letter">
+    <Letter {lang} {live} {here} />
+  </div>
+  <section class="says" aria-labelledby="says-h">
+    <div class="col says-head">
+      <h2 id="says-h">{a.words}</h2>
+      <p><Stars />{num(OFIS.google.puan, { minimumFractionDigits: 1 })} · {a.count(num(OFIS.google.adet))}</p>
+      <a class="more" href={GOOGLE}>{a.all}<span><Icon name="chevron" class="flip" /></span></a>
+    </div>
+    {/* Yorumlar Türkçedir: deste Arapça sayfada da soldan sağa döner, kartın etiketleri sayfanın yönündedir */}
+    <blossom-carousel id="yorumlar" class="notes" dir="ltr" style={`--n:${says.length}`}>{says.map((y, i) => <div class="note-slide" style={`--i:${i}`}><Say {y} {lang} more /></div>)}</blossom-carousel>
+    <div class="turn" dir="ltr">
+      <button type="button" data-turn="-1" aria-label={a.prev} aria-controls="yorumlar" disabled><Icon name="chevron" /></button>
+      <button type="button" data-turn="1" aria-label={a.next} aria-controls="yorumlar"><Icon name="chevron" /></button>
+    </div>
+    {says.filter(y => y.kisa).map(y => <div popover id={y.id} class="say-all"><Say {y} {lang} /><button type="button" class="btn" popovertarget={y.id} popovertargetaction="hide">{t.close}</button></div>)}
+  </section>
+  <section class="col crew-sec" aria-labelledby="crew-h">
+    <h2 id="crew-h">{a.people}</h2>
+    <ul class="crew">{OFIS.ekip.map(x => (
+      <li><a href={`${WA[0]}?text=${encodeURIComponent(a.ask(x.ad))}`}><bdi>{x.ad}</bdi><span>{a.job[x.gorev]}</span><Icon name="wa" /><span class="vh">WhatsApp</span></a></li>
+    ))}</ul>
+  </section>
+  <Office {lang}>
+    <h2 id="about-h">{a.visit}</h2>
+    <dl slot="facts" class="contact"><dt>{t.served}</dt><dd>{t.areasText}</dd></dl>
+  </Office>
+  <script>import '../scripts/deste.js';</script>
+</Base>

@@ -1,0 +1,30 @@
+---
+// Hakkımızda'nın girişi: iki satırlık başlık, iki pul (Karamürsel, önünde ofis) ve kaydırdıkça ilerleyen tur (src/scripts/tur.js)
+import { TUR } from '../data/tur.js';
+import { UI } from '../i18n.js';
+
+const { lang } = Astro.props;
+const a = UI[lang].abt, { genis, telefon } = TUR.boy;
+---
+<section class="stage" data-boy={JSON.stringify(TUR.boy)}>
+  <div class="screen">
+    <div class="hello">
+      <div>
+        <h1><span class="l1">{a.h[0]}</span> <span class="l2">{a.h[1]}</span></h1>
+        <p>{a.lead}</p>
+      </div>
+      <div class="stamps">
+        <span><img src="/ofis/pul-karamursel.avif" width="300" height="382" alt={a.bay} decoding="async" /></span>
+        <span><img src="/ofis/pul-ofis.avif" width="330" height="457" alt={a.door} decoding="async" /></span>
+      </div>
+    </div>
+    <div class="tour">
+      <picture>
+        <source media="(min-width: 700px) and (min-height: 560px)" srcset={`/tur/${genis.ad}/000.avif`} width={genis.w} height={genis.h} />
+        <img src={`/tur/${telefon.ad}/000.avif`} width={telefon.w} height={telefon.h} alt={a.tour} fetchpriority="high" decoding="async" />
+      </picture>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
+<script>import '../scripts/tur.js';</script>

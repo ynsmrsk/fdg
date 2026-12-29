@@ -1,0 +1,20 @@
+---
+// Ofisin mektubu: eski kâğıt, süslü baş harf, imza ve ofisin kendi sloganı. Baş harfin sarmaşığı (harf.svg) her harfe uyar, harf onun üstüne yazılır
+import { Font } from 'astro:assets';
+import { OFIS } from '../data/ofis.js';
+import { UI, fmt } from '../i18n.js';
+
+const { lang, live, here } = Astro.props;
+const t = UI[lang], n = fmt(lang), [first, ...rest] = t.abt.letter(n.format(live), n.format(here));
+// Arapça harfler bitişik yazıldığı için baş harf ayrılmaz
+const cap = lang === 'ar' ? '' : first[0];
+---
+{cap && <Font cssVariable="--serif" />}
+<figure class="paper">
+  <blockquote>
+    <p>{cap && <><span class="vh">{first.split(' ')[0]}</span><span class="initial" aria-hidden="true"><svg viewBox="0 0 92 101"><text x="46" y="83" textLength={cap === 'W' ? 76 : undefined} lengthAdjust="spacingAndGlyphs">{cap}</text><path d="M.75.75h90.5v99.5H.75z" stroke-width="1.5" /><path d="M3 3h86v95H3z" stroke-width=".5" /></svg></span><span aria-hidden="true">{first.split(' ')[0].slice(1)}</span></>}{cap ? first.slice(first.indexOf(' ')) : first}</p>
+    {rest.map(p => <p>{p}</p>)}
+  </blockquote>
+  <span class="sign" role="img" aria-label="Furkan Demir"></span>
+  <figcaption>{t.brand} {t.brand2}<small>{OFIS.slogan[lang]}</small></figcaption>
+</figure>

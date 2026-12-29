@@ -1,0 +1,25 @@
+---
+// Ofis: önü, haritası, adresi ve belgeleri. Ana sayfanın sonunda ve Hakkımızda'da; başlığı ve yazısı sayfadan gelir
+import Docs from './Docs.astro';
+import Icon from './Icon.astro';
+import { UI, ADDRESS, PHONE, WA } from '../i18n.js';
+
+const { lang } = Astro.props;
+const t = UI[lang];
+---
+<section class="wrap about" aria-labelledby="about-h">
+  <div class="about-head"><div><slot /></div><slot name="facts" /></div>
+  <div class="office">
+    <img src="/ofis/ofis.avif" width="1000" height="1234" alt={t.abt.door} loading="lazy" decoding="async" />
+    <iframe src={`https://maps.google.com/maps?q=40.69318,29.61784&z=17&hl=${lang}&output=embed`} title={t.officeMap} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="reach">
+      <address>{ADDRESS}</address>
+      <div>
+        <a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784"><Icon name="route" />{t.openMap}</a>
+        <a class="btn" href={'tel:' + PHONE[0]}><Icon name="phone" />{t.call}</a>
+        <a class="btn" href={WA[0]}><Icon name="wa" />WhatsApp</a>
+      </div>
+    </div>
+    <div class="papers"><Docs {lang} /></div>
+  </div>
+</section>

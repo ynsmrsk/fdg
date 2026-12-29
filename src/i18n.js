@@ -5,12 +5,12 @@ export const LANGS = { tr: 'Türkçe', en: 'English', ar: 'العربية' };
 export const LOCALE = { tr: 'tr-TR', en: 'en-GB', ar: 'ar-u-nu-latn' };
 
 // Adres parçaları: Türkçe adresler Türkçe, diğer diller İngilizce
-const SLUG_EN = { ilanlar: 'listings', satilik: 'for-sale', kiralik: 'for-rent', daire: 'apartments', villa: 'villas', arsa: 'land', isyeri: 'commercial', ilan: 'listing', favoriler: 'favourites', gizlilik: 'privacy', kayacik: 'kayacik', '4temmuz': '4-temmuz', koyler: 'villages', yalova: 'altinova-yalova', basiskele: 'basiskele' };
+const SLUG_EN = { ilanlar: 'listings', satilik: 'for-sale', kiralik: 'for-rent', daire: 'apartments', villa: 'villas', arsa: 'land', isyeri: 'commercial', ilan: 'listing', favoriler: 'favourites', gizlilik: 'privacy', hakkimizda: 'about', kayacik: 'kayacik', '4temmuz': '4-temmuz', koyler: 'villages', yalova: 'altinova-yalova', basiskele: 'basiskele' };
 const SLUG = { tr: { ...Object.fromEntries(Object.keys(SLUG_EN).map(k => [k, k])), '4temmuz': '4-temmuz', yalova: 'altinova-yalova' }, en: SLUG_EN, ar: SLUG_EN };
 export const TURLER = { daire: 'Daire', villa: 'Villa', arsa: 'Arsa', isyeri: 'İşyeri' };
 export const turKey = tur => Object.keys(TURLER).find(k => TURLER[k] === tur);
 
-// Sayfa anahtarından adres: { durum, tur, bolge } ilan listesi, { id } ilan, 'favoriler', 'gizlilik', 'home'
+// Sayfa anahtarından adres: { durum, tur, bolge } ilan listesi, { id } ilan, 'favoriler', 'gizlilik', 'hakkimizda', 'home'
 export function href(lang, page = 'home') {
   const s = SLUG[lang], parts = [lang === 'tr' ? '' : lang];
   if (page.id) parts.push(s.ilan, page.id);
@@ -25,7 +25,7 @@ export const UI = {
     desc: 'Karamürsel’de satılık ve kiralık daire, villa, arsa ve işyeri ilanları. Haritada bakın, filtreleyin, arayın ya da WhatsApp’tan yazın.',
     listings: 'İlanlar', favs: 'Favoriler', contact: 'İletişim', all: 'Tümü', areas: 'Bölgeler', menu: 'Ana menü',
     satilik: 'Satılık', kiralik: 'Kiralık', closed: { satilik: 'Satıldı', kiralik: 'Kiralandı' },
-    sf: { what: 'Mülk', where: 'Nerede? Örn. Kayacık', write: 'Yazın', stars: ['103 yorum', 'Google 5★'], send: 'WhatsApp’tan gönder', kinds: ['Daire', 'Villa', 'Arsa', 'İşyeri'], deal: ['Satmak', 'Kiraya vermek'], msg: (k, d, w) => `Merhaba, ${w} bölgesindeki ${k} mülkümü ${d} istiyorum.` }, arsaRow: 'Arsa ve tarla', n: { other: 'ilan' }, perMonth: '/ ay',
+    sf: { what: 'Mülk', where: 'Nerede? Örn. Kayacık', write: 'Yazın', stars: ['104 yorum', 'Google 5★'], send: 'WhatsApp’tan gönder', kinds: ['Daire', 'Villa', 'Arsa', 'İşyeri'], deal: ['Satmak', 'Kiraya vermek'], msg: (k, d, w) => `Merhaba, ${w} bölgesindeki ${k} mülkümü ${d} istiyorum.` }, arsaRow: 'Arsa ve tarla', n: { other: 'ilan' }, perMonth: '/ ay',
     tur: { daire: 'Daire', villa: 'Villa', arsa: 'Arsa', isyeri: 'İşyeri' },
     place: 'Karamürsel', near: ', yakın çevre dahil', homeTitle: 'Karamürsel satılık ve kiralık daire, villa, arsa', listWord: 'ilanları', lists: 'Diğer ilan listeleri', listDesc: 'Fotoğraflara ve haritaya bakın, arayın ya da WhatsApp’tan yazın.', points: 'Öne çıkanlar',
     about: 'Karamürsel’de satılık ve kiralık daire, villa, arsa ve işyeri. Beğendiğiniz ilan için arayın ya da WhatsApp’tan yazın.',
@@ -42,11 +42,18 @@ export const UI = {
     wa: (t, no, url) => `İlan ${no} hakkında bilgi almak istiyorum: ${url}`,
     compare: 'Karşılaştır', cmpThis: 'Başka ilanla karşılaştır', onSah: 'Sahibinden’de gör', cmpHow: ['İki ilan seçin', 'Bir ilan daha seçin', 'Başka ilan ekleyin', '4 ilan seçildi'], cmpAdd: 'Ekle', cmpDrop: 'Çıkar', cmpSeenTab: 'Son baktıklarınız', cmpKinds: { 'satilik-ev': 'Satılık ev', 'kiralik-ev': 'Kiralık ev', 'satilik-arsa': 'Satılık arsa', 'kiralik-arsa': 'Kiralık arsa', 'satilik-isyeri': 'Satılık işyeri', 'kiralik-isyeri': 'Kiralık işyeri' }, want: ['Aradığınızı bulamadınız mı?', 'Uygun ilan gelince WhatsApp’tan haber verelim.', 'Gelince haber ver'], wantMsg: 'Merhaba, şöyle bir ilan arıyorum: {s}. Uygun bir ilan gelince haber verir misiniz?', wantAny: 'Merhaba, ilan arıyorum. Yeni ilan gelince haber verir misiniz?', favAdded: 'Favorilere eklendi', cmpSeen: 'Son baktığınız {n} ilanı karşılaştırın', cmpSub: 'Hepsi yan yana', noFavs: 'Henüz favori yok. Bir ilanın kalbine basınca burada görünür.', seeListings: 'İlanlara bak',
     floor: k => /^\d+$/.test(k) ? `${k}. kat` : k.toLocaleLowerCase('tr'),
-    reviews: 'Google’da 103 yorumda 5 yıldız', team: 'Danışmanlar', served: 'Hizmet bölgeleri',
+    reviews: 'Google’da 104 yorumda 5 yıldız', team: 'Danışmanlar', served: 'Hizmet bölgeleri',
     areasText: 'Karamürsel (Kayacık, 4 Temmuz ve köyler), Altınova, Çiftlikköy, Başiskele, Gölcük ve İzmit',
     sell: 'Mülkünüzü satmak veya kiralamak mı istiyorsunuz?', sellWa: 'Merhaba, mülkümü satmak/kiralamak istiyorum.',
     openDoc: 'Belgeyi büyüt', licence: 'Taşınmaz Ticareti Yetki Belgesi', licenceNo: 'Yetki belgesi no', store: 'Sahibinden Kurumsal Mağaza', storeNote: 'Kurumsal mağaza', hepsi: 'Hepsiemlak Kurumsal Üyelik',
     sellMenu: 'Mülkünüzü ilana koyun', sellBtn: 'Mülkünü sat', callUs: 'Telefonla ara', notFound: 'Bu sayfa bulunamadı', home: 'Ana sayfa', lang: 'Dil',
+    aboutUs: 'Hakkımızda', abt: {
+      h: ['Karamürsel’de', 'gayrimenkul ofisiniz'], lead: '4 Temmuz Mahallesi’ndeki ofisimizde satılık ve kiralık daire, villa, arsa ve işyerleriyle ilgileniyoruz.',
+      tour: 'Karamürsel’in havadan görünüşü', door: 'Ofisimizin önü', bay: 'Karamürsel’in evleri ve körfez', words: 'Mülkünüzü emanet etmeden önce okuyun', prev: 'Önceki yorum', next: 'Sonraki yorum', count: n => `Google’da ${n} yorum`, did: { satti: 'Evini sattı', kirayaverdi: 'Evini kiraya verdi', aldi: 'Ev aldı', arsa: 'Arsa aldı', kiraladi: 'Ev kiraladı' }, read: 'Tamamını oku', all: 'Google’da gör',
+      // Mektup. Dayanağı: yayındaki ilanlar, ofisin Armut ve Endeksa'da kendini anlatışı, tamirat ve satış sonrası desteği anlatan Google yorumları
+      letter: (n, here) => [`Karamürsel’i sokak sokak tanıyoruz. Bugün yayında olan ${n} ilanın ${here} tanesi burada: Kayacık’ta deniz gören daireler de var, Kızderbent’te arsalar da.`, 'Mülkünüzü bize emanet ettiğinizde tapudaki işlemleri biz takip ederiz. Şehir dışındaysanız kiralık evinizin tamiratıyla da ilgileniriz. İş bittikten sonra da aklınıza bir şey takılırsa bizi arayın.'],
+      job: { sahip: 'Ofis sahibi', danisman: 'Gayrimenkul danışmanı' }, ask: ad => `Merhaba, ${ad} ile görüşmek istiyorum.`, people: 'Ekibimiz', visit: 'Ofisimize gelin'
+    },
     privacy: 'Gizlilik', privacyTitle: 'Gizlilik ve KVKK aydınlatma metni', formNote: 'Yazdıklarınız sitede kaydedilmez.'
   },
   en: {
@@ -54,7 +61,7 @@ export const UI = {
     desc: 'Apartments, villas, land and commercial property for sale and rent in Karamürsel, Kocaeli. Browse on the map, filter, call or message on WhatsApp.',
     listings: 'Listings', favs: 'Favourites', contact: 'Contact', all: 'All', areas: 'Areas', menu: 'Main menu',
     satilik: 'For sale', kiralik: 'For rent', closed: { satilik: 'Sold', kiralik: 'Rented' },
-    sf: { what: 'Property', where: 'Where? E.g. Kayacık', write: 'Message', stars: ['103 reviews', 'Google 5★'], send: 'Send on WhatsApp', kinds: ['Apartment', 'Villa', 'Land', 'Shop'], deal: ['Sell', 'Rent out'], msg: (k, d, w) => `Hello, I’d like to ${d} my ${k} in ${w}.` }, arsaRow: 'Land and fields', n: { one: 'listing', other: 'listings' }, perMonth: '/ month',
+    sf: { what: 'Property', where: 'Where? E.g. Kayacık', write: 'Message', stars: ['104 reviews', 'Google 5★'], send: 'Send on WhatsApp', kinds: ['Apartment', 'Villa', 'Land', 'Shop'], deal: ['Sell', 'Rent out'], msg: (k, d, w) => `Hello, I’d like to ${d} my ${k} in ${w}.` }, arsaRow: 'Land and fields', n: { one: 'listing', other: 'listings' }, perMonth: '/ month',
     tur: { daire: 'Apartments', villa: 'Villas', arsa: 'Land', isyeri: 'Commercial' },
     place: 'Karamürsel', near: ' and nearby', homeTitle: 'Property for sale and rent in Karamürsel, Kocaeli', lists: 'More listings', listDesc: 'See photos and the map, then call or message us on WhatsApp.', points: 'Highlights',
     about: 'Apartments, villas, land and commercial property for sale and rent in Karamürsel. Call or message us on WhatsApp about any listing.',
@@ -71,11 +78,17 @@ export const UI = {
     wa: (t, no, url) => `I’d like more information about listing ${no}: ${url}`,
     compare: 'Compare', cmpThis: 'Compare with another listing', onSah: 'View on Sahibinden', cmpHow: ['Choose two listings', 'Choose one more listing', 'Add more listings', '4 listings chosen'], cmpAdd: 'Add', cmpDrop: 'Remove', cmpSeenTab: 'Recently viewed', cmpKinds: { 'satilik-ev': 'Homes for sale', 'kiralik-ev': 'Homes for rent', 'satilik-arsa': 'Land for sale', 'kiralik-arsa': 'Land for rent', 'satilik-isyeri': 'Shops for sale', 'kiralik-isyeri': 'Shops for rent' }, want: ['Not what you’re looking for?', 'We’ll message you on WhatsApp when one comes in.', 'Notify me'], wantMsg: 'Hello, I’m looking for: {s}. Could you let me know when a match comes in?', wantAny: 'Hello, I’m looking for a property. Could you let me know about new listings?', favAdded: 'Saved to favourites', cmpSeen: 'Compare the last {n} listings you viewed', cmpSub: 'All side by side', noFavs: 'No favourites yet. Tap the heart on a listing to save it here.', seeListings: 'Browse listings',
     floor: k => /^\d+$/.test(k) ? `floor ${k}` : ({ Zemin: 'ground floor', 'Yüksek giriş': 'raised ground floor', 'Bahçe katı': 'garden floor', 'Çatı katı': 'top floor', 'Müstakil': 'detached' }[k] || k),
-    reviews: '5 stars from 103 reviews on Google', team: 'Advisors', served: 'Areas we cover',
+    reviews: '5 stars from 104 reviews on Google', team: 'Advisors', served: 'Areas we cover',
     areasText: 'Karamürsel (Kayacık, 4 Temmuz and the villages), Altınova, Çiftlikköy, Başiskele, Gölcük and İzmit',
     sell: 'Want to sell or rent out your property?', sellWa: 'Hello, I’d like to sell/rent out my property.',
     openDoc: 'Enlarge document', licence: 'Real estate trade licence', licenceNo: 'Licence no.', store: 'Sahibinden corporate member', storeNote: 'Corporate member', hepsi: 'Hepsiemlak corporate member',
     sellMenu: 'List your property', sellBtn: 'Sell your property', callUs: 'Call us', notFound: 'Page not found', home: 'Home', lang: 'Language',
+    aboutUs: 'About us', abt: {
+      h: ['Karamürsel’s', 'real estate office'], lead: 'From our office in the 4 Temmuz neighbourhood we handle apartments, villas, land and commercial property for sale and rent.',
+      tour: 'Karamürsel from the air', door: 'The front of our office', bay: 'Karamürsel’s homes and the gulf', words: 'Read this before you list your property', prev: 'Previous review', next: 'Next review', count: n => `${n} reviews on Google`, did: { satti: 'Sold a home', kirayaverdi: 'Rented out a home', aldi: 'Bought a home', arsa: 'Bought land', kiraladi: 'Rented a home' }, read: 'Read it all', all: 'See on Google',
+      letter: (n, here) => [`We know Karamürsel street by street. Of the ${n} listings we have today, ${here} are right here, from sea-view apartments in Kayacık to land in Kızderbent.`, 'When you leave your property with us, we follow the title deed work for you. If you live out of town, we also see to repairs in the home you rent out. And once it is all done, you can still call us with any question.'],
+      job: { sahip: 'Office owner', danisman: 'Property advisor' }, ask: ad => `Hello, I would like to speak with ${ad}.`, people: 'Our team', visit: 'Visit our office'
+    },
     privacy: 'Privacy', privacyTitle: 'Privacy notice', formNote: 'What you type is not stored on the site.'
   },
   ar: {
@@ -83,7 +96,7 @@ export const UI = {
     desc: 'شقق وفلل وأراضٍ ومحلات للبيع والإيجار في كارامورسيل، كوجالي. تصفح على الخريطة، استخدم الفلاتر، اتصل أو راسلنا على واتساب.',
     listings: 'الإعلانات', favs: 'المفضلة', contact: 'اتصل بنا', all: 'الكل', areas: 'المناطق', menu: 'القائمة الرئيسية',
     satilik: 'للبيع', kiralik: 'للإيجار', closed: { satilik: 'تم البيع', kiralik: 'تم التأجير' },
-    sf: { what: 'العقار', where: 'المكان، مثلاً Kayacık', write: 'راسلنا', stars: ['103 تقييمات', 'Google 5★'], send: 'إرسال عبر واتساب', kinds: ['شقة', 'فيلا', 'أرض', 'محل'], deal: ['بيع', 'تأجير'], msg: (k, d, w) => `مرحباً، أريد ${d} ${k} في ${w}.` }, arsaRow: 'أراضٍ وحقول', n: { few: 'إعلانات', many: 'إعلانًا', other: 'إعلان' }, perMonth: '/ شهرياً',
+    sf: { what: 'العقار', where: 'المكان، مثلاً Kayacık', write: 'راسلنا', stars: ['104 تقييمات', 'Google 5★'], send: 'إرسال عبر واتساب', kinds: ['شقة', 'فيلا', 'أرض', 'محل'], deal: ['بيع', 'تأجير'], msg: (k, d, w) => `مرحباً، أريد ${d} ${k} في ${w}.` }, arsaRow: 'أراضٍ وحقول', n: { few: 'إعلانات', many: 'إعلانًا', other: 'إعلان' }, perMonth: '/ شهرياً',
     tur: { daire: 'شقق', villa: 'فلل', arsa: 'أراضٍ', isyeri: 'محلات تجارية' },
     place: 'كارامورسيل', near: ' ومحيطها', homeTitle: 'عقارات للبيع والإيجار في كارامورسيل', lists: 'قوائم أخرى', listDesc: 'شاهد الصور والخريطة، ثم اتصل أو راسلنا على واتساب.', points: 'أبرز المزايا',
     about: 'شقق وفلل وأراضٍ ومحلات للبيع والإيجار في كارامورسيل. اتصل بنا أو راسلنا على واتساب بخصوص أي إعلان.',
@@ -100,11 +113,17 @@ export const UI = {
     wa: (t, no, url) => `أريد معلومات عن الإعلان ${no}: ${url}`,
     compare: 'مقارنة', cmpThis: 'قارن مع إعلان آخر', onSah: 'عرض على Sahibinden', cmpHow: ['اختر إعلانين', 'اختر إعلانًا آخر', 'أضف إعلانات أخرى', 'تم اختيار 4 إعلانات'], cmpAdd: 'إضافة', cmpDrop: 'إزالة', cmpSeenTab: 'شاهدتها مؤخرًا', cmpKinds: { 'satilik-ev': 'منازل للبيع', 'kiralik-ev': 'منازل للإيجار', 'satilik-arsa': 'أراضٍ للبيع', 'kiralik-arsa': 'أراضٍ للإيجار', 'satilik-isyeri': 'محلات للبيع', 'kiralik-isyeri': 'محلات للإيجار' }, want: ['لم تجد ما تبحث عنه؟', 'سنخبرك عبر واتساب عند توفر إعلان مناسب.', 'أخبرني'], wantMsg: 'مرحبًا، أبحث عن: {s}. هل يمكنكم إخباري عند توفر إعلان مناسب؟', wantAny: 'مرحبًا، أبحث عن عقار. هل يمكنكم إخباري بالإعلانات الجديدة؟', favAdded: 'أُضيف إلى المفضلة', cmpSeen: 'قارن آخر {n} إعلانات شاهدتها', cmpSub: 'جنبًا إلى جنب', noFavs: 'لا توجد مفضلة بعد. اضغط على القلب في أي إعلان لحفظه هنا.', seeListings: 'تصفح الإعلانات',
     floor: k => /^\d+$/.test(k) ? `الطابق ${k}` : ({ Zemin: 'الطابق الأرضي', 'Yüksek giriş': 'طابق أرضي مرتفع', 'Bahçe katı': 'طابق الحديقة', 'Çatı katı': 'الطابق الأخير', 'Müstakil': 'مستقل' }[k] || k),
-    reviews: '5 نجوم من 103 تقييمات على Google', team: 'المستشارون', served: 'المناطق التي نخدمها',
+    reviews: '5 نجوم من 104 تقييمات على Google', team: 'المستشارون', served: 'المناطق التي نخدمها',
     areasText: 'كارامورسيل (كاياجيك و4 تموز والقرى)، ألتين أوفا، جيفتليك كوي، باشيسكله، غولجوك وإزميت',
     sell: 'هل تريد بيع عقارك أو تأجيره؟', sellWa: 'مرحباً، أريد بيع/تأجير عقاري.',
     openDoc: 'تكبير الوثيقة', licence: 'رخصة تجارة العقارات', licenceNo: 'رقم الرخصة', store: 'عضو مؤسسي في Sahibinden', storeNote: 'عضو مؤسسي', hepsi: 'عضو مؤسسي في Hepsiemlak',
     sellMenu: 'اعرض عقارك معنا', sellBtn: 'بع عقارك', callUs: 'اتصل بنا', notFound: 'الصفحة غير موجودة', home: 'الرئيسية', lang: 'اللغة',
+    aboutUs: 'من نحن', abt: {
+      h: ['مكتبكم العقاري', 'في كارامورسيل'], lead: 'من مكتبنا في حي 4 تموز نعمل في بيع وتأجير الشقق والفلل والأراضي والمحلات.',
+      tour: 'كارامورسيل من الجو', door: 'واجهة مكتبنا', bay: 'بيوت كارامورسيل والخليج', words: 'اقرأ هذا قبل أن تعهد إلينا بعقارك', prev: 'التقييم السابق', next: 'التقييم التالي', count: n => `${n} تقييمات على Google`, did: { satti: 'بيع منزل', kirayaverdi: 'تأجير منزل', aldi: 'شراء منزل', arsa: 'شراء أرض', kiraladi: 'استئجار منزل' }, read: 'اقرأ التقييم كاملاً', all: 'عرض على Google',
+      letter: (n, here) => [`نعرف كارامورسيل شارعًا شارعًا. لدينا اليوم ${n} إعلانًا، منها ${here} هنا: من شقق تطل على البحر في كاياجيك إلى أراضٍ في كيزدربنت.`, 'عندما تعهد إلينا بعقارك نتابع معاملات الطابو من أجلك. وإن كنت تقيم خارج المدينة نهتم أيضًا بإصلاحات البيت الذي تؤجّره. وبعد إتمام العمل، اتصل بنا متى خطر لك سؤال.'],
+      job: { sahip: 'صاحب المكتب', danisman: 'مستشار عقاري' }, ask: ad => `مرحبًا، أودّ التحدث مع ${ad}.`, people: 'فريقنا', visit: 'زوروا مكتبنا'
+    },
     privacy: 'الخصوصية', privacyTitle: 'إشعار الخصوصية', formNote: 'ما تكتبه لا يُحفظ في الموقع.'
   }
 };

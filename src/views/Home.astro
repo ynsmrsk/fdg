@@ -5,10 +5,11 @@ import Icon from '../components/Icon.astro';
 import Card from '../components/Card.astro';
 import Recent from '../components/Recent.astro';
 import Sell from '../components/Sell.astro';
-import Docs from '../components/Docs.astro';
+import Office from '../components/Office.astro';
+import { OFIS } from '../data/ofis.js';
 import { foto } from '../lib/foto.js';
 import { lists, same } from '../lib/liste.js';
-import { UI, count, href, turKey, BOLGELER, bolgeName, PHONE, WA, ADDRESS } from '../i18n.js';
+import { UI, count, href, turKey, BOLGELER, bolgeName, PHONE } from '../i18n.js';
 
 const { lang, all } = Astro.props;
 const t = UI[lang];
@@ -52,19 +53,15 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'F
     </section>
   ))}
   <div class="wrap"><Sell {lang} /></div>
-  <section class="wrap about" aria-labelledby="about-h">
+  <Office {lang}>
     <h2 id="about-h">{t.brand} {t.brand2}</h2>
     <p>{t.about}</p>
-    <dl class="contact facts-list">
+    <a class="more" href={href(lang, 'hakkimizda')}>{t.aboutUs}<span><Icon name="chevron" class="flip" /></span></a>
+    <dl slot="facts" class="contact">
       <dt>{t.served}</dt><dd>{t.areasText}</dd>
-      <dt>{t.team}</dt><dd>Furkan Demir, Behçet Türköz, Hakkı Demir</dd>
+      <dt>{t.team}</dt><dd>{OFIS.ekip.map(x => x.ad).join(', ')}</dd>
     </dl>
-    <Docs {lang} />
-    <figure class="map">
-      <iframe src={`https://maps.google.com/maps?q=40.69318,29.61784&z=17&hl=${lang}&output=embed`} title={t.officeMap} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      <figcaption>{ADDRESS} · <a href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784">{t.openMap}</a></figcaption>
-    </figure>
-  </section>
+  </Office>
   <script type="application/json" id="ids" set:html={gom(Object.fromEntries(all.filter(l => l.kaynak.site === 'emlakjet').map(l => [l.kaynak.no, l.id])))} />
   <script is:inline>
     // Eski tek sayfalık adresler (#ilan-…, #ilanlar-…, #favoriler) yeni adreslere gider
