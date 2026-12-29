@@ -31,9 +31,9 @@ const areas = BOLGELER.map(b => {
   return { key: b[0], to: own ? href(lang, own) : href(lang, {}) + '?bolge=' + b[0], name: bolgeName(lang, b), n: list.length, img: foto(src) };
 }).filter(Boolean);
 // Belgelerdeki kimlik numarası ve doğrulama kodu dosyada kapatılmıştır; asılları depoya konmaz
-const docs = [['yetki', t.licence, t.licence, `No ${YETKI}`, 1792, 1168, 1668, 1040], ['sahibinden', t.store, 'Sahibinden', t.storeNote, 1476, 2098, 1274, 1812],
+const docs = [['yetki', t.licence, t.licence, `No ${YETKI}`, 1792, 1168], ['sahibinden', t.store, 'Sahibinden', t.storeNote, 1476, 2098],
   // Belgenin süresi 20.08.2025'te dolmuştur
-  ['hepsiemlak', t.hepsi, 'Hepsiemlak', t.storeNote, 1368, 1932, 1274, 1812]].map(([ad, alt, title, note, w, h, iw, ih]) => ({ src: `/belge/${ad}-ic-640.avif`, iw, ih, thumb: `/belge/${ad}-640.avif`, big: `/belge/${ad}.avif`, alt, title, note, w, h }));
+  ['hepsiemlak', t.hepsi, 'Hepsiemlak', t.storeNote, 1368, 1932]].map(([ad, alt, title, note, w, h]) => ({ thumb: `/belge/${ad}-640.avif`, big: `/belge/${ad}.avif`, alt, title, note, w, h }));
 const dt = { open: t.openDoc, photos: t.docs, close: t.close, prev: t.prev, next: t.next, carousel: t.docs, slide: t.docs };
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href }, {
   '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href,

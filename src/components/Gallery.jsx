@@ -74,16 +74,15 @@ function Viewer({ photos, t }) {
   );
 }
 
-// Ofisin belgeleri (ana sayfa). Küçük resimde çerçeve yoktur, büyüğünde vardır: iki ayrı resim uçarken birbirine karışır (crossfade),
-// yoksa çerçeve yol sonunda bir anda kaybolur
+// Ofisin belgeleri (ana sayfa)
 export function Docs({ photos, dir, t }) {
   return (
     <Lightbox.Root dir={dir}>
       <ul className="docs">
         {photos.map((p, i) => (
           <li key={i}>
-            <Lightbox.Trigger itemId={String(i)} className="doc" crossfade="both" aria-label={`${t.open}: ${p.alt}`}>
-              {refs => <Photo {...refs} src={p.src} width={p.iw} height={p.ih} alt="" loading="lazy" decoding="async" />}
+            <Lightbox.Trigger itemId={String(i)} className="doc" aria-label={`${t.open}: ${p.alt}`}>
+              {refs => <Photo {...refs} src={p.thumb} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" />}
             </Lightbox.Trigger>
             <p>{p.title}{p.note && <small>{p.note}</small>}</p>
           </li>

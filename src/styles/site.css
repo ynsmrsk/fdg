@@ -517,11 +517,11 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .about h2 { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
 .about > p { margin-top: 14px; color: var(--text-muted); max-width: 60ch; }
 .facts-list { margin-top: 24px; max-width: 70ch; }
-/* Ofisin belgeleri: ikisi aynı yükseklikte (sütunlar en-boy oranı). Küçük resimde belgenin renkli çerçevesi yoktur; dokununca aslı tam ekran açılır */
-.docs { display: grid; grid-template-columns: minmax(0, 1.604fr) minmax(0, .703fr) minmax(0, .703fr); gap: clamp(10px, 3vw, 16px); margin: 28px 0 0; padding: 0; max-width: 586px; list-style: none; }
+/* Ofisin belgeleri: üçü aynı yükseklikte (sütunlar en-boy oranı), kendi çerçevesiyle ve köşeleri keskin; dokununca tam ekran açılır */
+.docs { display: grid; grid-template-columns: minmax(0, 1.534fr) minmax(0, .704fr) minmax(0, .708fr); gap: clamp(10px, 3vw, 16px); margin: 28px 0 0; padding: 0; max-width: 586px; list-style: none; }
 .doc { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; transition: scale .5s var(--spring); }
 .doc:active { scale: .97; }
-.doc img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.doc img { display: block; width: 100%; height: auto; }
 .docs p { margin-top: 10px; font-size: min(14px, 3.5vw); font-weight: 500; line-height: 1.35; }
 .docs small { display: block; color: var(--text-muted); font-size: min(13px, 3.4vw); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) { .doc { transition: none; } }
