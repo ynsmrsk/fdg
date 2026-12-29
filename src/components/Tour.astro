@@ -20,7 +20,7 @@ const a = UI[lang].abt, { genis, telefon } = TUR.boy;
     </div>
     <div class="tour">
       <picture>
-        <source media="(min-width: 700px) and (min-height: 560px)" srcset={`/tur/${genis.ad}/000.avif`} width={genis.w} height={genis.h} />
+        <source media="(min-width: 700px)" srcset={`/tur/${genis.ad}/000.avif`} width={genis.w} height={genis.h} />
         <img src={`/tur/${telefon.ad}/000.avif`} width={telefon.w} height={telefon.h} alt={a.tour} fetchpriority="high" decoding="async" />
       </picture>
       <canvas aria-hidden="true"></canvas>

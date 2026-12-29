@@ -532,13 +532,12 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .stamps span:first-child { top: 0; inset-inline-end: 0; width: calc(11 * var(--p)); height: calc(14 * var(--p)); rotate: 7deg; }
 .stamps span:last-child { bottom: 0; inset-inline-start: 0; width: calc(12 * var(--p)); height: calc(16 * var(--p)); rotate: -5deg; }
 .stamps img { display: block; width: 100%; height: 100%; padding: calc(.8 * var(--p)); object-fit: cover; background: #fffdf6; --hole: radial-gradient(circle, #0000 calc(.27 * var(--p)), #000 calc(.27 * var(--p) + .5px)) calc(var(--p) / -2) calc(var(--p) / -2) / var(--p) var(--p); --in: linear-gradient(#000 0 0) 50% / calc(100% - var(--p)) calc(100% - var(--p)) no-repeat; -webkit-mask: var(--in), var(--hole); mask: var(--in), var(--hole); }
-.tour { position: relative; width: calc(100% - 2 * var(--gutter)); margin: 28px auto 0; overflow: hidden; border-radius: var(--r); background: var(--surface-soft); }
+.tour { position: relative; margin-top: 28px; overflow: hidden; background: var(--surface-soft); }
 .tour :is(img, canvas) { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tour canvas { position: absolute; inset: 0; opacity: 0; }
-.stage { --r: 6px; }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  /* Telefonda resim ortaya gelir, boyu değişmez */
-  .stage { --w: calc(100vw - 2 * var(--gutter)); --h: min(116vw, 60svh); --top: max(40svh, 296px); --rise: calc(var(--top) - 50svh + var(--h) / 2); --scrub: 170svh; --out: 55svh; height: calc(100svh + var(--rise) + var(--scrub) + var(--out)); margin-top: calc(-1 * var(--bar)); }
+  /* Telefonda resim kenardan kenaradır: ortaya gelir, boyu değişmez */
+  .stage { --h: min(120vw, 60svh); --top: max(40svh, 296px); --rise: calc(var(--top) - 50svh + var(--h) / 2); --scrub: 170svh; --out: 55svh; height: calc(100svh + var(--rise) + var(--scrub) + var(--out)); margin-top: calc(-1 * var(--bar)); }
   /* Mektup sahnenin son ekranına biner: resim yerinde solarken yazı onun üstünden gelir */
   .stage { margin-bottom: calc(-1 * var(--out)); }
   .stage ~ * { position: relative; } /* solan sahne görünmezken de yerindedir: sonrakiler onun üstünde durur ki dokunuş onlara gitsin */
@@ -546,7 +545,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
   .screen { position: sticky; top: 0; height: 100svh; overflow: clip; }
   /* Üst çubuk ile resmin arasını doldurur: yazının üstünde ve altında aynı boşluk kalır. Safari bulanıklığı kutunun kenarında keser, bu yüzden hiçbir şey kutudan taşmaz */
   .hello { position: absolute; inset: var(--bar) 0 auto; height: calc(var(--top) - var(--bar)); }
-  .tour { position: absolute; top: calc(50svh - var(--h) / 2); left: var(--gutter); width: var(--w); height: var(--h); margin: 0; transform: translateY(var(--rise)); }
+  .tour { position: absolute; top: calc(50svh - var(--h) / 2); width: 100%; height: var(--h); margin: 0; transform: translateY(var(--rise)); }
   /* Açılış: satırlar sırayla netleşir, pullar dönerek yerine oturur, en son resim gelir */
   .hello :is(.l1, .l2, p, .stamps img) { animation: focus .8s var(--ease) var(--wait) backwards; }
   .hello .l1 { --wait: .1s; }
@@ -558,8 +557,8 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
   .tour { animation: appear 1s ease .75s backwards; }
   /* Geniş ekranda resim hep ekran boyundadır, küçültülmüş durur; kaydırınca büyür */
   @media (min-width: 700px) and (min-height: 560px) {
-    .stage { --w: min(58vw, 1040px); --h: calc(var(--w) * .5625); --top: 64svh; --scrub: 250svh; --out: 80svh; }
-    .tour { inset: 0; width: 100%; height: 100%; border-radius: 0; --k: max(var(--w) / 100vw, var(--h) / 100svh); transform: translateY(var(--rise)) scale(var(--k)); clip-path: inset(calc(50% - var(--h) / var(--k) / 2) calc(50% - var(--w) / var(--k) / 2) round 9px); }
+    .stage { --w: min(58vw, 1040px); --h: calc(var(--w) * .5625); --r: 6px; --top: 64svh; --scrub: 250svh; --out: 80svh; }
+    .tour { inset: 0; height: 100%; --k: max(var(--w) / 100vw, var(--h) / 100svh); transform: translateY(var(--rise)) scale(var(--k)); clip-path: inset(calc(50% - var(--h) / var(--k) / 2) calc(50% - var(--w) / var(--k) / 2) round 9px); }
   }
 }
 @media (min-width: 700px) { .hello { gap: 28px; width: 640px; } .hello h1 { font-size: 30px; } .stamps { --n: 19; --p: 9px; } }
@@ -594,7 +593,7 @@ html :is(.top, .veil) { transition: opacity .35s ease; }
 .say blockquote { margin: 0; font-size: 16px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
 .stage ~ * { --gap-topic: clamp(120px, 88px + 6vw, 192px); } /* Hakkımızda'nın bölümleri sitenin geri kalanından seyrektir */
 .letter { margin-top: var(--gap-topic); }
-/* Yorumlar: tek bir Blossom Carousel. Kartlar kaydırdıkça defter yaprağı gibi döner (blossom-carousel.com, Flipbook); kaydırmaya bağlı hareketi bilmeyen ya da hareket istemeyen tarayıcıda yan yana durur */
+/* Yorumlar: geniş ekranda dört sütunlu bir duvar (aşağıda), dar ekranda tek bir Blossom Carousel. Destede kartlar kaydırdıkça defter yaprağı gibi döner (blossom-carousel.com, Flipbook); kaydırmaya bağlı hareketi bilmeyen ya da hareket istemeyen tarayıcıda yan yana durur */
 .says, .crew-sec { margin-top: var(--gap-topic); }
 .says { overflow-x: clip; }
 :is(.says, .crew-sec) h2 { font-size: 20px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
@@ -603,8 +602,9 @@ html :is(.top, .veil) { transition: opacity .35s ease; }
 .stars { display: flex; gap: 1px; }
 .stars svg { width: 16px; fill: var(--yellow); }
 .notes { --card: min(420px, 100vw - 64px); --edge: max(var(--gutter), (100% - var(--card)) / 2); display: grid; grid-auto-flow: column; grid-auto-columns: var(--card); gap: 16px; padding: 18px var(--edge) 32px; scroll-snap-type: x mandatory; }
-.note-slide { display: grid; scroll-snap-align: center; }
-@media (prefers-reduced-motion: no-preference) {
+.lane { display: contents; }
+.note-slide { display: grid; order: var(--i); scroll-snap-align: center; }
+@media (max-width: 1199.98px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     /* Kutu üç kart enindedir: ortadaki okunur, iki yanındaki arkasından görünür */
     .notes { width: calc(3 * var(--card)); max-inline-size: none; margin-inline: calc(50% - 1.5 * var(--card)); grid-auto-columns: 100%; gap: 0; padding-inline: var(--card); }
@@ -629,7 +629,39 @@ html :is(.top, .veil) { transition: opacity .35s ease; }
 .turn button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--fill); color: var(--text); cursor: pointer; transition: opacity .2s; }
 .turn button:disabled { opacity: .35; cursor: default; }
 .turn .i { width: 18px; height: 18px; }
-.turn :first-child > .i { rotate: 180deg; }
+.turn [data-turn='-1'] > .i { rotate: 180deg; }
+.turn [data-hold], [data-hold][aria-pressed=false] > :last-child, [data-hold][aria-pressed=true] > :first-child { display: none; }
+/* Duvar: hareket istemeyende ve betiksiz sayfada bütün yorumlar duran dört sütundur; öbürlerinde sütunlar bir pencerenin ardında yavaşça akar (duvar.js) */
+@media (min-width: 1200px) {
+  .says-head, .notes { width: min(1360px, 100% - 2 * var(--gutter)); }
+  .says-head h2 { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
+  .notes { grid: auto / repeat(4, minmax(0, 1fr)); align-items: start; gap: 16px; max-inline-size: none; margin: 28px auto 0; padding: 0; overflow: visible; }
+  .lane { display: grid; }
+  .note-slide { order: 0; padding-bottom: 16px; }
+  .notes .say { box-shadow: none; }
+  .notes blockquote { font-size: 15px; }
+  .notes .stars svg { width: 15px; }
+  .turn { display: none; }
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .notes { position: relative; height: clamp(560px, 84svh, 860px); overflow: clip; content-visibility: auto; } /* görünmeyen duvar akmaz */
+    /* Üst ve alt uçta kartlar sayfanın rengine karışır: maske her karede yeniden çizilirdi, iki örtü çizilmez */
+    .notes::before, .notes::after { content: ''; position: absolute; inset: 0 0 auto; z-index: 1; height: 96px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+    .notes::after { inset: auto 0 0; rotate: 180deg; }
+    /* Sütun kendi eşiyle iki kat boydadır, yarısı kadar gidince başa döner. Gecikmeler ilk kartları örtünün altında, basamak basamak başlatır */
+    .lane { animation-name: flow; animation-duration: 160s; animation-timing-function: linear; animation-iteration-count: infinite; animation-delay: var(--at); }
+    .lane:nth-child(1) { --at: -151s; }
+    .lane:nth-child(2) { --at: -6s; }
+    .lane:nth-child(3) { --at: -147s; }
+    .lane:nth-child(4) { --at: -10s; }
+    .lane:nth-child(even) { animation-direction: reverse; }
+    :is(.notes:is(:hover, .held, :focus-within), .says:has(:popover-open)) .lane { animation-play-state: paused; }
+    .turn { display: flex; margin-top: 20px; }
+    .turn [data-turn] { display: none; }
+    .turn [data-hold] { display: grid; }
+  }
+}
+@media (max-width: 1199.98px), (prefers-reduced-motion: reduce) { .twin { display: none; } }
+@keyframes flow { to { transform: translateY(-50%); } }
 .say-more { margin-top: 6px; padding: 6px 0; border: 0; background: none; color: var(--link); font-size: 14px; font-weight: 600; cursor: pointer; }
 .say-all { width: min(560px, 100vw - 32px); max-height: min(720px, 100dvh - 48px); margin: auto; padding: 0 0 14px; border: 0; border-radius: calc(20px * var(--k)); corner-shape: squircle; overscroll-behavior: contain; }
 .say-all .say { box-shadow: none; }

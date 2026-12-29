@@ -1,7 +1,7 @@
-// Yorum destesi: oklar, yandan görünen karta dokunma ve klavye
+// Yorum destesi: oklar, yandan görünen karta dokunma ve klavye. Geniş ekranda deste yerine duvar vardır (duvar.js)
 const deck = document.getElementById('yorumlar');
 if (deck) {
-  const buttons = [...document.querySelectorAll('[data-turn]')], cards = [...deck.children], last = cards.length - 1;
+  const buttons = [...document.querySelectorAll('[data-turn]')], cards = [...deck.querySelectorAll('.note-slide')].sort((a, b) => a.style.getPropertyValue('--i') - b.style.getPropertyValue('--i')), wall = matchMedia('(min-width: 1200px)'), last = cards.length - 1;
   const step = () => (deck.scrollWidth - deck.clientWidth) / last, at = () => deck.scrollLeft / step();
   let goal = null; // üst üste basınca her basış bir kart ilerletir, yarıdaki kayma beklenmez
   const go = i => {
@@ -11,6 +11,7 @@ if (deck) {
   const sync = () => buttons.forEach(b => { b.disabled = +b.dataset.turn < 0 ? at() < .5 : at() > last - .5; });
   for (const b of buttons) b.addEventListener('click', () => go((goal ?? Math.round(at())) + +b.dataset.turn));
   const show = e => {
+    if (wall.matches) return;
     const i = cards.findIndex(c => c.contains(e.target));
     if (i >= 0 && i !== Math.round(at())) go(i);
   };

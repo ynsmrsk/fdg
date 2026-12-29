@@ -26,7 +26,14 @@ const part = y => {
 };
 // Mülkünü satan ve kiraya veren önce gelir: sayfa en çok onlara seslenir
 const seller = y => ['satti', 'kirayaverdi'].includes(y.is);
-const says = OFIS.yorumlar.toSorted((x, y) => seller(y) - seller(x)).map((y, i) => ({ ...y, kisa: part(y), id: `yorum-${i}` }));
+const says = OFIS.yorumlar.toSorted((x, y) => seller(y) - seller(x)).map((y, i) => ({ ...y, kisa: part(y), id: `yorum-${i}`, i }));
+// Geniş ekrandaki duvarın dört sütunu: her yorum o an en kısa olan sütuna girer. Dar ekranda sütunlar yok olur, kartlar --i sırasıyla tek destedir
+const lanes = Array.from({ length: 4 }, () => ({ boy: 0, list: [] }));
+for (const y of says) {
+  const lane = lanes.reduce((a, b) => b.boy < a.boy ? b : a);
+  lane.list.push(y);
+  lane.boy += 130 + (y.kisa ?? y.metin).length; // 130: kartın yazı dışındaki boyu, harf cinsinden
+}
 ---
 <Base {lang} page="hakkimizda" title={t.aboutUs} description={a.lead}>
   <Tour {lang} />
@@ -40,10 +47,11 @@ const says = OFIS.yorumlar.toSorted((x, y) => seller(y) - seller(x)).map((y, i) 
       <a class="more" href={GOOGLE}>{a.all}<span><Icon name="chevron" class="flip" /></span></a>
     </div>
     {/* Yorumlar Türkçedir: deste Arapça sayfada da soldan sağa döner, kartın etiketleri sayfanın yönündedir */}
-    <blossom-carousel id="yorumlar" class="notes" dir="ltr" style={`--n:${says.length}`}>{says.map((y, i) => <div class="note-slide" style={`--i:${i}`}><Say {y} {lang} more /></div>)}</blossom-carousel>
+    <blossom-carousel id="yorumlar" class="notes" dir="ltr" style={`--n:${says.length}`}>{lanes.map(({ list }) => <div class="lane">{list.map(y => <div class="note-slide" style={`--i:${y.i}`}><Say {y} {lang} more /></div>)}</div>)}</blossom-carousel>
     <div class="turn" dir="ltr">
       <button type="button" data-turn="-1" aria-label={a.prev} aria-controls="yorumlar" disabled><Icon name="chevron" /></button>
       <button type="button" data-turn="1" aria-label={a.next} aria-controls="yorumlar"><Icon name="chevron" /></button>
+      <button type="button" data-hold aria-label={a.hold} aria-pressed="false" aria-controls="yorumlar"><Icon name="pause" /><Icon name="play" /></button>
     </div>
     {says.filter(y => y.kisa).map(y => <div popover id={y.id} class="say-all"><Say {y} {lang} /><button type="button" class="btn" popovertarget={y.id} popovertargetaction="hide">{t.close}</button></div>)}
   </section>
@@ -57,5 +65,5 @@ const says = OFIS.yorumlar.toSorted((x, y) => seller(y) - seller(x)).map((y, i) 
     <h2 id="about-h">{a.visit}</h2>
     <dl slot="facts" class="contact"><dt>{t.served}</dt><dd>{t.areasText}</dd></dl>
   </Office>
-  <script>import '../scripts/deste.js';</script>
+  <script>import '../scripts/deste.js'; import '../scripts/duvar.js';</script>
 </Base>

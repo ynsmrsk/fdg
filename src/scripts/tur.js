@@ -1,10 +1,10 @@
-// Hakkımızda'nın girişi: kaydırdıkça ilerleyen Karamürsel uçuşu. Resim ekranın dibinden ortaya çıkar, geniş ekranda büyüyüp ekranı doldurur;
+// Hakkımızda'nın girişi: kaydırdıkça ilerleyen Karamürsel uçuşu. Resim ekranın dibinden ortaya çıkar; telefonda kenardan kenaradır, geniş ekranda büyüyüp ekranı doldurur;
 // sonunda yerinde solar, sayfanın yazısı onun üstüne gelir.
 // Kaydırmayla sarılan video takıldığı için kareler tek tek resimdir (scripts/tur.mjs). Hareket istemeyende ve betiksiz sayfada ilk kare duran bir fotoğraftır (site.css, .stage)
 const stage = document.querySelector('.stage');
 if (stage && matchMedia('(prefers-reduced-motion: no-preference) and (scripting: enabled)').matches) {
   const box = stage.querySelector('.tour'), hello = stage.querySelector('.hello'), canvas = stage.querySelector('canvas'), ctx = canvas.getContext('2d', { alpha: false });
-  const { genis, telefon } = JSON.parse(stage.dataset.boy), wide = matchMedia('(min-width: 700px) and (min-height: 560px)');
+  const { genis, telefon } = JSON.parse(stage.dataset.boy), wide = matchMedia('(min-width: 700px)'), tall = matchMedia('(min-height: 560px)'); // yan tutulan telefon geniş kareleri kullanır ama resim büyümez
   const NEAR = 8; // çözülmüş duran kareler: iki yanda bu kadarı. Hepsi çözülürse telefonun belleği yetmez
   const clamp = n => Math.min(1, Math.max(0, n)), ease = n => n * n * (3 - 2 * n);
   let set, blobs, ready, busy, geo, now = 0, goal = 0, dir = 1, drawn, raf = 0, last = 0, began = false;
@@ -47,7 +47,7 @@ if (stage && matchMedia('(prefers-reduced-motion: no-preference) and (scripting:
 
   const measure = () => {
     const s = getComputedStyle(stage), px = n => parseFloat(s.getPropertyValue(n)), next = wide.matches ? genis : telefon;
-    geo = { rise: px('--rise'), out: px('--out'), scrub: stage.offsetHeight - stage.firstElementChild.offsetHeight - px('--rise') - px('--out'), w: px('--w'), h: px('--h'), r: px('--r'), W: box.offsetWidth, H: box.offsetHeight, grow: wide.matches };
+    geo = { rise: px('--rise'), out: px('--out'), scrub: stage.offsetHeight - stage.firstElementChild.offsetHeight - px('--rise') - px('--out'), w: px('--w'), h: px('--h'), r: px('--r'), W: box.offsetWidth, H: box.offsetHeight, grow: wide.matches && tall.matches };
     if (next !== set) {
       ready?.forEach(b => b.close());
       set = next; blobs = []; ready = new Map(); busy = new Set(); drawn = undefined;
