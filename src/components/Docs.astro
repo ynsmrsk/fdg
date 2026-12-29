@@ -1,0 +1,16 @@
+---
+import { UI, YETKI } from '../i18n.js';
+
+const { lang } = Astro.props;
+const t = UI[lang];
+// Belgelerdeki kimlik numarası ve doğrulama kodu dosyada kapatılmıştır; asılları depoya konmaz
+const docs = [['yetki', t.licence, t.licence, `No ${YETKI}`, 1792, 1168], ['sahibinden', t.store, 'Sahibinden', t.storeNote, 1476, 2098],
+  // Belgenin süresi 20.08.2025'te dolmuştur
+  ['hepsiemlak', t.hepsi, 'Hepsiemlak', t.storeNote, 1368, 1932]];
+---
+<ul class="docs">{docs.map(([ad, alt, title, note, w, h]) => (
+  <li>
+    <button type="button" class="doc" style={`aspect-ratio: ${w} / ${h}`} aria-expanded="false" aria-label={`${t.openDoc}: ${alt}`}><img src={`/belge/${ad}.avif`} width={w} height={h} alt="" loading="lazy" decoding="sync" /></button>
+    <p>{title}<small>{note}</small></p>
+  </li>
+))}</ul>

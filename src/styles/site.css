@@ -517,14 +517,23 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .about h2 { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
 .about > p { margin-top: 14px; color: var(--text-muted); max-width: 60ch; }
 .facts-list { margin-top: 24px; max-width: 70ch; }
-/* Ofisin belgeleri: üçü aynı yükseklikte (sütunlar en-boy oranı), kendi çerçevesiyle ve köşeleri keskin; dokununca tam ekran açılır */
-.docs { display: grid; grid-template-columns: minmax(0, 1.534fr) minmax(0, .704fr) minmax(0, .708fr); gap: clamp(10px, 3vw, 16px); margin: 28px 0 0; padding: 0; max-width: 586px; list-style: none; }
-.doc { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; transition: scale .5s var(--spring); }
-.doc:active { scale: .97; }
-.doc img { display: block; width: 100%; height: auto; }
+/* Ofisin belgeleri: üçü aynı yükseklikte (sütunlar en-boy oranı), kendi çerçevesiyle ve köşeleri keskin; dokununca resmin kendisi büyür (belge.js) */
+.docs { display: grid; grid-template-columns: minmax(0, 1.534fr) minmax(0, .704fr) minmax(0, .708fr); gap: clamp(10px, 3vw, 16px); margin: 28px 0 0; padding: 0; max-width: 586px; width: 100%; list-style: none; }
+.doc { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+/* Safari boyu değişen resmi bir süre kaba çizer, belge kapanınca yazıları kırık kalıp göz kırpıyordu; optimizeQuality hep temiz çizdirir */
+:is(.doc, .shade) img { display: block; width: 100%; height: auto; image-rendering: optimizeQuality; transform-origin: 0 0; transition: transform .5s var(--ease), scale .5s var(--spring); }
+.doc:active img { scale: .97; transform-origin: 50% 50%; }
+.shade { position: absolute; left: 0; right: 0; z-index: 2000; cursor: zoom-out; }
+.shade::before { content: ''; position: absolute; inset: 0; background: light-dark(rgb(40 36 24 / .4), rgb(0 0 0 / .4)); backdrop-filter: blur(14px); transition: opacity .5s var(--ease); }
+.shade > div { position: absolute; }
+.shut { position: absolute; top: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgb(20 20 18 / .72); color: #fff; font-size: 24px; line-height: 1; transition: opacity .2s .3s; }
+.shade.off { pointer-events: none; }
+.shade.off::before, .shade.off .shut { opacity: 0; }
+.shade.off .shut { transition: opacity .12s; }
+@starting-style { .shade::before, .shut { opacity: 0; } }
 .docs p { margin-top: 10px; font-size: min(14px, 3.5vw); font-weight: 500; line-height: 1.35; }
 .docs small { display: block; color: var(--text-muted); font-size: min(13px, 3.4vw); font-weight: 400; }
-@media (prefers-reduced-motion: reduce) { .doc { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.doc, .shade) img, .shade::before { transition: none !important; } }
 .map { margin-top: 32px; }
 .map iframe { display: block; width: 100%; height: clamp(220px, 40vw, 300px); border: 0; border-radius: var(--radius); background: var(--surface-soft); }
 .map figcaption { margin-top: 12px; color: var(--text-muted); font-size: 15px; }
@@ -533,7 +542,6 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 @media (min-width: 900px) {
   .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto) 1fr; column-gap: clamp(32px, 5vw, 80px); justify-items: start; }
   .about > * { grid-column: 1; }
-  .about > astro-island { width: 100%; }
   /* Harita soldaki yazı ve belgelerle aynı yerde biter */
   .about .map { grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; width: 100%; margin-top: 0; }
   .about .map iframe { flex: 1; height: auto; min-height: 300px; }

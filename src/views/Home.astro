@@ -5,10 +5,10 @@ import Icon from '../components/Icon.astro';
 import Card from '../components/Card.astro';
 import Recent from '../components/Recent.astro';
 import Sell from '../components/Sell.astro';
-import { Docs } from '../components/Gallery.jsx';
+import Docs from '../components/Docs.astro';
 import { foto } from '../lib/foto.js';
 import { lists, same } from '../lib/liste.js';
-import { UI, count, href, turKey, BOLGELER, bolgeName, PHONE, WA, ADDRESS, YETKI } from '../i18n.js';
+import { UI, count, href, turKey, BOLGELER, bolgeName, PHONE, WA, ADDRESS } from '../i18n.js';
 
 const { lang, all } = Astro.props;
 const t = UI[lang];
@@ -30,11 +30,6 @@ const areas = BOLGELER.map(b => {
   const own = pages.find(p => same(p, { bolge: b[0] }));
   return { key: b[0], to: own ? href(lang, own) : href(lang, {}) + '?bolge=' + b[0], name: bolgeName(lang, b), n: list.length, img: foto(src) };
 }).filter(Boolean);
-// Belgelerdeki kimlik numarası ve doğrulama kodu dosyada kapatılmıştır; asılları depoya konmaz
-const docs = [['yetki', t.licence, t.licence, `No ${YETKI}`, 1792, 1168], ['sahibinden', t.store, 'Sahibinden', t.storeNote, 1476, 2098],
-  // Belgenin süresi 20.08.2025'te dolmuştur
-  ['hepsiemlak', t.hepsi, 'Hepsiemlak', t.storeNote, 1368, 1932]].map(([ad, alt, title, note, w, h]) => ({ thumb: `/belge/${ad}-640.avif`, big: `/belge/${ad}.avif`, alt, title, note, w, h }));
-const dt = { open: t.openDoc, photos: t.docs, close: t.close, prev: t.prev, next: t.next, carousel: t.docs, slide: t.docs };
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href }, {
   '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Furkan Demir Gayrimenkul', url: Astro.site.href,
   telephone: PHONE[0], address: { '@type': 'PostalAddress', streetAddress: 'Selahattin Bey Cad. No:17/1, 4 Temmuz Mah.', addressLocality: 'Karamürsel', addressRegion: 'Kocaeli', addressCountry: 'TR' },
@@ -64,7 +59,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'F
       <dt>{t.served}</dt><dd>{t.areasText}</dd>
       <dt>{t.team}</dt><dd>Furkan Demir, Behçet Türköz, Hakkı Demir</dd>
     </dl>
-    <Docs client:visible={{ rootMargin: '600px' }} photos={docs} dir={lang === 'ar' ? 'rtl' : 'ltr'} t={dt} />
+    <Docs {lang} />
     <figure class="map">
       <iframe src={`https://maps.google.com/maps?q=40.69318,29.61784&z=17&hl=${lang}&output=embed`} title={t.officeMap} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <figcaption>{ADDRESS} · <a href="https://www.google.com/maps/search/?api=1&query=40.69318,29.61784">{t.openMap}</a></figcaption>

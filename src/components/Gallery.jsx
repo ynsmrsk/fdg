@@ -45,7 +45,7 @@ function Thumbs({ photos, t }) {
   );
 }
 
-// Tam ekran görüntüleyici: ilan fotoğrafları ve ofisin belgeleri
+// Tam ekran görüntüleyici
 function Viewer({ photos, t }) {
   return (
     <Lightbox.Portal>
@@ -71,25 +71,6 @@ function Viewer({ photos, t }) {
         </div>
       </Lightbox.Content>
     </Lightbox.Portal>
-  );
-}
-
-// Ofisin belgeleri (ana sayfa)
-export function Docs({ photos, dir, t }) {
-  return (
-    <Lightbox.Root dir={dir}>
-      <ul className="docs">
-        {photos.map((p, i) => (
-          <li key={i}>
-            <Lightbox.Trigger itemId={String(i)} className="doc" aria-label={`${t.open}: ${p.alt}`}>
-              {refs => <Photo {...refs} src={p.thumb} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" />}
-            </Lightbox.Trigger>
-            <p>{p.title}{p.note && <small>{p.note}</small>}</p>
-          </li>
-        ))}
-      </ul>
-      <Viewer photos={photos} t={t} />
-    </Lightbox.Root>
   );
 }
 
