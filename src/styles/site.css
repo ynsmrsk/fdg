@@ -537,7 +537,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
 .tour canvas { position: absolute; inset: 0; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   /* Telefonda resim kenardan kenaradır: ortaya gelir, boyu değişmez */
-  .stage { --h: min(120vw, 60svh); --top: max(40svh, 296px); --rise: calc(var(--top) - 50svh + var(--h) / 2); --scrub: 170svh; --out: 55svh; height: calc(100svh + var(--rise) + var(--scrub) + var(--out)); margin-top: calc(-1 * var(--bar)); }
+  .stage { --h: min(120vw, 60svh); --top: max(40svh, 296px); --rise: calc(var(--top) - 50svh + var(--h) / 2); --scrub: 220svh; --out: 55svh; height: calc(100svh + var(--rise) + var(--scrub) + var(--out)); margin-top: calc(-1 * var(--bar)); }
   /* Mektup sahnenin son ekranına biner: resim yerinde solarken yazı onun üstünden gelir */
   .stage { margin-bottom: calc(-1 * var(--out)); }
   .stage ~ * { position: relative; } /* solan sahne görünmezken de yerindedir: sonrakiler onun üstünde durur ki dokunuş onlara gitsin */
@@ -557,7 +557,7 @@ blossom-carousel.rail, blossom-carousel.shots { display: flex; }
   .tour { animation: appear 1s ease .75s backwards; }
   /* Geniş ekranda resim hep ekran boyundadır, küçültülmüş durur; kaydırınca büyür */
   @media (min-width: 700px) and (min-height: 560px) {
-    .stage { --w: min(58vw, 1040px); --h: calc(var(--w) * .5625); --r: 6px; --top: 64svh; --scrub: 250svh; --out: 80svh; }
+    .stage { --w: min(58vw, 1040px); --h: calc(var(--w) * .5625); --r: 6px; --top: 64svh; --scrub: 320svh; --out: 80svh; }
     .tour { inset: 0; height: 100%; --k: max(var(--w) / 100vw, var(--h) / 100svh); transform: translateY(var(--rise)) scale(var(--k)); clip-path: inset(calc(50% - var(--h) / var(--k) / 2) calc(50% - var(--w) / var(--k) / 2) round 9px); }
   }
 }
